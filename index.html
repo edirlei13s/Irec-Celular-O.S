@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ordem de Serviço em PDF | Irecê Celular - Multi Mais</title>
   <style>
+    /* =========================================================================
+       1. VARIÁVEIS DE TEMA E IDENTIDADE VISUAL (MANUTENÇÃO FÁCIL)
+       ========================================================================= */
     :root {
       --bg-navy: #070B1E;
       --bg-navy-2: #0D1433;
@@ -17,6 +20,8 @@
       --border: #CBD5E1;
       --accent-bg: #ECFEFF;
       --accent-border: #06B6D4;
+      --success: #16A34A;
+      --danger: #DC2626;
     }
 
     * {
@@ -31,6 +36,9 @@
       line-height: 1.45;
     }
 
+    /* =========================================================================
+       2. CABEÇALHO E BOTÕES
+       ========================================================================= */
     .topbar {
       background: linear-gradient(135deg, var(--bg-navy) 0%, var(--bg-navy-2) 100%);
       color: #FFFFFF;
@@ -106,7 +114,7 @@
     }
 
     .btn-whatsapp {
-      background: #16A34A;
+      background: var(--success);
       color: #FFFFFF;
     }
 
@@ -122,12 +130,21 @@
       border: 1px solid var(--border);
     }
 
+    .btn-danger-soft {
+      background: #FEF2F2;
+      color: var(--danger);
+      border: 1px solid #FECACA;
+    }
+
     .btn-sm {
       padding: 6px 10px;
       font-size: 0.78rem;
       border-radius: 8px;
     }
 
+    /* =========================================================================
+       3. FAIXA SUPERIOR E CONTADOR DE OS
+       ========================================================================= */
     .hero-strip {
       max-width: 1280px;
       margin: 18px auto 0;
@@ -170,9 +187,41 @@
       margin: 0;
       color: #CBD5E1;
       font-size: 0.9rem;
-      max-width: 720px;
+      max-width: 680px;
     }
 
+    .counter-box {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(103, 232, 249, 0.28);
+      border-radius: 14px;
+      padding: 12px 16px;
+      min-width: 225px;
+    }
+
+    .counter-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--cyan-2);
+      font-weight: 800;
+    }
+
+    .counter-value {
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: #FFFFFF;
+      margin: 2px 0 6px;
+    }
+
+    .counter-controls {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* =========================================================================
+       4. LAYOUT PRINCIPAL, FORMULÁRIO, CADASTRO DE CLIENTES E PRÉVIA A4
+       ========================================================================= */
     .workspace {
       max-width: 1280px;
       margin: 18px auto 40px;
@@ -209,13 +258,22 @@
       border-bottom: none;
     }
 
+    .section-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
     .section-title {
       font-size: 0.85rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: #0284C7;
-      margin: 0 0 12px;
+      margin: 0;
     }
 
     .grid-2 {
@@ -272,6 +330,81 @@
     .field textarea {
       min-height: 76px;
       resize: vertical;
+    }
+
+    /* Cadastro rápido e lista de clientes */
+    .client-toolbar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .client-list-box {
+      margin-top: 12px;
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 10px;
+    }
+
+    .client-search-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .client-count-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #0369A1;
+      background: #E0F2FE;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .client-items {
+      max-height: 185px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .client-row {
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 9px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .client-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .client-name {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #0F172A;
+    }
+
+    .client-sub {
+      font-size: 0.75rem;
+      color: #475569;
+    }
+
+    .client-actions {
+      display: flex;
+      gap: 6px;
     }
 
     .checklist-grid {
@@ -356,6 +489,7 @@
       border-radius: 6px;
     }
 
+    /* Folha A4 de Pré-visualização */
     .preview-sticky {
       position: sticky;
       top: 76px;
@@ -517,6 +651,30 @@
       color: #64748B;
     }
 
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: var(--bg-navy);
+      color: #FFFFFF;
+      border: 1px solid rgba(103, 232, 249, 0.45);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(7, 11, 30, 0.25);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 50;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
     @media print {
       body {
         background: #FFFFFF;
@@ -524,7 +682,8 @@
       .topbar,
       .hero-strip,
       .form-panel,
-      .preview-header {
+      .preview-header,
+      .toast {
         display: none !important;
       }
       .workspace {
@@ -583,12 +742,23 @@
       <div>
         <span class="hero-badge">Assistência Técnica · Irecê - BA</span>
         <h1>Gerador de Ordem de Serviço em PDF</h1>
-        <p>Preencha os dados do atendimento, registre o checklist de entrada e a senha do aparelho, confira a folha ao lado em tempo real e gere o PDF ou envie pelo WhatsApp.</p>
+        <p>Preencha os dados do atendimento, utilize o cadastro de clientes e o contador de OS automático, confira a folha ao lado em tempo real e gere o PDF ou envie pelo WhatsApp.</p>
+      </div>
+
+      <!-- CONTADOR DE OS -->
+      <div class="counter-box" aria-label="Contador de Ordens de Serviço">
+        <div class="counter-label">Contador de OS Geradas</div>
+        <div class="counter-value" id="osCounterDisplay">0001</div>
+        <div class="counter-controls">
+          <button type="button" class="btn btn-light btn-sm" id="btnIncrementCounter">+1 OS</button>
+          <button type="button" class="btn btn-light btn-sm" id="btnSetCounter">Definir Nº</button>
+        </div>
       </div>
     </div>
   </section>
 
   <main class="workspace">
+    <!-- FORMULÁRIO -->
     <section class="panel form-panel">
       <div class="section-block">
         <h2 class="section-title">Identificação da OS e Loja</h2>
@@ -619,8 +789,13 @@
         </div>
       </div>
 
+      <!-- DADOS DO CLIENTE + CADASTRO DE CLIENTES -->
       <div class="section-block">
-        <h2 class="section-title">Dados do Cliente</h2>
+        <div class="section-header-row">
+          <h2 class="section-title">Dados do Cliente e Cadastro</h2>
+          <button type="button" class="btn btn-light btn-sm" id="btnSalvarCliente">Salvar cliente</button>
+        </div>
+
         <div class="grid-2">
           <div class="field">
             <label for="clienteNome">Nome do Cliente</label>
@@ -630,6 +805,36 @@
             <label for="clienteWhats">WhatsApp do Cliente</label>
             <input type="text" id="clienteWhats" placeholder="(74) 99999-9999" />
           </div>
+        </div>
+
+        <div class="grid-2" style="margin-top: 12px;">
+          <div class="field">
+            <label for="clienteCpfCnpj">CPF / Telefone Alternativo (opcional)</label>
+            <input type="text" id="clienteCpfCnpj" placeholder="Ex.: 000.000.000-00 ou recado" />
+          </div>
+          <div class="field">
+            <label for="clienteObs">Observação do Cliente (opcional)</label>
+            <input type="text" id="clienteObs" placeholder="Ex.: cliente recorrente, bairro..." />
+          </div>
+        </div>
+
+        <div class="client-toolbar">
+          <button type="button" class="btn btn-light btn-sm" id="btnExportarClientes">Exportar clientes (JSON)</button>
+          <button type="button" class="btn btn-light btn-sm" id="btnImportarClientes">Importar clientes</button>
+          <input type="file" id="inputImportClientes" accept="application/json" style="display:none;" />
+        </div>
+
+        <div class="client-list-box">
+          <div class="client-search-row">
+            <input
+              type="text"
+              id="buscaCliente"
+              placeholder="Buscar cliente salvo por nome ou WhatsApp..."
+              style="flex:1;min-width:190px;padding:7px 10px;border:1px solid #CBD5E1;border-radius:8px;font-size:0.82rem;"
+            />
+            <span class="client-count-badge" id="totalClientesBadge">0 clientes salvos</span>
+          </div>
+          <div class="client-items" id="listaClientes"></div>
         </div>
       </div>
 
@@ -701,13 +906,12 @@
 
         <div class="field" style="margin-top: 12px;">
           <label for="observacoesTermos">Observações / Garantia / Prazo de Retirada</label>
-          <textarea id="observacoesTermos" style="min-height: 112px;">Garantia de 30 dias para o serviço executado e peças substituídas, não cobrindo mau uso, queda ou contato com líquidos.
-
-Prazo para retirada (90 dias): Após a entrada do aparelho, o cliente tem até 90 dias para retirá-lo. Encerrado esse prazo sem retirada, os aparelhos não retirados poderão ser descartados.</textarea>
+          <textarea id="observacoesTermos" style="min-height: 112px;"></textarea>
         </div>
       </div>
     </section>
 
+    <!-- PRÉ-VISUALIZAÇÃO A4 -->
     <aside class="panel preview-sticky">
       <div class="preview-header">
         <h2>Pré-visualização da OS (PDF / Impressão)</h2>
@@ -792,24 +996,293 @@ Prazo para retirada (90 dias): Após a entrada do aparelho, o cliente tem até 9
     </aside>
   </main>
 
-  <script>
-    const CHECKLIST_ITEMS = [
-      "Não liga",
-      "Sem gaveta de chip",
-      "Tela trincada / riscada",
-      "Aparelho ligando",
-      "Sem chip",
-      "Sem cartão SD",
-      "Câmera com avaria",
-      "Não Carrega",
-      "Chave volume quebradas",
-      "Chave Power quebrada"
-    ];
+  <div class="toast" id="toastBox" role="status" aria-live="polite"></div>
 
+  <script>
+    /* =========================================================================
+       CONFIGURAÇÃO CENTRALIZADA (FÁCIL MANUTENÇÃO NO DIA A DIA)
+       ========================================================================= */
+    const APP_CONFIG = {
+      defaultStoreName: "Irecê Celular - Multi Mais",
+      defaultWarrantyDays: 30,
+      defaultPickupDays: 90,
+      storageKeys: {
+        osCounter: "irece_celular_os_counter_v1",
+        clients: "irece_celular_clients_v1"
+      },
+      checklistItems: [
+        "Não liga",
+        "Sem gaveta de chip",
+        "Tela trincada / riscada",
+        "Aparelho ligando",
+        "Sem chip",
+        "Sem cartão SD",
+        "Câmera com avaria",
+        "Não Carrega",
+        "Chave volume quebradas",
+        "Chave Power quebrada"
+      ]
+    };
+
+    APP_CONFIG.defaultTermsText = [
+      `Garantia de ${APP_CONFIG.defaultWarrantyDays} dias para o serviço executado e peças substituídas, não cobrindo mau uso, queda ou contato com líquidos.`,
+      "",
+      `Prazo para retirada (${APP_CONFIG.defaultPickupDays} dias): Após a entrada do aparelho, o cliente tem até ${APP_CONFIG.defaultPickupDays} dias para retirá-lo. Encerrado esse prazo sem retirada, os aparelhos não retirados poderão ser descartados.`
+    ].join("
+");
+
+    const toastEl = document.getElementById("toastBox");
+    let toastTimer = null;
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
+    }
+
+    function formatOsNumber(n) {
+      const safe = Math.max(1, parseInt(n || 1, 10) || 1);
+      return String(safe).padStart(4, "0");
+    }
+
+    /* =========================================================================
+       CONTADOR DE OS (PERSISTIDO NO NAVEGADOR)
+       ========================================================================= */
+    function getOsCounter() {
+      const saved = parseInt(localStorage.getItem(APP_CONFIG.storageKeys.osCounter) || "1", 10);
+      return Number.isNaN(saved) || saved < 1 ? 1 : saved;
+    }
+
+    function setOsCounter(val, syncInput = true) {
+      const clean = Math.max(1, parseInt(val || 1, 10) || 1);
+      localStorage.setItem(APP_CONFIG.storageKeys.osCounter, String(clean));
+      document.getElementById("osCounterDisplay").textContent = formatOsNumber(clean);
+      if (syncInput) {
+        document.getElementById("osNumero").value = formatOsNumber(clean);
+        renderPreview();
+      }
+    }
+
+    document.getElementById("btnIncrementCounter").addEventListener("click", () => {
+      const next = getOsCounter() + 1;
+      setOsCounter(next, true);
+      showToast(`Contador atualizado para OS Nº ${formatOsNumber(next)}`);
+    });
+
+    document.getElementById("btnSetCounter").addEventListener("click", () => {
+      const atual = getOsCounter();
+      const resposta = prompt("Digite o próximo número da OS (ex.: 15):", String(atual));
+      if (resposta === null) return;
+      const parsed = parseInt(resposta.replace(/\D/g, ""), 10);
+      if (!parsed || parsed < 1) {
+        showToast("Digite um número válido maior que 0.");
+        return;
+      }
+      setOsCounter(parsed, true);
+      showToast(`Contador definido para OS Nº ${formatOsNumber(parsed)}`);
+    });
+
+    /* =========================================================================
+       CADASTRO DE CLIENTES (SALVAR, BUSCAR, PREENCHER, EXCLUIR, EXPORTAR/IMPORTAR)
+       ========================================================================= */
+    function loadClients() {
+      try {
+        const raw = localStorage.getItem(APP_CONFIG.storageKeys.clients);
+        const list = raw ? JSON.parse(raw) : [];
+        return Array.isArray(list) ? list : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveClients(list) {
+      localStorage.setItem(APP_CONFIG.storageKeys.clients, JSON.stringify(list));
+      renderClientsList();
+    }
+
+    function renderClientsList() {
+      const query = (document.getElementById("buscaCliente").value || "").trim().toLowerCase();
+      const clients = loadClients();
+      document.getElementById("totalClientesBadge").textContent =
+        `${clients.length} ${clients.length === 1 ? "cliente salvo" : "clientes salvos"}`;
+
+      const filtered = clients.filter(c => {
+        if (!query) return true;
+        return (
+          (c.nome || "").toLowerCase().includes(query) ||
+          (c.whats || "").toLowerCase().includes(query) ||
+          (c.cpfCnpj || "").toLowerCase().includes(query)
+        );
+      });
+
+      const container = document.getElementById("listaClientes");
+      container.innerHTML = "";
+
+      if (filtered.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "client-sub";
+        empty.style.padding = "8px";
+        empty.textContent = clients.length === 0
+          ? "Nenhum cliente cadastrado ainda. Preencha Nome e WhatsApp e clique em 'Salvar cliente'."
+          : "Nenhum cliente encontrado para a busca.";
+        container.appendChild(empty);
+        return;
+      }
+
+      filtered.forEach(client => {
+        const row = document.createElement("div");
+        row.className = "client-row";
+
+        const info = document.createElement("div");
+        info.className = "client-info";
+
+        const nomeEl = document.createElement("div");
+        nomeEl.className = "client-name";
+        nomeEl.textContent = client.nome || "Sem nome";
+
+        const details = [client.whats, client.cpfCnpj, client.obs].filter(Boolean).join(" · ");
+        const subEl = document.createElement("div");
+        subEl.className = "client-sub";
+        subEl.textContent = details || "Sem contato extra";
+
+        info.appendChild(nomeEl);
+        info.appendChild(subEl);
+
+        const actions = document.createElement("div");
+        actions.className = "client-actions";
+
+        const btnUsar = document.createElement("button");
+        btnUsar.type = "button";
+        btnUsar.className = "btn btn-light btn-sm";
+        btnUsar.textContent = "Usar na OS";
+        btnUsar.addEventListener("click", () => {
+          document.getElementById("clienteNome").value = client.nome || "";
+          document.getElementById("clienteWhats").value = client.whats || "";
+          document.getElementById("clienteCpfCnpj").value = client.cpfCnpj || "";
+          document.getElementById("clienteObs").value = client.obs || "";
+          renderPreview();
+          showToast(`Cliente "${client.nome}" aplicado na OS`);
+        });
+
+        const btnExcluir = document.createElement("button");
+        btnExcluir.type = "button";
+        btnExcluir.className = "btn btn-danger-soft btn-sm";
+        btnExcluir.textContent = "Excluir";
+        btnExcluir.addEventListener("click", () => {
+          const updated = loadClients().filter(item => item.id !== client.id);
+          saveClients(updated);
+          showToast("Cliente removido do cadastro");
+        });
+
+        actions.appendChild(btnUsar);
+        actions.appendChild(btnExcluir);
+
+        row.appendChild(info);
+        row.appendChild(actions);
+        container.appendChild(row);
+      });
+    }
+
+    document.getElementById("btnSalvarCliente").addEventListener("click", () => {
+      const nome = document.getElementById("clienteNome").value.trim();
+      const whats = document.getElementById("clienteWhats").value.trim();
+      const cpfCnpj = document.getElementById("clienteCpfCnpj").value.trim();
+      const obs = document.getElementById("clienteObs").value.trim();
+
+      if (!nome) {
+        showToast("Informe o nome do cliente para salvar.");
+        document.getElementById("clienteNome").focus();
+        return;
+      }
+
+      const clients = loadClients();
+      const normName = nome.toLowerCase();
+      const normWhats = whats.replace(/\D/g, "");
+
+      const existingIdx = clients.findIndex(c =>
+        (c.nome || "").toLowerCase() === normName ||
+        (normWhats && (c.whats || "").replace(/\D/g, "") === normWhats)
+      );
+
+      if (existingIdx >= 0) {
+        clients[existingIdx] = {
+          ...clients[existingIdx],
+          nome,
+          whats,
+          cpfCnpj,
+          obs,
+          updatedAt: new Date().toISOString()
+        };
+        saveClients(clients);
+        showToast(`Cadastro de "${nome}" atualizado!`);
+      } else {
+        clients.unshift({
+          id: `cli_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+          nome,
+          whats,
+          cpfCnpj,
+          obs,
+          createdAt: new Date().toISOString()
+        });
+        saveClients(clients);
+        showToast(`Cliente "${nome}" salvo com sucesso!`);
+      }
+    });
+
+    document.getElementById("buscaCliente").addEventListener("input", renderClientsList);
+
+    document.getElementById("btnExportarClientes").addEventListener("click", () => {
+      const clients = loadClients();
+      const blob = new Blob([JSON.stringify(clients, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "clientes-irece-celular.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Backup de clientes exportado!");
+    });
+
+    const inputImportClientes = document.getElementById("inputImportClientes");
+    document.getElementById("btnImportarClientes").addEventListener("click", () => {
+      inputImportClientes.click();
+    });
+
+    inputImportClientes.addEventListener("change", async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      try {
+        const text = await file.text();
+        const imported = JSON.parse(text);
+        if (!Array.isArray(imported)) {
+          showToast("Arquivo JSON inválido.");
+          return;
+        }
+        const current = loadClients();
+        const mapById = new Map(current.map(c => [c.id, c]));
+        imported.forEach(item => {
+          if (item && item.nome) {
+            const key = item.id || `imp_${item.nome}_${item.whats || ""}`;
+            mapById.set(key, { ...item, id: key });
+          }
+        });
+        saveClients(Array.from(mapById.values()));
+        showToast("Clientes importados com sucesso!");
+      } catch {
+        showToast("Não foi possível ler o arquivo selecionado.");
+      } finally {
+        inputImportClientes.value = "";
+      }
+    });
+
+    /* =========================================================================
+       CHECKLIST DE ENTRADA
+       ========================================================================= */
     const checklistContainer = document.getElementById("checklistContainer");
     const selectedChecks = new Set();
 
-    CHECKLIST_ITEMS.forEach((labelText, idx) => {
+    APP_CONFIG.checklistItems.forEach((labelText, idx) => {
       const id = `chk_${idx}`;
       const wrapper = document.createElement("label");
       wrapper.className = "check-chip";
@@ -839,6 +1312,9 @@ Prazo para retirada (90 dias): Após a entrada do aparelho, o cliente tem até 9
       checklistContainer.appendChild(wrapper);
     });
 
+    /* =========================================================================
+       SENHA PADRÃO 3x3 (1 A 9)
+       ========================================================================= */
     const patternCanvas = document.getElementById("patternCanvas");
     const pCtx = patternCanvas.getContext("2d");
     const prevPatternCanvas = document.getElementById("prevPatternCanvas");
@@ -855,11 +1331,7 @@ Prazo para retirada (90 dias): Após a entrada do aparelho, o cliente tem até 9
       for (let r = 0; r < 3; r++) {
         for (let c = 0; c < 3; c++) {
           const num = r * 3 + c + 1;
-          dots.push({
-            num,
-            x: pad + c * step,
-            y: pad + r * step
-          });
+          dots.push({ num, x: pad + c * step, y: pad + r * step });
         }
       }
       return dots;
@@ -903,8 +1375,7 @@ Prazo para retirada (90 dias): Após a entrada do aparelho, o cliente tem até 9
 
     function hitTestDot(x, y, dots, radius = 22) {
       for (const d of dots) {
-        const dist = Math.hypot(x - d.x, y - d.y);
-        if (dist <= radius) return d.num;
+        if (Math.hypot(x - d.x, y - d.y) <= radius) return d.num;
       }
       return null;
     }
@@ -1027,6 +1498,9 @@ Prazo para retirada (90 dias): Após a entrada do aparelho, o cliente tem até 9
       updatePatternUI();
     });
 
+    /* =========================================================================
+       DATA, HORA, VALOR, PRÉVIA E AÇÕES
+       ========================================================================= */
     function setNowDateTime() {
       const now = new Date();
       const yyyy = now.getFullYear();
@@ -1058,7 +1532,7 @@ Prazo para retirada (90 dias): Após a entrada do aparelho, o cliente tem até 9
       const num = document.getElementById("osNumero").value.trim() || "0001";
       const dataBR = formatDateBR(document.getElementById("osData").value);
       const hora = document.getElementById("osHora").value || "--:--";
-      const loja = document.getElementById("lojaNome").value.trim() || "Irecê Celular - Multi Mais";
+      const loja = document.getElementById("lojaNome").value.trim() || APP_CONFIG.defaultStoreName;
       const cliente = document.getElementById("clienteNome").value.trim() || "---";
       const clienteWhats = document.getElementById("clienteWhats").value.trim() || "---";
       const marca = document.getElementById("aparelhoMarca").value.trim();
@@ -1085,15 +1559,17 @@ Prazo para retirada (90 dias): Após a entrada do aparelho, o cliente tem até 9
         `Checklist: ${checks}`,
         `Defeito: ${defeito}`,
         `Valor Previsto: ${valor}`,
-        termos ? `\n${termos}` : ""
-      ].filter(Boolean).join("\n");
+        termos ? `
+${termos}` : ""
+      ].filter(Boolean).join("
+");
     }
 
     function renderPreview() {
       const num = document.getElementById("osNumero").value.trim() || "0001";
       const dataBR = formatDateBR(document.getElementById("osData").value);
       const hora = document.getElementById("osHora").value || "--:--";
-      const loja = document.getElementById("lojaNome").value.trim() || "Irecê Celular - Multi Mais";
+      const loja = document.getElementById("lojaNome").value.trim() || APP_CONFIG.defaultStoreName;
       const lojaWhats = document.getElementById("lojaWhats").value.trim();
       const cliente = document.getElementById("clienteNome").value.trim() || "---";
       const clienteWhats = document.getElementById("clienteWhats").value.trim() || "---";
@@ -1127,17 +1603,19 @@ Prazo para retirada (90 dias): Após a entrada do aparelho, o cliente tem até 9
     }
 
     document.querySelectorAll(".form-panel input, .form-panel select, .form-panel textarea").forEach(el => {
-      if (el.id === "valorPrevisto") return;
+      if (el.id === "valorPrevisto" || el.id === "buscaCliente") return;
       el.addEventListener("input", renderPreview);
       el.addEventListener("change", renderPreview);
     });
 
     document.getElementById("btnNovaOS").addEventListener("click", () => {
-      const currentNum = parseInt(document.getElementById("osNumero").value.replace(/\D/g, "") || "0", 10);
-      document.getElementById("osNumero").value = String(currentNum + 1).padStart(4, "0");
+      const nextCounter = getOsCounter() + 1;
+      setOsCounter(nextCounter, true);
       setNowDateTime();
       document.getElementById("clienteNome").value = "";
       document.getElementById("clienteWhats").value = "";
+      document.getElementById("clienteCpfCnpj").value = "";
+      document.getElementById("clienteObs").value = "";
       document.getElementById("aparelhoMarca").value = "";
       document.getElementById("aparelhoModelo").value = "";
       document.getElementById("aparelhoImei").value = "";
@@ -1155,6 +1633,7 @@ Prazo para retirada (90 dias): Após a entrada do aparelho, o cliente tem até 9
       patternSeq = [];
       pointerPos = null;
       updatePatternUI();
+      showToast(`Nova OS Nº ${formatOsNumber(nextCounter)} iniciada`);
     });
 
     document.getElementById("btnPdf").addEventListener("click", () => {
@@ -1181,7 +1660,11 @@ Prazo para retirada (90 dias): Após a entrada do aparelho, o cliente tem até 9
       }
     });
 
+    /* Inicialização */
+    document.getElementById("observacoesTermos").value = APP_CONFIG.defaultTermsText;
     setNowDateTime();
+    setOsCounter(getOsCounter(), true);
+    renderClientsList();
     updatePatternUI();
   </script>
 </body>
