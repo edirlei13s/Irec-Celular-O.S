@@ -332,7 +332,6 @@
       resize: vertical;
     }
 
-    /* Cadastro rápido e lista de clientes */
     .client-toolbar {
       display: flex;
       gap: 8px;
@@ -745,7 +744,6 @@
         <p>Preencha os dados do atendimento, utilize o cadastro de clientes e o contador de OS automático, confira a folha ao lado em tempo real e gere o PDF ou envie pelo WhatsApp.</p>
       </div>
 
-      <!-- CONTADOR DE OS -->
       <div class="counter-box" aria-label="Contador de Ordens de Serviço">
         <div class="counter-label">Contador de OS Geradas</div>
         <div class="counter-value" id="osCounterDisplay">0001</div>
@@ -758,7 +756,6 @@
   </section>
 
   <main class="workspace">
-    <!-- FORMULÁRIO -->
     <section class="panel form-panel">
       <div class="section-block">
         <h2 class="section-title">Identificação da OS e Loja</h2>
@@ -789,7 +786,6 @@
         </div>
       </div>
 
-      <!-- DADOS DO CLIENTE + CADASTRO DE CLIENTES -->
       <div class="section-block">
         <div class="section-header-row">
           <h2 class="section-title">Dados do Cliente e Cadastro</h2>
@@ -911,7 +907,6 @@
       </div>
     </section>
 
-    <!-- PRÉ-VISUALIZAÇÃO A4 -->
     <aside class="panel preview-sticky">
       <div class="preview-header">
         <h2>Pré-visualização da OS (PDF / Impressão)</h2>
@@ -1028,8 +1023,7 @@
       `Garantia de ${APP_CONFIG.defaultWarrantyDays} dias para o serviço executado e peças substituídas, não cobrindo mau uso, queda ou contato com líquidos.`,
       "",
       `Prazo para retirada (${APP_CONFIG.defaultPickupDays} dias): Após a entrada do aparelho, o cliente tem até ${APP_CONFIG.defaultPickupDays} dias para retirá-lo. Encerrado esse prazo sem retirada, os aparelhos não retirados poderão ser descartados.`
-    ].join("
-");
+    ].join("\n");
 
     const toastEl = document.getElementById("toastBox");
     let toastTimer = null;
@@ -1559,10 +1553,8 @@
         `Checklist: ${checks}`,
         `Defeito: ${defeito}`,
         `Valor Previsto: ${valor}`,
-        termos ? `
-${termos}` : ""
-      ].filter(Boolean).join("
-");
+        termos ? `\n${termos}` : ""
+      ].filter(Boolean).join("\n");
     }
 
     function renderPreview() {
