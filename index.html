@@ -781,8 +781,13 @@
           </div>
           <div class="field">
             <label for="lojaWhats">WhatsApp / Contato da Loja</label>
-            <input type="text" id="lojaWhats" placeholder="(74) 99999-9999" />
+            <input type="text" id="lojaWhats" value="74999159001" />
           </div>
+        </div>
+
+        <div class="field" style="margin-top: 12px;">
+          <label for="lojaEndereco">Endereço da Loja</label>
+          <input type="text" id="lojaEndereco" value="Av Caraíbas, 475 Centro Irecê BA · CEP: 44860-089" />
         </div>
       </div>
 
@@ -917,7 +922,8 @@
         <div class="os-top">
           <div>
             <h3 class="os-loja-nome" id="prevLojaNome">Irecê Celular - Multi Mais</h3>
-            <p class="os-loja-sub" id="prevLojaWhats">WhatsApp: ---</p>
+            <p class="os-loja-sub" id="prevLojaWhats">WhatsApp: 74999159001</p>
+            <p class="os-loja-sub" id="prevLojaEndereco">Av Caraíbas, 475 Centro Irecê BA · CEP: 44860-089</p>
           </div>
           <div class="os-meta-box">
             <div class="os-num" id="prevOsNum">OS Nº 0001</div>
@@ -984,8 +990,8 @@
           <div class="os-sign-line">Assinatura / Responsável Técnico</div>
         </div>
 
-        <div class="os-footer-note">
-          Irecê Celular - Multi Mais · Comprovante de Ordem de Serviço
+        <div class="os-footer-note" id="prevFooterNote">
+          Irecê Celular - Multi Mais · Av Caraíbas, 475 Centro Irecê BA · CEP: 44860-089 · Tel/WhatsApp: 74999159001
         </div>
       </article>
     </aside>
@@ -999,6 +1005,9 @@
        ========================================================================= */
     const APP_CONFIG = {
       defaultStoreName: "Irecê Celular - Multi Mais",
+      defaultStorePhone: "74999159001",
+      defaultStoreAddress: "Av Caraíbas, 475 Centro Irecê BA",
+      defaultStoreCep: "44860-089",
       defaultWarrantyDays: 30,
       defaultPickupDays: 90,
       storageKeys: {
@@ -1018,6 +1027,8 @@
         "Chave Power quebrada"
       ]
     };
+
+    APP_CONFIG.defaultFullAddress = `${APP_CONFIG.defaultStoreAddress} · CEP: ${APP_CONFIG.defaultStoreCep}`;
 
     APP_CONFIG.defaultTermsText = [
       `Garantia de ${APP_CONFIG.defaultWarrantyDays} dias para o serviço executado e peças substituídas, não cobrindo mau uso, queda ou contato com líquidos.`,
@@ -1527,6 +1538,8 @@
       const dataBR = formatDateBR(document.getElementById("osData").value);
       const hora = document.getElementById("osHora").value || "--:--";
       const loja = document.getElementById("lojaNome").value.trim() || APP_CONFIG.defaultStoreName;
+      const lojaWhats = document.getElementById("lojaWhats").value.trim() || APP_CONFIG.defaultStorePhone;
+      const lojaEndereco = document.getElementById("lojaEndereco").value.trim() || APP_CONFIG.defaultFullAddress;
       const cliente = document.getElementById("clienteNome").value.trim() || "---";
       const clienteWhats = document.getElementById("clienteWhats").value.trim() || "---";
       const marca = document.getElementById("aparelhoMarca").value.trim();
@@ -1543,6 +1556,8 @@
 
       return [
         `*${loja}* — *ORDEM DE SERVIÇO Nº ${num}*`,
+        `Endereço: ${lojaEndereco}`,
+        `Contato da Loja: ${lojaWhats}`,
         `Data/Hora: ${dataBR} às ${hora}`,
         `Status: ${status}`,
         `Cliente: ${cliente} (${clienteWhats})`,
@@ -1562,7 +1577,8 @@
       const dataBR = formatDateBR(document.getElementById("osData").value);
       const hora = document.getElementById("osHora").value || "--:--";
       const loja = document.getElementById("lojaNome").value.trim() || APP_CONFIG.defaultStoreName;
-      const lojaWhats = document.getElementById("lojaWhats").value.trim();
+      const lojaWhats = document.getElementById("lojaWhats").value.trim() || APP_CONFIG.defaultStorePhone;
+      const lojaEndereco = document.getElementById("lojaEndereco").value.trim() || APP_CONFIG.defaultFullAddress;
       const cliente = document.getElementById("clienteNome").value.trim() || "---";
       const clienteWhats = document.getElementById("clienteWhats").value.trim() || "---";
       const marca = document.getElementById("aparelhoMarca").value.trim();
@@ -1576,7 +1592,8 @@
       const termos = document.getElementById("observacoesTermos").value.trim();
 
       document.getElementById("prevLojaNome").textContent = loja;
-      document.getElementById("prevLojaWhats").textContent = lojaWhats ? `WhatsApp: ${lojaWhats}` : "WhatsApp: ---";
+      document.getElementById("prevLojaWhats").textContent = `WhatsApp: ${lojaWhats}`;
+      document.getElementById("prevLojaEndereco").textContent = lojaEndereco;
       document.getElementById("prevOsNum").textContent = `OS Nº ${num}`;
       document.getElementById("prevDataHora").textContent = `Data: ${dataBR} · Hora: ${hora}`;
       document.getElementById("prevStatus").textContent = status;
@@ -1592,6 +1609,8 @@
         : "Nenhum item marcado";
       document.getElementById("prevDefeito").textContent = defeito;
       document.getElementById("prevTermos").textContent = termos;
+      document.getElementById("prevFooterNote").textContent =
+        `${loja} · ${lojaEndereco} · Tel/WhatsApp: ${lojaWhats}`;
     }
 
     document.querySelectorAll(".form-panel input, .form-panel select, .form-panel textarea").forEach(el => {
@@ -1653,6 +1672,9 @@
     });
 
     /* Inicialização */
+    document.getElementById("lojaNome").value = APP_CONFIG.defaultStoreName;
+    document.getElementById("lojaWhats").value = APP_CONFIG.defaultStorePhone;
+    document.getElementById("lojaEndereco").value = APP_CONFIG.defaultFullAddress;
     document.getElementById("observacoesTermos").value = APP_CONFIG.defaultTermsText;
     setNowDateTime();
     setOsCounter(getOsCounter(), true);
