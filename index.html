@@ -356,7 +356,6 @@
       border-radius: 6px;
     }
 
-    /* Folha A4 de Pré-visualização */
     .preview-sticky {
       position: sticky;
       top: 76px;
@@ -590,7 +589,6 @@
   </section>
 
   <main class="workspace">
-    <!-- FORMULÁRIO -->
     <section class="panel form-panel">
       <div class="section-block">
         <h2 class="section-title">Identificação da OS e Loja</h2>
@@ -710,7 +708,6 @@ Prazo para retirada (90 dias): Após a entrada do aparelho, o cliente tem até 9
       </div>
     </section>
 
-    <!-- PRÉ-VISUALIZAÇÃO A4 -->
     <aside class="panel preview-sticky">
       <div class="preview-header">
         <h2>Pré-visualização da OS (PDF / Impressão)</h2>
@@ -842,7 +839,6 @@ Prazo para retirada (90 dias): Após a entrada do aparelho, o cliente tem até 9
       checklistContainer.appendChild(wrapper);
     });
 
-    // Padrão 3x3 (1 a 9)
     const patternCanvas = document.getElementById("patternCanvas");
     const pCtx = patternCanvas.getContext("2d");
     const prevPatternCanvas = document.getElementById("prevPatternCanvas");
@@ -1031,7 +1027,6 @@ Prazo para retirada (90 dias): Após a entrada do aparelho, o cliente tem até 9
       updatePatternUI();
     });
 
-    // Data e Hora atuais
     function setNowDateTime() {
       const now = new Date();
       const yyyy = now.getFullYear();
@@ -1043,7 +1038,6 @@ Prazo para retirada (90 dias): Após a entrada do aparelho, o cliente tem até 9
       document.getElementById("osHora").value = `${hh}:${min}`;
     }
 
-    // Máscara monetária simples
     const valorInput = document.getElementById("valorPrevisto");
     valorInput.addEventListener("input", () => {
       const digits = valorInput.value.replace(/\D/g, "");
@@ -1091,10 +1085,8 @@ Prazo para retirada (90 dias): Após a entrada do aparelho, o cliente tem até 9
         `Checklist: ${checks}`,
         `Defeito: ${defeito}`,
         `Valor Previsto: ${valor}`,
-        termos ? `
-${termos}` : ""
-      ].filter(Boolean).join("
-");
+        termos ? `\n${termos}` : ""
+      ].filter(Boolean).join("\n");
     }
 
     function renderPreview() {
