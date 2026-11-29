@@ -1,195 +1,351 @@
+```html
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ordem de Serviço em PDF | Irecê Celular - Multi Mais</title>
+  <title>Irecê Celular - Multi Mais · Ordem de Serviço</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
+    /* ==========================================================================
+       VARIÁVEIS E TEMA VISUAL NAVY / CIANO (IRECÊ CELULAR - MULTI MAIS)
+       ========================================================================== */
     :root {
+      --bg-page: #EEF2F8;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F7F9FC;
       --bg-navy: #070B1E;
       --bg-navy-2: #0D1433;
-      --cyan-1: #38BDF8;
-      --cyan-2: #67E8F9;
-      --ink-dark: #0F172A;
-      --ink-muted: #475569;
-      --surface: #FFFFFF;
-      --surface-soft: #F8FAFC;
-      --border: #CBD5E1;
-      --accent-bg: #ECFEFF;
-      --accent-border: #06B6D4;
+      --accent: #0EA5E9;
+      --accent-dark: #0284C7;
+      --accent-cyan: #38BDF8;
+      --accent-soft: rgba(14, 165, 233, 0.12);
+      --text-main: #0F172A;
+      --text-muted: #5A677D;
+      --text-light: #F8FAFC;
+      --border: #DCE3EE;
+      --border-strong: #C4D0E2;
+      --success: #059669;
+      --danger: #DC2626;
+      --danger-soft: rgba(220, 38, 38, 0.12);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 2px 8px rgba(7, 11, 30, 0.05);
+      --shadow-md: 0 10px 28px rgba(7, 11, 30, 0.08);
+      --shadow-lg: 0 20px 44px rgba(7, 11, 30, 0.14);
+      --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
     }
 
-    body {
+    html, body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
-      background: #EEF2F7;
-      color: var(--ink-dark);
+      padding: 0;
+      font-family: var(--font-sans);
+      background: var(--bg-page);
+      color: var(--text-main);
       line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
 
+    /* ==========================================================================
+       1. CABEÇALHO SUPERIOR (TOPBAR NAVY)
+       ========================================================================== */
     .topbar {
-      background: linear-gradient(135deg, var(--bg-navy) 0%, var(--bg-navy-2) 100%);
-      color: #FFFFFF;
-      padding: 14px 20px;
-      border-bottom: 2px solid rgba(56, 189, 248, 0.25);
       position: sticky;
       top: 0;
-      z-index: 30;
+      z-index: 50;
+      background: linear-gradient(135deg, var(--bg-navy) 0%, var(--bg-navy-2) 100%);
+      color: var(--text-light);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.28);
+      box-shadow: var(--shadow-md);
     }
 
     .topbar-inner {
-      max-width: 1280px;
+      max-width: 1460px;
       margin: 0 auto;
+      padding: 12px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 16px;
       flex-wrap: wrap;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
     }
 
-    .brand-title {
-      font-size: 1.05rem;
+    .brand-logo-wrap {
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      background: #070B1E;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 14px rgba(14, 165, 233, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      padding: 4px;
+    }
+
+    .brand-wordmark {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .brand-name-main {
+      font-family: var(--font-display);
+      font-size: 1.18rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: #FFFFFF;
+    }
+
+    .brand-name-main span {
+      color: #7CE8FF;
+    }
+
+    .brand-name-sub {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent-cyan);
+      margin-top: 2px;
+    }
+
+    .os-live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: rgba(14, 165, 233, 0.24);
+      border: 1.5px solid var(--accent-cyan);
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      font-size: 0.96rem;
       font-weight: 800;
       letter-spacing: 0.04em;
-      margin: 0;
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.25);
     }
 
-    .brand-title span {
-      background: linear-gradient(90deg, var(--cyan-1), var(--cyan-2));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    /* ==========================================================================
+       2. MENU PRINCIPAL (2 ABAS PRINCIPAIS)
+       ========================================================================== */
+    .main-nav-wrap {
+      max-width: 1460px;
+      margin: 16px auto 0;
+      padding: 0 20px;
     }
 
-    .brand-sub {
-      font-size: 0.78rem;
-      color: #CBD5E1;
-      margin: 2px 0 0;
-      font-style: italic;
-    }
-
-    .main-menu {
-      display: flex;
+    .main-nav {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 8px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 8px;
-      flex-wrap: wrap;
+      box-shadow: var(--shadow-sm);
     }
 
-    .btn {
-      border: none;
-      border-radius: 10px;
-      padding: 9px 14px;
-      font-size: 0.85rem;
+    .nav-tab {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-family: var(--font-display);
+      font-size: 0.9rem;
       font-weight: 700;
       cursor: pointer;
+      transition: all 0.16s ease;
+      text-align: center;
+    }
+
+    .nav-tab:hover {
+      background: #E2E8F0;
+    }
+
+    .nav-tab.active {
+      background: linear-gradient(135deg, var(--bg-navy) 0%, var(--bg-navy-2) 100%);
+      color: #FFFFFF;
+      border-color: rgba(56, 189, 248, 0.45);
+      box-shadow: 0 4px 12px rgba(7, 11, 30, 0.16);
+    }
+
+    .nav-tab-badge {
+      font-size: 0.74rem;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(14, 165, 233, 0.16);
+      color: var(--accent-dark);
+      font-weight: 800;
+    }
+
+    .nav-tab.active .nav-tab-badge {
+      background: rgba(56, 189, 248, 0.22);
+      color: var(--accent-cyan);
+    }
+
+    .view-section {
+      display: none;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    .single-view-container {
+      max-width: 1460px;
+      margin: 18px auto 40px;
+      padding: 0 20px;
+    }
+
+    /* ==========================================================================
+       BOTÕES E CONTROLES DE FORMULÁRIO
+       ========================================================================== */
+    .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+      gap: 7px;
+      padding: 10px 15px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: #F1F5FB;
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
     }
 
     .btn:active {
-      transform: scale(0.98);
-    }
-
-    .btn-primary {
-      background: linear-gradient(90deg, var(--cyan-1), var(--cyan-2));
-      color: var(--bg-navy);
-    }
-
-    .btn-whatsapp {
-      background: #16A34A;
-      color: #FFFFFF;
-    }
-
-    .btn-ghost {
-      background: rgba(255, 255, 255, 0.09);
-      color: #FFFFFF;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-    }
-
-    .btn-ghost:hover {
-      background: rgba(56, 189, 248, 0.18);
-      border-color: rgba(103, 232, 249, 0.45);
-    }
-
-    .btn-light {
-      background: #F1F5F9;
-      color: var(--ink-dark);
-      border: 1px solid var(--border);
-    }
-
-    .btn-danger {
-      background: #FEE2E2;
-      color: #B91C1C;
-      border: 1px solid #FECACA;
+      transform: translateY(0);
     }
 
     .btn-sm {
-      padding: 6px 10px;
-      font-size: 0.78rem;
-      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 0.79rem;
     }
 
-    .btn-lg {
-      padding: 12px 18px;
-      font-size: 0.95rem;
-      flex: 1;
-      min-width: 210px;
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+      color: #FFFFFF;
+      border-color: transparent;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.28);
     }
 
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #38BDF8 0%, var(--accent) 100%);
+      color: #FFFFFF;
+    }
+
+    .btn-success {
+      background: linear-gradient(135deg, #10B981 0%, var(--success) 100%);
+      color: #FFFFFF;
+      border-color: transparent;
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.26);
+    }
+
+    .btn-success:hover {
+      background: linear-gradient(135deg, #34D399 0%, #10B981 100%);
+      color: #FFFFFF;
+    }
+
+    .btn-danger-light {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: rgba(220, 38, 38, 0.28);
+    }
+
+    .btn-danger-light:hover {
+      background: rgba(220, 38, 38, 0.2);
+    }
+
+    /* ==========================================================================
+       3. ÁREA DE TRABALHO PRINCIPAL (2 COLUNAS)
+       ========================================================================== */
     .workspace {
-      max-width: 1280px;
-      margin: 18px auto 40px;
-      padding: 0 16px;
+      max-width: 1460px;
+      margin: 18px auto 44px;
+      padding: 0 20px;
       display: grid;
       grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-      gap: 20px;
+      gap: 22px;
       align-items: start;
     }
 
-    @media (max-width: 980px) {
-      .workspace {
-        grid-template-columns: 1fr;
-      }
+    .form-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
     }
 
-    .panel {
-      background: var(--surface);
-      border: 1px solid #E2E8F0;
-      border-radius: 16px;
-      padding: 18px;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
     }
 
-    .section-block {
-      margin-bottom: 18px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid #E2E8F0;
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
     }
 
-    .section-block:last-child {
-      margin-bottom: 0;
-      padding-bottom: 0;
-      border-bottom: none;
-    }
-
-    .section-title {
-      font-size: 0.85rem;
+    .card-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 0.98rem;
       font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: #0284C7;
-      margin: 0 0 12px;
+      color: var(--bg-navy);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-title-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-size: 0.78rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
     }
 
     .grid-2 {
@@ -204,502 +360,287 @@
       gap: 12px;
     }
 
-    @media (max-width: 640px) {
-      .grid-2, .grid-3 {
-        grid-template-columns: 1fr;
-      }
-    }
-
     .field {
       display: flex;
       flex-direction: column;
       gap: 5px;
     }
 
-    .field label {
-      font-size: 0.8rem;
+    .field.span-2 {
+      grid-column: span 2;
+    }
+
+    .field.span-3 {
+      grid-column: span 3;
+    }
+
+    label {
+      font-size: 0.79rem;
       font-weight: 700;
       color: #334155;
     }
 
-    .field input,
-    .field select,
-    .field textarea {
+    input[type="text"],
+    input[type="date"],
+    input[type="time"],
+    input[type="number"],
+    input[type="file"],
+    select,
+    textarea {
       width: 100%;
       padding: 9px 11px;
+      border-radius: var(--radius-sm);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 0.9rem;
+      background: var(--bg-subtle);
+      color: var(--text-main);
       font-family: inherit;
-      color: var(--ink-dark);
-      background: #FFFFFF;
+      font-size: 0.86rem;
+      transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
     }
 
-    .field input:focus,
-    .field select:focus,
-    .field textarea:focus {
+    input:focus,
+    select:focus,
+    textarea:focus {
       outline: none;
-      border-color: #0284C7;
-      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
+      background: #FFFFFF;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.15);
     }
 
-    .field textarea {
-      min-height: 76px;
+    input[readonly] {
+      background: #E2E8F0;
+      color: #0F172A;
+      font-weight: 700;
+      cursor: default;
+      border-color: #CBD5E1;
+    }
+
+    textarea {
       resize: vertical;
+      min-height: 74px;
     }
 
+    /* ==========================================================================
+       SENHA PADRÃO 3X3 INTERATIVA
+       ========================================================================== */
+    .pattern-box {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      flex-wrap: wrap;
+    }
+
+    #patternCanvas {
+      width: 156px;
+      height: 156px;
+      background: var(--bg-navy);
+      border-radius: 12px;
+      border: 2px solid rgba(56, 189, 248, 0.35);
+      touch-action: none;
+      cursor: crosshair;
+      flex-shrink: 0;
+    }
+
+    .pattern-info {
+      flex: 1;
+      min-width: 140px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* ==========================================================================
+       CHECKLIST DE ENTRADA (10 CHIPS) + FOTOS DO APARELHO
+       ========================================================================== */
     .checklist-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 8px;
     }
 
-    @media (max-width: 520px) {
-      .checklist-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
     .check-chip {
       display: flex;
       align-items: center;
       gap: 8px;
-      padding: 9px 11px;
+      padding: 8px 11px;
+      border-radius: var(--radius-sm);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      background: var(--surface-soft);
-      cursor: pointer;
-      font-size: 0.84rem;
+      background: var(--bg-subtle);
+      font-size: 0.82rem;
       font-weight: 600;
-      color: #1E293B;
+      cursor: pointer;
       user-select: none;
-      transition: all 0.12s ease;
+      transition: all 0.14s ease;
     }
 
-    .check-chip.active {
-      background: var(--accent-bg);
-      border-color: var(--accent-border);
-      color: #0F172A;
-      box-shadow: inset 0 0 0 1px var(--accent-border);
+    .check-chip:hover {
+      border-color: var(--accent);
+      background: #F0F9FF;
+    }
+
+    .check-chip.checked {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: #0369A1;
     }
 
     .check-chip input {
-      accent-color: #0284C7;
+      accent-color: var(--accent-dark);
       width: 15px;
       height: 15px;
       margin: 0;
       cursor: pointer;
     }
 
-    .pattern-box {
-      background: #F8FAFC;
-      border: 1px solid #CBD5E1;
-      border-radius: 12px;
-      padding: 12px;
+    .photo-upload-box {
       display: flex;
       flex-direction: column;
-      align-items: center;
       gap: 8px;
     }
 
-    .pattern-canvas {
-      background: var(--bg-navy);
-      border-radius: 12px;
-      touch-action: none;
-      cursor: crosshair;
-      display: block;
-      box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.3);
-    }
-
-    .pattern-meta {
-      width: 100%;
+    .photo-thumbs-form {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
       flex-wrap: wrap;
-      font-size: 0.8rem;
-      color: #334155;
-    }
-
-    .pattern-seq {
-      font-weight: 800;
-      color: #0369A1;
-      background: #E0F2FE;
-      padding: 3px 8px;
-      border-radius: 6px;
-    }
-
-    .final-actions-box {
-      margin-top: 14px;
-      padding: 16px;
-      background: #F8FAFC;
-      border: 1px solid #CBD5E1;
-      border-radius: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .final-actions-title {
-      font-size: 0.82rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: #334155;
-      margin: 0;
-    }
-
-    .final-actions-row {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    /* Folha A4 com 2 Vias + Linha de Corte */
-    .preview-sticky {
-      position: sticky;
-      top: 76px;
-    }
-
-    .preview-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
       gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
+      margin-top: 4px;
     }
 
-    .preview-header h2 {
-      margin: 0;
-      font-size: 1rem;
-    }
-
-    .a4-sheet {
-      background: #FFFFFF;
-      border: 1px solid #CBD5E1;
-      border-radius: 8px;
-      padding: 14px;
-      color: #0F172A;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
-      font-size: 0.72rem;
-    }
-
-    .via-card {
-      border: 1.5px solid #94A3B8;
-      border-radius: 8px;
-      padding: 9px 11px;
-      background: #FFFFFF;
-    }
-
-    .via-card-loja {
-      border-color: #070B1E;
-    }
-
-    .via-card-cliente {
-      border-color: #0369A1;
-    }
-
-    .via-tag-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.7rem;
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      border-radius: 5px;
-      padding: 4px 9px;
-      margin-bottom: 7px;
-    }
-
-    .via-tag-loja {
-      background: #070B1E;
-      color: #67E8F9;
-      border: 1px solid #070B1E;
-    }
-
-    .via-tag-loja .js-prev-status {
-      background: rgba(103, 232, 249, 0.16);
-      color: #FFFFFF;
-      padding: 1px 7px;
-      border-radius: 999px;
-      font-size: 0.62rem;
-    }
-
-    .via-tag-cliente {
-      background: #0369A1;
-      color: #FFFFFF;
-      border: 1px solid #0369A1;
-    }
-
-    .via-tag-cliente .js-prev-status {
-      background: rgba(255, 255, 255, 0.2);
-      color: #FFFFFF;
-      padding: 1px 7px;
-      border-radius: 999px;
-      font-size: 0.62rem;
-    }
-
-    .os-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding-bottom: 6px;
-      border-bottom: 1.5px solid var(--bg-navy);
-      margin-bottom: 6px;
-    }
-
-    .os-brand-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .os-loja-nome {
-      font-size: 0.88rem;
-      font-weight: 900;
-      color: var(--bg-navy);
-      margin: 0;
-    }
-
-    .os-loja-sub {
-      font-size: 0.65rem;
-      color: var(--ink-muted);
-      margin: 1px 0 0;
-    }
-
-    .os-meta-box {
-      text-align: right;
-      background: #F1F5F9;
-      padding: 4px 8px;
-      border-radius: 6px;
-      border: 1px solid #CBD5E1;
-    }
-
-    .os-num {
-      font-weight: 900;
-      font-size: 0.78rem;
-      color: var(--bg-navy);
-    }
-
-    .os-datetime {
-      font-size: 0.63rem;
-      color: #334155;
-      margin-top: 1px;
-    }
-
-    .os-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 4px 10px;
-      margin-bottom: 6px;
-    }
-
-    @media (max-width: 540px) {
-      .os-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    .os-item-label {
-      font-size: 0.57rem;
-      text-transform: uppercase;
-      font-weight: 700;
-      color: #64748B;
-    }
-
-    .os-item-val {
-      font-size: 0.69rem;
-      font-weight: 600;
-      color: #0F172A;
-      word-break: break-word;
-    }
-
-    .os-middle-row {
-      display: grid;
-      grid-template-columns: 162px minmax(0, 1fr);
-      gap: 8px;
-      margin-bottom: 6px;
-    }
-
-    @media (max-width: 540px) {
-      .os-middle-row {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .os-box {
-      background: #F8FAFC;
-      border: 1px solid #E2E8F0;
-      border-radius: 6px;
-      padding: 5px 8px;
-      margin-bottom: 5px;
-    }
-
-    .os-box:last-child {
-      margin-bottom: 0;
-    }
-
-    .os-box-title {
-      font-size: 0.59rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      color: #334155;
-      margin: 0 0 2px;
-    }
-
-    .os-pattern-row {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      margin-top: 2px;
-    }
-
-    .os-terms {
-      font-size: 0.61rem;
-      color: #334155;
-      white-space: pre-line;
-      line-height: 1.25;
-    }
-
-    .os-sign-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-      margin-top: 11px;
-      padding-top: 3px;
-    }
-
-    .os-sign-line {
-      border-top: 1px solid #475569;
-      text-align: center;
-      padding-top: 2px;
-      font-size: 0.61rem;
-      color: #475569;
-      font-weight: 600;
-    }
-
-    .os-retirada-box {
-      margin-top: 7px;
-      padding-top: 6px;
-      border-top: 1px dashed #94A3B8;
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      font-size: 0.66rem;
-      font-weight: 700;
-      color: #0F172A;
-    }
-
-    .os-retirada-campo {
-      display: inline-flex;
-      align-items: baseline;
-      gap: 4px;
-    }
-
-    .os-retirada-linha-nome {
-      display: inline-block;
-      width: 210px;
-      border-bottom: 1px solid #0F172A;
-    }
-
-    .os-retirada-linha-data {
-      display: inline-block;
-      width: 96px;
-      border-bottom: 1px solid #0F172A;
-      text-align: center;
-      letter-spacing: 0.08em;
-      color: #64748B;
-      font-weight: 600;
-    }
-
-    .cut-divider {
+    .photo-thumb-item {
       position: relative;
-      margin: 11px 0;
-      border-top: 1.5px dashed #334155;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      width: 72px;
+      height: 72px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      background: #0F172A;
     }
 
-    .cut-label {
-      background: #FFFFFF;
-      color: #1E293B;
-      font-size: 0.64rem;
+    .photo-thumb-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-thumb-remove {
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(220, 38, 38, 0.92);
+      color: #FFFFFF;
+      font-size: 12px;
       font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 0 8px;
-      transform: translateY(-1px);
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      padding: 0;
     }
 
-    /* Modais do Menu Principal */
-    .modal-backdrop {
+    /* ==========================================================================
+       MODAL DE CÂMERA INTEGRADA AO VIVO (FUNCIONA EM WEBVIEW / MOBILE)
+       ========================================================================== */
+    .camera-modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(7, 11, 30, 0.65);
+      z-index: 120;
+      background: rgba(7, 11, 30, 0.92);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 16px;
-      z-index: 60;
+      padding: 14px;
     }
 
-    .modal-backdrop.open {
+    .camera-modal-backdrop.open {
       display: flex;
     }
 
-    .modal-card {
-      background: #FFFFFF;
-      border-radius: 16px;
+    .camera-modal-box {
       width: 100%;
-      max-width: 680px;
-      max-height: 88vh;
+      max-width: 460px;
+      background: #0D1433;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.5);
       display: flex;
       flex-direction: column;
-      box-shadow: 0 20px 45px rgba(7, 11, 30, 0.3);
-      overflow: hidden;
     }
 
-    .modal-header {
-      padding: 16px 20px;
-      background: var(--bg-navy);
-      color: #FFFFFF;
+    .camera-modal-header {
+      padding: 12px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 800;
+      border-bottom: 1px solid rgba(56, 189, 248, 0.2);
     }
 
-    .modal-header h3 {
-      margin: 0;
-      font-size: 1rem;
-    }
-
-    .modal-body {
-      padding: 18px 20px;
-      overflow-y: auto;
+    .camera-video-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      background: #000000;
       display: flex;
-      flex-direction: column;
-      gap: 14px;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
     }
 
-    .saved-list {
+    .camera-video-wrap video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .camera-modal-footer {
+      padding: 14px 16px;
       display: flex;
-      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
       gap: 10px;
+      background: #070B1E;
     }
 
-    .saved-item {
-      border: 1px solid #E2E8F0;
-      background: #F8FAFC;
-      border-radius: 12px;
-      padding: 12px;
+    /* ==========================================================================
+       LISTAGENS (HISTÓRICO DE ORDENS DE SERVIÇO)
+       ========================================================================== */
+    .toolbar-inline {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .list-box {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      max-height: 580px;
+      overflow-y: auto;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .list-item {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -707,49 +648,524 @@
       flex-wrap: wrap;
     }
 
-    .saved-item-info strong {
-      display: block;
-      font-size: 0.9rem;
-      color: var(--ink-dark);
+    .list-item-main {
+      min-width: 0;
+      flex: 1;
     }
 
-    .saved-item-info span {
-      display: block;
+    .list-item-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--bg-navy);
+    }
+
+    .list-item-sub {
       font-size: 0.78rem;
-      color: var(--ink-muted);
+      color: var(--text-muted);
+      margin-top: 3px;
     }
 
-    .saved-item-actions {
+    .list-item-actions {
       display: flex;
       gap: 6px;
       flex-wrap: wrap;
     }
 
-    .toast-status {
-      font-size: 0.8rem;
+    /* ==========================================================================
+       MODAL DE DETALHES DA OS NO HISTÓRICO
+       ========================================================================== */
+    .detail-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 110;
+      background: rgba(7, 11, 30, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .detail-modal-backdrop.open {
+      display: flex;
+    }
+
+    .detail-modal-box {
+      width: 100%;
+      max-width: 580px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: #FFFFFF;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-lg);
+      padding: 18px 20px;
+    }
+
+    .detail-modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 14px;
+      font-size: 0.84rem;
+    }
+
+    .detail-full {
+      grid-column: span 2;
+    }
+
+    /* ==========================================================================
+       4. PRÉ-VISUALIZAÇÃO A4 EM 2 VIAS (TEMPO REAL)
+       ========================================================================== */
+    .preview-sticky {
+      position: sticky;
+      top: 84px;
+    }
+
+    .preview-toolbar {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      border-bottom: none;
+    }
+
+    .preview-toolbar-title {
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--bg-navy);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .live-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #10B981;
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2);
+    }
+
+    .preview-frame {
+      background: #CBD5E1;
+      border: 1px solid var(--border);
+      padding: 14px;
+      box-shadow: var(--shadow-md);
+      overflow-x: auto;
+    }
+
+    .preview-bottom-actions {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-top: none;
+      border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-md);
+    }
+
+    .a4-sheet {
+      width: 100%;
+      max-width: 794px;
+      min-height: 1122px;
+      margin: 0 auto;
+      background: #FFFFFF;
+      color: #0F172A;
+      border-radius: 6px;
+      padding: 12px 16px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.16);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.68rem;
+    }
+
+    .a4-copy {
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      background: #FFFFFF;
+    }
+
+    .copy-badge {
+      display: inline-block;
+      font-size: 0.6rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: #38BDF8;
+      color: #070B1E;
+      margin-bottom: 2px;
+    }
+
+    .copy-badge.client {
+      background: #E2E8F0;
+      color: #0F172A;
+    }
+
+    .cut-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 1px 0;
+      color: #475569;
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      user-select: none;
+    }
+
+    .cut-line::before,
+    .cut-line::after {
+      content: "";
+      flex: 1;
+      border-top: 1.5px dashed #475569;
+    }
+
+    .a4-header {
+      background: linear-gradient(135deg, var(--bg-navy) 0%, var(--bg-navy-2) 100%);
+      color: #FFFFFF;
+      border-radius: 7px;
+      padding: 6px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 2.5px solid var(--accent-cyan);
+    }
+
+    .a4-brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .a4-logo-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #070B1E;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 7px;
+      padding: 3px 7px;
+      flex-shrink: 0;
+    }
+
+    .a4-logo-text-main {
+      font-family: var(--font-display);
+      font-size: 0.56rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #FFFFFF;
+      line-height: 1.05;
+      margin-top: 1px;
+    }
+
+    .a4-logo-text-main span {
+      color: #7CE8FF;
+    }
+
+    .a4-logo-text-sub {
+      font-size: 0.5rem;
+      font-style: italic;
       font-weight: 600;
+      color: #38BDF8;
+      line-height: 1;
+    }
+
+    .a4-shop-name {
+      font-family: var(--font-display);
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      line-height: 1.15;
+    }
+
+    .a4-shop-meta {
+      font-size: 0.62rem;
+      color: #CBD5E1;
+      margin-top: 1px;
+    }
+
+    .a4-os-box {
+      text-align: right;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 6px;
+      padding: 4px 8px;
+      flex-shrink: 0;
+    }
+
+    .a4-os-num {
+      font-family: var(--font-display);
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--accent-cyan);
+    }
+
+    .a4-os-date {
+      font-size: 0.6rem;
+      color: #E2E8F0;
+    }
+
+    .a4-section {
+      border: 1px solid #CBD5E1;
+      border-radius: 5px;
+      padding: 4px 8px;
+      background: #FFFFFF;
+    }
+
+    .a4-section-title {
+      font-size: 0.6rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--bg-navy-2);
+      border-bottom: 1px solid #E2E8F0;
+      padding-bottom: 2px;
+      margin-bottom: 3px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .a4-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px 10px;
+    }
+
+    .a4-row {
+      font-size: 0.66rem;
+      word-break: break-word;
+      line-height: 1.28;
+    }
+
+    .a4-row strong {
+      color: #1E293B;
+    }
+
+    .a4-device-pattern {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .a4-pattern-canvas {
+      width: 56px;
+      height: 56px;
+      border-radius: 5px;
+      border: 1px solid #94A3B8;
+      background: #0F172A;
+      flex-shrink: 0;
+    }
+
+    .a4-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3px;
+    }
+
+    .a4-chip {
+      font-size: 0.59rem;
+      font-weight: 600;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: #F1F5F9;
+      border: 1px solid #CBD5E1;
+      color: #0F172A;
+    }
+
+    .a4-chip.active {
+      background: #E0F2FE;
+      border-color: #0284C7;
       color: #0369A1;
     }
 
-    @page {
-      size: A4 portrait;
-      margin: 5mm;
+    /* Miniaturas de fotos na 1ª Via — Loja */
+    .a4-store-photos {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 3px;
     }
 
+    .a4-store-photo-thumb {
+      width: 42px;
+      height: 42px;
+      border-radius: 4px;
+      border: 1px solid #94A3B8;
+      object-fit: cover;
+      background: #0F172A;
+    }
+
+    .a4-terms {
+      font-size: 0.58rem;
+      color: #334155;
+      white-space: pre-line;
+      line-height: 1.24;
+    }
+
+    .a4-signatures {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 10px;
+      text-align: center;
+    }
+
+    .sig-line {
+      border-top: 1px solid #475569;
+      padding-top: 2px;
+      font-size: 0.6rem;
+      color: #334155;
+      font-weight: 600;
+    }
+
+    .retirada-box {
+      margin-top: 4px;
+      padding: 5px 8px;
+      border: 1px dashed #64748B;
+      border-radius: 5px;
+      background: #F8FAFC;
+      font-size: 0.62rem;
+      font-weight: 700;
+      color: #0F172A;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* ==========================================================================
+       TOAST / MENSAGENS SEM ALERT()
+       ========================================================================== */
+    .toast-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 360px;
+    }
+
+    .toast {
+      background: var(--bg-navy);
+      color: #FFFFFF;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-left: 4px solid var(--accent-cyan);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      animation: fadeInToast 0.18s ease;
+    }
+
+    .toast.success {
+      border-left-color: #10B981;
+    }
+
+    .toast.warn {
+      border-left-color: #F59E0B;
+    }
+
+    @keyframes fadeInToast {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       RESPONSIVIDADE
+       ========================================================================== */
+    @media (max-width: 1120px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+      .preview-sticky {
+        position: static;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .main-nav {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .grid-2, .grid-3, .checklist-grid, .a4-grid-2, .a4-signatures, .detail-grid {
+        grid-template-columns: 1fr;
+      }
+      .field.span-2, .field.span-3, .detail-full {
+        grid-column: span 1;
+      }
+      .topbar-inner, .main-nav-wrap, .workspace, .single-view-container {
+        padding-left: 12px;
+        padding-right: 12px;
+      }
+      .a4-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .a4-os-box {
+        text-align: left;
+        width: 100%;
+      }
+    }
+
+    /* ==========================================================================
+       IMPRESSÃO / PDF (PRESERVA APENAS A FOLHA A4 EM 2 VIAS)
+       ========================================================================== */
     @media print {
-      * {
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
+      @page {
+        size: A4 portrait;
+        margin: 6mm;
       }
       body {
         background: #FFFFFF !important;
       }
       .topbar,
+      .main-nav-wrap,
       .form-panel,
-      .preview-header,
-      .preview-footer-actions,
-      .modal-backdrop {
+      .preview-toolbar,
+      .preview-bottom-actions,
+      .toast-container,
+      .camera-modal-backdrop,
+      .detail-modal-backdrop,
+      #view-orders {
         display: none !important;
+      }
+      #view-new-os {
+        display: block !important;
       }
       .workspace {
         display: block !important;
@@ -757,1307 +1173,1551 @@
         padding: 0 !important;
         max-width: 100% !important;
       }
-      .preview-sticky {
-        position: static !important;
-      }
-      .panel {
+      .preview-frame {
+        background: #FFFFFF !important;
         border: none !important;
-        box-shadow: none !important;
         padding: 0 !important;
-        background: transparent !important;
+        box-shadow: none !important;
+        overflow: visible !important;
       }
       .a4-sheet {
-        border: none !important;
-        box-shadow: none !important;
+        max-width: 100% !important;
+        min-height: auto !important;
         padding: 0 !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        gap: 5px !important;
       }
-      .via-card {
-        padding: 6px 9px !important;
-        border-radius: 6px !important;
+      .a4-copy {
+        padding: 6px 8px !important;
+        gap: 4px !important;
       }
-      .via-tag-bar {
-        padding: 3px 8px !important;
-        margin-bottom: 5px !important;
-      }
-      .cut-divider {
-        margin: 6px 0 !important;
-      }
-      .os-sign-grid {
-        margin-top: 8px !important;
-      }
-      .os-retirada-box {
-        margin-top: 5px !important;
-        padding-top: 4px !important;
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
       }
     }
   </style>
 </head>
 <body>
+  <!-- 1. CABEÇALHO SUPERIOR (TOPBAR NAVY #070B1E a #0D1433) -->
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <!-- Logo Irecê Celular (Emblema IC em smartphone) -->
-        <svg width="42" height="42" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Irecê Celular">
-          <defs>
-            <linearGradient id="icTopGrad" x1="26" y1="12" x2="94" y2="108" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#67E8F9"/>
-              <stop offset="55%" stop-color="#38BDF8"/>
-              <stop offset="100%" stop-color="#0284C7"/>
-            </linearGradient>
-          </defs>
-          <rect x="4" y="4" width="112" height="112" rx="20" fill="#070B1E" stroke="rgba(103,232,249,0.25)" stroke-width="2"/>
-          <path d="M48 16H74C81.732 16 88 22.268 88 30V36H82V30C82 25.5817 78.4183 22 74 22H68V24C68 25.6569 66.6569 27 65 27H57C55.3431 27 54 25.6569 54 24V22H48C43.5817 22 40 25.5817 40 30V90C40 94.4183 43.5817 98 48 98H74C78.4183 98 82 94.4183 82 90V86H88V90C88 97.732 81.732 104 74 104H48C40.268 104 34 97.732 34 90V30C34 22.268 40.268 16 48 16Z" fill="url(#icTopGrad)"/>
-          <circle cx="55" cy="37" r="7.5" fill="#67E8F9"/>
-          <path d="M48 48H62V72C62 77 65.5 80 71 80C78 80 84 75 88 68L95 75C89 85 80 91 69 91C55 91 48 83 48 70V48Z" fill="url(#icTopGrad)"/>
-        </svg>
-        <div>
-          <p class="brand-title">IRECÊ <span>CELULAR</span></p>
-          <p class="brand-sub">Multi Mais · Ordem de Serviço em PDF</p>
+        <div class="brand-logo-wrap" aria-hidden="true">
+          <svg width="38" height="38" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="icGradTop" x1="20" y1="10" x2="100" y2="110" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#E0F7FF" />
+                <stop offset="50%" stop-color="#7CE8FF" />
+                <stop offset="100%" stop-color="#19B5D8" />
+              </linearGradient>
+            </defs>
+            <!-- Smartphone aberto à direita -->
+            <path d="M84 42V22C84 16.4772 79.5228 12 74 12H44C38.4772 12 34 16.4772 34 22V98C34 103.523 38.4772 108 44 108H74C79.5228 108 84 103.523 84 98V86" stroke="url(#icGradTop)" stroke-width="5.5" stroke-linecap="round" />
+            <!-- Notch superior -->
+            <path d="M51 12H67L65 17H53L51 12Z" fill="url(#icGradTop)" />
+            <!-- Ponto do 'i' -->
+            <circle cx="53.5" cy="34.5" r="7.5" fill="url(#icGradTop)" />
+            <!-- Monograma 'ic' entrelaçado -->
+            <path d="M53.5 47V73C53.5 85 62.5 93 74.5 93C82.5 93 89 89.2 93 83.2L82.5 76.2C80.3 79.3 77.6 80.8 74.5 80.8C69.2 80.8 65.8 77.2 65.8 71.5V66.5C65.8 60.8 69.2 57.2 74.5 57.2C77.8 57.2 80.5 58.8 82.6 62L93 54.8C89 48.8 82.4 45 74.2 45C69.8 45 65.8 46.2 62.6 48.5V47H53.5Z" fill="url(#icGradTop)" />
+          </svg>
+        </div>
+        <div class="brand-wordmark">
+          <div class="brand-name-main"><span>IRECÊ</span> CELULAR</div>
+          <div class="brand-name-sub">Multi Mais · Irecê - BA</div>
         </div>
       </div>
 
-      <nav class="main-menu" aria-label="Menu principal">
-        <button type="button" class="btn btn-primary" id="btnMenuNovaOS">+ Nova ordem de serviço</button>
-        <button type="button" class="btn btn-ghost" id="btnMenuOrdensRegistradas">Abrir ordens registradas</button>
-        <button type="button" class="btn btn-ghost" id="btnMenuCadastrarCliente">Cadastrar cliente</button>
-        <button type="button" class="btn btn-ghost" id="btnMenuCadastrarModelo">Cadastrar marca e modelo</button>
-      </nav>
+      <div class="os-live-badge" id="topbarOsBadge">OS #0001</div>
     </div>
   </header>
 
-  <main class="workspace">
-    <!-- FORMULÁRIO -->
-    <section class="panel form-panel">
-      <div class="section-block">
-        <h2 class="section-title">Identificação da OS e Loja</h2>
-        <div class="grid-3">
-          <div class="field">
-            <label for="osNumero">Nº da OS</label>
-            <input type="text" id="osNumero" value="0001" />
-          </div>
-          <div class="field">
-            <label for="osData">Data de Entrada</label>
-            <input type="date" id="osData" />
-          </div>
-          <div class="field">
-            <label for="osHora">Hora de Entrada</label>
-            <input type="time" id="osHora" />
-          </div>
-        </div>
+  <!-- 2. MENU PRINCIPAL (2 ABAS) -->
+  <nav class="main-nav-wrap" aria-label="Menu principal">
+    <div class="main-nav">
+      <button type="button" class="nav-tab active" data-view="new-os" onclick="switchView('new-os')">
+        <span>Nova Ordem de Serviço</span>
+      </button>
+      <button type="button" class="nav-tab" data-view="orders" onclick="switchView('orders')">
+        <span>Conferir Ordens de Serviço</span>
+        <span class="nav-tab-badge" id="navOrdersCount">0</span>
+      </button>
+    </div>
+  </nav>
 
-        <div class="grid-2" style="margin-top: 12px;">
-          <div class="field">
-            <label for="lojaNome">Nome da Assistência</label>
-            <input type="text" id="lojaNome" value="Irecê Celular - Multi Mais" />
+  <!-- ========================================================================
+       3. ABA 'NOVA ORDEM DE SERVIÇO' (FORMULÁRIO + PRÉVIA A4 EM 2 VIAS)
+       ======================================================================== -->
+  <div id="view-new-os" class="view-section active">
+    <main class="workspace">
+      <div class="form-panel">
+        <!-- Seção 1: Identificação da OS -->
+        <section class="card">
+          <div class="card-header">
+            <h2 class="card-title"><span class="card-title-num">1</span> Identificação da OS</h2>
+            <button type="button" class="btn btn-sm" onclick="startFreshOrder(false)">Nova OS (Limpar Campos)</button>
           </div>
-          <div class="field">
-            <label for="lojaWhats">WhatsApp / Contato da Loja</label>
-            <input type="text" id="lojaWhats" placeholder="(74) 99999-9999" />
-          </div>
-        </div>
-      </div>
-
-      <div class="section-block">
-        <h2 class="section-title">Dados do Cliente</h2>
-        <div class="grid-2">
-          <div class="field">
-            <label for="clienteNome">Nome do Cliente</label>
-            <input type="text" id="clienteNome" list="listaClientes" placeholder="Digite ou selecione um cliente cadastrado" autocomplete="off" />
-            <datalist id="listaClientes"></datalist>
-          </div>
-          <div class="field">
-            <label for="clienteWhats">WhatsApp do Cliente</label>
-            <input type="text" id="clienteWhats" placeholder="(74) 99999-9999" />
-          </div>
-        </div>
-      </div>
-
-      <div class="section-block">
-        <h2 class="section-title">Dados do Aparelho e Defeito</h2>
-        <div class="grid-2">
-          <div class="field">
-            <label for="aparelhoMarca">Marca</label>
-            <input type="text" id="aparelhoMarca" list="listaMarcas" placeholder="Digite ou selecione a marca" autocomplete="off" />
-            <datalist id="listaMarcas"></datalist>
-          </div>
-          <div class="field">
-            <label for="aparelhoModelo">Modelo</label>
-            <input type="text" id="aparelhoModelo" list="listaModelos" placeholder="Digite ou selecione o modelo" autocomplete="off" />
-            <datalist id="listaModelos"></datalist>
-          </div>
-        </div>
-
-        <div class="grid-2" style="margin-top: 12px;">
-          <div class="field">
-            <label for="aparelhoImei">IMEI / Serial</label>
-            <input type="text" id="aparelhoImei" placeholder="Número de série ou IMEI" />
-          </div>
-          <div class="field">
-            <label for="aparelhoSenha">Senha PIN / Senha Escrita</label>
-            <input type="text" id="aparelhoSenha" placeholder="Ex.: 1234 ou sem senha" />
-          </div>
-        </div>
-
-        <div class="field" style="margin-top: 12px;">
-          <label>Senha Padrão (Desenho 3x3 — arraste ou toque nos pontos)</label>
-          <div class="pattern-box">
-            <canvas id="patternCanvas" class="pattern-canvas" width="210" height="210"></canvas>
-            <div class="pattern-meta">
-              <span>Sequência: <strong id="patternSeqLabel" class="pattern-seq">Nenhuma</strong></span>
-              <button type="button" class="btn btn-light btn-sm" id="btnLimparPadrao">Limpar padrão</button>
+          <div class="grid-3">
+            <div class="field">
+              <label for="osNumber">Número da OS</label>
+              <input type="text" id="osNumber" readonly tabindex="-1" />
             </div>
-          </div>
-        </div>
-
-        <div class="field" style="margin-top: 12px;">
-          <label for="defeitoInformado">Defeito Informado pelo Cliente</label>
-          <textarea id="defeitoInformado" placeholder="Descreva o problema relatado na entrada..."></textarea>
-        </div>
-      </div>
-
-      <div class="section-block">
-        <h2 class="section-title">Checklist de Entrada (Toque para marcar)</h2>
-        <div class="checklist-grid" id="checklistContainer"></div>
-      </div>
-
-      <div class="section-block">
-        <h2 class="section-title">Status, Valor Previsto e Termos</h2>
-        <div class="grid-2">
-          <div class="field">
-            <label for="statusOs">Status do Serviço</label>
-            <select id="statusOs">
-              <option value="Recebido">Recebido</option>
-              <option value="Em diagnóstico">Em diagnóstico</option>
-              <option value="Aguardando aprovação">Aguardando aprovação</option>
-              <option value="Em reparo">Em reparo</option>
-              <option value="Pronto para retirada">Pronto para retirada</option>
-              <option value="Entregue">Entregue</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="valorPrevisto">Valor Previsto (R$)</label>
-            <input type="text" id="valorPrevisto" value="R$ 0,00" />
-          </div>
-        </div>
-
-        <div class="field" style="margin-top: 12px;">
-          <label for="observacoesTermos">Observações / Garantia / Prazo de Retirada</label>
-          <textarea id="observacoesTermos" style="min-height: 112px;">Garantia de 30 dias para o serviço executado e peças substituídas, não cobrindo mau uso, queda ou contato com líquidos.
-
-Prazo para retirada (90 dias): Após a entrada do aparelho, o cliente tem até 90 dias para retirá-lo. Encerrado esse prazo sem retirada, os aparelhos não retirados poderão ser descartados.</textarea>
-        </div>
-      </div>
-    </section>
-
-    <!-- PRÉ-VISUALIZAÇÃO A4 (2 VIAS + CORTE NO CENTRO) -->
-    <aside class="panel preview-sticky">
-      <div class="preview-header">
-        <h2>Revisão da OS (Folha A4 · 2 Vias)</h2>
-        <button type="button" class="btn btn-light btn-sm" id="btnCopiarResumo">Copiar resumo</button>
-      </div>
-
-      <article class="a4-sheet" id="a4Sheet">
-        <!-- VIA 1: LOJA -->
-        <section class="via-card via-card-loja" aria-label="1ª Via - Via da Loja">
-          <div class="via-tag-bar via-tag-loja">
-            <span>★ 1ª VIA — VIA DA LOJA</span>
-            <span class="js-prev-status">Recebido</span>
-          </div>
-
-          <div class="os-top">
-            <div class="os-brand-left">
-              <svg width="28" height="28" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="flex-shrink:0;">
-                <rect x="4" y="4" width="112" height="112" rx="20" fill="#070B1E"/>
-                <path d="M48 16H74C81.732 16 88 22.268 88 30V36H82V30C82 25.5817 78.4183 22 74 22H68V24C68 25.6569 66.6569 27 65 27H57C55.3431 27 54 25.6569 54 24V22H48C43.5817 22 40 25.5817 40 30V90C40 94.4183 43.5817 98 48 98H74C78.4183 98 82 94.4183 82 90V86H88V90C88 97.732 81.732 104 74 104H48C40.268 104 34 97.732 34 90V30C34 22.268 40.268 16 48 16Z" fill="#38BDF8"/>
-                <circle cx="55" cy="37" r="7.5" fill="#67E8F9"/>
-                <path d="M48 48H62V72C62 77 65.5 80 71 80C78 80 84 75 88 68L95 75C89 85 80 91 69 91C55 91 48 83 48 70V48Z" fill="#67E8F9"/>
-              </svg>
-              <div>
-                <h3 class="os-loja-nome js-prev-loja-nome">Irecê Celular - Multi Mais</h3>
-                <p class="os-loja-sub js-prev-loja-whats">WhatsApp: ---</p>
-              </div>
+            <div class="field">
+              <label for="osDate">Data de Entrada</label>
+              <input type="date" id="osDate" onchange="syncAll()" />
             </div>
-            <div class="os-meta-box">
-              <div class="os-num js-prev-os-num">OS Nº 0001</div>
-              <div class="os-datetime js-prev-data-hora">Data: --/--/---- · Hora: --:--</div>
+            <div class="field">
+              <label for="osTime">Hora de Entrada</label>
+              <input type="time" id="osTime" onchange="syncAll()" />
             </div>
-          </div>
-
-          <div class="os-grid">
-            <div>
-              <div class="os-item-label">Cliente</div>
-              <div class="os-item-val js-prev-cliente-nome">---</div>
+            <div class="field span-3">
+              <label for="osTechnician">Atendente / Técnico</label>
+              <input type="text" id="osTechnician" placeholder="Nome do atendente ou técnico responsável" oninput="syncAll()" />
             </div>
-            <div>
-              <div class="os-item-label">WhatsApp Cliente</div>
-              <div class="os-item-val js-prev-cliente-whats">---</div>
-            </div>
-            <div>
-              <div class="os-item-label">Aparelho</div>
-              <div class="os-item-val js-prev-aparelho">---</div>
-            </div>
-            <div>
-              <div class="os-item-label">IMEI / Serial</div>
-              <div class="os-item-val js-prev-imei">---</div>
-            </div>
-            <div>
-              <div class="os-item-label">Senha PIN / Escrita</div>
-              <div class="os-item-val js-prev-senha">---</div>
-            </div>
-            <div>
-              <div class="os-item-label">Valor Previsto</div>
-              <div class="os-item-val js-prev-valor">R$ 0,00</div>
-            </div>
-          </div>
-
-          <div class="os-middle-row">
-            <div class="os-box">
-              <div class="os-box-title">Padrão 3x3</div>
-              <div class="os-pattern-row">
-                <canvas class="js-prev-pattern-canvas" width="50" height="50" style="background:#070B1E;border-radius:6px;flex-shrink:0;"></canvas>
-                <div class="os-item-val js-prev-pattern-seq" style="font-size:0.64rem;">Não informado</div>
-              </div>
-            </div>
-            <div class="os-box">
-              <div class="os-box-title">Checklist &amp; Defeito</div>
-              <div class="os-item-val" style="font-size:0.64rem;"><strong>Checklist:</strong> <span class="js-prev-checklist">Nenhum item marcado</span></div>
-              <div class="os-item-val" style="font-size:0.64rem;margin-top:2px;"><strong>Defeito:</strong> <span class="js-prev-defeito">---</span></div>
-            </div>
-          </div>
-
-          <div class="os-box">
-            <div class="os-box-title">Observações, Garantia e Prazo de Retirada</div>
-            <div class="os-terms js-prev-termos"></div>
-          </div>
-
-          <div class="os-sign-grid">
-            <div class="os-sign-line">Assinatura do Cliente</div>
-            <div class="os-sign-line">Responsável Técnico — Irecê Celular</div>
-          </div>
-
-          <!-- CAMPO DE RETIRADA EXCLUSIVO DA VIA DA LOJA -->
-          <div class="os-retirada-box">
-            <span class="os-retirada-campo">Retirado por: <span class="os-retirada-linha-nome"></span></span>
-            <span class="os-retirada-campo">Data: <span class="os-retirada-linha-data">___/___/_____</span></span>
           </div>
         </section>
 
-        <!-- MARCAÇÃO DE CORTE NO CENTRO DA FOLHA A4 -->
-        <div class="cut-divider" role="separator" aria-label="Linha de corte entre as vias">
-          <span class="cut-label">✂ CORTAR AQUI · VIA DA LOJA / VIA DO CLIENTE</span>
-        </div>
-
-        <!-- VIA 2: CLIENTE -->
-        <section class="via-card via-card-cliente" aria-label="2ª Via - Via do Cliente">
-          <div class="via-tag-bar via-tag-cliente">
-            <span>★ 2ª VIA — VIA DO CLIENTE</span>
-            <span class="js-prev-status">Recebido</span>
+        <!-- Seção 2: Dados do Cliente -->
+        <section class="card">
+          <div class="card-header">
+            <h2 class="card-title"><span class="card-title-num">2</span> Dados do Cliente</h2>
           </div>
-
-          <div class="os-top">
-            <div class="os-brand-left">
-              <svg width="28" height="28" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="flex-shrink:0;">
-                <rect x="4" y="4" width="112" height="112" rx="20" fill="#070B1E"/>
-                <path d="M48 16H74C81.732 16 88 22.268 88 30V36H82V30C82 25.5817 78.4183 22 74 22H68V24C68 25.6569 66.6569 27 65 27H57C55.3431 27 54 25.6569 54 24V22H48C43.5817 22 40 25.5817 40 30V90C40 94.4183 43.5817 98 48 98H74C78.4183 98 82 94.4183 82 90V86H88V90C88 97.732 81.732 104 74 104H48C40.268 104 34 97.732 34 90V30C34 22.268 40.268 16 48 16Z" fill="#38BDF8"/>
-                <circle cx="55" cy="37" r="7.5" fill="#67E8F9"/>
-                <path d="M48 48H62V72C62 77 65.5 80 71 80C78 80 84 75 88 68L95 75C89 85 80 91 69 91C55 91 48 83 48 70V48Z" fill="#67E8F9"/>
-              </svg>
-              <div>
-                <h3 class="os-loja-nome js-prev-loja-nome">Irecê Celular - Multi Mais</h3>
-                <p class="os-loja-sub js-prev-loja-whats">WhatsApp: ---</p>
-              </div>
+          <div class="grid-2">
+            <div class="field span-2">
+              <label for="quickClientSelect">Seletor Rápido de Clientes Cadastrados</label>
+              <select id="quickClientSelect" onchange="applyQuickClient(this.value)">
+                <option value="">-- Selecione um cliente salvo ou preencha abaixo --</option>
+              </select>
             </div>
-            <div class="os-meta-box">
-              <div class="os-num js-prev-os-num">OS Nº 0001</div>
-              <div class="os-datetime js-prev-data-hora">Data: --/--/---- · Hora: --:--</div>
+            <div class="field">
+              <label for="clientName">Nome Completo *</label>
+              <input type="text" id="clientName" placeholder="Nome completo do cliente" oninput="syncAll()" />
             </div>
-          </div>
-
-          <div class="os-grid">
-            <div>
-              <div class="os-item-label">Cliente</div>
-              <div class="os-item-val js-prev-cliente-nome">---</div>
+            <div class="field">
+              <label for="clientPhone">WhatsApp / Telefone</label>
+              <input type="text" id="clientPhone" placeholder="(74) 99999-0000" maxlength="15" oninput="maskPhoneInput(this); syncAll();" />
             </div>
-            <div>
-              <div class="os-item-label">WhatsApp Cliente</div>
-              <div class="os-item-val js-prev-cliente-whats">---</div>
+            <div class="field">
+              <label for="clientCpf">CPF (Opcional)</label>
+              <input type="text" id="clientCpf" placeholder="000.000.000-00" maxlength="14" oninput="maskCpfInput(this); syncAll();" />
             </div>
-            <div>
-              <div class="os-item-label">Aparelho</div>
-              <div class="os-item-val js-prev-aparelho">---</div>
+            <div class="field">
+              <label for="clientAddress">Endereço</label>
+              <input type="text" id="clientAddress" placeholder="Rua, número, bairro" oninput="syncAll()" />
             </div>
-            <div>
-              <div class="os-item-label">IMEI / Serial</div>
-              <div class="os-item-val js-prev-imei">---</div>
+            <div class="field">
+              <label for="clientState">Estado (UF)</label>
+              <select id="clientState" onchange="onStateChange('clientState', 'clientCity', ''); syncAll();">
+                <option value="">Selecione o estado...</option>
+              </select>
             </div>
-            <div>
-              <div class="os-item-label">Senha PIN / Escrita</div>
-              <div class="os-item-val js-prev-senha">---</div>
+            <div class="field">
+              <label for="clientCity">Município</label>
+              <input type="text" id="clientCity" list="clientCityList" placeholder="Digite para buscar o município..." autocomplete="off" oninput="syncAll()" />
+              <datalist id="clientCityList"></datalist>
             </div>
-            <div>
-              <div class="os-item-label">Valor Previsto</div>
-              <div class="os-item-val js-prev-valor">R$ 0,00</div>
-            </div>
-          </div>
-
-          <div class="os-middle-row">
-            <div class="os-box">
-              <div class="os-box-title">Padrão 3x3</div>
-              <div class="os-pattern-row">
-                <canvas class="js-prev-pattern-canvas" width="50" height="50" style="background:#070B1E;border-radius:6px;flex-shrink:0;"></canvas>
-                <div class="os-item-val js-prev-pattern-seq" style="font-size:0.64rem;">Não informado</div>
-              </div>
-            </div>
-            <div class="os-box">
-              <div class="os-box-title">Checklist &amp; Defeito</div>
-              <div class="os-item-val" style="font-size:0.64rem;"><strong>Checklist:</strong> <span class="js-prev-checklist">Nenhum item marcado</span></div>
-              <div class="os-item-val" style="font-size:0.64rem;margin-top:2px;"><strong>Defeito:</strong> <span class="js-prev-defeito">---</span></div>
-            </div>
-          </div>
-
-          <div class="os-box">
-            <div class="os-box-title">Observações, Garantia e Prazo de Retirada</div>
-            <div class="os-terms js-prev-termos"></div>
-          </div>
-
-          <div class="os-sign-grid">
-            <div class="os-sign-line">Assinatura do Cliente</div>
-            <div class="os-sign-line">Responsável Técnico — Irecê Celular</div>
           </div>
         </section>
-      </article>
 
-      <!-- AÇÕES APÓS A REVISÃO DA OS -->
-      <div class="final-actions-box preview-footer-actions">
-        <p class="final-actions-title">Concluir e Enviar OS</p>
-        <div class="final-actions-row">
-          <button type="button" class="btn btn-primary btn-lg" id="btnGerarImprimirPrev">Gerar e Imprimir OS (PDF · 2 Vias)</button>
-          <button type="button" class="btn btn-whatsapp btn-lg" id="btnEnviarWhatsAppPrev">Enviar pelo WhatsApp</button>
-        </div>
-        <span id="osSaveStatus" class="toast-status" role="status" aria-live="polite"></span>
-      </div>
-    </aside>
-  </main>
+        <!-- Seção 3: Dados do Aparelho e Senha -->
+        <section class="card">
+          <div class="card-header">
+            <h2 class="card-title"><span class="card-title-num">3</span> Dados do Aparelho e Senha</h2>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="brandSelect">Marca</label>
+              <select id="brandSelect" onchange="handleBrandSelectChange()">
+                <option value="">Selecione a marca...</option>
+              </select>
+              <input type="text" id="deviceBrandManual" placeholder="Digite a marca manualmente..." style="display:none; margin-top:4px;" oninput="syncAll()" />
+            </div>
+            <div class="field">
+              <label for="modelSelect">Modelo</label>
+              <select id="modelSelect" onchange="handleModelSelectChange()">
+                <option value="">Selecione o modelo...</option>
+              </select>
+              <input type="text" id="deviceModelManual" placeholder="Digite o modelo manualmente..." style="display:none; margin-top:4px;" oninput="syncAll()" />
+            </div>
+            <div class="field">
+              <label for="deviceImei">IMEI / Número de Série</label>
+              <input type="text" id="deviceImei" placeholder="Opcional" oninput="syncAll()" />
+            </div>
+            <div class="field">
+              <label for="devicePass">Senha Numérica / Alfanumérica</label>
+              <input type="text" id="devicePass" placeholder="Ex.: 1234 ou sem senha" oninput="syncAll()" />
+            </div>
+            <div class="field span-2">
+              <label for="deviceDefect">Defeito Relatado pelo Cliente</label>
+              <textarea id="deviceDefect" placeholder="Descreva detalhadamente o defeito informado pelo cliente..." oninput="syncAll()"></textarea>
+            </div>
+          </div>
 
-  <!-- MODAL: ORDENS REGISTRADAS -->
-  <div class="modal-backdrop" id="modalOrdens">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h3>Ordens de Serviço Registradas</h3>
-        <button type="button" class="btn btn-ghost btn-sm" data-close-modal="modalOrdens">Fechar</button>
+          <div style="margin-top:12px;">
+            <label style="display:block; margin-bottom:6px;">Senha Padrão 3x3</label>
+            <div class="pattern-box">
+              <canvas id="patternCanvas" width="156" height="156"></canvas>
+              <div class="pattern-info">
+                <div>
+                  <button type="button" class="btn btn-sm" onclick="clearPattern()">Limpar Padrão</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Seção 4: Checklist de Entrada e Registro Fotográfico -->
+        <section class="card">
+          <div class="card-header">
+            <h2 class="card-title"><span class="card-title-num">4</span> Checklist de Entrada e Registro Fotográfico</h2>
+            <button type="button" class="btn btn-sm" onclick="clearChecklist()">Desmarcar Tudo</button>
+          </div>
+          <div class="checklist-grid" id="checklistContainer"></div>
+
+          <div class="field" style="margin-top:12px;">
+            <label for="checklistExtraNote">Observação / Problema Adicional no Checklist</label>
+            <input type="text" id="checklistExtraNote" placeholder="Digite algum problema adicional pontual desta OS..." oninput="syncAll()" />
+          </div>
+
+          <div class="field photo-upload-box" style="margin-top:12px;">
+            <label>Registro Fotográfico de Entrada (até 4 fotos · exibidas em miniatura na 1ª Via — Loja)</label>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary btn-sm" onclick="openInAppCamera()">📷 Tirar Foto (Câmera)</button>
+              <button type="button" class="btn btn-sm" onclick="document.getElementById('devicePhotosInput').click()">🖼️ Escolher da Galeria</button>
+            </div>
+            <input type="file" id="deviceCameraInput" accept="image/*" capture="environment" style="display:none;" onchange="handleDevicePhotosUpload(event)" />
+            <input type="file" id="devicePhotosInput" accept="image/*" multiple style="display:none;" onchange="handleDevicePhotosUpload(event)" />
+            <div class="photo-thumbs-form" id="formPhotosPreview"></div>
+          </div>
+        </section>
+
+        <!-- Seção 5: Valor Previsto e Termos -->
+        <section class="card">
+          <div class="card-header">
+            <h2 class="card-title"><span class="card-title-num">5</span> Valor Previsto e Termos</h2>
+          </div>
+          <div class="grid-2">
+            <div class="field span-2">
+              <label for="osValue">Valor Previsto (R$)</label>
+              <input type="text" id="osValue" placeholder="R$ 0,00" oninput="formatCurrencyInput(this); syncAll();" />
+            </div>
+            <div class="field span-2">
+              <label for="osTerms">DECLARAÇÃO DE CONSENTIMENTO: Declaro estar ciente e de acordo com as condições desta Ordem de Serviço:</label>
+              <textarea id="osTerms" rows="4" oninput="syncAll()"></textarea>
+            </div>
+          </div>
+        </section>
       </div>
-      <div class="modal-body">
-        <div class="field">
-          <label for="buscaOsInput">Buscar por nº da OS, cliente ou aparelho</label>
-          <input type="text" id="buscaOsInput" placeholder="Ex.: 0001, João, Samsung..." />
+
+      <!-- ======================================================================
+           4. PRÉ-VISUALIZAÇÃO A4 EM 2 VIAS E AÇÕES PRINCIPAIS
+           ====================================================================== -->
+      <aside class="preview-sticky">
+        <div class="preview-toolbar">
+          <div class="preview-toolbar-title">
+            <span class="live-dot"></span>
+            <span>Pré-visualização Folha A4 (2 Vias)</span>
+          </div>
         </div>
-        <div class="saved-list" id="listaOrdensSalvas"></div>
+
+        <div class="preview-frame">
+          <article class="a4-sheet" id="a4Sheet">
+            <!-- 1ª VIA — LOJA -->
+            <div class="a4-copy">
+              <div class="a4-header">
+                <div class="a4-brand">
+                  <div class="a4-logo-box">
+                    <svg width="26" height="26" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <defs>
+                        <linearGradient id="icGradStore" x1="20" y1="10" x2="100" y2="110" gradientUnits="userSpaceOnUse">
+                          <stop offset="0%" stop-color="#E0F7FF" />
+                          <stop offset="50%" stop-color="#7CE8FF" />
+                          <stop offset="100%" stop-color="#19B5D8" />
+                        </linearGradient>
+                      </defs>
+                      <path d="M84 42V22C84 16.4772 79.5228 12 74 12H44C38.4772 12 34 16.4772 34 22V98C34 103.523 38.4772 108 44 108H74C79.5228 108 84 103.523 84 98V86" stroke="url(#icGradStore)" stroke-width="5.5" stroke-linecap="round" />
+                      <path d="M51 12H67L65 17H53L51 12Z" fill="url(#icGradStore)" />
+                      <circle cx="53.5" cy="34.5" r="7.5" fill="url(#icGradStore)" />
+                      <path d="M53.5 47V73C53.5 85 62.5 93 74.5 93C82.5 93 89 89.2 93 83.2L82.5 76.2C80.3 79.3 77.6 80.8 74.5 80.8C69.2 80.8 65.8 77.2 65.8 71.5V66.5C65.8 60.8 69.2 57.2 74.5 57.2C77.8 57.2 80.5 58.8 82.6 62L93 54.8C89 48.8 82.4 45 74.2 45C69.8 45 65.8 46.2 62.6 48.5V47H53.5Z" fill="url(#icGradStore)" />
+                    </svg>
+                    <div class="a4-logo-text-main"><span>IRECÊ</span> CELULAR</div>
+                    <div class="a4-logo-text-sub">Multi Mais</div>
+                  </div>
+                  <div>
+                    <span class="copy-badge">1ª VIA — LOJA</span>
+                    <div class="a4-shop-name">Irecê Celular - Multi Mais</div>
+                    <div class="a4-shop-meta">Av. Caraíbas, 475 · Centro · Irecê - BA · WhatsApp: (74) 99915-9001</div>
+                  </div>
+                </div>
+                <div class="a4-os-box">
+                  <div class="a4-os-num" id="pvOsNumber">OS #0001</div>
+                  <div class="a4-os-date" id="pvOsDateTime">Entrada: --/--/---- às --:--</div>
+                </div>
+              </div>
+
+              <div class="a4-section">
+                <div class="a4-section-title">
+                  <span>Dados do Cliente</span>
+                  <span id="pvTechnician" style="font-weight:700; color:#475569;">Atendente: —</span>
+                </div>
+                <div class="a4-grid-2">
+                  <div class="a4-row"><strong>Cliente:</strong> <span id="pvClientName">—</span></div>
+                  <div class="a4-row"><strong>WhatsApp:</strong> <span id="pvClientPhone">—</span></div>
+                  <div class="a4-row"><strong>CPF:</strong> <span id="pvClientCpf">—</span></div>
+                  <div class="a4-row"><strong>Cidade / UF:</strong> <span id="pvClientCityState">—</span></div>
+                  <div class="a4-row" style="grid-column: span 2;"><strong>Endereço:</strong> <span id="pvClientAddress">—</span></div>
+                </div>
+              </div>
+
+              <div class="a4-section">
+                <div class="a4-section-title">
+                  <span>Dados do Aparelho e Senha</span>
+                  <span id="pvOsValue" style="color:#0284C7;">Valor Previsto: R$ 0,00</span>
+                </div>
+                <div class="a4-device-pattern">
+                  <div class="a4-grid-2" style="flex:1;">
+                    <div class="a4-row"><strong>Marca:</strong> <span id="pvDeviceBrand">—</span></div>
+                    <div class="a4-row"><strong>Modelo:</strong> <span id="pvDeviceModel">—</span></div>
+                    <div class="a4-row"><strong>IMEI / Série:</strong> <span id="pvDeviceImei">—</span></div>
+                    <div class="a4-row"><strong>Senha:</strong> <span id="pvDevicePass">—</span></div>
+                  </div>
+                  <canvas id="a4PatternCanvasStore" class="a4-pattern-canvas" width="56" height="56"></canvas>
+                </div>
+              </div>
+
+              <div class="a4-section">
+                <div class="a4-section-title">Defeito Relatado e Checklist de Entrada</div>
+                <div class="a4-row" style="margin-bottom:3px;"><strong>Defeito Relatado:</strong> <span id="pvDeviceDefect">—</span></div>
+                <div class="a4-chips" id="pvChecklist"></div>
+                <div id="pvStorePhotosSection" style="display:none; margin-top:4px; border-top:1px dashed #CBD5E1; padding-top:3px;">
+                  <div style="font-size:0.57rem; font-weight:700; color:#334155;">Registro Fotográfico de Entrada:</div>
+                  <div class="a4-store-photos" id="pvStorePhotos"></div>
+                </div>
+              </div>
+
+              <div class="retirada-box">
+                <span>Retirado por: ________________________</span>
+                <span>CPF: ________________</span>
+                <span>Data: ___/___/_____</span>
+                <span>Assinatura: ______________________</span>
+              </div>
+            </div>
+
+            <!-- MARCAÇÃO DE CORTE ENTRE AS 2 VIAS -->
+            <div class="cut-line">✂ Corte aqui ✂</div>
+
+            <!-- 2ª VIA — CLIENTE -->
+            <div class="a4-copy">
+              <div class="a4-header">
+                <div class="a4-brand">
+                  <div class="a4-logo-box">
+                    <svg width="26" height="26" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <defs>
+                        <linearGradient id="icGradClient" x1="20" y1="10" x2="100" y2="110" gradientUnits="userSpaceOnUse">
+                          <stop offset="0%" stop-color="#E0F7FF" />
+                          <stop offset="50%" stop-color="#7CE8FF" />
+                          <stop offset="100%" stop-color="#19B5D8" />
+                        </linearGradient>
+                      </defs>
+                      <path d="M84 42V22C84 16.4772 79.5228 12 74 12H44C38.4772 12 34 16.4772 34 22V98C34 103.523 38.4772 108 44 108H74C79.5228 108 84 103.523 84 98V86" stroke="url(#icGradClient)" stroke-width="5.5" stroke-linecap="round" />
+                      <path d="M51 12H67L65 17H53L51 12Z" fill="url(#icGradClient)" />
+                      <circle cx="53.5" cy="34.5" r="7.5" fill="url(#icGradClient)" />
+                      <path d="M53.5 47V73C53.5 85 62.5 93 74.5 93C82.5 93 89 89.2 93 83.2L82.5 76.2C80.3 79.3 77.6 80.8 74.5 80.8C69.2 80.8 65.8 77.2 65.8 71.5V66.5C65.8 60.8 69.2 57.2 74.5 57.2C77.8 57.2 80.5 58.8 82.6 62L93 54.8C89 48.8 82.4 45 74.2 45C69.8 45 65.8 46.2 62.6 48.5V47H53.5Z" fill="url(#icGradClient)" />
+                    </svg>
+                    <div class="a4-logo-text-main"><span>IRECÊ</span> CELULAR</div>
+                    <div class="a4-logo-text-sub">Multi Mais</div>
+                  </div>
+                  <div>
+                    <span class="copy-badge client">2ª VIA — CLIENTE</span>
+                    <div class="a4-shop-name">Irecê Celular - Multi Mais</div>
+                    <div class="a4-shop-meta">Av. Caraíbas, 475 · Centro · Irecê - BA · WhatsApp: (74) 99915-9001</div>
+                  </div>
+                </div>
+                <div class="a4-os-box">
+                  <div class="a4-os-num" id="pvOsNumberClient">OS #0001</div>
+                  <div class="a4-os-date" id="pvOsDateTimeClient">Entrada: --/--/---- às --:--</div>
+                </div>
+              </div>
+
+              <div class="a4-section">
+                <div class="a4-section-title">
+                  <span>Dados do Cliente</span>
+                  <span id="pvTechnicianClient" style="font-weight:700; color:#475569;">Atendente: —</span>
+                </div>
+                <div class="a4-grid-2">
+                  <div class="a4-row"><strong>Cliente:</strong> <span id="pvClientNameClient">—</span></div>
+                  <div class="a4-row"><strong>WhatsApp:</strong> <span id="pvClientPhoneClient">—</span></div>
+                  <div class="a4-row"><strong>CPF:</strong> <span id="pvClientCpfClient">—</span></div>
+                  <div class="a4-row"><strong>Cidade / UF:</strong> <span id="pvClientCityStateClient">—</span></div>
+                  <div class="a4-row" style="grid-column: span 2;"><strong>Endereço:</strong> <span id="pvClientAddressClient">—</span></div>
+                </div>
+              </div>
+
+              <div class="a4-section">
+                <div class="a4-section-title">
+                  <span>Dados do Aparelho e Defeito</span>
+                  <span id="pvOsValueClient" style="color:#0284C7;">Valor Previsto: R$ 0,00</span>
+                </div>
+                <div class="a4-grid-2">
+                  <div class="a4-row"><strong>Marca:</strong> <span id="pvDeviceBrandClient">—</span></div>
+                  <div class="a4-row"><strong>Modelo:</strong> <span id="pvDeviceModelClient">—</span></div>
+                  <div class="a4-row" style="grid-column:span 2;"><strong>IMEI / Série:</strong> <span id="pvDeviceImeiClient">—</span></div>
+                  <div class="a4-row" style="grid-column:span 2;"><strong>Defeito Relatado:</strong> <span id="pvDeviceDefectClient">—</span></div>
+                </div>
+              </div>
+
+              <div class="a4-section">
+                <div class="a4-section-title">Checklist de Entrada</div>
+                <div class="a4-chips" id="pvChecklistClient"></div>
+              </div>
+
+              <div class="a4-section">
+                <div class="a4-section-title">DECLARAÇÃO DE CONSENTIMENTO: Declaro estar ciente e de acordo com as condições desta Ordem de Serviço:</div>
+                <div class="a4-terms" id="pvTermsClient"></div>
+              </div>
+
+              <div class="a4-signatures">
+                <div class="sig-line">Assinatura do Cliente</div>
+                <div class="sig-line">Assinatura da Loja · Irecê Celular - Multi Mais</div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Ações principais abaixo da folha A4 -->
+        <div class="preview-bottom-actions">
+          <button type="button" class="btn" onclick="startFreshOrder(false)">Nova OS (Limpar Campos)</button>
+          <button type="button" class="btn btn-success" onclick="handleWhatsAppAndSave()">Enviar WhatsApp</button>
+          <button type="button" class="btn btn-primary" onclick="handlePrintAndSave()">Imprimir / PDF</button>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- ========================================================================
+       5. ABA 'CONFERIR ORDENS DE SERVIÇO'
+       ======================================================================== -->
+  <section id="view-orders" class="view-section">
+    <div class="single-view-container">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title"><span class="card-title-num">OS</span> Conferir Ordens de Serviço</h2>
+          <button type="button" class="btn btn-primary btn-sm" onclick="startFreshOrder(false); switchView('new-os');">+ Nova Ordem de Serviço</button>
+        </div>
+
+        <div class="toolbar-inline">
+          <input type="text" id="orderSearch" placeholder="Buscar por Nº da OS, nome do cliente, telefone ou modelo..." oninput="renderOrdersHistory()" style="flex:1; min-width:220px;" />
+        </div>
+
+        <div class="list-box" id="ordersHistoryList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL DE VISUALIZAÇÃO DETALHADA DA OS -->
+  <div class="detail-modal-backdrop" id="orderDetailModal" role="dialog" aria-modal="true">
+    <div class="detail-modal-box">
+      <div class="detail-modal-header">
+        <strong id="detailModalTitle" style="font-family:var(--font-display); font-size:1rem; color:var(--bg-navy);">Detalhes da OS</strong>
+        <button type="button" class="btn btn-sm" onclick="closeOrderDetailModal()">Fechar</button>
+      </div>
+      <div id="detailModalBody"></div>
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px; flex-wrap:wrap;" id="detailModalActions"></div>
+    </div>
+  </div>
+
+  <!-- MODAL DE CÂMERA AO VIVO INTEGRADA -->
+  <div class="camera-modal-backdrop" id="cameraModal" role="dialog" aria-modal="true" aria-labelledby="cameraModalTitle">
+    <div class="camera-modal-box">
+      <div class="camera-modal-header">
+        <span id="cameraModalTitle">📷 Câmera · Foto do Aparelho</span>
+        <button type="button" class="btn btn-sm btn-danger-light" onclick="closeInAppCamera()">Fechar</button>
+      </div>
+      <div class="camera-video-wrap">
+        <video id="cameraVideoStream" autoplay playsinline muted></video>
+      </div>
+      <div class="camera-modal-footer">
+        <button type="button" class="btn btn-sm" onclick="switchCameraFacing()">🔄 Virar Câmera</button>
+        <button type="button" class="btn btn-primary" onclick="capturePhotoFromStream()">📸 Capturar Foto</button>
       </div>
     </div>
   </div>
 
-  <!-- MODAL: CADASTRAR CLIENTE -->
-  <div class="modal-backdrop" id="modalCliente">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h3>Cadastrar Cliente</h3>
-        <button type="button" class="btn btn-ghost btn-sm" data-close-modal="modalCliente">Fechar</button>
-      </div>
-      <div class="modal-body">
-        <div class="grid-2">
-          <div class="field">
-            <label for="cadClienteNome">Nome do Cliente</label>
-            <input type="text" id="cadClienteNome" placeholder="Nome completo" />
-          </div>
-          <div class="field">
-            <label for="cadClienteWhats">WhatsApp / Telefone</label>
-            <input type="text" id="cadClienteWhats" placeholder="(74) 99999-9999" />
-          </div>
-        </div>
-        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-          <button type="button" class="btn btn-primary" id="btnSalvarNovoCliente">Salvar Cliente</button>
-          <span id="msgCadastroCliente" class="toast-status"></span>
-        </div>
-        <hr style="border:none; border-top:1px solid #E2E8F0; width:100%; margin:4px 0;">
-        <div class="saved-list" id="listaClientesCadastrados"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL: CADASTRAR MARCA E MODELO -->
-  <div class="modal-backdrop" id="modalModelo">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h3>Cadastrar Marca e Modelo</h3>
-        <button type="button" class="btn btn-ghost btn-sm" data-close-modal="modalModelo">Fechar</button>
-      </div>
-      <div class="modal-body">
-        <div class="grid-2">
-          <div class="field">
-            <label for="cadMarcaInput">Marca</label>
-            <input type="text" id="cadMarcaInput" list="listaMarcas" placeholder="Ex.: Samsung, Apple, Motorola" />
-          </div>
-          <div class="field">
-            <label for="cadModeloInput">Modelo</label>
-            <input type="text" id="cadModeloInput" placeholder="Ex.: Galaxy A54, iPhone 13" />
-          </div>
-        </div>
-        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-          <button type="button" class="btn btn-primary" id="btnSalvarNovoModelo">Salvar Marca e Modelo</button>
-          <span id="msgCadastroModelo" class="toast-status"></span>
-        </div>
-        <hr style="border:none; border-top:1px solid #E2E8F0; width:100%; margin:4px 0;">
-        <div class="saved-list" id="listaModelosCadastrados"></div>
-      </div>
-    </div>
-  </div>
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
   <script>
-    const CHECKLIST_ITEMS = [
-      "Não liga",
-      "Sem gaveta de chip",
-      "Tela trincada / riscada",
-      "Aparelho ligando",
-      "Sem chip",
-      "Sem cartão SD",
-      "Câmera com avaria",
-      "Não Carrega",
-      "Chave volume quebradas",
-      "Chave Power quebrada"
-    ];
-
+    /* ========================================================================
+       CONSTANTES, STORAGE E CATÁLOGOS INICIAIS
+       ======================================================================== */
     const STORAGE_KEYS = {
-      CATALOGO: "ireceCelular_catalogoAparelhos_v1",
-      CLIENTES: "ireceCelular_clientes_v1",
-      ORDENS: "ireceCelular_ordens_v1"
+      COUNTER: 'irece_celular_os_counter_v6',
+      ORDERS: 'irece_celular_os_history_v6',
+      CLIENTS: 'irece_celular_clients_v6',
+      CATALOG: 'irece_celular_catalog_v6'
     };
 
-    const checklistContainer = document.getElementById("checklistContainer");
-    const selectedChecks = new Set();
+    const CHECKLIST_ITEMS = [
+      'Não liga',
+      'Tela quebrada/trincada',
+      'Touch falhando',
+      'Sem chip',
+      'Sem cartão SD',
+      'Sem gaveta de chip',
+      'Câmera com avaria',
+      'Conector de carga danificado',
+      'Sinais de umidade/oxidação',
+      'Carcaça amassada/riscada'
+    ];
 
-    // ---------- CATÁLOGO DE MARCAS E MODELOS ----------
-    const MARCAS_INICIAIS = ["Apple", "Asus", "Huawei", "LG", "Motorola", "Nokia", "Realme", "Samsung", "Xiaomi", "Infinix", "Tecno", "TCL", "Lenovo", "Philco"];
-    const marcaInput = document.getElementById("aparelhoMarca");
-    const modeloInput = document.getElementById("aparelhoModelo");
-    const listaMarcas = document.getElementById("listaMarcas");
-    const listaModelos = document.getElementById("listaModelos");
+    const BRAND_MODELS_CATALOG = {
+      Samsung: ['Galaxy A05s', 'Galaxy A15', 'Galaxy A25', 'Galaxy A35', 'Galaxy A54', 'Galaxy A55', 'Galaxy S23', 'Galaxy S24 Ultra', 'Galaxy M54'],
+      Apple: ['iPhone 8 Plus', 'iPhone XR', 'iPhone 11', 'iPhone 12', 'iPhone 13', 'iPhone 13 Pro Max', 'iPhone 14', 'iPhone 14 Pro Max', 'iPhone 15', 'iPhone 15 Pro Max'],
+      Motorola: ['Moto G24', 'Moto G34', 'Moto G54', 'Moto G84', 'Moto Edge 30', 'Moto Edge 40', 'Moto Edge 50 Fusion'],
+      Xiaomi: ['Redmi 13C', 'Redmi Note 12', 'Redmi Note 13', 'Redmi Note 13 Pro', 'Poco X5 Pro', 'Poco X6 Pro', 'Poco M6 Pro'],
+      Realme: ['Realme C53', 'Realme C55', 'Realme C67', 'Realme 11 Pro', 'Realme 12 Pro+'],
+      LG: ['LG K22', 'LG K41s', 'LG K52', 'LG K62', 'LG Velvet'],
+      Asus: ['Zenfone 8', 'Zenfone 9', 'Zenfone 10', 'ROG Phone 6', 'ROG Phone 7']
+    };
 
-    function carregarCatalogo() {
-      try {
-        const salvo = JSON.parse(localStorage.getItem(STORAGE_KEYS.CATALOGO) || "{}");
-        const modelos = salvo && typeof salvo.modelos === "object" && salvo.modelos ? salvo.modelos : {};
-        return { marcas: Array.isArray(salvo.marcas) ? salvo.marcas : [], modelos };
-      } catch {
-        return { marcas: [], modelos: {} };
-      }
-    }
+    const DEFAULT_TERMS = [
+      '1. Garantia de 30 (trinta) dias corridos sobre o serviço executado e peça substituída, restrita exclusivamente ao mesmo defeito, não cobrindo casos de mau uso.',
+      '2. Aparelhos não retirados no prazo de 90 (noventa) dias estarão sujeitos à cobrança de taxa de guarda de 5% ao mês. Após o prazo de 180 dias, os aparelhos serão descartados.'
+    ].join('\n');
 
-    const catalogoAparelhos = carregarCatalogo();
-    function chaveTexto(valor) { return String(valor || "").trim().toLocaleLowerCase("pt-BR"); }
+    const BRAZIL_STATES = [
+      { uf: 'AC', name: 'Acre' }, { uf: 'AL', name: 'Alagoas' }, { uf: 'AP', name: 'Amapá' },
+      { uf: 'AM', name: 'Amazonas' }, { uf: 'BA', name: 'Bahia' }, { uf: 'CE', name: 'Ceará' },
+      { uf: 'DF', name: 'Distrito Federal' }, { uf: 'ES', name: 'Espírito Santo' }, { uf: 'GO', name: 'Goiás' },
+      { uf: 'MA', name: 'Maranhão' }, { uf: 'MT', name: 'Mato Grosso' }, { uf: 'MS', name: 'Mato Grosso do Sul' },
+      { uf: 'MG', name: 'Minas Gerais' }, { uf: 'PA', name: 'Pará' }, { uf: 'PB', name: 'Paraíba' },
+      { uf: 'PR', name: 'Paraná' }, { uf: 'PE', name: 'Pernambuco' }, { uf: 'PI', name: 'Piauí' },
+      { uf: 'RJ', name: 'Rio de Janeiro' }, { uf: 'RN', name: 'Rio Grande do Norte' }, { uf: 'RS', name: 'Rio Grande do Sul' },
+      { uf: 'RO', name: 'Rondônia' }, { uf: 'RR', name: 'Roraima' }, { uf: 'SC', name: 'Santa Catarina' },
+      { uf: 'SP', name: 'São Paulo' }, { uf: 'SE', name: 'Sergipe' }, { uf: 'TO', name: 'Tocantins' }
+    ];
 
-    function salvarCatalogo() {
-      try {
-        localStorage.setItem(STORAGE_KEYS.CATALOGO, JSON.stringify(catalogoAparelhos));
-        return true;
-      } catch {
-        return false;
-      }
-    }
+    const FALLBACK_CITIES_BY_UF = {
+      BA: [
+        'Irecê', 'Lapão', 'João Dourado', 'São Gabriel', 'Presidente Dutra',
+        'Uibaí', 'Central', 'Jussara', 'Ibipeba', 'Barra do Mendes',
+        'Canarana', 'Cafarnaum', 'América Dourada', 'Morro do Chapéu',
+        'Xique-Xique', 'Itaguaçu da Bahia', 'Gentio do Ouro', 'Ibititá',
+        'Mulungu do Morro', 'Souto Soares', 'Salvador', 'Feira de Santana',
+        'Vitória da Conquista', 'Barreiras', 'Juazeiro'
+      ]
+    };
 
-    function adicionarOpcao(datalist, valor) {
-      const option = document.createElement("option");
-      option.value = valor;
-      datalist.appendChild(option);
-    }
-
-    function atualizarListaMarcas() {
-      listaMarcas.replaceChildren();
-      const todas = [...MARCAS_INICIAIS, ...catalogoAparelhos.marcas];
-      const unicas = [...new Map(todas.map(m => [chaveTexto(m), m])).values()].sort((a, b) => a.localeCompare(b, "pt-BR"));
-      unicas.forEach(marca => adicionarOpcao(listaMarcas, marca));
-    }
-
-    function atualizarListaModelos() {
-      listaModelos.replaceChildren();
-      const marcaDigitada = chaveTexto(marcaInput.value);
-      const chave = Object.keys(catalogoAparelhos.modelos).find(item => chaveTexto(item) === marcaDigitada);
-      const modelos = chave ? catalogoAparelhos.modelos[chave] : [];
-      [...new Set(modelos || [])].sort((a, b) => a.localeCompare(b, "pt-BR")).forEach(modelo => adicionarOpcao(listaModelos, modelo));
-    }
-
-    function registrarMarcaModelo(marcaRaw, modeloRaw) {
-      const marca = String(marcaRaw || "").trim();
-      const modelo = String(modeloRaw || "").trim();
-      if (!marca || !modelo) return { ok: false, msg: "Preencha a marca e o modelo." };
-
-      let marcaExistente = catalogoAparelhos.marcas.find(item => chaveTexto(item) === chaveTexto(marca));
-      if (!marcaExistente) {
-        catalogoAparelhos.marcas.push(marca);
-        marcaExistente = marca;
-      }
-      const chave = Object.keys(catalogoAparelhos.modelos).find(item => chaveTexto(item) === chaveTexto(marcaExistente)) || marcaExistente;
-      if (!Array.isArray(catalogoAparelhos.modelos[chave])) catalogoAparelhos.modelos[chave] = [];
-      if (!catalogoAparelhos.modelos[chave].some(item => chaveTexto(item) === chaveTexto(modelo))) {
-        catalogoAparelhos.modelos[chave].push(modelo);
-      }
-
-      if (salvarCatalogo()) {
-        atualizarListaMarcas();
-        atualizarListaModelos();
-        return { ok: true, msg: `${marcaExistente} ${modelo} cadastrado com sucesso!` };
-      }
-      return { ok: false, msg: "Erro ao salvar no navegador." };
-    }
-
-    function renderListaModelosModal() {
-      const container = document.getElementById("listaModelosCadastrados");
-      container.replaceChildren();
-      const entradas = [];
-      Object.entries(catalogoAparelhos.modelos).forEach(([marca, modelos]) => {
-        (modelos || []).forEach(modelo => entradas.push({ marca, modelo }));
-      });
-
-      if (!entradas.length) {
-        container.innerHTML = `<p style="font-size:0.84rem;color:#64748B;margin:0;">Nenhum modelo personalizado cadastrado ainda.</p>`;
-        return;
-      }
-
-      entradas.sort((a, b) => `${a.marca} ${a.modelo}`.localeCompare(`${b.marca} ${b.modelo}`, "pt-BR")).forEach(({ marca, modelo }) => {
-        const item = document.createElement("div");
-        item.className = "saved-item";
-        item.innerHTML = `
-          <div class="saved-item-info">
-            <strong>${marca} — ${modelo}</strong>
-          </div>
-          <div class="saved-item-actions">
-            <button type="button" class="btn btn-light btn-sm">Usar na OS</button>
-            <button type="button" class="btn btn-danger btn-sm">Excluir</button>
-          </div>
-        `;
-        const [btnUsar, btnExcluir] = item.querySelectorAll("button");
-        btnUsar.addEventListener("click", () => {
-          marcaInput.value = marca;
-          atualizarListaModelos();
-          modeloInput.value = modelo;
-          renderPreview();
-          fecharModal("modalModelo");
-        });
-        btnExcluir.addEventListener("click", () => {
-          catalogoAparelhos.modelos[marca] = (catalogoAparelhos.modelos[marca] || []).filter(m => m !== modelo);
-          if (!catalogoAparelhos.modelos[marca].length) delete catalogoAparelhos.modelos[marca];
-          salvarCatalogo();
-          atualizarListaModelos();
-          renderListaModelosModal();
-        });
-        container.appendChild(item);
-      });
-    }
-
-    marcaInput.addEventListener("input", atualizarListaModelos);
-    atualizarListaMarcas();
-    atualizarListaModelos();
-
-    // ---------- CADASTRO DE CLIENTES ----------
-    function carregarClientes() {
-      try {
-        const lista = JSON.parse(localStorage.getItem(STORAGE_KEYS.CLIENTES) || "[]");
-        return Array.isArray(lista) ? lista : [];
-      } catch {
-        return [];
-      }
-    }
-
-    let clientesSalvos = carregarClientes();
-
-    function salvarClientesStorage() {
-      try {
-        localStorage.setItem(STORAGE_KEYS.CLIENTES, JSON.stringify(clientesSalvos));
-      } catch {}
-    }
-
-    function atualizarDatalistClientes() {
-      const dl = document.getElementById("listaClientes");
-      dl.replaceChildren();
-      clientesSalvos.forEach(c => {
-        const opt = document.createElement("option");
-        opt.value = c.nome;
-        if (c.whats) opt.label = `${c.nome} (${c.whats})`;
-        dl.appendChild(opt);
-      });
-    }
-
-    function salvarOuAtualizarCliente(nomeRaw, whatsRaw) {
-      const nome = String(nomeRaw || "").trim();
-      const whats = String(whatsRaw || "").trim();
-      if (!nome) return false;
-      const idx = clientesSalvos.findIndex(c => chaveTexto(c.nome) === chaveTexto(nome));
-      if (idx >= 0) {
-        if (whats) clientesSalvos[idx].whats = whats;
-      } else {
-        clientesSalvos.push({ id: Date.now(), nome, whats });
-      }
-      clientesSalvos.sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
-      salvarClientesStorage();
-      atualizarDatalistClientes();
-      return true;
-    }
-
-    function renderListaClientesModal() {
-      const container = document.getElementById("listaClientesCadastrados");
-      container.replaceChildren();
-      if (!clientesSalvos.length) {
-        container.innerHTML = `<p style="font-size:0.84rem;color:#64748B;margin:0;">Nenhum cliente cadastrado ainda.</p>`;
-        return;
-      }
-      clientesSalvos.forEach((c, idx) => {
-        const item = document.createElement("div");
-        item.className = "saved-item";
-        item.innerHTML = `
-          <div class="saved-item-info">
-            <strong>${c.nome}</strong>
-            <span>WhatsApp: ${c.whats || "Não informado"}</span>
-          </div>
-          <div class="saved-item-actions">
-            <button type="button" class="btn btn-light btn-sm">Usar na OS</button>
-            <button type="button" class="btn btn-danger btn-sm">Excluir</button>
-          </div>
-        `;
-        const [btnUsar, btnExcluir] = item.querySelectorAll("button");
-        btnUsar.addEventListener("click", () => {
-          document.getElementById("clienteNome").value = c.nome;
-          document.getElementById("clienteWhats").value = c.whats || "";
-          renderPreview();
-          fecharModal("modalCliente");
-        });
-        btnExcluir.addEventListener("click", () => {
-          clientesSalvos.splice(idx, 1);
-          salvarClientesStorage();
-          atualizarDatalistClientes();
-          renderListaClientesModal();
-        });
-        container.appendChild(item);
-      });
-    }
-
-    document.getElementById("clienteNome").addEventListener("change", (e) => {
-      const encontrado = clientesSalvos.find(c => chaveTexto(c.nome) === chaveTexto(e.target.value));
-      if (encontrado && encontrado.whats) {
-        document.getElementById("clienteWhats").value = encontrado.whats;
-        renderPreview();
-      }
-    });
-
-    atualizarDatalistClientes();
-
-    // ---------- ORDENS DE SERVIÇO REGISTRADAS ----------
-    function carregarOrdens() {
-      try {
-        const lista = JSON.parse(localStorage.getItem(STORAGE_KEYS.ORDENS) || "[]");
-        return Array.isArray(lista) ? lista : [];
-      } catch {
-        return [];
-      }
-    }
-
-    let ordensSalvas = carregarOrdens();
-
-    function salvarOrdensStorage() {
-      try {
-        localStorage.setItem(STORAGE_KEYS.ORDENS, JSON.stringify(ordensSalvas));
-      } catch {}
-    }
-
-    function coletarDadosOSAtual() {
-      return {
-        numero: document.getElementById("osNumero").value.trim() || "0001",
-        data: document.getElementById("osData").value,
-        hora: document.getElementById("osHora").value,
-        lojaNome: document.getElementById("lojaNome").value.trim() || "Irecê Celular - Multi Mais",
-        lojaWhats: document.getElementById("lojaWhats").value.trim(),
-        clienteNome: document.getElementById("clienteNome").value.trim(),
-        clienteWhats: document.getElementById("clienteWhats").value.trim(),
-        marca: document.getElementById("aparelhoMarca").value.trim(),
-        modelo: document.getElementById("aparelhoModelo").value.trim(),
-        imei: document.getElementById("aparelhoImei").value.trim(),
-        senha: document.getElementById("aparelhoSenha").value.trim(),
-        patternSeq: [...patternSeq],
-        defeito: document.getElementById("defeitoInformado").value.trim(),
-        checklist: Array.from(selectedChecks),
-        status: document.getElementById("statusOs").value,
-        valor: document.getElementById("valorPrevisto").value.trim() || "R$ 0,00",
-        termos: document.getElementById("observacoesTermos").value,
-        atualizadoEm: new Date().toISOString()
-      };
-    }
-
-    function registrarOSAtual() {
-      const os = coletarDadosOSAtual();
-      if (os.clienteNome) {
-        salvarOuAtualizarCliente(os.clienteNome, os.clienteWhats);
-      }
-      if (os.marca && os.modelo) {
-        registrarMarcaModelo(os.marca, os.modelo);
-      }
-      const idx = ordensSalvas.findIndex(item => item.numero === os.numero);
-      if (idx >= 0) {
-        ordensSalvas[idx] = os;
-      } else {
-        ordensSalvas.unshift(os);
-      }
-      salvarOrdensStorage();
-      const statusEl = document.getElementById("osSaveStatus");
-      statusEl.textContent = `OS Nº ${os.numero} salva nas ordens registradas.`;
-      setTimeout(() => { statusEl.textContent = ""; }, 3500);
-    }
-
-    function carregarOSNoFormulario(os) {
-      document.getElementById("osNumero").value = os.numero || "0001";
-      document.getElementById("osData").value = os.data || "";
-      document.getElementById("osHora").value = os.hora || "";
-      document.getElementById("lojaNome").value = os.lojaNome || "Irecê Celular - Multi Mais";
-      document.getElementById("lojaWhats").value = os.lojaWhats || "";
-      document.getElementById("clienteNome").value = os.clienteNome || "";
-      document.getElementById("clienteWhats").value = os.clienteWhats || "";
-      document.getElementById("aparelhoMarca").value = os.marca || "";
-      atualizarListaModelos();
-      document.getElementById("aparelhoModelo").value = os.modelo || "";
-      document.getElementById("aparelhoImei").value = os.imei || "";
-      document.getElementById("aparelhoSenha").value = os.senha || "";
-      document.getElementById("defeitoInformado").value = os.defeito || "";
-      document.getElementById("statusOs").value = os.status || "Recebido";
-      document.getElementById("valorPrevisto").value = os.valor || "R$ 0,00";
-      if (os.termos) document.getElementById("observacoesTermos").value = os.termos;
-
-      selectedChecks.clear();
-      const checksSet = new Set(os.checklist || []);
-      document.querySelectorAll("#checklistContainer input[type='checkbox']").forEach(cb => {
-        const marcado = checksSet.has(cb.value);
-        cb.checked = marcado;
-        cb.closest(".check-chip").classList.toggle("active", marcado);
-        if (marcado) selectedChecks.add(cb.value);
-      });
-
-      patternSeq = Array.isArray(os.patternSeq) ? [...os.patternSeq] : [];
-      pointerPos = null;
-      updatePatternUI();
-    }
-
-    function renderListaOrdensModal(filtro = "") {
-      const container = document.getElementById("listaOrdensSalvas");
-      container.replaceChildren();
-      const termo = chaveTexto(filtro);
-      const filtradas = ordensSalvas.filter(os => {
-        if (!termo) return true;
-        return chaveTexto(`${os.numero} ${os.clienteNome} ${os.marca} ${os.modelo} ${os.status}`).includes(termo);
-      });
-
-      if (!filtradas.length) {
-        container.innerHTML = `<p style="font-size:0.84rem;color:#64748B;margin:0;">Nenhuma ordem de serviço registrada encontrada.</p>`;
-        return;
-      }
-
-      filtradas.forEach(os => {
-        const aparelho = [os.marca, os.modelo].filter(Boolean).join(" ") || "Aparelho não informado";
-        const item = document.createElement("div");
-        item.className = "saved-item";
-        item.innerHTML = `
-          <div class="saved-item-info">
-            <strong>OS Nº ${os.numero} — ${os.clienteNome || "Cliente não informado"}</strong>
-            <span>${aparelho} · ${formatDateBR(os.data)} · Status: ${os.status} · ${os.valor}</span>
-          </div>
-          <div class="saved-item-actions">
-            <button type="button" class="btn btn-primary btn-sm">Abrir OS</button>
-            <button type="button" class="btn btn-danger btn-sm">Excluir</button>
-          </div>
-        `;
-        const [btnAbrir, btnExcluir] = item.querySelectorAll("button");
-        btnAbrir.addEventListener("click", () => {
-          carregarOSNoFormulario(os);
-          fecharModal("modalOrdens");
-        });
-        btnExcluir.addEventListener("click", () => {
-          ordensSalvas = ordensSalvas.filter(item => item.numero !== os.numero);
-          salvarOrdensStorage();
-          renderListaOrdensModal(document.getElementById("buscaOsInput").value);
-        });
-        container.appendChild(item);
-      });
-    }
-
-    // ---------- CHECKLIST ----------
-    CHECKLIST_ITEMS.forEach((labelText, idx) => {
-      const id = `chk_${idx}`;
-      const wrapper = document.createElement("label");
-      wrapper.className = "check-chip";
-      wrapper.htmlFor = id;
-
-      const cb = document.createElement("input");
-      cb.type = "checkbox";
-      cb.id = id;
-      cb.value = labelText;
-
-      cb.addEventListener("change", () => {
-        if (cb.checked) {
-          selectedChecks.add(labelText);
-          wrapper.classList.add("active");
-        } else {
-          selectedChecks.delete(labelText);
-          wrapper.classList.remove("active");
-        }
-        renderPreview();
-      });
-
-      const span = document.createElement("span");
-      span.textContent = labelText;
-
-      wrapper.appendChild(cb);
-      wrapper.appendChild(span);
-      checklistContainer.appendChild(wrapper);
-    });
-
-    // ---------- PADRÃO 3x3 (1 a 9) ----------
-    const patternCanvas = document.getElementById("patternCanvas");
-    const pCtx = patternCanvas.getContext("2d");
-    const prevPatternCanvases = Array.from(document.querySelectorAll(".js-prev-pattern-canvas"));
-
+    const citiesCache = {};
+    let osCounter = 1;
     let patternSeq = [];
     let isDrawingPattern = false;
-    let pointerPos = null;
+    let currentDevicePhotos = [];
+    let activeCameraStream = null;
+    let currentFacingMode = 'environment';
 
-    function getDotCenters(size) {
-      const pad = size * 0.2;
+    /* ========================================================================
+       NAVEGAÇÃO, TOASTS E MÁSCARAS DE ENTRADA
+       ======================================================================== */
+    function switchView(viewId) {
+      document.querySelectorAll('.view-section').forEach((sec) => {
+        sec.classList.toggle('active', sec.id === `view-${viewId}`);
+      });
+      document.querySelectorAll('.nav-tab').forEach((tab) => {
+        tab.classList.toggle('active', tab.dataset.view === viewId);
+      });
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      el.className = `toast ${type}`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.2s ease';
+        setTimeout(() => el.remove(), 220);
+      }, 2800);
+    }
+
+    function padOsNumber(num) {
+      return String(Math.max(1, parseInt(num, 10) || 1)).padStart(4, '0');
+    }
+
+    function maskPhoneInput(input) {
+      let digits = input.value.replace(/\D/g, '').slice(0, 11);
+      if (digits.length > 6) {
+        input.value = `(${digits.slice(0, 2)}) ${digits.slice(2, 7)}-${digits.slice(7)}`;
+      } else if (digits.length > 2) {
+        input.value = `(${digits.slice(0, 2)}) ${digits.slice(2)}`;
+      } else if (digits.length > 0) {
+        input.value = `(${digits}`;
+      } else {
+        input.value = '';
+      }
+    }
+
+    function maskCpfInput(input) {
+      let digits = input.value.replace(/\D/g, '').slice(0, 11);
+      if (digits.length > 9) {
+        input.value = `${digits.slice(0, 3)}.${digits.slice(3, 6)}.${digits.slice(6, 9)}-${digits.slice(9)}`;
+      } else if (digits.length > 6) {
+        input.value = `${digits.slice(0, 3)}.${digits.slice(3, 6)}.${digits.slice(6)}`;
+      } else if (digits.length > 3) {
+        input.value = `${digits.slice(0, 3)}.${digits.slice(3)}`;
+      } else {
+        input.value = digits;
+      }
+    }
+
+    function formatCurrencyInput(input) {
+      const digits = input.value.replace(/\D/g, '');
+      if (!digits) {
+        input.value = '';
+        return;
+      }
+      const amount = parseInt(digits, 10) / 100;
+      input.value = amount.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function getFormattedValue() {
+      const raw = document.getElementById('osValue').value.trim();
+      return raw || 'R$ 0,00';
+    }
+
+    /* ========================================================================
+       ESTADOS E MUNICÍPIOS DO BRASIL (API IBGE + FALLBACK)
+       ======================================================================== */
+    function populateStateSelects() {
+      const html = '<option value="">Selecione o estado...</option>' +
+        BRAZIL_STATES.map((st) => `<option value="${st.uf}">${st.uf} - ${st.name}</option>`).join('');
+      const el = document.getElementById('clientState');
+      if (el) el.innerHTML = html;
+    }
+
+    async function loadCitiesForUf(uf) {
+      if (!uf) return [];
+      if (citiesCache[uf]) return citiesCache[uf];
+      try {
+        const response = await fetch(`https://servicodados.ibge.gov.br/api/v1/localidades/estados/${uf}/municipios?orderBy=nome`);
+        if (!response.ok) throw new Error('Falha IBGE');
+        const data = await response.json();
+        const names = data.map((m) => m.nome);
+        citiesCache[uf] = names;
+        return names;
+      } catch {
+        const fallback = FALLBACK_CITIES_BY_UF[uf] || [];
+        citiesCache[uf] = fallback;
+        return fallback;
+      }
+    }
+
+    async function onStateChange(stateSelectId, citySelectId, desiredCity = '') {
+      const uf = document.getElementById(stateSelectId)?.value || '';
+      const cityInput = document.getElementById(citySelectId);
+      const cityDatalist = document.getElementById(`${citySelectId}List`);
+      if (!cityInput) return;
+
+      if (!uf) {
+        cityInput.value = '';
+        cityInput.placeholder = 'Selecione o estado ou digite o município...';
+        if (cityDatalist) cityDatalist.innerHTML = '';
+        return;
+      }
+
+      cityInput.placeholder = 'Carregando municípios...';
+      if (cityDatalist) cityDatalist.innerHTML = '';
+      const cities = await loadCitiesForUf(uf);
+
+      cityInput.placeholder = cities.length > 0 ? 'Digite para buscar o município...' : 'Digite o município...';
+      if (cityDatalist && cities.length > 0) {
+        cityDatalist.innerHTML = cities.map((c) => `<option value="${c}"></option>`).join('');
+      }
+
+      if (desiredCity) {
+        const match = cities.find((c) => c.toLowerCase() === desiredCity.toLowerCase());
+        cityInput.value = match || desiredCity;
+      }
+      syncAll();
+    }
+
+    /* ========================================================================
+       CONTADOR SEQUENCIAL DE OS (NUNCA REGRIDE) E DATA/HORA AUTOMÁTICA
+       ======================================================================== */
+    function loadCounter() {
+      const saved = parseInt(localStorage.getItem(STORAGE_KEYS.COUNTER), 10);
+      osCounter = Number.isFinite(saved) && saved >= 1 ? saved : 1;
+      updateCounterBadge();
+    }
+
+    function updateCounterBadge() {
+      const currentInput = document.getElementById('osNumber');
+      const num = currentInput && currentInput.value ? currentInput.value : padOsNumber(osCounter);
+      document.getElementById('topbarOsBadge').textContent = `OS #${num}`;
+      localStorage.setItem(STORAGE_KEYS.COUNTER, String(osCounter));
+    }
+
+    function setOpeningDateTime() {
+      const now = new Date();
+      const yyyy = now.getFullYear();
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const dd = String(now.getDate()).padStart(2, '0');
+      const hh = String(now.getHours()).padStart(2, '0');
+      const min = String(now.getMinutes()).padStart(2, '0');
+
+      document.getElementById('osDate').value = `${yyyy}-${mm}-${dd}`;
+      document.getElementById('osTime').value = `${hh}:${min}`;
+    }
+
+    async function startFreshOrder(incrementCounter = false) {
+      if (incrementCounter) {
+        osCounter += 1;
+      }
+      const numStr = padOsNumber(osCounter);
+      document.getElementById('osNumber').value = numStr;
+      updateCounterBadge();
+      setOpeningDateTime();
+
+      document.getElementById('osTechnician').value = '';
+      document.getElementById('quickClientSelect').value = '';
+      document.getElementById('clientName').value = '';
+      document.getElementById('clientPhone').value = '';
+      document.getElementById('clientCpf').value = '';
+      document.getElementById('clientAddress').value = '';
+      document.getElementById('clientState').value = 'BA';
+      await onStateChange('clientState', 'clientCity', 'Irecê');
+
+      document.getElementById('brandSelect').value = '';
+      document.getElementById('deviceBrandManual').style.display = 'none';
+      document.getElementById('deviceBrandManual').value = '';
+      populateModelSelect('');
+      document.getElementById('deviceModelManual').style.display = 'none';
+      document.getElementById('deviceModelManual').value = '';
+
+      document.getElementById('deviceImei').value = '';
+      document.getElementById('devicePass').value = '';
+      document.getElementById('deviceDefect').value = '';
+      document.getElementById('osValue').value = '';
+      document.getElementById('osTerms').value = DEFAULT_TERMS;
+      document.getElementById('checklistExtraNote').value = '';
+      currentDevicePhotos = [];
+      renderDevicePhotos();
+
+      clearPattern();
+      clearChecklist();
+      syncAll();
+    }
+
+    /* ========================================================================
+       CHECKLIST DE ENTRADA E REGISTRO FOTOGRÁFICO (CÂMERA AO VIVO + GALERIA)
+       ======================================================================== */
+    function renderChecklistInputs() {
+      const container = document.getElementById('checklistContainer');
+      container.innerHTML = '';
+      CHECKLIST_ITEMS.forEach((item) => {
+        const label = document.createElement('label');
+        label.className = 'check-chip';
+        label.innerHTML = `<input type="checkbox" value="${item}" onchange="toggleChecklistChip(this); syncAll();" /> <span>${item}</span>`;
+        container.appendChild(label);
+      });
+    }
+
+    function toggleChecklistChip(checkbox) {
+      checkbox.closest('.check-chip').classList.toggle('checked', checkbox.checked);
+    }
+
+    function clearChecklist() {
+      document.querySelectorAll('#checklistContainer input[type="checkbox"]').forEach((cb) => {
+        cb.checked = false;
+        cb.closest('.check-chip').classList.remove('checked');
+      });
+      document.getElementById('checklistExtraNote').value = '';
+      syncAll();
+    }
+
+    function compressImageToDataUrl(file, maxDimension = 340, quality = 0.74) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxDimension / Math.max(img.width, img.height));
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.max(1, Math.round(img.width * scale));
+            canvas.height = Math.max(1, Math.round(img.height * scale));
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleDevicePhotosUpload(event) {
+      const files = Array.from(event.target.files || []);
+      if (!files.length) return;
+
+      const remainingSlots = 4 - currentDevicePhotos.length;
+      if (remainingSlots <= 0) {
+        event.target.value = '';
+        return showToast('Limite máximo de 4 fotos por Ordem de Serviço.', 'warn');
+      }
+
+      const selectedFiles = files.slice(0, remainingSlots);
+      for (const file of selectedFiles) {
+        try {
+          const dataUrl = await compressImageToDataUrl(file);
+          currentDevicePhotos.push(dataUrl);
+        } catch {
+          showToast('Não foi possível processar uma das imagens.', 'warn');
+        }
+      }
+
+      if (files.length > remainingSlots) {
+        showToast('Apenas as 4 primeiras fotos foram mantidas.', 'warn');
+      }
+
+      event.target.value = '';
+      renderDevicePhotos();
+    }
+
+    function removeDevicePhoto(index) {
+      currentDevicePhotos.splice(index, 1);
+      renderDevicePhotos();
+    }
+
+    async function openInAppCamera() {
+      if (currentDevicePhotos.length >= 4) {
+        return showToast('Limite máximo de 4 fotos por Ordem de Serviço.', 'warn');
+      }
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        document.getElementById('deviceCameraInput').click();
+        return;
+      }
+
+      const modal = document.getElementById('cameraModal');
+      const video = document.getElementById('cameraVideoStream');
+
+      try {
+        stopCameraStream();
+        const stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: currentFacingMode } },
+          audio: false
+        });
+        activeCameraStream = stream;
+        video.srcObject = stream;
+        modal.classList.add('open');
+      } catch {
+        showToast('Acesso direto à câmera indisponível. Abrindo seletor...', 'warn');
+        document.getElementById('deviceCameraInput').click();
+      }
+    }
+
+    function stopCameraStream() {
+      if (activeCameraStream) {
+        activeCameraStream.getTracks().forEach((track) => track.stop());
+        activeCameraStream = null;
+      }
+      const video = document.getElementById('cameraVideoStream');
+      if (video) video.srcObject = null;
+    }
+
+    function closeInAppCamera() {
+      stopCameraStream();
+      document.getElementById('cameraModal').classList.remove('open');
+    }
+
+    async function switchCameraFacing() {
+      currentFacingMode = currentFacingMode === 'environment' ? 'user' : 'environment';
+      await openInAppCamera();
+    }
+
+    function capturePhotoFromStream() {
+      const video = document.getElementById('cameraVideoStream');
+      if (!video || !video.videoWidth || !video.videoHeight) {
+        return showToast('Aguarde a imagem da câmera carregar.', 'warn');
+      }
+
+      const maxDimension = 360;
+      const scale = Math.min(1, maxDimension / Math.max(video.videoWidth, video.videoHeight));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(video.videoWidth * scale));
+      canvas.height = Math.max(1, Math.round(video.videoHeight * scale));
+
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.76);
+
+      currentDevicePhotos.push(dataUrl);
+      renderDevicePhotos();
+      closeInAppCamera();
+      showToast(`Foto ${currentDevicePhotos.length}/4 capturada!`, 'success');
+    }
+
+    function renderDevicePhotos() {
+      const formPreview = document.getElementById('formPhotosPreview');
+      const storePhotosWrap = document.getElementById('pvStorePhotosSection');
+      const storePhotosGrid = document.getElementById('pvStorePhotos');
+
+      formPreview.innerHTML = '';
+      storePhotosGrid.innerHTML = '';
+
+      currentDevicePhotos.forEach((src, index) => {
+        const item = document.createElement('div');
+        item.className = 'photo-thumb-item';
+        item.innerHTML = `
+          <img src="${src}" alt="Foto ${index + 1} do aparelho" />
+          <button type="button" class="photo-thumb-remove" title="Remover foto" onclick="removeDevicePhoto(${index})">×</button>
+        `;
+        formPreview.appendChild(item);
+
+        const a4Img = document.createElement('img');
+        a4Img.src = src;
+        a4Img.alt = `Registro ${index + 1}`;
+        a4Img.className = 'a4-store-photo-thumb';
+        storePhotosGrid.appendChild(a4Img);
+      });
+
+      storePhotosWrap.style.display = currentDevicePhotos.length > 0 ? 'block' : 'none';
+    }
+
+    function getSelectedChecklist() {
+      return Array.from(document.querySelectorAll('#checklistContainer input[type="checkbox"]:checked')).map((cb) => cb.value);
+    }
+
+    function setSelectedChecklist(items = []) {
+      const set = new Set(items);
+      document.querySelectorAll('#checklistContainer input[type="checkbox"]').forEach((cb) => {
+        cb.checked = set.has(cb.value);
+        cb.closest('.check-chip').classList.toggle('checked', cb.checked);
+      });
+    }
+
+    /* ========================================================================
+       SENHA PADRÃO 3X3 INTERATIVA (FORMULÁRIO + GRÁFICO NA 1ª VIA — LOJA)
+       ======================================================================== */
+    const patternCanvas = document.getElementById('patternCanvas');
+    const patternCtx = patternCanvas.getContext('2d');
+    const a4PatternCanvasStore = document.getElementById('a4PatternCanvasStore');
+    const a4PatternCtxStore = a4PatternCanvasStore.getContext('2d');
+
+    function getGridPoints(size) {
+      const pad = size * 0.22;
       const step = (size - pad * 2) / 2;
-      const dots = [];
+      const points = [];
+      let num = 1;
       for (let r = 0; r < 3; r++) {
         for (let c = 0; c < 3; c++) {
-          const num = r * 3 + c + 1;
-          dots.push({ num, x: pad + c * step, y: pad + r * step });
+          points.push({ num: num++, x: pad + c * step, y: pad + r * step });
         }
       }
-      return dots;
+      return points;
     }
 
-    function getIntermediateDot(a, b) {
-      const mid = (a + b) / 2;
-      if (!Number.isInteger(mid)) return null;
-      const rowA = Math.floor((a - 1) / 3), colA = (a - 1) % 3;
-      const rowB = Math.floor((b - 1) / 3), colB = (b - 1) % 3;
-      if ((Math.abs(rowA - rowB) === 2 && colA === colB) ||
-          (Math.abs(colA - colB) === 2 && rowA === rowB) ||
-          (Math.abs(rowA - rowB) === 2 && Math.abs(colA - colB) === 2)) {
-        return mid;
-      }
-      return null;
-    }
-
-    function addDotToPattern(num) {
-      if (!num || patternSeq.includes(num)) return;
-      if (patternSeq.length > 0) {
-        const last = patternSeq[patternSeq.length - 1];
-        const inter = getIntermediateDot(last, num);
-        if (inter && !patternSeq.includes(inter)) {
-          patternSeq.push(inter);
-        }
-      }
-      patternSeq.push(num);
-      updatePatternUI();
-    }
-
-    function getCanvasCoords(canvas, clientX, clientY) {
-      const rect = canvas.getBoundingClientRect();
-      const scaleX = canvas.width / rect.width;
-      const scaleY = canvas.height / rect.height;
-      return {
-        x: (clientX - rect.left) * scaleX,
-        y: (clientY - rect.top) * scaleY
-      };
-    }
-
-    function hitTestDot(x, y, dots, radius = 22) {
-      for (const d of dots) {
-        if (Math.hypot(x - d.x, y - d.y) <= radius) return d.num;
-      }
-      return null;
-    }
-
-    function drawArrow(ctx, x1, y1, x2, y2, color) {
-      const angle = Math.atan2(y2 - y1, x2 - x1);
-      const len = Math.max(5, ctx.canvas.width * 0.038);
-      const midX = (x1 + x2) / 2;
-      const midY = (y1 + y2) / 2;
-      ctx.save();
-      ctx.strokeStyle = color;
-      ctx.fillStyle = color;
-      ctx.lineWidth = Math.max(1.4, ctx.canvas.width * 0.01);
-      ctx.beginPath();
-      ctx.moveTo(midX - len * Math.cos(angle - Math.PI / 6), midY - len * Math.sin(angle - Math.PI / 6));
-      ctx.lineTo(midX, midY);
-      ctx.lineTo(midX - len * Math.cos(angle + Math.PI / 6), midY - len * Math.sin(angle + Math.PI / 6));
-      ctx.stroke();
-      ctx.restore();
-    }
-
-    function drawPatternOnCanvas(ctx, size, seq, activePointer, interactive) {
+    function drawPatternOnCanvas(ctx, size, seq, darkBg = true) {
       ctx.clearRect(0, 0, size, size);
-      const dots = getDotCenters(size);
-      const dotMap = Object.fromEntries(dots.map(d => [d.num, d]));
+      ctx.fillStyle = darkBg ? '#070B1E' : '#0F172A';
+      ctx.fillRect(0, 0, size, size);
 
-      if (seq.length > 1) {
-        ctx.save();
-        ctx.strokeStyle = "#38BDF8";
-        ctx.lineWidth = interactive ? 4 : Math.max(1.8, size * 0.035);
-        ctx.lineCap = "round";
-        ctx.lineJoin = "round";
+      const points = getGridPoints(size);
+
+      if (seq.length > 0) {
+        ctx.strokeStyle = '#38BDF8';
+        ctx.lineWidth = Math.max(2, size * 0.032);
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
         ctx.beginPath();
-        seq.forEach((num, idx) => {
-          const pt = dotMap[num];
-          if (idx === 0) ctx.moveTo(pt.x, pt.y);
+        seq.forEach((n, i) => {
+          const pt = points[n - 1];
+          if (!pt) return;
+          if (i === 0) ctx.moveTo(pt.x, pt.y);
           else ctx.lineTo(pt.x, pt.y);
         });
         ctx.stroke();
-
-        for (let i = 0; i < seq.length - 1; i++) {
-          const a = dotMap[seq[i]];
-          const b = dotMap[seq[i + 1]];
-          drawArrow(ctx, a.x, a.y, b.x, b.y, "#67E8F9");
-        }
-        ctx.restore();
       }
 
-      if (interactive && isDrawingPattern && seq.length > 0 && activePointer) {
-        const lastPt = dotMap[seq[seq.length - 1]];
-        ctx.save();
-        ctx.strokeStyle = "rgba(103, 232, 249, 0.55)";
-        ctx.lineWidth = 2.5;
-        ctx.setLineDash([5, 5]);
-        ctx.beginPath();
-        ctx.moveTo(lastPt.x, lastPt.y);
-        ctx.lineTo(activePointer.x, activePointer.y);
-        ctx.stroke();
-        ctx.restore();
-      }
+      points.forEach((pt) => {
+        const isActive = seq.includes(pt.num);
 
-      dots.forEach(d => {
-        const isSelected = seq.includes(d.num);
         ctx.beginPath();
-        ctx.arc(d.x, d.y, interactive ? 9 : Math.max(2.8, size * 0.055), 0, Math.PI * 2);
-        ctx.fillStyle = isSelected ? "#67E8F9" : "#94A3B8";
+        ctx.arc(pt.x, pt.y, size * 0.072, 0, Math.PI * 2);
+        ctx.fillStyle = isActive ? '#0EA5E9' : 'rgba(148, 163, 184, 0.25)';
         ctx.fill();
 
-        if (isSelected) {
-          ctx.beginPath();
-          ctx.arc(d.x, d.y, interactive ? 14 : Math.max(4.5, size * 0.09), 0, Math.PI * 2);
-          ctx.strokeStyle = "rgba(56, 189, 248, 0.45)";
-          ctx.lineWidth = interactive ? 2 : 1.3;
-          ctx.stroke();
-        }
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, size * 0.032, 0, Math.PI * 2);
+        ctx.fillStyle = isActive ? '#FFFFFF' : '#94A3B8';
+        ctx.fill();
       });
     }
 
-    function updatePatternUI() {
-      const seqText = patternSeq.length ? patternSeq.join(" → ") : "Nenhuma";
-      document.getElementById("patternSeqLabel").textContent = seqText;
-      drawPatternOnCanvas(pCtx, patternCanvas.width, patternSeq, pointerPos, true);
-      prevPatternCanvases.forEach(cvs => {
-        drawPatternOnCanvas(cvs.getContext("2d"), cvs.width, patternSeq, null, false);
-      });
-      renderPreview();
+    function updatePatternVisuals() {
+      drawPatternOnCanvas(patternCtx, patternCanvas.width, patternSeq, true);
+      drawPatternOnCanvas(a4PatternCtxStore, a4PatternCanvasStore.width, patternSeq, false);
     }
 
-    patternCanvas.addEventListener("pointerdown", (e) => {
-      e.preventDefault();
-      patternCanvas.setPointerCapture(e.pointerId);
-      isDrawingPattern = true;
-      const pt = getCanvasCoords(patternCanvas, e.clientX, e.clientY);
-      pointerPos = pt;
-      const hit = hitTestDot(pt.x, pt.y, getDotCenters(patternCanvas.width), 24);
-      if (hit) addDotToPattern(hit);
-      updatePatternUI();
-    });
-
-    patternCanvas.addEventListener("pointermove", (e) => {
-      if (!isDrawingPattern) return;
-      const pt = getCanvasCoords(patternCanvas, e.clientX, e.clientY);
-      pointerPos = pt;
-      const hit = hitTestDot(pt.x, pt.y, getDotCenters(patternCanvas.width), 24);
-      if (hit) addDotToPattern(hit);
-      updatePatternUI();
-    });
-
-    function finishPatternDraw() {
-      if (!isDrawingPattern) return;
-      isDrawingPattern = false;
-      pointerPos = null;
-      updatePatternUI();
-    }
-
-    patternCanvas.addEventListener("pointerup", finishPatternDraw);
-    patternCanvas.addEventListener("pointercancel", finishPatternDraw);
-
-    document.getElementById("btnLimparPadrao").addEventListener("click", () => {
+    function clearPattern() {
       patternSeq = [];
-      pointerPos = null;
-      updatePatternUI();
-    });
-
-    // ---------- DATA, HORA E MÁSCARA ----------
-    function setNowDateTime() {
-      const now = new Date();
-      const yyyy = now.getFullYear();
-      const mm = String(now.getMonth() + 1).padStart(2, "0");
-      const dd = String(now.getDate()).padStart(2, "0");
-      const hh = String(now.getHours()).padStart(2, "0");
-      const min = String(now.getMinutes()).padStart(2, "0");
-      document.getElementById("osData").value = `${yyyy}-${mm}-${dd}`;
-      document.getElementById("osHora").value = `${hh}:${min}`;
+      updatePatternVisuals();
     }
 
-    const valorInput = document.getElementById("valorPrevisto");
-    valorInput.addEventListener("input", () => {
-      const digits = valorInput.value.replace(/\D/g, "");
-      const num = (parseInt(digits || "0", 10) / 100).toFixed(2);
-      const [intPart, decPart] = num.split(".");
-      const intFormatted = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
-      valorInput.value = `R$ ${intFormatted},${decPart}`;
-      renderPreview();
+    function detectPatternHit(clientX, clientY) {
+      const rect = patternCanvas.getBoundingClientRect();
+      const scaleX = patternCanvas.width / rect.width;
+      const scaleY = patternCanvas.height / rect.height;
+      const x = (clientX - rect.left) * scaleX;
+      const y = (clientY - rect.top) * scaleY;
+      const points = getGridPoints(patternCanvas.width);
+      const hitRadius = patternCanvas.width * 0.115;
+
+      for (const pt of points) {
+        const dist = Math.hypot(x - pt.x, y - pt.y);
+        if (dist <= hitRadius && !patternSeq.includes(pt.num)) {
+          patternSeq.push(pt.num);
+          updatePatternVisuals();
+          break;
+        }
+      }
+    }
+
+    patternCanvas.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      isDrawingPattern = true;
+      patternSeq = [];
+      detectPatternHit(e.clientX, e.clientY);
     });
 
+    patternCanvas.addEventListener('pointermove', (e) => {
+      if (!isDrawingPattern) return;
+      detectPatternHit(e.clientX, e.clientY);
+    });
+
+    window.addEventListener('pointerup', () => {
+      isDrawingPattern = false;
+    });
+
+    /* ========================================================================
+       MARCA E MODELO (CATÁLOGO DINÂMICO + OPÇÃO MANUAL)
+       ======================================================================== */
+    function getBrandModelsCatalog() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.CATALOG));
+        if (saved && typeof saved === 'object' && Object.keys(saved).length > 0) {
+          return saved;
+        }
+      } catch {}
+      const clone = JSON.parse(JSON.stringify(BRAND_MODELS_CATALOG));
+      localStorage.setItem(STORAGE_KEYS.CATALOG, JSON.stringify(clone));
+      return clone;
+    }
+
+    function populateBrandSelect() {
+      const catalog = getBrandModelsCatalog();
+      const brands = Object.keys(catalog).sort((a, b) => a.localeCompare(b, 'pt-BR'));
+      const brandSelect = document.getElementById('brandSelect');
+      const currentBrand = brandSelect ? brandSelect.value : '';
+
+      if (brandSelect) {
+        brandSelect.innerHTML = '<option value="">Selecione a marca...</option>' +
+          brands.map((b) => `<option value="${b}">${b}</option>`).join('') +
+          '<option value="__manual__">Outro / Manual (digitar marca)</option>';
+        if (currentBrand && (brands.includes(currentBrand) || currentBrand === '__manual__')) {
+          brandSelect.value = currentBrand;
+        }
+      }
+    }
+
+    function populateModelSelect(selectedBrand) {
+      const catalog = getBrandModelsCatalog();
+      const modelSelect = document.getElementById('modelSelect');
+      const models = selectedBrand && catalog[selectedBrand]
+        ? [...catalog[selectedBrand]].sort((a, b) => a.localeCompare(b, 'pt-BR'))
+        : [];
+
+      modelSelect.innerHTML = '<option value="">Selecione o modelo...</option>' +
+        models.map((m) => `<option value="${m}">${m}</option>`).join('') +
+        '<option value="__manual__">Outro / Manual (digitar modelo)</option>';
+    }
+
+    function handleBrandSelectChange() {
+      const brandSelect = document.getElementById('brandSelect');
+      const manualBrandInput = document.getElementById('deviceBrandManual');
+      if (brandSelect.value === '__manual__') {
+        manualBrandInput.style.display = 'block';
+        manualBrandInput.focus();
+        populateModelSelect('');
+      } else {
+        manualBrandInput.style.display = 'none';
+        manualBrandInput.value = '';
+        populateModelSelect(brandSelect.value);
+      }
+      document.getElementById('modelSelect').value = '';
+      document.getElementById('deviceModelManual').style.display = 'none';
+      document.getElementById('deviceModelManual').value = '';
+      syncAll();
+    }
+
+    function handleModelSelectChange() {
+      const modelSelect = document.getElementById('modelSelect');
+      const manualModelInput = document.getElementById('deviceModelManual');
+      if (modelSelect.value === '__manual__') {
+        manualModelInput.style.display = 'block';
+        manualModelInput.focus();
+      } else {
+        manualModelInput.style.display = 'none';
+        manualModelInput.value = '';
+      }
+      syncAll();
+    }
+
+    function getSelectedBrandValue() {
+      const sel = document.getElementById('brandSelect').value;
+      if (sel === '__manual__') return document.getElementById('deviceBrandManual').value.trim();
+      return sel.trim();
+    }
+
+    function getSelectedModelValue() {
+      const sel = document.getElementById('modelSelect').value;
+      if (sel === '__manual__') return document.getElementById('deviceModelManual').value.trim();
+      return sel.trim();
+    }
+
+    function setBrandAndModelInForm(brand, model) {
+      const brandSelect = document.getElementById('brandSelect');
+      const manualBrand = document.getElementById('deviceBrandManual');
+      const brandOptionExists = Array.from(brandSelect.options).some((o) => o.value === brand && brand !== '');
+
+      if (!brand) {
+        brandSelect.value = '';
+        manualBrand.style.display = 'none';
+        manualBrand.value = '';
+        populateModelSelect('');
+      } else if (brandOptionExists) {
+        brandSelect.value = brand;
+        manualBrand.style.display = 'none';
+        manualBrand.value = '';
+        populateModelSelect(brand);
+      } else {
+        brandSelect.value = '__manual__';
+        manualBrand.style.display = 'block';
+        manualBrand.value = brand;
+        populateModelSelect('');
+      }
+
+      const modelSelect = document.getElementById('modelSelect');
+      const manualModel = document.getElementById('deviceModelManual');
+      const modelOptionExists = Array.from(modelSelect.options).some((o) => o.value === model && model !== '');
+
+      if (!model) {
+        modelSelect.value = '';
+        manualModel.style.display = 'none';
+        manualModel.value = '';
+      } else if (modelOptionExists) {
+        modelSelect.value = model;
+        manualModel.style.display = 'none';
+        manualModel.value = '';
+      } else {
+        modelSelect.value = '__manual__';
+        manualModel.style.display = 'block';
+        manualModel.value = model;
+      }
+    }
+
+    /* ========================================================================
+       CLIENTES RÁPIDOS (SALVOS AUTOMATICAMENTE AO EMITIR OS)
+       ======================================================================== */
+    function getClients() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEYS.CLIENTS)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function upsertQuickClient(clientData) {
+      if (!clientData.name) return;
+      const clients = getClients();
+      const idx = clients.findIndex((c) => c.name.toLowerCase() === clientData.name.toLowerCase());
+      const record = {
+        id: idx >= 0 ? clients[idx].id : String(Date.now()),
+        name: clientData.name,
+        phone: clientData.phone || '',
+        cpf: clientData.cpf || '',
+        address: clientData.address || '',
+        state: clientData.state || 'BA',
+        city: clientData.city || 'Irecê'
+      };
+      if (idx >= 0) {
+        clients[idx] = record;
+      } else {
+        clients.unshift(record);
+      }
+      localStorage.setItem(STORAGE_KEYS.CLIENTS, JSON.stringify(clients));
+      populateQuickClientSelect();
+    }
+
+    function populateQuickClientSelect() {
+      const clients = getClients();
+      const sel = document.getElementById('quickClientSelect');
+      if (!sel) return;
+      sel.innerHTML = '<option value="">-- Selecione um cliente salvo ou preencha abaixo --</option>' +
+        clients.map((c) => `<option value="${c.id}">${c.name}${c.phone ? ` · ${c.phone}` : ''}</option>`).join('');
+    }
+
+    async function applyQuickClient(clientId) {
+      if (!clientId) return;
+      const client = getClients().find((c) => c.id === clientId);
+      if (!client) return;
+      document.getElementById('clientName').value = client.name || '';
+      document.getElementById('clientPhone').value = client.phone || '';
+      document.getElementById('clientCpf').value = client.cpf || '';
+      document.getElementById('clientAddress').value = client.address || '';
+      document.getElementById('clientState').value = client.state || 'BA';
+      await onStateChange('clientState', 'clientCity', client.city || 'Irecê');
+      syncAll();
+      showToast(`Dados de "${client.name}" preenchidos.`, 'success');
+    }
+
+    /* ========================================================================
+       SINCRONIZAÇÃO EM TEMPO REAL COM A FOLHA A4 EM 2 VIAS
+       ======================================================================== */
     function formatDateBR(isoDate) {
-      if (!isoDate || !isoDate.includes("-")) return "--/--/----";
-      const [y, m, d] = isoDate.split("-");
+      if (!isoDate || !isoDate.includes('-')) return '--/--/----';
+      const [y, m, d] = isoDate.split('-');
       return `${d}/${m}/${y}`;
     }
 
-    function getSummaryText() {
-      const num = document.getElementById("osNumero").value.trim() || "0001";
-      const dataBR = formatDateBR(document.getElementById("osData").value);
-      const hora = document.getElementById("osHora").value || "--:--";
-      const loja = document.getElementById("lojaNome").value.trim() || "Irecê Celular - Multi Mais";
-      const cliente = document.getElementById("clienteNome").value.trim() || "---";
-      const clienteWhats = document.getElementById("clienteWhats").value.trim() || "---";
-      const marca = document.getElementById("aparelhoMarca").value.trim();
-      const modelo = document.getElementById("aparelhoModelo").value.trim();
-      const aparelho = [marca, modelo].filter(Boolean).join(" ") || "---";
-      const imei = document.getElementById("aparelhoImei").value.trim() || "---";
-      const senha = document.getElementById("aparelhoSenha").value.trim() || "---";
-      const padrao = patternSeq.length ? patternSeq.join(" → ") : "Não informado";
-      const checks = selectedChecks.size ? Array.from(selectedChecks).join(", ") : "Nenhum item marcado";
-      const defeito = document.getElementById("defeitoInformado").value.trim() || "---";
-      const status = document.getElementById("statusOs").value;
-      const valor = document.getElementById("valorPrevisto").value.trim() || "R$ 0,00";
-      const termos = document.getElementById("observacoesTermos").value.trim();
+    function syncAll() {
+      const osNum = padOsNumber(document.getElementById('osNumber').value || osCounter);
+      const osDate = document.getElementById('osDate').value;
+      const osTime = document.getElementById('osTime').value || '--:--';
+      const osTechnician = document.getElementById('osTechnician').value.trim() || '—';
 
-      return [
-        `*${loja}* — *ORDEM DE SERVIÇO Nº ${num}*`,
-        `Data/Hora: ${dataBR} às ${hora}`,
-        `Status: ${status}`,
-        `Cliente: ${cliente} (${clienteWhats})`,
-        `Aparelho: ${aparelho}`,
-        `IMEI/Serial: ${imei}`,
-        `Senha PIN/Escrita: ${senha}`,
-        `Senha Padrão (3x3): ${padrao}`,
-        `Checklist: ${checks}`,
-        `Defeito: ${defeito}`,
-        `Valor Previsto: ${valor}`,
-        termos ? `\n${termos}` : ""
-      ].filter(Boolean).join("\n");
-    }
+      const clientName = document.getElementById('clientName').value.trim() || '—';
+      const clientPhone = document.getElementById('clientPhone').value.trim() || '—';
+      const clientCpf = document.getElementById('clientCpf').value.trim() || '—';
+      const clientAddress = document.getElementById('clientAddress').value.trim() || '—';
+      const cState = document.getElementById('clientState').value.trim();
+      const cCity = document.getElementById('clientCity').value.trim();
+      const cityStateLabel = cCity && cState ? `${cCity} - ${cState}` : (cCity || cState || '—');
 
-    function setAllText(selector, text) {
-      document.querySelectorAll(selector).forEach(el => {
-        el.textContent = text;
-      });
-    }
+      const deviceBrand = getSelectedBrandValue() || '—';
+      const deviceModel = getSelectedModelValue() || '—';
+      const deviceImei = document.getElementById('deviceImei').value.trim() || '—';
+      const devicePass = document.getElementById('devicePass').value.trim() || '—';
+      const deviceDefect = document.getElementById('deviceDefect').value.trim() || '—';
+      const formattedVal = getFormattedValue();
+      const termsVal = document.getElementById('osTerms').value.trim() || DEFAULT_TERMS;
 
-    function renderPreview() {
-      const num = document.getElementById("osNumero").value.trim() || "0001";
-      const dataBR = formatDateBR(document.getElementById("osData").value);
-      const hora = document.getElementById("osHora").value || "--:--";
-      const loja = document.getElementById("lojaNome").value.trim() || "Irecê Celular - Multi Mais";
-      const lojaWhats = document.getElementById("lojaWhats").value.trim();
-      const cliente = document.getElementById("clienteNome").value.trim() || "---";
-      const clienteWhats = document.getElementById("clienteWhats").value.trim() || "---";
-      const marca = document.getElementById("aparelhoMarca").value.trim();
-      const modelo = document.getElementById("aparelhoModelo").value.trim();
-      const aparelho = [marca, modelo].filter(Boolean).join(" ") || "---";
-      const imei = document.getElementById("aparelhoImei").value.trim() || "---";
-      const senha = document.getElementById("aparelhoSenha").value.trim() || "---";
-      const defeito = document.getElementById("defeitoInformado").value.trim() || "---";
-      const status = document.getElementById("statusOs").value;
-      const valor = document.getElementById("valorPrevisto").value.trim() || "R$ 0,00";
-      const termos = document.getElementById("observacoesTermos").value.trim();
+      document.getElementById('topbarOsBadge').textContent = `OS #${osNum}`;
 
-      setAllText(".js-prev-loja-nome", loja);
-      setAllText(".js-prev-loja-whats", lojaWhats ? `WhatsApp: ${lojaWhats}` : "WhatsApp: ---");
-      setAllText(".js-prev-os-num", `OS Nº ${num}`);
-      setAllText(".js-prev-data-hora", `Data: ${dataBR} · Hora: ${hora}`);
-      setAllText(".js-prev-status", status);
-      setAllText(".js-prev-cliente-nome", cliente);
-      setAllText(".js-prev-cliente-whats", clienteWhats);
-      setAllText(".js-prev-aparelho", aparelho);
-      setAllText(".js-prev-imei", imei);
-      setAllText(".js-prev-senha", senha);
-      setAllText(".js-prev-valor", valor);
-      setAllText(".js-prev-pattern-seq", patternSeq.length ? patternSeq.join(" → ") : "Não informado");
-      setAllText(".js-prev-checklist", selectedChecks.size
-        ? Array.from(selectedChecks).join(" · ")
-        : "Nenhum item marcado");
-      setAllText(".js-prev-defeito", defeito);
-      setAllText(".js-prev-termos", termos);
-    }
+      // 1ª VIA — LOJA
+      document.getElementById('pvOsNumber').textContent = `OS #${osNum}`;
+      document.getElementById('pvOsDateTime').textContent = `Entrada: ${formatDateBR(osDate)} às ${osTime}`;
+      document.getElementById('pvTechnician').textContent = `Atendente: ${osTechnician}`;
+      document.getElementById('pvClientName').textContent = clientName;
+      document.getElementById('pvClientPhone').textContent = clientPhone;
+      document.getElementById('pvClientCpf').textContent = clientCpf;
+      document.getElementById('pvClientAddress').textContent = clientAddress;
+      document.getElementById('pvClientCityState').textContent = cityStateLabel;
+      document.getElementById('pvDeviceBrand').textContent = deviceBrand;
+      document.getElementById('pvDeviceModel').textContent = deviceModel;
+      document.getElementById('pvDeviceImei').textContent = deviceImei;
+      document.getElementById('pvDevicePass').textContent = devicePass;
+      document.getElementById('pvOsValue').textContent = `Valor Previsto: ${formattedVal}`;
+      document.getElementById('pvDeviceDefect').textContent = deviceDefect;
 
-    document.querySelectorAll(".form-panel input, .form-panel select, .form-panel textarea").forEach(el => {
-      if (el.id === "valorPrevisto") return;
-      el.addEventListener("input", renderPreview);
-      el.addEventListener("change", renderPreview);
-    });
+      // 2ª VIA — CLIENTE
+      document.getElementById('pvOsNumberClient').textContent = `OS #${osNum}`;
+      document.getElementById('pvOsDateTimeClient').textContent = `Entrada: ${formatDateBR(osDate)} às ${osTime}`;
+      document.getElementById('pvTechnicianClient').textContent = `Atendente: ${osTechnician}`;
+      document.getElementById('pvClientNameClient').textContent = clientName;
+      document.getElementById('pvClientPhoneClient').textContent = clientPhone;
+      document.getElementById('pvClientCpfClient').textContent = clientCpf;
+      document.getElementById('pvClientAddressClient').textContent = clientAddress;
+      document.getElementById('pvClientCityStateClient').textContent = cityStateLabel;
+      document.getElementById('pvDeviceBrandClient').textContent = deviceBrand;
+      document.getElementById('pvDeviceModelClient').textContent = deviceModel;
+      document.getElementById('pvDeviceImeiClient').textContent = deviceImei;
+      document.getElementById('pvDeviceDefectClient').textContent = deviceDefect;
+      document.getElementById('pvOsValueClient').textContent = `Valor Previsto: ${formattedVal}`;
+      document.getElementById('pvTermsClient').textContent = termsVal;
 
-    // ---------- CONTROLE DOS MODAIS ----------
-    function abrirModal(id) {
-      document.getElementById(id).classList.add("open");
-    }
+      const selected = getSelectedChecklist();
+      const extraNote = document.getElementById('checklistExtraNote').value.trim();
+      const allChecklistItems = extraNote ? [...selected, `Obs.: ${extraNote}`] : [...selected];
 
-    function fecharModal(id) {
-      document.getElementById(id).classList.remove("open");
-    }
-
-    document.querySelectorAll("[data-close-modal]").forEach(btn => {
-      btn.addEventListener("click", () => fecharModal(btn.getAttribute("data-close-modal")));
-    });
-
-    document.querySelectorAll(".modal-backdrop").forEach(backdrop => {
-      backdrop.addEventListener("click", (e) => {
-        if (e.target === backdrop) backdrop.classList.remove("open");
-      });
-    });
-
-    // ---------- EVENTOS DO MENU PRINCIPAL ----------
-    function iniciarNovaOS() {
-      const maiorNum = ordensSalvas.reduce((max, item) => {
-        const n = parseInt(String(item.numero || "0").replace(/\D/g, ""), 10) || 0;
-        return Math.max(max, n);
-      }, parseInt(document.getElementById("osNumero").value.replace(/\D/g, "") || "0", 10));
-
-      document.getElementById("osNumero").value = String(maiorNum + 1).padStart(4, "0");
-      setNowDateTime();
-      document.getElementById("clienteNome").value = "";
-      document.getElementById("clienteWhats").value = "";
-      document.getElementById("aparelhoMarca").value = "";
-      document.getElementById("aparelhoModelo").value = "";
-      document.getElementById("aparelhoImei").value = "";
-      document.getElementById("aparelhoSenha").value = "";
-      document.getElementById("defeitoInformado").value = "";
-      document.getElementById("statusOs").value = "Recebido";
-      document.getElementById("valorPrevisto").value = "R$ 0,00";
-
-      selectedChecks.clear();
-      document.querySelectorAll("#checklistContainer input[type='checkbox']").forEach(cb => {
-        cb.checked = false;
-        cb.closest(".check-chip").classList.remove("active");
+      ['pvChecklist', 'pvChecklistClient'].forEach((containerId) => {
+        const pvCheck = document.getElementById(containerId);
+        pvCheck.innerHTML = '';
+        if (allChecklistItems.length === 0) {
+          pvCheck.innerHTML = '<span class="a4-chip">Nenhum item marcado na entrada</span>';
+        } else {
+          allChecklistItems.forEach((item) => {
+            const span = document.createElement('span');
+            span.className = 'a4-chip active';
+            span.textContent = `✓ ${item}`;
+            pvCheck.appendChild(span);
+          });
+        }
       });
 
-      patternSeq = [];
-      pointerPos = null;
-      updatePatternUI();
+      renderDevicePhotos();
+      updatePatternVisuals();
     }
 
-    document.getElementById("btnMenuNovaOS").addEventListener("click", iniciarNovaOS);
-
-    document.getElementById("btnMenuOrdensRegistradas").addEventListener("click", () => {
-      document.getElementById("buscaOsInput").value = "";
-      renderListaOrdensModal();
-      abrirModal("modalOrdens");
-    });
-
-    document.getElementById("buscaOsInput").addEventListener("input", (e) => {
-      renderListaOrdensModal(e.target.value);
-    });
-
-    document.getElementById("btnMenuCadastrarCliente").addEventListener("click", () => {
-      document.getElementById("cadClienteNome").value = document.getElementById("clienteNome").value.trim();
-      document.getElementById("cadClienteWhats").value = document.getElementById("clienteWhats").value.trim();
-      document.getElementById("msgCadastroCliente").textContent = "";
-      renderListaClientesModal();
-      abrirModal("modalCliente");
-    });
-
-    document.getElementById("btnSalvarNovoCliente").addEventListener("click", () => {
-      const nome = document.getElementById("cadClienteNome").value.trim();
-      const whats = document.getElementById("cadClienteWhats").value.trim();
-      const msgEl = document.getElementById("msgCadastroCliente");
-      if (!nome) {
-        msgEl.textContent = "Informe o nome do cliente.";
-        msgEl.style.color = "#B45309";
-        return;
+    /* ========================================================================
+       SALVAMENTO AUTOMÁTICO, WHATSAPP E IMPRESSÃO PDF
+       ======================================================================== */
+    function getOrdersHistory() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEYS.ORDERS)) || [];
+      } catch {
+        return [];
       }
-      salvarOuAtualizarCliente(nome, whats);
-      document.getElementById("clienteNome").value = nome;
-      if (whats) document.getElementById("clienteWhats").value = whats;
-      renderPreview();
-      renderListaClientesModal();
-      msgEl.textContent = `Cliente ${nome} cadastrado!`;
-      msgEl.style.color = "#15803D";
-    });
+    }
 
-    document.getElementById("btnMenuCadastrarModelo").addEventListener("click", () => {
-      document.getElementById("cadMarcaInput").value = marcaInput.value.trim();
-      document.getElementById("cadModeloInput").value = modeloInput.value.trim();
-      document.getElementById("msgCadastroModelo").textContent = "";
-      renderListaModelosModal();
-      abrirModal("modalModelo");
-    });
+    function setOrdersHistory(list) {
+      localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(list));
+      document.getElementById('navOrdersCount').textContent = list.length;
+    }
 
-    document.getElementById("btnSalvarNovoModelo").addEventListener("click", () => {
-      const marca = document.getElementById("cadMarcaInput").value.trim();
-      const modelo = document.getElementById("cadModeloInput").value.trim();
-      const msgEl = document.getElementById("msgCadastroModelo");
-      const res = registrarMarcaModelo(marca, modelo);
-      msgEl.textContent = res.msg;
-      msgEl.style.color = res.ok ? "#15803D" : "#B45309";
-      if (res.ok) {
-        marcaInput.value = marca;
-        atualizarListaModelos();
-        modeloInput.value = modelo;
-        renderPreview();
-        renderListaModelosModal();
+    function collectCurrentOrderData() {
+      return {
+        osNumber: padOsNumber(document.getElementById('osNumber').value || osCounter),
+        osDate: document.getElementById('osDate').value,
+        osTime: document.getElementById('osTime').value,
+        osTechnician: document.getElementById('osTechnician').value.trim(),
+        clientName: document.getElementById('clientName').value.trim(),
+        clientPhone: document.getElementById('clientPhone').value.trim(),
+        clientCpf: document.getElementById('clientCpf').value.trim(),
+        clientAddress: document.getElementById('clientAddress').value.trim(),
+        clientState: document.getElementById('clientState').value.trim(),
+        clientCity: document.getElementById('clientCity').value.trim(),
+        deviceBrand: getSelectedBrandValue(),
+        deviceModel: getSelectedModelValue(),
+        deviceImei: document.getElementById('deviceImei').value.trim(),
+        devicePass: document.getElementById('devicePass').value.trim(),
+        patternSeq: [...patternSeq],
+        deviceDefect: document.getElementById('deviceDefect').value.trim(),
+        checklist: getSelectedChecklist(),
+        checklistExtraNote: document.getElementById('checklistExtraNote').value.trim(),
+        devicePhotos: [...currentDevicePhotos],
+        osValue: document.getElementById('osValue').value.trim(),
+        osTerms: document.getElementById('osTerms').value,
+        updatedAt: new Date().toISOString()
+      };
+    }
+
+    function autoSaveCurrentOrder() {
+      const data = collectCurrentOrderData();
+      const history = getOrdersHistory();
+      const idx = history.findIndex((item) => item.osNumber === data.osNumber);
+      const isNew = idx === -1;
+
+      if (idx >= 0) {
+        history[idx] = data;
+      } else {
+        history.unshift(data);
       }
-    });
 
-    // ---------- AÇÕES FINAIS (GERAR/IMPRIMIR E WHATSAPP) ----------
-    function acaoGerarImprimir() {
-      registrarOSAtual();
-      prevPatternCanvases.forEach(cvs => {
-        drawPatternOnCanvas(cvs.getContext("2d"), cvs.width, patternSeq, null, false);
+      try {
+        setOrdersHistory(history);
+      } catch {
+        const compactHistory = history.map((item) => item.osNumber === data.osNumber ? { ...data, devicePhotos: [] } : item);
+        setOrdersHistory(compactHistory);
+        showToast('OS salva (fotos mantidas na impressão atual por limite de espaço).', 'warn');
+      }
+
+      upsertQuickClient({
+        name: data.clientName,
+        phone: data.clientPhone,
+        cpf: data.clientCpf,
+        address: data.clientAddress,
+        state: data.clientState,
+        city: data.clientCity
       });
+
+      renderOrdersHistory();
+
+      if (isNew) {
+        const numericCurrent = parseInt(data.osNumber, 10) || osCounter;
+        if (numericCurrent >= osCounter) {
+          osCounter = numericCurrent + 1;
+          localStorage.setItem(STORAGE_KEYS.COUNTER, String(osCounter));
+        }
+      }
+      showToast(`OS #${data.osNumber} salva no histórico!`, 'success');
+    }
+
+    function handleWhatsAppAndSave() {
+      const clientName = document.getElementById('clientName').value.trim();
+      if (!clientName) {
+        document.getElementById('clientName').focus();
+        return showToast('Informe o Nome Completo do cliente antes de enviar.', 'warn');
+      }
+      autoSaveCurrentOrder();
+      sendWhatsApp(collectCurrentOrderData());
+    }
+
+    function handlePrintAndSave() {
+      const clientName = document.getElementById('clientName').value.trim();
+      if (!clientName) {
+        document.getElementById('clientName').focus();
+        return showToast('Informe o Nome Completo do cliente antes de imprimir/gerar PDF.', 'warn');
+      }
+      autoSaveCurrentOrder();
       window.print();
     }
 
-    function acaoEnviarWhatsApp() {
-      registrarOSAtual();
-      const rawPhone = document.getElementById("clienteWhats").value.replace(/\D/g, "");
-      const phone = rawPhone.length >= 10 ? (rawPhone.startsWith("55") ? rawPhone : `55${rawPhone}`) : "";
-      const text = encodeURIComponent(getSummaryText());
-      const url = phone ? `https://wa.me/${phone}?text=${text}` : `https://wa.me/?text=${text}`;
-      window.open(url, "_blank", "noopener,noreferrer");
+    function sendWhatsApp(data) {
+      const rawPhone = (data.clientPhone || '').replace(/\D/g, '');
+      const phoneWithCountry = rawPhone.length >= 10 ? (rawPhone.startsWith('55') ? rawPhone : `55${rawPhone}`) : '';
+      const combinedChecklist = data.checklistExtraNote
+        ? [...(data.checklist || []), `Obs.: ${data.checklistExtraNote}`]
+        : (data.checklist || []);
+      const checklistText = combinedChecklist.length ? combinedChecklist.join(', ') : 'Nenhum item marcado';
+
+      const msg = [
+        `*Irecê Celular - Multi Mais*`,
+        `*ORDEM DE SERVIÇO #${data.osNumber}*`,
+        `Entrada: ${formatDateBR(data.osDate)} às ${data.osTime || '--:--'}`,
+        ``,
+        `*Cliente:* ${data.clientName || 'Não informado'}`,
+        `*Aparelho:* ${data.deviceBrand || ''} ${data.deviceModel || ''}`.trim(),
+        data.deviceImei ? `*IMEI/Série:* ${data.deviceImei}` : null,
+        `*Defeito Relatado:* ${data.deviceDefect || 'Não informado'}`,
+        `*Checklist:* ${checklistText}`,
+        `*Valor Previsto:* ${data.osValue || 'R$ 0,00'}`,
+        ``,
+        `_Av. Caraíbas, 475 · Centro · Irecê - BA_`
+      ].filter(Boolean).join('\n');
+
+      const url = phoneWithCountry
+        ? `https://wa.me/${phoneWithCountry}?text=${encodeURIComponent(msg)}`
+        : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+
+      window.open(url, '_blank', 'noopener');
     }
 
-    document.getElementById("btnGerarImprimirPrev").addEventListener("click", acaoGerarImprimir);
-    document.getElementById("btnEnviarWhatsAppPrev").addEventListener("click", acaoEnviarWhatsApp);
+    /* ========================================================================
+       CONFERIR ORDENS DE SERVIÇO (HISTÓRICO — EXCLUSÃO NÃO REGRIDE CONTADOR)
+       ======================================================================== */
+    async function loadOrderIntoForm(osNumber, autoPrint = false) {
+      const order = getOrdersHistory().find((o) => o.osNumber === osNumber);
+      if (!order) return;
 
-    document.getElementById("btnCopiarResumo").addEventListener("click", async () => {
-      const btn = document.getElementById("btnCopiarResumo");
-      try {
-        await navigator.clipboard.writeText(getSummaryText());
-        btn.textContent = "Copiado!";
-        setTimeout(() => { btn.textContent = "Copiar resumo"; }, 1600);
-      } catch {
-        btn.textContent = "Erro ao copiar";
-        setTimeout(() => { btn.textContent = "Copiar resumo"; }, 1600);
+      closeOrderDetailModal();
+      document.getElementById('osNumber').value = order.osNumber;
+      document.getElementById('osDate').value = order.osDate || '';
+      document.getElementById('osTime').value = order.osTime || '';
+      document.getElementById('osTechnician').value = order.osTechnician || '';
+
+      document.getElementById('clientName').value = order.clientName || '';
+      document.getElementById('clientPhone').value = order.clientPhone || '';
+      document.getElementById('clientCpf').value = order.clientCpf || '';
+      document.getElementById('clientAddress').value = order.clientAddress || '';
+      document.getElementById('clientState').value = order.clientState || 'BA';
+      await onStateChange('clientState', 'clientCity', order.clientCity || 'Irecê');
+
+      setBrandAndModelInForm(order.deviceBrand || '', order.deviceModel || '');
+      document.getElementById('deviceImei').value = order.deviceImei || '';
+      document.getElementById('devicePass').value = order.devicePass || '';
+      document.getElementById('deviceDefect').value = order.deviceDefect || '';
+      document.getElementById('osValue').value = order.osValue || '';
+      document.getElementById('osTerms').value = order.osTerms || DEFAULT_TERMS;
+      document.getElementById('checklistExtraNote').value = order.checklistExtraNote || '';
+      currentDevicePhotos = Array.isArray(order.devicePhotos) ? [...order.devicePhotos] : [];
+
+      patternSeq = Array.isArray(order.patternSeq) ? [...order.patternSeq] : [];
+      setSelectedChecklist(order.checklist || []);
+      syncAll();
+      switchView('new-os');
+      if (autoPrint) {
+        setTimeout(() => window.print(), 180);
+      } else {
+        showToast(`OS #${order.osNumber} carregada na visualização A4.`, 'info');
       }
-    });
+    }
 
-    setNowDateTime();
-    updatePatternUI();
-  </script>
-</body>
-</html>
+    function openOrderDetailModal(osNumber) {
+      const order = getOrdersHistory().find((o) => o.osNumber === osNumber);
+      if (!order) return;
+
+      const combinedChecklist = order.checklistExtraNote
+        ? [...(order.checklist || []), `Obs.: ${order.checklistExtraNote}`]
+        : (order.checklist || []);
+
+      document.getElementById('detailModalTitle').textContent = `Ordem de Serviço #${order.osNumber}`;
+      document.getElementById('detailModalBody').innerHTML = `
+        <div class="detail-grid">
+          <div><strong>Data/Hora:</strong> ${formatDateBR(order.osDate)} às ${order.osTime || '--:--'}</div>
+          <div><strong>Atendente:</strong> ${order.osTechnician || '—'}</div>
+          <div><strong>Cliente:</strong> ${order.clientName || '—'}</div>
+          <div><strong>WhatsApp:</strong> ${order.clientPhone || '—'}</div>
+          <div><strong>CPF:</strong> ${order.clientCpf || '—'}</div>
+          <div><strong>Cidade/UF:</strong> ${order.clientCity || '—'} - ${order.clientState || '—'}</div>
+          <div class="detail-full"><strong>Endereço:</strong> ${order.clientAddress || '—'}</div>
+          <div><strong>Aparelho:</strong> ${order.deviceBrand || ''} ${order.deviceModel || ''}</div>
+          <div><strong>IMEI/Série:</strong> ${order.deviceImei || '—'}</div>
+          <div><strong>Senha:</strong> ${order.devicePass || '—'}</div>
+          <div><strong>Valor Previsto:</strong> ${order.osValue || 'R$ 0,00'}</div>
+          <div class="detail-full"><strong>Defeito Relatado:</strong> ${order.deviceDefect || '—'}</div>
+          <div class="detail-full"><strong>Checklist:</strong> ${combinedChecklist.length ? combinedChecklist.join(', ') : 'Nenhum item marcado'}</div>
+        </div>
+      `;
+
+      document.getElementById('detailModalActions').innerHTML = `
+        <button type="button" class="btn btn-sm" onclick="loadOrderIntoForm('${order.osNumber}', false)">Reabrir na OS</button>
+        <button type="button" class="btn btn-success btn-sm" onclick="sendOrderWhatsAppByNumber('${order.osNumber}')">Reenviar WhatsApp</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="loadOrderIntoForm('${order.osNumber}', true)">Reimprimir</button>
+      `;
+
+      document.getElementById('orderDetailModal').classList.add('open');
+    }
+
+    function closeOrderDetailModal() {
+      document.getElementById('orderDetailModal').classList.remove('open');
+    }
+
+    function sendOrderWhatsAppByNumber(osNumber) {
+      const order = getOrdersHistory().find((o) => o.osNumber === osNumber);
+      if (order) sendWhatsApp(order);
+    }
+
+    function deleteOrderFromHistory(osNumber) {
+      setOrdersHistory(getOrdersHistory().filter((o) => o.osNumber !== osNumber));
+      renderOrdersHistory();
+      showToast(`OS #${osNumber} excluída (contador sequencial preservado).`, 'warn');
+    }
+
+    function renderOrdersHistory() {
+      const listEl = document.getElementById('ordersHistoryList');
+      const query = (document.getElementById('orderSearch')?.value || '').toLowerCase().trim();
+      const history = getOrdersHistory();
+      document.getElementById('navOrdersCount').textContent = history.length;
+
+      const filtered = history.filter((item) => {
+        const text = `${item.osNumber} ${item.clientName} ${item.clientPhone || ''} ${item.deviceBrand} ${item.deviceModel}`.toLowerCase();
+        return !query || text.includes(query);
+      });
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = '<div style="padding:18px; text-align:center; color:var(--text-muted); font-size:0.85rem;">Nenhuma Ordem de Serviço encontrada.</div>';
+        return;
+      }
+
+      listEl.innerHTML = '';
+      filtered.forEach((item) => {
+        const row = document.createElement('div');
+        row.className = 'list-item';
+        row.innerHTML = `
+          <div class="list-item-main">
+            <div class="list-item-title">OS #${item.osNumber} · ${item.clientName || 'Cliente não informado'}</div>
+            <div class="list-item-sub">${item.deviceBrand || ''} ${item.deviceModel || ''}${item.clientPhone ? ` · Tel.: ${item.clientPhone}` : ''} · Entrada: ${formatDateBR(item.osDate)} às ${item.osTime || '--:--'} · Valor: ${item.osValue || 'R$ 0,00'}</div>
+          </div
