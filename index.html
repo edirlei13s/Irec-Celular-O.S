@@ -60,7 +60,7 @@
 
     /* ================= HEADER & NAV ================= */
     .app-header {
-      background: linear-gradient(135deg, #050818 0%, #070B1E 100%);
+      background: linear-gradient(135deg, #050818 0%, #0B122E 100%);
       color: #fff;
       padding: 14px 20px;
       position: sticky;
@@ -511,7 +511,7 @@
       border: 1px solid rgba(16, 185, 129, 0.35);
     }
 
-    /* ================= CAMERA & PHOTOS ================= */
+    /* ================= CAMERA & PHOTOS (MEDIUM THUMBNAILS) ================= */
     .camera-box {
       background: var(--slate-50);
       border: 1.5px dashed var(--slate-300);
@@ -599,7 +599,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
     }
 
     /* ================= TERMS & ACTION BAR ================= */
@@ -836,28 +836,22 @@
       animation: fadeIn 0.2s ease;
     }
 
-    /* ================= PRINT SHEET (SINGLE A4 PAGE - 2 VIAS) ================= */
+    /* ================= PRINT SHEET (STRICTLY 1 A4 PAGE - 2 VIAS) ================= */
     #printSheet {
       display: none;
     }
 
     .print-page {
       width: 100%;
-      height: 100%;
       background: #fff;
       color: #000;
       font-family: 'Inter', Arial, sans-serif;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      overflow: hidden;
     }
 
     .via-box {
-      height: 48.2%;
       border: 1.5px solid #050818;
       border-radius: 6px;
-      padding: 6px 10px;
+      padding: 5px 9px;
       background: #fff;
       display: flex;
       flex-direction: column;
@@ -866,11 +860,11 @@
     }
 
     .via-cut-line {
-      height: 3.6%;
       border-top: 1.5px dashed #475569;
       margin: 2px 0;
       position: relative;
       text-align: center;
+      height: 8px;
       flex-shrink: 0;
     }
 
@@ -890,20 +884,20 @@
       justify-content: space-between;
       align-items: center;
       border-bottom: 1.5px solid #050818;
-      padding-bottom: 4px;
+      padding-bottom: 3px;
       margin-bottom: 4px;
     }
 
     .via-brand {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
     }
 
     .via-logo-badge {
-      width: 32px;
-      height: 32px;
-      border-radius: 7px;
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
       background: #050818;
       display: flex;
       align-items: center;
@@ -912,7 +906,7 @@
     }
 
     .via-brand-title {
-      font-size: 10.2pt;
+      font-size: 10pt;
       font-weight: 800;
       color: #050818;
       line-height: 1.08;
@@ -922,16 +916,16 @@
     .via-brand-script {
       font-family: 'Playfair Display', Georgia, serif;
       font-style: italic;
-      font-size: 8.4pt;
+      font-size: 8pt;
       font-weight: 600;
       color: #0284C7;
       line-height: 1.05;
     }
 
     .via-brand-sub {
-      font-size: 6.7pt;
+      font-size: 6.5pt;
       color: #334155;
-      line-height: 1.2;
+      line-height: 1.15;
     }
 
     .via-os-meta {
@@ -943,22 +937,22 @@
       background: #050818;
       color: #7DD3FC;
       font-weight: 800;
-      font-size: 6.8pt;
-      padding: 1.5px 6px;
-      border-radius: 4px;
+      font-size: 6.6pt;
+      padding: 1px 5px;
+      border-radius: 3px;
       text-transform: uppercase;
       margin-bottom: 1px;
     }
 
     .via-os-number {
-      font-size: 10.2pt;
+      font-size: 10pt;
       font-weight: 800;
       color: #050818;
-      line-height: 1.1;
+      line-height: 1.08;
     }
 
     .via-os-date {
-      font-size: 6.7pt;
+      font-size: 6.5pt;
       color: #334155;
     }
 
@@ -966,8 +960,8 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 2px 8px;
-      font-size: 7.3pt;
-      line-height: 1.22;
+      font-size: 7.1pt;
+      line-height: 1.2;
     }
 
     .via-full {
@@ -987,7 +981,7 @@
     .via-store-extras {
       display: flex;
       gap: 10px;
-      align-items: flex-start;
+      align-items: center;
       margin-top: 3px;
       padding-top: 3px;
       border-top: 1px solid #CBD5E1;
@@ -1001,7 +995,7 @@
     }
 
     .via-pattern-wrap span {
-      font-size: 6.4pt;
+      font-size: 6.2pt;
       font-weight: 700;
       color: #050818;
       margin-bottom: 1px;
@@ -1013,7 +1007,7 @@
 
     .via-photos-wrap span {
       display: block;
-      font-size: 6.4pt;
+      font-size: 6.2pt;
       font-weight: 700;
       color: #050818;
       margin-bottom: 2px;
@@ -1022,25 +1016,25 @@
     .via-photos-grid {
       display: flex;
       flex-wrap: wrap;
-      gap: 5px;
+      gap: 4px;
     }
 
     .via-photos-grid img {
-      width: 78px;
-      height: 58px;
+      width: 74px;
+      height: 54px;
       object-fit: cover;
       border: 1px solid #64748B;
       border-radius: 4px;
     }
 
     .via-terms {
-      font-size: 6.1pt;
-      line-height: 1.2;
+      font-size: 5.9pt;
+      line-height: 1.18;
       color: #1E293B;
       background: #F8FAFC;
       border: 1px solid #CBD5E1;
       border-radius: 4px;
-      padding: 3px 6px;
+      padding: 2.5px 5px;
       margin-top: 3px;
     }
 
@@ -1054,10 +1048,10 @@
     .sig-line {
       border-top: 1px solid #0F172A;
       text-align: center;
-      font-size: 6.7pt;
+      font-size: 6.5pt;
       font-weight: 600;
       color: #0F172A;
-      padding-top: 1.5px;
+      padding-top: 1px;
     }
 
     @media print {
@@ -1096,6 +1090,9 @@
       .print-page {
         width: 100% !important;
         height: 100% !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
         page-break-inside: avoid !important;
         break-inside: avoid !important;
         page-break-after: avoid !important;
@@ -1105,6 +1102,7 @@
 
       .via-box {
         height: 48.2% !important;
+        max-height: 48.2% !important;
         page-break-inside: avoid !important;
         break-inside: avoid !important;
         overflow: hidden !important;
@@ -1119,7 +1117,6 @@
     <div class="header-inner">
       <div class="brand-group">
         <div class="brand-logo-wrap" aria-hidden="true">
-          <!-- LOGO OFICIAL IRECÊ CELULAR - MULTI MAIS -->
           <svg width="42" height="42" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <linearGradient id="icPhoneGrad" x1="20" y1="8" x2="54" y2="72" gradientUnits="userSpaceOnUse">
@@ -1485,7 +1482,7 @@
         <button type="button" class="modal-close" onclick="closeWhatsAppCardModal()">&times;</button>
       </div>
       <p style="font-size: 0.78rem; color: var(--slate-500); margin-bottom: 10px;">
-        Você pode enviar a mensagem de texto direto no WhatsApp ou baixar o cartão oficial com a logo da loja.
+        Você pode enviar a mensagem de texto direto no WhatsApp ou baixar/compartilhar o cartão oficial com a logo da loja.
       </p>
       <div style="text-align:center; background:#050818; padding:10px; border-radius:12px; margin-bottom:12px;">
         <img id="whatsappCardPreviewImg" alt="Comprovante OS Irecê Celular" style="max-width:100%; border-radius:8px; display:block; margin:0 auto;" />
@@ -1498,21 +1495,6 @@
         <button type="button" class="btn btn-whatsapp btn-sm" id="btnOpenWaChat">
           &#128172; Abrir WhatsApp
         </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ================= MODAL CONFIRMAÇÃO PERSONALIZADO ================= -->
-  <div class="modal-backdrop" id="confirmModal">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h3 id="confirmModalTitle">Confirmar Ação</h3>
-        <button type="button" class="modal-close" onclick="resolveConfirmModal(false)">&times;</button>
-      </div>
-      <p id="confirmModalMessage" style="font-size: 0.88rem; color: var(--slate-600); margin-bottom: 18px;"></p>
-      <div style="display:flex; justify-content:flex-end; gap:8px;">
-        <button type="button" class="btn btn-outline btn-sm" onclick="resolveConfirmModal(false)">Cancelar</button>
-        <button type="button" class="btn btn-danger-outline btn-sm" onclick="resolveConfirmModal(true)">Confirmar</button>
       </div>
     </div>
   </div>
@@ -1572,24 +1554,6 @@
     let patternSequence = [];
     let isDrawingPattern = false;
     let currentCatalogModalType = 'brand';
-    let confirmResolver = null;
-
-    function customConfirm(title, message) {
-      return new Promise(resolve => {
-        confirmResolver = resolve;
-        document.getElementById('confirmModalTitle').textContent = title;
-        document.getElementById('confirmModalMessage').textContent = message;
-        document.getElementById('confirmModal').classList.add('open');
-      });
-    }
-
-    function resolveConfirmModal(result) {
-      document.getElementById('confirmModal').classList.remove('open');
-      if (typeof confirmResolver === 'function') {
-        confirmResolver(result);
-        confirmResolver = null;
-      }
-    }
 
     /* =====================================================================
        STORAGE HELPERS
@@ -1639,7 +1603,8 @@
       const orders = getOrders();
       const maxInOrders = orders.reduce((max, o) => Math.max(max, Number(o.number) || 0), 0);
       const storedCounter = Number(localStorage.getItem(STORAGE_KEYS.COUNTER)) || 0;
-      return Math.max(storedCounter, maxInOrders) + 1;
+      const next = Math.max(storedCounter, maxInOrders) + 1;
+      return next;
     }
 
     function commitCounterIfNeeded(osNum) {
@@ -1847,11 +1812,7 @@
       const target = clients.find(c => c.id === selectedClientId);
       if (!target) return;
 
-      const confirmed = await customConfirm(
-        'Excluir Cliente',
-        `Deseja realmente excluir o cadastro de "${target.name}"?`
-      );
-      if (!confirmed) return;
+      if (!confirm(`Deseja realmente excluir o cadastro de "${target.name}"?`)) return;
 
       const filtered = clients.filter(c => c.id !== selectedClientId);
       saveClients(filtered);
@@ -1915,7 +1876,11 @@
         datalist.appendChild(opt);
       });
 
-      cityInput.value = defaultCity || '';
+      if (defaultCity) {
+        cityInput.value = defaultCity;
+      } else {
+        cityInput.value = '';
+      }
     }
 
     /* =====================================================================
@@ -2445,7 +2410,6 @@
       ctx.lineWidth = 3;
       ctx.strokeRect(14, 14, canvas.width - 28, canvas.height - 28);
 
-      // Official 'ic' Smartphone Logo
       ctx.save();
       ctx.translate(38, 32);
       ctx.strokeStyle = '#7DD3FC';
@@ -2611,7 +2575,7 @@
         .replace(/"/g, '&quot;');
     }
 
-    function renderPatternToDataUrl(seq, size = 78) {
+    function renderPatternToDataUrl(seq, size = 76) {
       if (!seq || seq.length === 0) return '';
       const c = document.createElement('canvas');
       c.width = size;
@@ -2635,10 +2599,10 @@
       const dateStr = os.date ? os.date.split('-').reverse().join('/') : '';
       const deviceStr = [os.device.brand, os.device.model].filter(Boolean).join(' ') || 'Não especificado';
       const repairStr = os.repair ? os.repair : 'Sob avaliação técnica';
-      const patternImg = isStoreCopy ? renderPatternToDataUrl(os.device.pattern, 78) : '';
+      const patternImg = isStoreCopy ? renderPatternToDataUrl(os.device.pattern, 74) : '';
       const photosHtml = (isStoreCopy && os.photos && os.photos.length > 0)
         ? os.photos.map(src => `<img src="${src}" alt="Foto" />`).join('')
-        : '<span style="font-size:6.4pt;color:#64748B;font-weight:400;">Nenhuma foto anexada</span>';
+        : '<span style="font-size:6.2pt;color:#64748B;font-weight:400;">Nenhuma foto anexada</span>';
 
       return `
         <div class="via-box">
@@ -2676,7 +2640,7 @@
                 ${patternImg ? `
                   <div class="via-pattern-wrap">
                     <span>Padrão 3x3</span>
-                    <img src="${patternImg}" width="58" height="58" alt="Padrão" />
+                    <img src="${patternImg}" width="56" height="56" alt="Padrão" />
                   </div>
                 ` : ''}
                 <div class="via-photos-wrap">
@@ -2753,9 +2717,9 @@
             ${styles}
             @page { size: A4 portrait; margin: 4mm; }
             html, body { background: #fff; margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; }
-            #printSheet { display: block !important; position: fixed; inset: 0; width: 100%; height: 100%; overflow: hidden; }
-            .print-page { width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: space-between; page-break-inside: avoid; break-inside: avoid; overflow: hidden; }
-            .via-box { height: 48.2%; overflow: hidden; }
+            #printSheet { display: block !important; position: fixed; inset: 0; width: 100%; height: 100%; overflow: hidden; page-break-after: avoid; break-after: avoid; }
+            .print-page { width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: space-between; page-break-inside: avoid; break-inside: avoid; page-break-after: avoid; break-after: avoid; overflow: hidden; }
+            .via-box { height: 48.2%; max-height: 48.2%; overflow: hidden; }
           </style>
         </head>
         <body>
@@ -2926,4 +2890,64 @@
     }
 
     function rePrintOrder(osNum) {
-    
+      const os = getOrders().find(o => Number(o.number) === Number(osNum));
+      if (os) printOS(os);
+    }
+
+    function deleteOrder(osNum) {
+      if (!confirm(`Deseja excluir a Ordem de Serviço ${formatOsNum(osNum)}? O contador sequencial não será reduzido.`)) {
+        return;
+      }
+      const currentCounter = Number(localStorage.getItem(STORAGE_KEYS.COUNTER)) || 0;
+      const maxExisting = getOrders().reduce((max, o) => Math.max(max, Number(o.number) || 0), 0);
+      localStorage.setItem(STORAGE_KEYS.COUNTER, String(Math.max(currentCounter, maxExisting)));
+
+      const filtered = getOrders().filter(o => Number(o.number) !== Number(osNum));
+      saveOrders(filtered);
+
+      if (currentEditingOsNumber === osNum) {
+        startNewOS(true);
+      } else {
+        updateOsHeaderDisplay();
+      }
+      renderHistory();
+      showToast(`OS ${formatOsNum(osNum)} excluída.`);
+    }
+
+    /* =====================================================================
+       BOOTSTRAP APP
+    ===================================================================== */
+    document.addEventListener('DOMContentLoaded', async () => {
+      setCurrentDateTime();
+      updateOsHeaderDisplay();
+      updateHistoryBadge();
+      renderClientAutocomplete();
+      renderBrandOptions('Samsung');
+      initPatternPad();
+      await initStatesAndCities();
+
+      document.getElementById('clientName').addEventListener('input', handleClientNameInput);
+      document.getElementById('clientName').addEventListener('change', handleClientNameInput);
+
+      document.getElementById('deviceBrand').addEventListener('change', (e) => {
+        renderModelOptions(e.target.value);
+      });
+
+      document.getElementById('clientPhone').addEventListener('input', (e) => {
+        e.target.value = maskPhone(e.target.value);
+      });
+
+      document.getElementById('clientCpf').addEventListener('input', (e) => {
+        e.target.value = maskCpf(e.target.value);
+      });
+
+      document.getElementById('modalInputName').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          saveCatalogItem();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
