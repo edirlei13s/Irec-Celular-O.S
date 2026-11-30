@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -8,6 +9,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
+    /* =====================================================================
+       DESIGN TOKENS & THEME PALETTE (DARK NAVY & CYAN)
+    ===================================================================== */
     :root {
       --navy-950: #050816;
       --navy-900: #070B1E;
@@ -29,8 +33,6 @@
       --slate-900: #0F172A;
       --emerald-500: #10B981;
       --emerald-600: #059669;
-      --amber-500: #F59E0B;
-      --amber-600: #D97706;
       --rose-500: #F43F5E;
       --rose-600: #E11D48;
       --whatsapp: #25D366;
@@ -58,7 +60,9 @@
       min-height: 100vh;
     }
 
-    /* ================= HEADER & NAV ================= */
+    /* =====================================================================
+       HEADER & NAVIGATION TABS
+    ===================================================================== */
     .app-header {
       background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-800) 100%);
       color: #fff;
@@ -183,7 +187,9 @@
       font-weight: 700;
     }
 
-    /* ================= MAIN CONTAINER ================= */
+    /* =====================================================================
+       MAIN CONTAINER & TAB PANELS
+    ===================================================================== */
     .main-container {
       max-width: 1120px;
       margin: 20px auto 48px;
@@ -204,7 +210,9 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* ================= CARDS & FORM ================= */
+    /* =====================================================================
+       CARDS, GRIDS & FORM ELEMENTS
+    ===================================================================== */
     .card {
       background: #FFFFFF;
       border-radius: var(--radius-lg);
@@ -352,7 +360,9 @@
       border-top: 1px dashed var(--slate-200);
     }
 
-    /* ================= BUTTONS ================= */
+    /* =====================================================================
+       BUTTONS
+    ===================================================================== */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -435,7 +445,9 @@
       color: #fff;
     }
 
-    /* ================= PATTERN 3x3 ================= */
+    /* =====================================================================
+       3x3 PATTERN PAD (GRAPHIC ONLY)
+    ===================================================================== */
     .pattern-section-wrap {
       display: flex;
       flex-wrap: wrap;
@@ -504,7 +516,9 @@
       border: 1px solid rgba(16, 185, 129, 0.35);
     }
 
-    /* ================= CAMERA & PHOTOS ================= */
+    /* =====================================================================
+       LIVE CAMERA & PHOTOS
+    ===================================================================== */
     .camera-box {
       background: var(--slate-50);
       border: 1.5px dashed var(--slate-300);
@@ -593,7 +607,9 @@
       justify-content: center;
     }
 
-    /* ================= TERMS & ACTION BAR ================= */
+    /* =====================================================================
+       TERMS & STICKY ACTION BAR
+    ===================================================================== */
     .terms-box {
       background: var(--slate-50);
       border-left: 4px solid var(--navy-800);
@@ -635,7 +651,9 @@
       }
     }
 
-    /* ================= HISTORY TAB ================= */
+    /* =====================================================================
+       HISTORY TAB
+    ===================================================================== */
     .history-toolbar {
       display: flex;
       flex-wrap: wrap;
@@ -739,7 +757,9 @@
       color: var(--slate-500);
     }
 
-    /* ================= MODAL ================= */
+    /* =====================================================================
+       MODALS & TOASTS
+    ===================================================================== */
     .modal-backdrop {
       display: none;
       position: fixed;
@@ -802,7 +822,6 @@
       cursor: pointer;
     }
 
-    /* ================= TOAST ================= */
     .toast-container {
       position: fixed;
       bottom: 20px;
@@ -827,7 +846,9 @@
       animation: fadeIn 0.2s ease;
     }
 
-    /* ================= PRINT SHEET (A4 2 VIAS) ================= */
+    /* =====================================================================
+       A4 2-UP PRINT SHEET (LOJA + CLIENTE)
+    ===================================================================== */
     #printSheet {
       display: none;
     }
@@ -1119,7 +1140,7 @@
             </span>
           </div>
 
-          <div class="grid grid-4">
+          <div class="grid grid-3">
             <div class="form-group">
               <label for="osNumberDisplay">Número da OS</label>
               <input type="text" id="osNumberDisplay" readonly />
@@ -1131,16 +1152,6 @@
             <div class="form-group">
               <label for="osTime">Hora de Entrada</label>
               <input type="time" id="osTime" />
-            </div>
-            <div class="form-group">
-              <label for="osStatus">Status do Atendimento</label>
-              <select id="osStatus">
-                <option value="Aberta">Aberta</option>
-                <option value="Em Análise">Em Análise</option>
-                <option value="Pronta">Pronta</option>
-                <option value="Entregue">Entregue</option>
-                <option value="Cancelada">Cancelada</option>
-              </select>
             </div>
           </div>
         </div>
@@ -1164,8 +1175,8 @@
               <datalist id="savedClientsList"></datalist>
             </div>
             <div class="form-group">
-              <label for="clientPhone">Telefone / WhatsApp <span class="required-star">*</span></label>
-              <input type="tel" id="clientPhone" placeholder="(74) 99999-9999" maxlength="16" required />
+              <label for="clientPhone">Telefone / WhatsApp</label>
+              <input type="tel" id="clientPhone" placeholder="(74) 99999-9999" maxlength="16" />
             </div>
             <div class="form-group">
               <label for="clientCpf">CPF (Opcional)</label>
@@ -1211,17 +1222,17 @@
 
           <div class="grid grid-3">
             <div class="form-group">
-              <label for="deviceBrand">Marca do Aparelho <span class="required-star">*</span></label>
+              <label for="deviceBrand">Marca do Aparelho</label>
               <div class="inline-action-row">
-                <select id="deviceBrand" required></select>
+                <select id="deviceBrand"></select>
                 <button type="button" class="btn btn-outline btn-sm" title="Cadastrar nova marca" onclick="openCatalogModal('brand')">+ Marca</button>
               </div>
             </div>
 
             <div class="form-group">
-              <label for="deviceModel">Modelo do Aparelho <span class="required-star">*</span></label>
+              <label for="deviceModel">Modelo do Aparelho</label>
               <div class="inline-action-row">
-                <select id="deviceModel" required></select>
+                <select id="deviceModel"></select>
                 <button type="button" class="btn btn-outline btn-sm" title="Cadastrar novo modelo" onclick="openCatalogModal('model')">+ Modelo</button>
               </div>
             </div>
@@ -1229,11 +1240,6 @@
             <div class="form-group">
               <label for="deviceImei">IMEI / Nº de Série</label>
               <input type="text" id="deviceImei" placeholder="Opcional ou *#06#" />
-            </div>
-
-            <div class="form-group">
-              <label for="deviceColor">Cor / Estado Físico</label>
-              <input type="text" id="deviceColor" placeholder="Ex: Preto, tampa traseira trincada" />
             </div>
 
             <div class="form-group">
@@ -1247,7 +1253,7 @@
             </div>
           </div>
 
-          <!-- PADRÃO 3x3 -->
+          <!-- PADRÃO 3x3 (GRÁFICO APENAS) -->
           <div class="form-group" style="margin-top: 16px;">
             <label>Senha Padrão de Desenho (Grade 3x3 — Exclusivo Via da Loja)</label>
             <div class="pattern-section-wrap">
@@ -1336,7 +1342,7 @@
           </div>
 
           <div class="terms-box">
-            <strong>TERMOS DE GARANTIA E RETIRADA:</strong> Garantia de <strong>30 (trinta) dias</strong> válida exclusivamente para o serviço executado e peças substituídas, não cobrindo mau uso, quedas, contato com líquidos, violação do selo de garantia ou defeitos não relacionados ao reparo. Aparelhos não retirados no prazo de <strong>90 dias</strong> após a conclusão estarão sujeitos a taxa de armazenamento de <strong>5% ao mês</strong> sobre o valor do serviço, e após <strong>180 dias</strong> serão descartados ou vendidos para custeio das despesas, conforme legislação vigente.
+            <strong>TERMOS DE GARANTIA E RETIRADA:</strong> Garantia de <strong>30 (trinta) dias</strong> válida exclusivamente para o serviço executado e peças substituídas, não cobrindo mau uso, quedas, contato com líquidos, violação do selo de garantia ou defeitos não relacionados ao reparo. Aparelhos não retirados no prazo de <strong>90 dias</strong> após a conclusão estarão sujeitos a taxa de armazenamento de <strong>5% ao mês</strong> sobre o valor do serviço, e após <strong>180 dias</strong> serão descartados.
           </div>
         </div>
 
@@ -1427,6 +1433,21 @@
     </div>
   </div>
 
+  <!-- ================= MODAL CONFIRMAÇÃO PERSONALIZADO ================= -->
+  <div class="modal-backdrop" id="confirmModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="confirmModalTitle">Confirmar Ação</h3>
+        <button type="button" class="modal-close" onclick="resolveConfirmModal(false)">&times;</button>
+      </div>
+      <p id="confirmModalMessage" style="font-size: 0.88rem; color: var(--slate-600); margin-bottom: 18px;"></p>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button type="button" class="btn btn-outline btn-sm" onclick="resolveConfirmModal(false)">Cancelar</button>
+        <button type="button" class="btn btn-danger-outline btn-sm" onclick="resolveConfirmModal(true)">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
   <!-- ================= ÁREA DE IMPRESSÃO A4 (2 VIAS) ================= -->
   <div id="printSheet"></div>
 
@@ -1435,7 +1456,7 @@
 
   <script>
     /* =====================================================================
-       STORAGE KEYS & INITIAL STATE
+       STORAGE KEYS & DEFAULT DATA
     ===================================================================== */
     const STORAGE_KEYS = {
       COUNTER: 'irece_os_counter_v1',
@@ -1481,9 +1502,30 @@
     let patternSequence = [];
     let isDrawingPattern = false;
     let currentCatalogModalType = 'brand';
+    let confirmResolver = null;
 
     /* =====================================================================
-       STORAGE HELPERS
+       CUSTOM CONFIRM DIALOG (NO alert() OR confirm())
+    ===================================================================== */
+    function customConfirm(title, message) {
+      return new Promise(resolve => {
+        confirmResolver = resolve;
+        document.getElementById('confirmModalTitle').textContent = title;
+        document.getElementById('confirmModalMessage').textContent = message;
+        document.getElementById('confirmModal').classList.add('open');
+      });
+    }
+
+    function resolveConfirmModal(result) {
+      document.getElementById('confirmModal').classList.remove('open');
+      if (typeof confirmResolver === 'function') {
+        confirmResolver(result);
+        confirmResolver = null;
+      }
+    }
+
+    /* =====================================================================
+       LOCALSTORAGE HELPERS & NON-DECREMENTING COUNTER
     ===================================================================== */
     function getOrders() {
       try {
@@ -1530,8 +1572,7 @@
       const orders = getOrders();
       const maxInOrders = orders.reduce((max, o) => Math.max(max, Number(o.number) || 0), 0);
       const storedCounter = Number(localStorage.getItem(STORAGE_KEYS.COUNTER)) || 0;
-      const next = Math.max(storedCounter, maxInOrders) + 1;
-      return next;
+      return Math.max(storedCounter, maxInOrders) + 1;
     }
 
     function commitCounterIfNeeded(osNum) {
@@ -1546,7 +1587,7 @@
     }
 
     /* =====================================================================
-       UI & NAVIGATION
+       UI NAVIGATION & DATE/TIME
     ===================================================================== */
     function showToast(message) {
       const container = document.getElementById('toastContainer');
@@ -1589,7 +1630,7 @@
     }
 
     /* =====================================================================
-       CLIENT AUTOCOMPLETE & CRUD IN SECTION 2
+       CLIENT AUTOCOMPLETE & SECTION 2 CRUD
     ===================================================================== */
     function renderClientAutocomplete() {
       const datalist = document.getElementById('savedClientsList');
@@ -1739,7 +1780,11 @@
       const target = clients.find(c => c.id === selectedClientId);
       if (!target) return;
 
-      if (!confirm(`Deseja realmente excluir o cadastro de "${target.name}"?`)) return;
+      const confirmed = await customConfirm(
+        'Excluir Cliente',
+        `Deseja realmente excluir o cadastro de "${target.name}"?`
+      );
+      if (!confirmed) return;
 
       const filtered = clients.filter(c => c.id !== selectedClientId);
       saveClients(filtered);
@@ -1748,7 +1793,7 @@
     }
 
     /* =====================================================================
-       IBGE STATES & CITIES (WITH AUTOCOMPLETE DATALIST)
+       IBGE STATES & CITIES (DEFAULT BA / IRECÊ)
     ===================================================================== */
     async function initStatesAndCities() {
       const stateSelect = document.getElementById('clientState');
@@ -1803,15 +1848,11 @@
         datalist.appendChild(opt);
       });
 
-      if (defaultCity) {
-        cityInput.value = defaultCity;
-      } else {
-        cityInput.value = '';
-      }
+      cityInput.value = defaultCity || '';
     }
 
     /* =====================================================================
-       DEVICE CATALOG (BRAND & MODEL)
+       DEVICE CATALOG (BRAND & MODEL + MODAL)
     ===================================================================== */
     function renderBrandOptions(selectedBrand = '') {
       const catalog = getCatalog();
@@ -1923,7 +1964,7 @@
     }
 
     /* =====================================================================
-       INPUT MASKS
+       MASKS
     ===================================================================== */
     function maskPhone(val) {
       const digits = val.replace(/\D/g, '').slice(0, 11);
@@ -1942,7 +1983,7 @@
     }
 
     /* =====================================================================
-       3x3 UNLOCK PATTERN (GRAPHIC ONLY)
+       3x3 UNLOCK PATTERN PAD (GRAPHIC ONLY, NO TEXT SEQUENCE)
     ===================================================================== */
     const PATTERN_NODES = [];
     (function buildPatternNodes() {
@@ -1970,7 +2011,6 @@
         ctx.strokeRect(0.75, 0.75, size - 1.5, size - 1.5);
       }
 
-      // Lines between selected nodes
       if (sequence.length > 0) {
         ctx.save();
         ctx.beginPath();
@@ -1993,8 +2033,7 @@
         ctx.restore();
       }
 
-      // Draw 9 dots
-      PATTERN_NODES.forEach((node, idx) => {
+      PATTERN_NODES.forEach((node) => {
         const x = node.x * scale;
         const y = node.y * scale;
         const active = sequence.includes(node.id);
@@ -2093,17 +2132,8 @@
       updatePatternStatusUI();
     }
 
-    function getPatternDataURL(size = 86) {
-      if (!patternSequence || patternSequence.length === 0) return '';
-      const tempCanvas = document.createElement('canvas');
-      tempCanvas.width = size;
-      tempCanvas.height = size;
-      drawPatternOnCanvas(tempCanvas, patternSequence, false, null);
-      return tempCanvas.toDataURL('image/png');
-    }
-
     /* =====================================================================
-       LIVE CAMERA & PHOTO CAPTURE
+       LIVE CAMERA CAPTURE (UP TO 4 PHOTOS)
     ===================================================================== */
     async function startCamera() {
       if (capturedPhotos.length >= 4) {
@@ -2125,7 +2155,7 @@
         const video = document.getElementById('cameraVideo');
         video.srcObject = cameraStream;
         document.getElementById('cameraLiveArea').classList.add('active');
-      } catch (err) {
+      } catch {
         showToast('Não foi possível acessar a câmera. Verifique as permissões.');
       }
     }
@@ -2193,17 +2223,20 @@
     }
 
     /* =====================================================================
-       FORM DATA COLLECTION, VALIDATION & PERSISTENCE
+       FORM DATA, VALIDATION & PERSISTENCE
     ===================================================================== */
     function collectFormData() {
       const osNum = currentEditingOsNumber || getNextOsNumber();
+      const existingOrder = currentEditingOsNumber
+        ? getOrders().find(o => Number(o.number) === Number(currentEditingOsNumber))
+        : null;
 
       return {
         number: osNum,
         formattedNumber: formatOsNum(osNum),
         date: document.getElementById('osDate').value,
         time: document.getElementById('osTime').value,
-        status: document.getElementById('osStatus').value,
+        status: existingOrder ? existingOrder.status : 'Aberta',
         client: {
           name: document.getElementById('clientName').value.trim(),
           phone: document.getElementById('clientPhone').value.trim(),
@@ -2213,10 +2246,9 @@
           city: document.getElementById('clientCity').value.trim() || 'Irecê'
         },
         device: {
-          brand: document.getElementById('deviceBrand').value,
-          model: document.getElementById('deviceModel').value,
+          brand: document.getElementById('deviceBrand').value || '',
+          model: document.getElementById('deviceModel').value || '',
           imei: document.getElementById('deviceImei').value.trim(),
-          color: document.getElementById('deviceColor').value.trim(),
           accessories: document.getElementById('deviceAccessories').value.trim(),
           password: document.getElementById('devicePassword').value.trim(),
           pattern: [...patternSequence]
@@ -2238,11 +2270,6 @@
         document.getElementById('clientName').focus();
         return false;
       }
-      if (!data.client.phone || data.client.phone.replace(/\D/g, '').length < 10) {
-        showToast('Preencha um Telefone / WhatsApp válido.');
-        document.getElementById('clientPhone').focus();
-        return false;
-      }
       if (!data.defect) {
         showToast('Descreva o Defeito Relatado pelo cliente.');
         document.getElementById('reportedDefect').focus();
@@ -2255,10 +2282,8 @@
       const data = collectFormData();
       if (!validateFormData(data)) return null;
 
-      // Auto-save or update client in local database
       saveOrUpdateClient(true);
 
-      // Save OS in localStorage
       const orders = getOrders();
       const idx = orders.findIndex(o => Number(o.number) === Number(data.number));
       if (idx >= 0) {
@@ -2269,8 +2294,7 @@
 
       try {
         saveOrders(orders);
-      } catch (e) {
-        // Fallback if photos exceed localStorage quota
+      } catch {
         data.photos = data.photos.slice(0, 1);
         if (idx >= 0) orders[idx] = data;
         else orders[0] = data;
@@ -2297,7 +2321,6 @@
       selectedClientId = null;
       document.getElementById('osForm').reset();
       setCurrentDateTime();
-      document.getElementById('osStatus').value = 'Aberta';
       document.getElementById('clientState').value = 'BA';
       await loadCitiesForState('BA', 'Irecê');
       renderBrandOptions('Samsung');
@@ -2312,7 +2335,7 @@
     }
 
     /* =====================================================================
-       PRIMARY ACTIONS: SAVE, WHATSAPP & PRINT
+       ACTIONS: SAVE, WHATSAPP & PRINT
     ===================================================================== */
     function handleSaveOnly() {
       const saved = persistCurrentOS();
@@ -2373,7 +2396,7 @@
     }
 
     /* =====================================================================
-       A4 2-UP PRINT ENGINE (LOJA + CLIENTE)
+       A4 2-UP PRINT ENGINE (1ª VIA LOJA + 2ª VIA CLIENTE)
     ===================================================================== */
     function escapeHtml(str) {
       if (!str) return '';
@@ -2424,12 +2447,11 @@
 
             <div class="via-grid">
               <div class="via-field"><strong>Cliente:</strong> ${escapeHtml(os.client.name)}</div>
-              <div class="via-field"><strong>WhatsApp:</strong> ${escapeHtml(os.client.phone)} ${os.client.cpf ? `&bull; <strong>CPF:</strong> ${escapeHtml(os.client.cpf)}` : ''}</div>
+              <div class="via-field"><strong>WhatsApp:</strong> ${escapeHtml(os.client.phone || 'Não informado')} ${os.client.cpf ? `&bull; <strong>CPF:</strong> ${escapeHtml(os.client.cpf)}` : ''}</div>
               <div class="via-field via-full"><strong>Endereço:</strong> ${escapeHtml(os.client.address || 'Não informado')} — ${escapeHtml(os.client.city)}/${escapeHtml(os.client.state)}</div>
-              <div class="via-field"><strong>Aparelho:</strong> ${escapeHtml(os.device.brand)} ${escapeHtml(os.device.model)}</div>
+              <div class="via-field"><strong>Aparelho:</strong> ${escapeHtml([os.device.brand, os.device.model].filter(Boolean).join(' ') || 'Não informado')}</div>
               <div class="via-field"><strong>IMEI/Série:</strong> ${escapeHtml(os.device.imei || 'Não informado')}</div>
-              <div class="via-field"><strong>Cor/Estado:</strong> ${escapeHtml(os.device.color || 'Padrão')}</div>
-              <div class="via-field"><strong>Acessórios:</strong> ${escapeHtml(os.device.accessories || 'Nenhum')}</div>
+              <div class="via-field via-full"><strong>Acessórios:</strong> ${escapeHtml(os.device.accessories || 'Nenhum')}</div>
               <div class="via-field via-full"><strong>Defeito Relatado:</strong> ${escapeHtml(os.defect)}</div>
               <div class="via-field via-full"><strong>Obs. Entrada:</strong> ${escapeHtml(notesStr)}</div>
               <div class="via-field"><strong>Valor Previsto:</strong> ${os.estimatedValue ? 'R$ ' + escapeHtml(os.estimatedValue) : 'Sob análise'}</div>
@@ -2489,7 +2511,7 @@
       try {
         window.focus();
         window.print();
-      } catch (e) {
+      } catch {
         document.getElementById('printPreviewContainer').innerHTML = sheetHtml;
         document.getElementById('printPreviewModal').classList.add('open');
       }
@@ -2643,7 +2665,6 @@
 
       document.getElementById('osDate').value = os.date || '';
       document.getElementById('osTime').value = os.time || '';
-      document.getElementById('osStatus').value = os.status || 'Aberta';
 
       document.getElementById('clientName').value = os.client.name || '';
       document.getElementById('clientPhone').value = os.client.phone || '';
@@ -2661,7 +2682,6 @@
       renderBrandOptions(os.device.brand);
       renderModelOptions(os.device.brand, os.device.model);
       document.getElementById('deviceImei').value = os.device.imei || '';
-      document.getElementById('deviceColor').value = os.device.color || '';
       document.getElementById('deviceAccessories').value = os.device.accessories || '';
       document.getElementById('devicePassword').value = os.device.password || '';
 
@@ -2693,11 +2713,13 @@
       if (os) printOS(os);
     }
 
-    function deleteOrder(osNum) {
-      if (!confirm(`Deseja excluir a Ordem de Serviço ${formatOsNum(osNum)}? O contador sequencial não será reduzido.`)) {
-        return;
-      }
-      // Ensure counter never decrements
+    async function deleteOrder(osNum) {
+      const confirmed = await customConfirm(
+        `Excluir OS ${formatOsNum(osNum)}`,
+        `Deseja excluir a Ordem de Serviço ${formatOsNum(osNum)}? O contador sequencial não será reduzido.`
+      );
+      if (!confirmed) return;
+
       const currentCounter = Number(localStorage.getItem(STORAGE_KEYS.COUNTER)) || 0;
       const maxExisting = getOrders().reduce((max, o) => Math.max(max, Number(o.number) || 0), 0);
       localStorage.setItem(STORAGE_KEYS.COUNTER, String(Math.max(currentCounter, maxExisting)));
@@ -2715,7 +2737,7 @@
     }
 
     /* =====================================================================
-       BOOTSTRAP APP
+       BOOTSTRAP INITIALIZATION
     ===================================================================== */
     document.addEventListener('DOMContentLoaded', async () => {
       setCurrentDateTime();
@@ -2751,3 +2773,4 @@
   </script>
 </body>
 </html>
+```
