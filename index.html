@@ -4,9 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Sistema de Ordem de Serviço | Irecê Celular - Multi Mais</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23E0F7FF'/%3E%3Cstop offset='55%25' stop-color='%237DD3FC'/%3E%3Cstop offset='100%25' stop-color='%230EA5E9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%23050818'/%3E%3Cpath d='M45 20V13C45 10.2 42.8 8 40 8H22C19.2 8 17 10.2 17 13V51C17 53.8 19.2 56 22 56H40C42.8 56 45 53.8 45 51V44' fill='none' stroke='url(%23g)' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M26 8H36V10.5C36 11.3 35.3 12 34.5 12H27.5C26.7 12 26 11.3 26 10.5V8Z' fill='url(%23g)'/%3E%3Ccircle cx='28' cy='19' r='3.6' fill='url(%23g)'/%3E%3Cpath d='M28 26V36C28 42.5 33 46.5 39.5 46.5C43.5 46.5 46.8 44.8 49 42L44.5 38.2C43.2 39.8 41.5 40.7 39.4 40.7C36.1 40.7 33.8 38.5 33.8 35.3C33.8 32.1 36.1 29.9 39.4 29.9C41.5 29.9 43.2 30.8 44.5 32.4L49 28.6C46.8 25.8 43.5 24.1 39.5 24.1C36.6 24.1 34 25 32 26.5V26H28Z' fill='url(%23g)'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Pacifico&display=swap" rel="stylesheet" />
   <style>
     /* =====================================================================
        DESIGN TOKENS & THEME PALETTE (DARK NAVY & CYAN)
@@ -90,16 +91,48 @@
     }
 
     .brand-logo-wrap {
-      width: 50px;
-      height: 50px;
-      border-radius: 12px;
-      background: radial-gradient(circle at top left, #15214D, #050816);
-      border: 1.5px solid var(--cyan-400);
-      box-shadow: 0 0 16px var(--cyan-glow);
+      width: 58px;
+      height: 58px;
+      border-radius: 14px;
+      background: #050818;
+      border: 1.5px solid rgba(125, 211, 252, 0.55);
+      box-shadow: 0 0 18px rgba(14, 165, 233, 0.28);
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 1.18rem;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      color: #FFFFFF;
+      line-height: 1.1;
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .brand-text h1 .brand-irece {
+      background: linear-gradient(180deg, #E0F7FF 0%, #7DD3FC 55%, #38BDF8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-text h1 .brand-multimais {
+      font-family: 'Pacifico', cursive;
+      font-weight: 400;
+      font-size: 0.98rem;
+      color: #7DD3FC;
+      letter-spacing: 0.2px;
+    }
+
+    .brand-text p {
+      font-size: 0.74rem;
+      color: var(--slate-300);
+      margin-top: 3px;
     }
 
     .brand-text h1 {
@@ -567,9 +600,19 @@
 
     .photo-gallery {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 12px;
       margin-top: 12px;
+    }
+
+    .photo-thumb {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1.5px solid var(--slate-300);
+      aspect-ratio: 4 / 3;
+      background: var(--navy-950);
+      box-shadow: var(--shadow-sm);
     }
 
     .photo-thumb {
@@ -862,12 +905,71 @@
     .via-box {
       border: 1.5px solid #0D1433;
       border-radius: 6px;
-      padding: 6px 10px;
+      padding: 7px 10px;
       background: #fff;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       overflow: hidden;
+    }
+
+    .via-cut-line {
+      border-top: 1.5px dashed #64748B;
+      margin: 4px 0;
+      position: relative;
+      text-align: center;
+      height: 8px;
+    }
+
+    .via-cut-line span {
+      background: #fff;
+      padding: 0 8px;
+      font-size: 7pt;
+      color: #475569;
+      position: relative;
+      top: -7px;
+      letter-spacing: 0.5px;
+    }
+
+    .via-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1.5px solid #0D1433;
+      padding-bottom: 4px;
+      margin-bottom: 5px;
+    }
+
+    .via-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .via-logo-box {
+      width: 34px;
+      height: 34px;
+      border-radius: 7px;
+      background: #050818;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .via-brand-title {
+      font-size: 10.5pt;
+      font-weight: 800;
+      color: #050818;
+      line-height: 1.1;
+    }
+
+    .via-brand-title span {
+      font-family: 'Pacifico', cursive;
+      font-weight: 400;
+      font-size: 9pt;
+      color: #0284C7;
+      margin-left: 3px;
     }
 
     .via-cut-line {
@@ -1005,20 +1107,20 @@
     .via-photos-grid {
       display: flex;
       flex-wrap: wrap;
-      gap: 4px;
+      gap: 6px;
     }
 
     .via-photos-grid img {
-      width: 48px;
-      height: 36px;
+      width: 78px;
+      height: 58px;
       object-fit: cover;
       border: 1px solid #94A3B8;
-      border-radius: 3px;
+      border-radius: 4px;
     }
 
     .via-terms {
-      font-size: 6.3pt;
-      line-height: 1.22;
+      font-size: 6.4pt;
+      line-height: 1.24;
       color: #1E293B;
       background: #F8FAFC;
       border: 1px solid #CBD5E1;
@@ -1047,15 +1149,15 @@
     @media print {
       @page {
         size: A4 portrait;
-        margin: 5mm;
+        margin: 4mm;
       }
 
       html, body {
         background: #fff !important;
         margin: 0 !important;
         padding: 0 !important;
-        width: 200mm !important;
-        height: 287mm !important;
+        height: 289mm !important;
+        max-height: 289mm !important;
         overflow: hidden !important;
       }
 
@@ -1069,24 +1171,27 @@
       #printSheet {
         display: block !important;
         width: 100% !important;
-        height: 287mm !important;
+        height: 288mm !important;
+        max-height: 288mm !important;
         overflow: hidden !important;
+        page-break-after: avoid !important;
+        break-after: avoid !important;
       }
 
       .print-page {
-        height: 285mm !important;
-        max-height: 285mm !important;
+        height: 288mm !important;
+        max-height: 288mm !important;
         display: flex !important;
         flex-direction: column !important;
         justify-content: space-between !important;
+        overflow: hidden !important;
         page-break-inside: avoid !important;
         break-inside: avoid !important;
       }
 
       .via-box {
-        height: 138mm !important;
-        max-height: 138mm !important;
-        box-sizing: border-box !important;
+        height: 139mm !important;
+        max-height: 139mm !important;
         page-break-inside: avoid !important;
         break-inside: avoid !important;
       }
@@ -1100,16 +1205,31 @@
     <div class="header-inner">
       <div class="brand-group">
         <div class="brand-logo-wrap" aria-hidden="true">
-          <svg width="34" height="34" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="17" y="6" width="30" height="52" rx="6" fill="#070B1E" stroke="#38BDF8" stroke-width="3"/>
-            <line x1="27" y1="11" x2="37" y2="11" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round"/>
-            <circle cx="32" cy="52" r="2.2" fill="#38BDF8"/>
-            <path d="M32 23V37M25 30H39" stroke="#38BDF8" stroke-width="3.5" stroke-linecap="round"/>
-            <path d="M11 24C8 28 8 36 11 40M53 24C56 28 56 36 53 40" stroke="#0EA5E9" stroke-width="2.4" stroke-linecap="round"/>
+          <svg width="42" height="42" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="icHeaderGrad" x1="16" y1="6" x2="50" y2="58" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#E0F7FF"/>
+                <stop offset="50%" stop-color="#7DD3FC"/>
+                <stop offset="100%" stop-color="#0EA5E9"/>
+              </linearGradient>
+            </defs>
+            <!-- Contorno do Smartphone com abertura lateral direita -->
+            <path d="M44 19V12C44 9.23858 41.7614 7 39 7H21C18.2386 7 16 9.23858 16 12V52C16 54.7614 18.2386 57 21 57H39C41.7614 57 44 54.7614 44 52V45" stroke="url(#icHeaderGrad)" stroke-width="2.8" stroke-linecap="round"/>
+            <!-- Notch superior -->
+            <path d="M25 7H35V9.5C35 10.3284 34.3284 11 33.5 11H26.5C25.6716 11 25 10.3284 25 9.5V7Z" fill="url(#icHeaderGrad)"/>
+            <!-- Ponto do i -->
+            <circle cx="27" cy="18.5" r="3.6" fill="url(#icHeaderGrad)"/>
+            <!-- Monograma ic integrado -->
+            <path d="M24 25.5H30.2V36.2C30.2 40.3 33.3 43.2 37.5 43.2C40.1 43.2 42.3 42.1 43.8 40.2L48.5 44C45.8 47.4 41.9 49.4 37.2 49.4C29.7 49.4 24 43.9 24 36.2V25.5Z" fill="url(#icHeaderGrad)"/>
+            <path d="M48.5 28.8L43.8 32.6C42.3 30.7 40.1 29.6 37.5 29.6C34.2 29.6 31.6 31.5 30.6 34.3L26.5 30.5C28.7 26.2 32.7 23.4 37.5 23.4C42.1 23.4 45.9 25.4 48.5 28.8Z" fill="url(#icHeaderGrad)"/>
           </svg>
         </div>
         <div class="brand-text">
-          <h1>IRECÊ CELULAR <span>- MULTI MAIS</span></h1>
+          <h1>
+            <span class="brand-irece">IRECÊ</span>
+            <span>CELULAR</span>
+            <span class="brand-multimais">Multi Mais</span>
+          </h1>
           <p>Av Caraíbas, 475, Centro - Irecê - BA &bull; CEP: 44860-089</p>
         </div>
       </div>
@@ -1259,7 +1379,7 @@
               <input type="text" id="deviceAccessories" placeholder="Ex: Sem chip, sem cartão, com capa" />
             </div>
 
-            <div class="form-group">
+            <div class="form-group" style="grid-column: span 2;">
               <label for="devicePassword">Senha Escrita / PIN</label>
               <input type="text" id="devicePassword" placeholder="Ex: 123456 ou Sem senha" />
             </div>
@@ -1297,7 +1417,7 @@
 
           <div class="form-group">
             <label for="reportedDefect">Defeito Relatado pelo Cliente <span class="required-star">*</span></label>
-            <textarea id="reportedDefect" placeholder="Descreva o problema informado pelo cliente e o estado do aparelho na entrada..." required></textarea>
+            <textarea id="reportedDefect" placeholder="Descreva o problema informado pelo cliente (ex: tela trincada, não carrega, sem sinal, molhou...)" required></textarea>
           </div>
 
           <!-- CÂMERA AO VIVO -->
@@ -1339,8 +1459,8 @@
 
           <div class="grid grid-2">
             <div class="form-group full">
-              <label for="repairService">Reparo a Ser Feito</label>
-              <textarea id="repairService" placeholder="Descreva o serviço técnico ou reparo a ser executado..."></textarea>
+              <label for="repairDescription">Reparo a Ser Feito</label>
+              <textarea id="repairDescription" placeholder="Descreva o serviço ou reparo técnico a ser executado (ex: Troca de frontal, troca de conector de carga, desoxidação...)"></textarea>
             </div>
 
             <div class="form-group">
@@ -1435,27 +1555,27 @@
       <p style="font-size: 0.78rem; color: var(--slate-500);">
         Se a janela de impressão do navegador não abrir automaticamente, clique no botão abaixo para abrir a folha limpa e imprimir ou salvar em PDF.
       </p>
-      <div class="modal-preview-body" id="printPreviewContainer"></div>
-      <div style="display:flex; justify-content:flex-end; gap:8px; flex-wrap:wrap;">
-        <button type="button" class="btn btn-outline btn-sm" onclick="closePrintPreviewModal()">Fechar</button>
-        <button type="button" class="btn btn-cyan btn-sm" onclick="openDedicatedPrintWindow()">
-          &#128424;&#65039; Abrir Janela de Impressão
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ================= MODAL CONFIRMAÇÃO PERSONALIZADO ================= -->
-  <div class="modal-backdrop" id="confirmModal">
-    <div class="modal-card">
+  <!-- ================= MODAL WHATSAPP COM CARTÃO DA LOGO ================= -->
+  <div class="modal-backdrop" id="whatsappCardModal">
+    <div class="modal-card" style="max-width: 480px;">
       <div class="modal-header">
-        <h3 id="confirmModalTitle">Confirmar Ação</h3>
-        <button type="button" class="modal-close" onclick="resolveConfirmModal(false)">&times;</button>
+        <h3>&#128172; Comprovante WhatsApp com Logo Oficial</h3>
+        <button type="button" class="modal-close" onclick="closeWhatsappModal()">&times;</button>
       </div>
-      <p id="confirmModalMessage" style="font-size: 0.88rem; color: var(--slate-600); margin-bottom: 18px;"></p>
-      <div style="display:flex; justify-content:flex-end; gap:8px;">
-        <button type="button" class="btn btn-outline btn-sm" onclick="resolveConfirmModal(false)">Cancelar</button>
-        <button type="button" class="btn btn-danger-outline btn-sm" onclick="resolveConfirmModal(true)">Confirmar</button>
+      <p style="font-size: 0.78rem; color: var(--slate-600); margin-bottom: 10px;">
+        O WhatsApp já foi acionado com o texto do comprovante. Abaixo está o cartão visual com a logo da <strong>Irecê Celular - Multi Mais</strong> para enviar ou colar na conversa:
+      </p>
+      <div style="text-align:center; background:#050818; padding:10px; border-radius:12px; margin-bottom:12px; border:1px solid #38BDF8;">
+        <img id="whatsappCardPreviewImg" src="" alt="Cartão Ordem de Serviço Irecê Celular" style="max-width:100%; border-radius:8px; display:block; margin:0 auto;" />
+      </div>
+      <div style="display:flex; flex-wrap:wrap; justify-content:flex-end; gap:8px;">
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeWhatsappModal()">Fechar</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="downloadWhatsappCard()">
+          &#11015;&#65039; Baixar Imagem
+        </button>
+        <button type="button" class="btn btn-whatsapp btn-sm" id="btnShareWhatsappCard" onclick="shareWhatsappCard()">
+          &#128228; Compartilhar Imagem
+        </button>
       </div>
     </div>
   </div>
@@ -1508,6 +1628,7 @@
     ];
 
     let currentEditingOsNumber = null;
+    let currentOrderStatus = 'Aberta';
     let selectedClientId = null;
     let capturedPhotos = [];
     let cameraStream = null;
@@ -1515,9 +1636,8 @@
     let isDrawingPattern = false;
     let currentCatalogModalType = 'brand';
     let confirmResolver = null;
-
-    /* =====================================================================
-       CUSTOM CONFIRM DIALOG (NO alert() OR confirm())
+    let currentWhatsappCardDataUrl = '';
+    let currentWhatsappCardOs = null;
     ===================================================================== */
     function customConfirm(title, message) {
       return new Promise(resolve => {
@@ -2239,16 +2359,13 @@
     ===================================================================== */
     function collectFormData() {
       const osNum = currentEditingOsNumber || getNextOsNumber();
-      const existingOrder = currentEditingOsNumber
-        ? getOrders().find(o => Number(o.number) === Number(currentEditingOsNumber))
-        : null;
 
       return {
         number: osNum,
         formattedNumber: formatOsNum(osNum),
         date: document.getElementById('osDate').value,
         time: document.getElementById('osTime').value,
-        status: existingOrder ? existingOrder.status : 'Aberta',
+        status: currentOrderStatus || 'Aberta',
         client: {
           name: document.getElementById('clientName').value.trim(),
           phone: document.getElementById('clientPhone').value.trim(),
@@ -2258,19 +2375,16 @@
           city: document.getElementById('clientCity').value.trim() || 'Irecê'
         },
         device: {
-          brand: document.getElementById('deviceBrand').value || '',
-          model: document.getElementById('deviceModel').value || '',
+          brand: document.getElementById('deviceBrand').value,
+          model: document.getElementById('deviceModel').value,
           imei: document.getElementById('deviceImei').value.trim(),
           accessories: document.getElementById('deviceAccessories').value.trim(),
           password: document.getElementById('devicePassword').value.trim(),
           pattern: [...patternSequence]
         },
-        checklist: {
-          notes: document.getElementById('repairService').value.trim()
-        },
         photos: [...capturedPhotos],
         defect: document.getElementById('reportedDefect').value.trim(),
-        repairService: document.getElementById('repairService').value.trim(),
+        repair: document.getElementById('repairDescription').value.trim(),
         estimatedValue: document.getElementById('estimatedValue').value.trim(),
         estimatedDeadline: document.getElementById('estimatedDeadline').value.trim(),
         updatedAt: new Date().toISOString()
@@ -2331,6 +2445,7 @@
     async function startNewOS(silent = false) {
       stopCamera();
       currentEditingOsNumber = null;
+      currentOrderStatus = 'Aberta';
       selectedClientId = null;
       document.getElementById('osForm').reset();
       setCurrentDateTime();
@@ -2348,7 +2463,7 @@
     }
 
     /* =====================================================================
-       ACTIONS: SAVE, WHATSAPP & PRINT
+       PRIMARY ACTIONS: SAVE, WHATSAPP & PRINT
     ===================================================================== */
     function handleSaveOnly() {
       const saved = persistCurrentOS();
@@ -2360,39 +2475,204 @@
       const dateParts = os.date ? os.date.split('-').reverse().join('/') : '';
       const valText = os.estimatedValue ? `R$ ${os.estimatedValue}` : 'Sob análise / A combinar';
       const deadlineText = os.estimatedDeadline || 'A confirmar';
-      const repairText = os.repairService || (os.checklist && os.checklist.notes) || 'A definir após análise';
+      const repairText = os.repair || 'A definir após análise';
+      const deviceText = [os.device.brand, os.device.model].filter(Boolean).join(' ') || 'Não informado';
 
       return [
-        `*IRECÊ CELULAR - MULTI MAIS*`,
+        `📱 *[ic] IRECÊ CELULAR - Multi Mais*`,
         `*Comprovante de Ordem de Serviço ${os.formattedNumber}*`,
-        `--------------------------------`,
+        `━━━━━━━━━━━━━━━━━━━━`,
         `*Data/Hora:* ${dateParts} às ${os.time}`,
-        `*Status:* ${os.status}`,
         `*Cliente:* ${os.client.name}`,
-        `*Aparelho:* ${os.device.brand} ${os.device.model}`,
+        `*Aparelho:* ${deviceText}`,
         os.device.imei ? `*IMEI/Série:* ${os.device.imei}` : null,
         `*Defeito Relatado:* ${os.defect}`,
         `*Reparo a Ser Feito:* ${repairText}`,
         `*Valor Previsto:* ${valText}`,
         `*Previsão:* ${deadlineText}`,
-        `--------------------------------`,
+        `━━━━━━━━━━━━━━━━━━━━`,
         `_Garantia de 30 dias sobre o serviço executado e peças substituídas. Aparelhos não retirados em 90 dias terão taxa de 5%/mês e após 180 dias serão descartados._`,
         `Av Caraíbas, 475, Centro - Irecê - BA`
       ].filter(Boolean).join('\n');
     }
 
+    function generateWhatsappBrandCard(os) {
+      const canvas = document.createElement('canvas');
+      canvas.width = 760;
+      canvas.height = 430;
+      const ctx = canvas.getContext('2d');
+
+      // Fundo azul-marinho oficial (#050818)
+      ctx.fillStyle = '#050818';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Borda ciano sutil
+      ctx.strokeStyle = 'rgba(125, 211, 252, 0.35)';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(10, 10, canvas.width - 20, canvas.height - 20);
+
+      // Gradiente oficial da logo ic
+      const grad = ctx.createLinearGradient(40, 30, 160, 160);
+      grad.addColorStop(0, '#E0F7FF');
+      grad.addColorStop(0.55, '#7DD3FC');
+      grad.addColorStop(1, '#0EA5E9');
+
+      // Desenho vetorial fiel da logo (smartphone com notch + monograma ic)
+      ctx.save();
+      ctx.translate(42, 30);
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = 5;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(78, 34);
+      ctx.lineTo(78, 22);
+      ctx.quadraticCurveTo(78, 12, 68, 12);
+      ctx.lineTo(32, 12);
+      ctx.quadraticCurveTo(22, 12, 22, 22);
+      ctx.lineTo(22, 102);
+      ctx.quadraticCurveTo(22, 112, 32, 112);
+      ctx.lineTo(68, 112);
+      ctx.quadraticCurveTo(78, 112, 78, 102);
+      ctx.lineTo(78, 88);
+      ctx.stroke();
+
+      // Notch superior
+      ctx.fillStyle = grad;
+      ctx.fillRect(40, 12, 20, 7);
+
+      // Ponto do i
+      ctx.beginPath();
+      ctx.arc(43, 35, 7, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Monograma ic
+      ctx.beginPath();
+      ctx.moveTo(37, 49);
+      ctx.lineTo(49, 49);
+      ctx.lineTo(49, 71);
+      ctx.arc(64, 71, 15, Math.PI, 0.25 * Math.PI, true);
+      ctx.lineTo(86, 86);
+      ctx.arc(64, 71, 27, 0.25 * Math.PI, Math.PI, false);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(64, 71, 27, -0.8 * Math.PI, -0.22 * Math.PI, false);
+      ctx.lineTo(76, 61);
+      ctx.arc(64, 71, 15, -0.22 * Math.PI, -0.8 * Math.PI, true);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+
+      // Tipografia oficial ao lado da logo
+      ctx.fillStyle = grad;
+      ctx.font = '800 32px Inter, Arial, sans-serif';
+      ctx.fillText('IRECÊ', 155, 78);
+      const ireceWidth = ctx.measureText('IRECÊ ').width;
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillText('CELULAR', 155 + ireceWidth, 78);
+
+      ctx.fillStyle = '#7DD3FC';
+      ctx.font = 'italic 24px Georgia, serif';
+      ctx.fillText('Multi Mais', 155, 108);
+
+      ctx.fillStyle = '#94A3B8';
+      ctx.font = '500 13px Inter, Arial, sans-serif';
+      ctx.fillText('Av Caraíbas, 475, Centro - Irecê - BA', 155, 132);
+
+      // Badge OS no canto direito
+      ctx.fillStyle = 'rgba(56, 189, 248, 0.16)';
+      ctx.fillRect(560, 42, 162, 46);
+      ctx.strokeStyle = '#38BDF8';
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(560, 42, 162, 46);
+      ctx.fillStyle = '#38BDF8';
+      ctx.font = '800 22px Inter, Arial, sans-serif';
+      ctx.fillText(`OS ${os.formattedNumber}`, 582, 73);
+
+      // Linha divisória
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
+      ctx.beginPath();
+      ctx.moveTo(36, 162);
+      ctx.lineTo(724, 162);
+      ctx.stroke();
+
+      // Dados da OS no cartão
+      const dateStr = os.date ? os.date.split('-').reverse().join('/') : '';
+      const deviceStr = [os.device.brand, os.device.model].filter(Boolean).join(' ') || 'Não informado';
+      const valStr = os.estimatedValue ? `R$ ${os.estimatedValue}` : 'Sob análise';
+
+      ctx.fillStyle = '#E2E8F0';
+      ctx.font = '600 16px Inter, Arial, sans-serif';
+      ctx.fillText(`Cliente: ${os.client.name}`, 36, 196);
+      ctx.fillText(`Data/Hora: ${dateStr} às ${os.time}`, 36, 226);
+      ctx.fillText(`Aparelho: ${deviceStr}`, 36, 256);
+      ctx.fillText(`Defeito: ${(os.defect || '').slice(0, 58)}`, 36, 286);
+      ctx.fillText(`Reparo: ${(os.repair || 'A definir').slice(0, 58)}`, 36, 316);
+
+      ctx.fillStyle = '#38BDF8';
+      ctx.font = '700 18px Inter, Arial, sans-serif';
+      ctx.fillText(`Valor Previsto: ${valStr}`, 36, 354);
+
+      ctx.fillStyle = '#94A3B8';
+      ctx.font = '400 12px Inter, Arial, sans-serif';
+      ctx.fillText('Garantia de 30 dias sobre o serviço executado e peças substituídas.', 36, 392);
+
+      return canvas.toDataURL('image/png');
+    }
+
     function openWhatsAppForOS(os) {
-      let digits = (os.client.phone || '').replace(/\D/g, '');
-      if (!digits) {
-        showToast('Telefone do cliente não informado.');
-        return;
-      }
-      if (!digits.startsWith('55') && digits.length <= 11) {
-        digits = '55' + digits;
-      }
+      const digits = (os.client.phone || '').replace(/\D/g, '');
       const text = encodeURIComponent(buildWhatsAppMessage(os));
-      const url = `https://wa.me/${digits}?text=${text}`;
-      window.open(url, '_blank', 'noopener,noreferrer');
+
+      if (digits.length >= 10) {
+        const fullDigits = (!digits.startsWith('55') && digits.length <= 11) ? ('55' + digits) : digits;
+        const url = `https://wa.me/${fullDigits}?text=${text}`;
+        window.open(url, '_blank', 'noopener,noreferrer');
+      } else {
+        const url = `https://wa.me/?text=${text}`;
+        window.open(url, '_blank', 'noopener,noreferrer');
+      }
+
+      // Gera também o cartão visual com a logo oficial para envio como imagem
+      currentWhatsappCardOs = os;
+      currentWhatsappCardDataUrl = generateWhatsappBrandCard(os);
+      document.getElementById('whatsappCardPreviewImg').src = currentWhatsappCardDataUrl;
+      document.getElementById('whatsappCardModal').classList.add('open');
+    }
+
+    function closeWhatsappModal() {
+      document.getElementById('whatsappCardModal').classList.remove('open');
+    }
+
+    function downloadWhatsappCard() {
+      if (!currentWhatsappCardDataUrl || !currentWhatsappCardOs) return;
+      const a = document.createElement('a');
+      a.href = currentWhatsappCardDataUrl;
+      a.download = `OS-${currentWhatsappCardOs.number}-Irece-Celular.png`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      showToast('Imagem com a logo baixada!');
+    }
+
+    async function shareWhatsappCard() {
+      if (!currentWhatsappCardDataUrl || !currentWhatsappCardOs) return;
+      try {
+        const res = await fetch(currentWhatsappCardDataUrl);
+        const blob = await res.blob();
+        const file = new File([blob], `OS-${currentWhatsappCardOs.number}-Irece-Celular.png`, { type: 'image/png' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            files: [file],
+            title: `OS ${currentWhatsappCardOs.formattedNumber} - Irecê Celular`,
+            text: buildWhatsAppMessage(currentWhatsappCardOs)
+          });
+          return;
+        }
+      } catch (e) {}
+      downloadWhatsappCard();
+      showToast('Imagem baixada! Anexe-a na conversa do WhatsApp.');
     }
 
     function handleSaveAndWhatsApp() {
@@ -2431,8 +2711,9 @@
 
     function buildViaHtml(os, isStoreCopy) {
       const dateStr = os.date ? os.date.split('-').reverse().join('/') : '';
-      const repairStr = os.repairService || (os.checklist && os.checklist.notes) || 'A definir';
-      const patternImg = isStoreCopy ? renderPatternToDataUrl(os.device.pattern, 82) : '';
+      const repairStr = os.repair || 'A definir após análise';
+      const deviceStr = [os.device.brand, os.device.model].filter(Boolean).join(' ') || 'Não informado';
+      const patternImg = isStoreCopy ? renderPatternToDataUrl(os.device.pattern, 80) : '';
       const photosHtml = (isStoreCopy && os.photos && os.photos.length > 0)
         ? os.photos.map(src => `<img src="${src}" alt="Foto" />`).join('')
         : '<span style="font-size:6.8pt;color:#64748B;font-weight:400;">Nenhuma foto anexada</span>';
@@ -2442,19 +2723,24 @@
           <div>
             <div class="via-header">
               <div class="via-brand">
-                <svg width="28" height="28" viewBox="0 0 64 64" fill="none">
-                  <rect x="17" y="6" width="30" height="52" rx="6" fill="#070B1E" stroke="#0EA5E9" stroke-width="3.5"/>
-                  <path d="M32 23V37M25 30H39" stroke="#38BDF8" stroke-width="4" stroke-linecap="round"/>
-                </svg>
+                <div class="via-logo-box">
+                  <svg width="26" height="26" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M44 19V12C44 9.23858 41.7614 7 39 7H21C18.2386 7 16 9.23858 16 12V52C16 54.7614 18.2386 57 21 57H39C41.7614 57 44 54.7614 44 52V45" stroke="#7DD3FC" stroke-width="3.2" stroke-linecap="round"/>
+                    <path d="M25 7H35V9.5C35 10.3284 34.3284 11 33.5 11H26.5C25.6716 11 25 10.3284 25 9.5V7Z" fill="#7DD3FC"/>
+                    <circle cx="27" cy="18.5" r="3.6" fill="#E0F7FF"/>
+                    <path d="M24 25.5H30.2V36.2C30.2 40.3 33.3 43.2 37.5 43.2C40.1 43.2 42.3 42.1 43.8 40.2L48.5 44C45.8 47.4 41.9 49.4 37.2 49.4C29.7 49.4 24 43.9 24 36.2V25.5Z" fill="#7DD3FC"/>
+                    <path d="M48.5 28.8L43.8 32.6C42.3 30.7 40.1 29.6 37.5 29.6C34.2 29.6 31.6 31.5 30.6 34.3L26.5 30.5C28.7 26.2 32.7 23.4 37.5 23.4C42.1 23.4 45.9 25.4 48.5 28.8Z" fill="#38BDF8"/>
+                  </svg>
+                </div>
                 <div>
-                  <div class="via-brand-title">IRECÊ CELULAR - MULTI MAIS</div>
+                  <div class="via-brand-title">IRECÊ CELULAR <span>Multi Mais</span></div>
                   <div class="via-brand-sub">Av Caraíbas, 475, Centro - Irecê - BA &bull; CEP: 44860-089</div>
                 </div>
               </div>
               <div class="via-os-meta">
                 <div class="via-badge">${isStoreCopy ? '1ª VIA — LOJA' : '2ª VIA — CLIENTE'}</div>
                 <div class="via-os-number">OS ${escapeHtml(os.formattedNumber)}</div>
-                <div class="via-os-date">${escapeHtml(dateStr)} às ${escapeHtml(os.time)} &bull; ${escapeHtml(os.status)}</div>
+                <div class="via-os-date">${escapeHtml(dateStr)} às ${escapeHtml(os.time)}</div>
               </div>
             </div>
 
@@ -2462,7 +2748,7 @@
               <div class="via-field"><strong>Cliente:</strong> ${escapeHtml(os.client.name)}</div>
               <div class="via-field"><strong>WhatsApp:</strong> ${escapeHtml(os.client.phone || 'Não informado')} ${os.client.cpf ? `&bull; <strong>CPF:</strong> ${escapeHtml(os.client.cpf)}` : ''}</div>
               <div class="via-field via-full"><strong>Endereço:</strong> ${escapeHtml(os.client.address || 'Não informado')} — ${escapeHtml(os.client.city)}/${escapeHtml(os.client.state)}</div>
-              <div class="via-field"><strong>Aparelho:</strong> ${escapeHtml([os.device.brand, os.device.model].filter(Boolean).join(' ') || 'Não informado')}</div>
+              <div class="via-field"><strong>Aparelho:</strong> ${escapeHtml(deviceStr)}</div>
               <div class="via-field"><strong>IMEI/Série:</strong> ${escapeHtml(os.device.imei || 'Não informado')}</div>
               <div class="via-field via-full"><strong>Acessórios:</strong> ${escapeHtml(os.device.accessories || 'Nenhum')}</div>
               <div class="via-field via-full"><strong>Defeito Relatado:</strong> ${escapeHtml(os.defect)}</div>
@@ -2549,13 +2835,13 @@
         <head>
           <meta charset="UTF-8" />
           <title>Imprimir Ordem de Serviço</title>
+          <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Pacifico&display=swap" rel="stylesheet" />
           <style>
             ${styles}
-            @page { size: A4 portrait; margin: 5mm; }
-            html, body { background: #fff; margin: 0; padding: 0; width: 200mm; height: 287mm; overflow: hidden; }
-            #printSheet { display: block !important; width: 100%; height: 287mm; }
-            .print-page { height: 285mm; max-height: 285mm; display: flex; flex-direction: column; justify-content: space-between; }
-            .via-box { height: 138mm; max-height: 138mm; box-sizing: border-box; }
+            html, body { background: #fff; margin: 0; padding: 4mm; height: 289mm; max-height: 289mm; overflow: hidden; }
+            #printSheet { display: block !important; height: 288mm; max-height: 288mm; overflow: hidden; }
+            .print-page { height: 288mm; max-height: 288mm; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
+            .via-box { height: 139mm; max-height: 139mm; overflow: hidden; }
           </style>
         </head>
         <body>
@@ -2565,7 +2851,7 @@
               setTimeout(function() {
                 window.focus();
                 window.print();
-              }, 250);
+              }, 300);
             };
           <\/script>
         </body>
@@ -2650,141 +2936,4 @@
             <button type="button" class="btn btn-outline btn-sm" onclick="loadOrderForEdit(${os.number})">&#9998;&#65039; Editar</button>
             <button type="button" class="btn btn-whatsapp btn-sm" onclick="reSendWhatsApp(${os.number})">&#128172; WhatsApp</button>
             <button type="button" class="btn btn-cyan btn-sm" onclick="rePrintOrder(${os.number})">&#128424;&#65039; Imprimir</button>
-            <button type="button" class="btn btn-danger-outline btn-sm" onclick="deleteOrder(${os.number})">&#128465;&#65039;</button>
-          </div>
-        `;
-        container.appendChild(card);
-      });
-    }
-
-    function quickChangeStatus(osNum, newStatus) {
-      const orders = getOrders();
-      const idx = orders.findIndex(o => Number(o.number) === Number(osNum));
-      if (idx >= 0) {
-        orders[idx].status = newStatus;
-        orders[idx].updatedAt = new Date().toISOString();
-        saveOrders(orders);
-        renderHistory();
-        showToast(`Status da OS ${formatOsNum(osNum)} alterado para ${newStatus}.`);
-      }
-    }
-
-    async function loadOrderForEdit(osNum) {
-      const os = getOrders().find(o => Number(o.number) === Number(osNum));
-      if (!os) return;
-
-      stopCamera();
-      currentEditingOsNumber = os.number;
-      updateOsHeaderDisplay();
-
-      document.getElementById('osDate').value = os.date || '';
-      document.getElementById('osTime').value = os.time || '';
-
-      document.getElementById('clientName').value = os.client.name || '';
-      document.getElementById('clientPhone').value = os.client.phone || '';
-      document.getElementById('clientCpf').value = os.client.cpf || '';
-      document.getElementById('clientAddress').value = os.client.address || '';
-
-      const matchedClient = getClients().find(c => c.name.trim().toLowerCase() === (os.client.name || '').trim().toLowerCase());
-      selectedClientId = matchedClient ? matchedClient.id : null;
-      updateClientActionState();
-
-      const uf = os.client.state || 'BA';
-      document.getElementById('clientState').value = uf;
-      await loadCitiesForState(uf, os.client.city || 'Irecê');
-
-      renderBrandOptions(os.device.brand);
-      renderModelOptions(os.device.brand, os.device.model);
-      document.getElementById('deviceImei').value = os.device.imei || '';
-      document.getElementById('deviceAccessories').value = os.device.accessories || '';
-      document.getElementById('devicePassword').value = os.device.password || '';
-
-      patternSequence = Array.isArray(os.device.pattern) ? [...os.device.pattern] : [];
-      drawPatternOnCanvas(document.getElementById('patternCanvas'), patternSequence, true);
-      updatePatternStatusUI();
-
-      document.getElementById('repairService').value = os.repairService || (os.checklist && os.checklist.notes) || '';
-
-      capturedPhotos = Array.isArray(os.photos) ? [...os.photos] : [];
-      renderPhotoGallery();
-
-      document.getElementById('reportedDefect').value = os.defect || '';
-      document.getElementById('estimatedValue').value = os.estimatedValue || '';
-      document.getElementById('estimatedDeadline').value = os.estimatedDeadline || '';
-
-      switchTab('tab-new');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      showToast(`Editando OS ${os.formattedNumber}`);
-    }
-
-    function reSendWhatsApp(osNum) {
-      const os = getOrders().find(o => Number(o.number) === Number(osNum));
-      if (os) openWhatsAppForOS(os);
-    }
-
-    function rePrintOrder(osNum) {
-      const os = getOrders().find(o => Number(o.number) === Number(osNum));
-      if (os) printOS(os);
-    }
-
-    async function deleteOrder(osNum) {
-      const confirmed = await customConfirm(
-        `Excluir OS ${formatOsNum(osNum)}`,
-        `Deseja excluir a Ordem de Serviço ${formatOsNum(osNum)}? O contador sequencial não será reduzido.`
-      );
-      if (!confirmed) return;
-
-      const currentCounter = Number(localStorage.getItem(STORAGE_KEYS.COUNTER)) || 0;
-      const maxExisting = getOrders().reduce((max, o) => Math.max(max, Number(o.number) || 0), 0);
-      localStorage.setItem(STORAGE_KEYS.COUNTER, String(Math.max(currentCounter, maxExisting)));
-
-      const filtered = getOrders().filter(o => Number(o.number) !== Number(osNum));
-      saveOrders(filtered);
-
-      if (currentEditingOsNumber === osNum) {
-        startNewOS(true);
-      } else {
-        updateOsHeaderDisplay();
-      }
-      renderHistory();
-      showToast(`OS ${formatOsNum(osNum)} excluída.`);
-    }
-
-    /* =====================================================================
-       BOOTSTRAP INITIALIZATION
-    ===================================================================== */
-    document.addEventListener('DOMContentLoaded', async () => {
-      setCurrentDateTime();
-      updateOsHeaderDisplay();
-      updateHistoryBadge();
-      renderClientAutocomplete();
-      renderBrandOptions('Samsung');
-      initPatternPad();
-      await initStatesAndCities();
-
-      document.getElementById('clientName').addEventListener('input', handleClientNameInput);
-      document.getElementById('clientName').addEventListener('change', handleClientNameInput);
-
-      document.getElementById('deviceBrand').addEventListener('change', (e) => {
-        renderModelOptions(e.target.value);
-      });
-
-      document.getElementById('clientPhone').addEventListener('input', (e) => {
-        e.target.value = maskPhone(e.target.value);
-      });
-
-      document.getElementById('clientCpf').addEventListener('input', (e) => {
-        e.target.value = maskCpf(e.target.value);
-      });
-
-      document.getElementById('modalInputName').addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') {
-          e.preventDefault();
-          saveCatalogItem();
-        }
-      });
-    });
-  </script>
-</body>
-</html>
-```
+            <button type="button" class="btn btn-danger-ou
