@@ -5,803 +5,99 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Irecê Celular - Multi Mais · Ordem de Serviço</title>
+  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#070B1E',
+              900: '#0D1433',
+              800: '#16204A',
+            },
+            brandCyan: '#38BDF8',
+          }
+        }
+      }
+    };
+  </script>
   <style>
     /* ==========================================================================
-       VARIÁVEIS E TEMA VISUAL NAVY / CIANO (IRECÊ CELULAR - MULTI MAIS)
+       ESTILOS PERSONALIZADOS PARA INTERAÇÃO (PADRÃO 3X3) E IMPRESSÃO A4 EM 2 VIAS
        ========================================================================== */
-    :root {
-      --bg-page: #EEF2F8;
-      --bg-surface: #FFFFFF;
-      --bg-subtle: #F7F9FC;
-      --bg-navy: #070B1E;
-      --bg-navy-2: #0D1433;
-      --accent: #0EA5E9;
-      --accent-dark: #0284C7;
-      --accent-cyan: #38BDF8;
-      --accent-soft: rgba(14, 165, 233, 0.12);
-      --text-main: #0F172A;
-      --text-muted: #5A677D;
-      --text-light: #F8FAFC;
-      --border: #DCE3EE;
-      --border-strong: #C4D0E2;
-      --success: #059669;
-      --danger: #DC2626;
-      --danger-soft: rgba(220, 38, 38, 0.12);
-      --radius-sm: 8px;
-      --radius-md: 12px;
-      --radius-lg: 16px;
-      --shadow-sm: 0 2px 8px rgba(7, 11, 30, 0.05);
-      --shadow-md: 0 10px 28px rgba(7, 11, 30, 0.08);
-      --shadow-lg: 0 20px 44px rgba(7, 11, 30, 0.14);
-      --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-      --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
-
-    html, body {
-      margin: 0;
-      padding: 0;
-      font-family: var(--font-sans);
-      background: var(--bg-page);
-      color: var(--text-main);
-      line-height: 1.45;
-      -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
-    }
-
-    /* ==========================================================================
-       1. CABEÇALHO SUPERIOR (TOPBAR NAVY)
-       ========================================================================== */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: linear-gradient(135deg, var(--bg-navy) 0%, var(--bg-navy-2) 100%);
-      color: var(--text-light);
-      border-bottom: 1px solid rgba(56, 189, 248, 0.28);
-      box-shadow: var(--shadow-md);
-    }
-
-    .topbar-inner {
-      max-width: 1460px;
-      margin: 0 auto;
-      padding: 12px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .brand-logo-wrap {
-      width: 50px;
-      height: 50px;
-      border-radius: 12px;
-      background: #070B1E;
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      box-shadow: 0 4px 14px rgba(14, 165, 233, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-      padding: 4px;
-    }
-
-    .brand-wordmark {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.1;
-    }
-
-    .brand-name-main {
-      font-family: var(--font-display);
-      font-size: 1.18rem;
-      font-weight: 800;
-      letter-spacing: 0.02em;
-      color: #FFFFFF;
-    }
-
-    .brand-name-main span {
-      color: #7CE8FF;
-    }
-
-    .brand-name-sub {
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--accent-cyan);
-      margin-top: 2px;
-    }
-
-    .os-live-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 16px;
-      border-radius: 999px;
-      background: rgba(14, 165, 233, 0.24);
-      border: 1.5px solid var(--accent-cyan);
-      color: #FFFFFF;
-      font-family: var(--font-display);
-      font-size: 0.96rem;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      box-shadow: 0 0 16px rgba(56, 189, 248, 0.25);
-    }
-
-    /* ==========================================================================
-       2. MENU PRINCIPAL (2 ABAS PRINCIPAIS)
-       ========================================================================== */
-    .main-nav-wrap {
-      max-width: 1460px;
-      margin: 16px auto 0;
-      padding: 0 20px;
-    }
-
-    .main-nav {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 8px;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .nav-tab {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 12px 14px;
-      border-radius: var(--radius-md);
-      border: 1px solid transparent;
-      background: var(--bg-subtle);
-      color: var(--text-main);
-      font-family: var(--font-display);
-      font-size: 0.9rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.16s ease;
-      text-align: center;
-    }
-
-    .nav-tab:hover {
-      background: #E2E8F0;
-    }
-
-    .nav-tab.active {
-      background: linear-gradient(135deg, var(--bg-navy) 0%, var(--bg-navy-2) 100%);
-      color: #FFFFFF;
-      border-color: rgba(56, 189, 248, 0.45);
-      box-shadow: 0 4px 12px rgba(7, 11, 30, 0.16);
-    }
-
-    .nav-tab-badge {
-      font-size: 0.74rem;
-      padding: 2px 9px;
-      border-radius: 999px;
-      background: rgba(14, 165, 233, 0.16);
-      color: var(--accent-dark);
-      font-weight: 800;
-    }
-
-    .nav-tab.active .nav-tab-badge {
-      background: rgba(56, 189, 248, 0.22);
-      color: var(--accent-cyan);
-    }
-
-    .view-section {
-      display: none;
-    }
-
-    .view-section.active {
-      display: block;
-    }
-
-    .single-view-container {
-      max-width: 1460px;
-      margin: 18px auto 40px;
-      padding: 0 20px;
-    }
-
-    /* ==========================================================================
-       BOTÕES E CONTROLES DE FORMULÁRIO
-       ========================================================================== */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      padding: 10px 15px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background: var(--bg-surface);
-      color: var(--text-main);
-      font-family: inherit;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.16s ease;
-      text-decoration: none;
-      white-space: nowrap;
-    }
-
-    .btn:hover {
-      background: #F1F5FB;
-      border-color: var(--border-strong);
-      transform: translateY(-1px);
-    }
-
-    .btn:active {
-      transform: translateY(0);
-    }
-
-    .btn-sm {
-      padding: 7px 12px;
-      font-size: 0.79rem;
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
-      color: #FFFFFF;
-      border-color: transparent;
-      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.28);
-    }
-
-    .btn-primary:hover {
-      background: linear-gradient(135deg, #38BDF8 0%, var(--accent) 100%);
-      color: #FFFFFF;
-    }
-
-    .btn-success {
-      background: linear-gradient(135deg, #10B981 0%, var(--success) 100%);
-      color: #FFFFFF;
-      border-color: transparent;
-      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.26);
-    }
-
-    .btn-success:hover {
-      background: linear-gradient(135deg, #34D399 0%, #10B981 100%);
-      color: #FFFFFF;
-    }
-
-    .btn-danger-light {
-      background: var(--danger-soft);
-      color: var(--danger);
-      border-color: rgba(220, 38, 38, 0.28);
-    }
-
-    .btn-danger-light:hover {
-      background: rgba(220, 38, 38, 0.2);
-    }
-
-    /* ==========================================================================
-       3. ÁREA DE TRABALHO PRINCIPAL (2 COLUNAS)
-       ========================================================================== */
-    .workspace {
-      max-width: 1460px;
-      margin: 18px auto 44px;
-      padding: 0 20px;
-      display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-      gap: 22px;
-      align-items: start;
-    }
-
-    .form-panel {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 18px 20px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .card-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
-      flex-wrap: wrap;
-    }
-
-    .card-title {
-      margin: 0;
-      font-family: var(--font-display);
-      font-size: 0.98rem;
-      font-weight: 800;
-      color: var(--bg-navy);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .card-title-num {
-      width: 24px;
-      height: 24px;
-      border-radius: 7px;
-      background: var(--accent-soft);
-      color: var(--accent-dark);
-      font-size: 0.78rem;
-      font-weight: 800;
-      display: grid;
-      place-items: center;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .field.span-2 {
-      grid-column: span 2;
-    }
-
-    .field.span-3 {
-      grid-column: span 3;
-    }
-
-    label {
-      font-size: 0.79rem;
-      font-weight: 700;
-      color: #334155;
-    }
-
-    input[type="text"],
-    input[type="date"],
-    input[type="time"],
-    input[type="number"],
-    input[type="file"],
-    select,
-    textarea {
-      width: 100%;
-      padding: 9px 11px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background: var(--bg-subtle);
-      color: var(--text-main);
-      font-family: inherit;
-      font-size: 0.86rem;
-      transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
-    }
-
-    input:focus,
-    select:focus,
-    textarea:focus {
-      outline: none;
-      background: #FFFFFF;
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.15);
-    }
-
-    input[readonly] {
-      background: #E2E8F0;
+    body {
+      background-color: #EEF2F8;
       color: #0F172A;
-      font-weight: 700;
-      cursor: default;
-      border-color: #CBD5E1;
-    }
-
-    textarea {
-      resize: vertical;
-      min-height: 74px;
-    }
-
-    /* ==========================================================================
-       SENHA PADRÃO 3X3 INTERATIVA
-       ========================================================================== */
-    .pattern-box {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 12px;
-      flex-wrap: wrap;
+      -webkit-font-smoothing: antialiased;
     }
 
     #patternCanvas {
-      width: 156px;
-      height: 156px;
-      background: var(--bg-navy);
-      border-radius: 12px;
-      border: 2px solid rgba(56, 189, 248, 0.35);
       touch-action: none;
       cursor: crosshair;
-      flex-shrink: 0;
     }
 
-    .pattern-info {
-      flex: 1;
-      min-width: 140px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    /* ==========================================================================
-       CHECKLIST DE ENTRADA (10 CHIPS) + FOTOS DO APARELHO
-       ========================================================================== */
-    .checklist-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-    }
-
-    .check-chip {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 11px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background: var(--bg-subtle);
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      user-select: none;
-      transition: all 0.14s ease;
-    }
-
-    .check-chip:hover {
-      border-color: var(--accent);
-      background: #F0F9FF;
-    }
-
-    .check-chip.checked {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-      color: #0369A1;
-    }
-
-    .check-chip input {
-      accent-color: var(--accent-dark);
-      width: 15px;
-      height: 15px;
-      margin: 0;
-      cursor: pointer;
-    }
-
-    .photo-upload-box {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .photo-thumbs-form {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 4px;
-    }
-
-    .photo-thumb-item {
-      position: relative;
-      width: 72px;
-      height: 72px;
-      border-radius: 8px;
-      overflow: hidden;
-      border: 1px solid var(--border-strong);
-      background: #0F172A;
-    }
-
-    .photo-thumb-item img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .photo-thumb-remove {
-      position: absolute;
-      top: 2px;
-      right: 2px;
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      border: none;
-      background: rgba(220, 38, 38, 0.92);
-      color: #FFFFFF;
-      font-size: 12px;
-      font-weight: 800;
-      line-height: 1;
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-      padding: 0;
-    }
-
-    /* ==========================================================================
-       MODAL DE CÂMERA INTEGRADA AO VIVO (FUNCIONA EM WEBVIEW / MOBILE)
-       ========================================================================== */
-    .camera-modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 120;
-      background: rgba(7, 11, 30, 0.92);
+    /* Folha A4 (oculta na visualização normal da tela, visível na impressão/PDF) */
+    #printArea {
       display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 14px;
     }
 
-    .camera-modal-backdrop.open {
-      display: flex;
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 6mm;
+      }
+
+      body {
+        background: #FFFFFF !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      #appShell,
+      #toastContainer,
+      #cameraModal,
+      #orderDetailModal {
+        display: none !important;
+      }
+
+      #printArea {
+        display: block !important;
+        width: 100%;
+        background: #FFFFFF;
+        color: #0F172A;
+      }
+
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
     }
 
-    .camera-modal-box {
-      width: 100%;
-      max-width: 460px;
-      background: #0D1433;
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.5);
-      display: flex;
-      flex-direction: column;
-    }
-
-    .camera-modal-header {
-      padding: 12px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      color: #FFFFFF;
-      font-family: var(--font-display);
-      font-size: 0.92rem;
-      font-weight: 800;
-      border-bottom: 1px solid rgba(56, 189, 248, 0.2);
-    }
-
-    .camera-video-wrap {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 3 / 4;
-      background: #000000;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-
-    .camera-video-wrap video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .camera-modal-footer {
-      padding: 14px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: #070B1E;
-    }
-
-    /* ==========================================================================
-       LISTAGENS (HISTÓRICO DE ORDENS DE SERVIÇO)
-       ========================================================================== */
-    .toolbar-inline {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-
-    .list-box {
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      background: var(--bg-subtle);
-      max-height: 580px;
-      overflow-y: auto;
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .list-item {
-      background: #FFFFFF;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 12px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .list-item-main {
-      min-width: 0;
-      flex: 1;
-    }
-
-    .list-item-title {
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--bg-navy);
-    }
-
-    .list-item-sub {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      margin-top: 3px;
-    }
-
-    .list-item-actions {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    /* ==========================================================================
-       MODAL DE DETALHES DA OS NO HISTÓRICO
-       ========================================================================== */
-    .detail-modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 110;
-      background: rgba(7, 11, 30, 0.78);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-
-    .detail-modal-backdrop.open {
-      display: flex;
-    }
-
-    .detail-modal-box {
-      width: 100%;
-      max-width: 580px;
-      max-height: 88vh;
-      overflow-y: auto;
-      background: #FFFFFF;
-      border-radius: 16px;
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow-lg);
-      padding: 18px 20px;
-    }
-
-    .detail-modal-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 12px;
-    }
-
-    .detail-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px 14px;
-      font-size: 0.84rem;
-    }
-
-    .detail-full {
-      grid-column: span 2;
-    }
-
-    /* ==========================================================================
-       4. PRÉ-VISUALIZAÇÃO A4 EM 2 VIAS (TEMPO REAL)
-       ========================================================================== */
-    .preview-sticky {
-      position: sticky;
-      top: 84px;
-    }
-
-    .preview-toolbar {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
-      padding: 12px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      border-bottom: none;
-    }
-
-    .preview-toolbar-title {
-      font-family: var(--font-display);
-      font-size: 0.92rem;
-      font-weight: 800;
-      color: var(--bg-navy);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .live-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: #10B981;
-      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2);
-    }
-
-    .preview-frame {
-      background: #CBD5E1;
-      border: 1px solid var(--border);
-      padding: 14px;
-      box-shadow: var(--shadow-md);
-      overflow-x: auto;
-    }
-
-    .preview-bottom-actions {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-top: none;
-      border-radius: 0 0 var(--radius-lg) var(--radius-lg);
-      padding: 14px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 10px;
-      flex-wrap: wrap;
-      box-shadow: var(--shadow-md);
-    }
-
+    /* Estrutura interna da Folha A4 em 2 Vias */
     .a4-sheet {
       width: 100%;
       max-width: 794px;
-      min-height: 1122px;
       margin: 0 auto;
       background: #FFFFFF;
-      color: #0F172A;
-      border-radius: 6px;
-      padding: 12px 16px;
-      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.16);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 6px;
-      font-size: 0.68rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 10.5px;
+      line-height: 1.28;
     }
 
     .a4-copy {
-      border: 1px solid #CBD5E1;
+      border: 1.2px solid #94A3B8;
       border-radius: 8px;
       padding: 8px 10px;
       display: flex;
@@ -810,35 +106,49 @@
       background: #FFFFFF;
     }
 
-    .copy-badge {
-      display: inline-block;
-      font-size: 0.6rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      padding: 1px 7px;
-      border-radius: 999px;
-      background: #38BDF8;
-      color: #070B1E;
-      margin-bottom: 2px;
+    .a4-header {
+      background: linear-gradient(135deg, #070B1E 0%, #0D1433 100%);
+      color: #FFFFFF;
+      border-radius: 6px;
+      padding: 6px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 2.5px solid #38BDF8;
     }
 
-    .copy-badge.client {
-      background: #E2E8F0;
-      color: #0F172A;
+    .a4-section {
+      border: 1px solid #CBD5E1;
+      border-radius: 5px;
+      padding: 5px 8px;
+      background: #FFFFFF;
+    }
+
+    .a4-section-title {
+      font-size: 9px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #0D1433;
+      border-bottom: 1px solid #E2E8F0;
+      padding-bottom: 2px;
+      margin-bottom: 3px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
 
     .cut-line {
       display: flex;
       align-items: center;
       gap: 8px;
-      margin: 1px 0;
+      margin: 2px 0;
       color: #475569;
-      font-size: 0.65rem;
+      font-size: 9.5px;
       font-weight: 800;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      user-select: none;
     }
 
     .cut-line::before,
@@ -848,841 +158,561 @@
       border-top: 1.5px dashed #475569;
     }
 
-    .a4-header {
-      background: linear-gradient(135deg, var(--bg-navy) 0%, var(--bg-navy-2) 100%);
-      color: #FFFFFF;
-      border-radius: 7px;
-      padding: 6px 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      border-bottom: 2.5px solid var(--accent-cyan);
-    }
-
-    .a4-brand {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-    }
-
-    .a4-logo-box {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      background: #070B1E;
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      border-radius: 7px;
-      padding: 3px 7px;
-      flex-shrink: 0;
-    }
-
-    .a4-logo-text-main {
-      font-family: var(--font-display);
-      font-size: 0.56rem;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      color: #FFFFFF;
-      line-height: 1.05;
-      margin-top: 1px;
-    }
-
-    .a4-logo-text-main span {
-      color: #7CE8FF;
-    }
-
-    .a4-logo-text-sub {
-      font-size: 0.5rem;
-      font-style: italic;
-      font-weight: 600;
-      color: #38BDF8;
-      line-height: 1;
-    }
-
-    .a4-shop-name {
-      font-family: var(--font-display);
-      font-size: 0.86rem;
-      font-weight: 800;
-      color: #FFFFFF;
-      line-height: 1.15;
-    }
-
-    .a4-shop-meta {
-      font-size: 0.62rem;
-      color: #CBD5E1;
-      margin-top: 1px;
-    }
-
-    .a4-os-box {
-      text-align: right;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      border-radius: 6px;
-      padding: 4px 8px;
-      flex-shrink: 0;
-    }
-
-    .a4-os-num {
-      font-family: var(--font-display);
-      font-size: 0.86rem;
-      font-weight: 800;
-      color: var(--accent-cyan);
-    }
-
-    .a4-os-date {
-      font-size: 0.6rem;
-      color: #E2E8F0;
-    }
-
-    .a4-section {
-      border: 1px solid #CBD5E1;
-      border-radius: 5px;
-      padding: 4px 8px;
-      background: #FFFFFF;
-    }
-
-    .a4-section-title {
-      font-size: 0.6rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--bg-navy-2);
-      border-bottom: 1px solid #E2E8F0;
-      padding-bottom: 2px;
-      margin-bottom: 3px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .a4-grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 2px 10px;
-    }
-
-    .a4-row {
-      font-size: 0.66rem;
-      word-break: break-word;
-      line-height: 1.28;
-    }
-
-    .a4-row strong {
-      color: #1E293B;
-    }
-
-    .a4-device-pattern {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .a4-pattern-canvas {
-      width: 56px;
-      height: 56px;
-      border-radius: 5px;
-      border: 1px solid #94A3B8;
-      background: #0F172A;
-      flex-shrink: 0;
-    }
-
-    .a4-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 3px;
-    }
-
-    .a4-chip {
-      font-size: 0.59rem;
-      font-weight: 600;
-      padding: 1px 5px;
-      border-radius: 4px;
-      background: #F1F5F9;
-      border: 1px solid #CBD5E1;
-      color: #0F172A;
-    }
-
-    .a4-chip.active {
-      background: #E0F2FE;
-      border-color: #0284C7;
-      color: #0369A1;
-    }
-
-    /* Miniaturas de fotos na 1ª Via — Loja */
-    .a4-store-photos {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px;
-      margin-top: 3px;
-    }
-
-    .a4-store-photo-thumb {
-      width: 42px;
-      height: 42px;
-      border-radius: 4px;
-      border: 1px solid #94A3B8;
-      object-fit: cover;
-      background: #0F172A;
-    }
-
-    .a4-terms {
-      font-size: 0.58rem;
-      color: #334155;
-      white-space: pre-line;
-      line-height: 1.24;
-    }
-
-    .a4-signatures {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 18px;
-      margin-top: 10px;
-      text-align: center;
-    }
-
-    .sig-line {
-      border-top: 1px solid #475569;
-      padding-top: 2px;
-      font-size: 0.6rem;
-      color: #334155;
-      font-weight: 600;
-    }
-
-    .retirada-box {
-      margin-top: 4px;
-      padding: 5px 8px;
-      border: 1px dashed #64748B;
-      border-radius: 5px;
-      background: #F8FAFC;
-      font-size: 0.62rem;
-      font-weight: 700;
-      color: #0F172A;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    /* ==========================================================================
-       TOAST / MENSAGENS SEM ALERT()
-       ========================================================================== */
-    .toast-container {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      z-index: 999;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      max-width: 360px;
-    }
-
-    .toast {
-      background: var(--bg-navy);
-      color: #FFFFFF;
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      border-left: 4px solid var(--accent-cyan);
-      border-radius: var(--radius-sm);
-      padding: 10px 14px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      box-shadow: var(--shadow-lg);
-      animation: fadeInToast 0.18s ease;
-    }
-
-    .toast.success {
-      border-left-color: #10B981;
-    }
-
-    .toast.warn {
-      border-left-color: #F59E0B;
-    }
-
-    @keyframes fadeInToast {
-      from { opacity: 0; transform: translateY(8px); }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* ==========================================================================
-       RESPONSIVIDADE
-       ========================================================================== */
-    @media (max-width: 1120px) {
-      .workspace {
-        grid-template-columns: 1fr;
-      }
-      .preview-sticky {
-        position: static;
-      }
-    }
-
-    @media (max-width: 680px) {
-      .main-nav {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-      .grid-2, .grid-3, .checklist-grid, .a4-grid-2, .a4-signatures, .detail-grid {
-        grid-template-columns: 1fr;
-      }
-      .field.span-2, .field.span-3, .detail-full {
-        grid-column: span 1;
-      }
-      .topbar-inner, .main-nav-wrap, .workspace, .single-view-container {
-        padding-left: 12px;
-        padding-right: 12px;
-      }
-      .a4-header {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-      .a4-os-box {
-        text-align: left;
-        width: 100%;
-      }
-    }
-
-    /* ==========================================================================
-       IMPRESSÃO / PDF (PRESERVA APENAS A FOLHA A4 EM 2 VIAS)
-       ========================================================================== */
-    @media print {
-      @page {
-        size: A4 portrait;
-        margin: 6mm;
-      }
-      body {
-        background: #FFFFFF !important;
-      }
-      .topbar,
-      .main-nav-wrap,
-      .form-panel,
-      .preview-toolbar,
-      .preview-bottom-actions,
-      .toast-container,
-      .camera-modal-backdrop,
-      .detail-modal-backdrop,
-      #view-orders {
-        display: none !important;
-      }
-      #view-new-os {
-        display: block !important;
-      }
-      .workspace {
-        display: block !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        max-width: 100% !important;
-      }
-      .preview-frame {
-        background: #FFFFFF !important;
-        border: none !important;
-        padding: 0 !important;
-        box-shadow: none !important;
-        overflow: visible !important;
-      }
-      .a4-sheet {
-        max-width: 100% !important;
-        min-height: auto !important;
-        padding: 0 !important;
-        box-shadow: none !important;
-        border-radius: 0 !important;
-        gap: 5px !important;
-      }
-      .a4-copy {
-        padding: 6px 8px !important;
-        gap: 4px !important;
-      }
-      * {
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
-      }
+    .toast-anim {
+      animation: toastIn 0.2s ease-out forwards;
     }
   </style>
 </head>
-<body>
-  <!-- 1. CABEÇALHO SUPERIOR (TOPBAR NAVY #070B1E a #0D1433) -->
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand">
-        <div class="brand-logo-wrap" aria-hidden="true">
-          <svg width="38" height="38" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="icGradTop" x1="20" y1="10" x2="100" y2="110" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#E0F7FF" />
-                <stop offset="50%" stop-color="#7CE8FF" />
-                <stop offset="100%" stop-color="#19B5D8" />
-              </linearGradient>
-            </defs>
-            <!-- Smartphone aberto à direita -->
-            <path d="M84 42V22C84 16.4772 79.5228 12 74 12H44C38.4772 12 34 16.4772 34 22V98C34 103.523 38.4772 108 44 108H74C79.5228 108 84 103.523 84 98V86" stroke="url(#icGradTop)" stroke-width="5.5" stroke-linecap="round" />
-            <!-- Notch superior -->
-            <path d="M51 12H67L65 17H53L51 12Z" fill="url(#icGradTop)" />
-            <!-- Ponto do 'i' -->
-            <circle cx="53.5" cy="34.5" r="7.5" fill="url(#icGradTop)" />
-            <!-- Monograma 'ic' entrelaçado -->
-            <path d="M53.5 47V73C53.5 85 62.5 93 74.5 93C82.5 93 89 89.2 93 83.2L82.5 76.2C80.3 79.3 77.6 80.8 74.5 80.8C69.2 80.8 65.8 77.2 65.8 71.5V66.5C65.8 60.8 69.2 57.2 74.5 57.2C77.8 57.2 80.5 58.8 82.6 62L93 54.8C89 48.8 82.4 45 74.2 45C69.8 45 65.8 46.2 62.6 48.5V47H53.5Z" fill="url(#icGradTop)" />
-          </svg>
-        </div>
-        <div class="brand-wordmark">
-          <div class="brand-name-main"><span>IRECÊ</span> CELULAR</div>
-          <div class="brand-name-sub">Multi Mais · Irecê - BA</div>
-        </div>
-      </div>
-
-      <div class="os-live-badge" id="topbarOsBadge">OS #0001</div>
-    </div>
-  </header>
-
-  <!-- 2. MENU PRINCIPAL (2 ABAS) -->
-  <nav class="main-nav-wrap" aria-label="Menu principal">
-    <div class="main-nav">
-      <button type="button" class="nav-tab active" data-view="new-os" onclick="switchView('new-os')">
-        <span>Nova Ordem de Serviço</span>
-      </button>
-      <button type="button" class="nav-tab" data-view="orders" onclick="switchView('orders')">
-        <span>Conferir Ordens de Serviço</span>
-        <span class="nav-tab-badge" id="navOrdersCount">0</span>
-      </button>
-    </div>
-  </nav>
+<body class="min-h-screen flex flex-col">
 
   <!-- ========================================================================
-       3. ABA 'NOVA ORDEM DE SERVIÇO' (FORMULÁRIO + PRÉVIA A4 EM 2 VIAS)
+       SHELL INTERATIVO DA APLICAÇÃO (OCULTO DURANTE A IMPRESSÃO A4)
        ======================================================================== -->
-  <div id="view-new-os" class="view-section active">
-    <main class="workspace">
-      <div class="form-panel">
-        <!-- Seção 1: Identificação da OS -->
-        <section class="card">
-          <div class="card-header">
-            <h2 class="card-title"><span class="card-title-num">1</span> Identificação da OS</h2>
-            <button type="button" class="btn btn-sm" onclick="startFreshOrder(false)">Nova OS (Limpar Campos)</button>
-          </div>
-          <div class="grid-3">
-            <div class="field">
-              <label for="osNumber">Número da OS</label>
-              <input type="text" id="osNumber" readonly tabindex="-1" />
-            </div>
-            <div class="field">
-              <label for="osDate">Data de Entrada</label>
-              <input type="date" id="osDate" onchange="syncAll()" />
-            </div>
-            <div class="field">
-              <label for="osTime">Hora de Entrada</label>
-              <input type="time" id="osTime" onchange="syncAll()" />
-            </div>
-            <div class="field span-3">
-              <label for="osTechnician">Atendente / Técnico</label>
-              <input type="text" id="osTechnician" placeholder="Nome do atendente ou técnico responsável" oninput="syncAll()" />
-            </div>
-          </div>
-        </section>
+  <div id="appShell" class="flex-1 flex flex-col">
 
-        <!-- Seção 2: Dados do Cliente -->
-        <section class="card">
-          <div class="card-header">
-            <h2 class="card-title"><span class="card-title-num">2</span> Dados do Cliente</h2>
+    <!-- 1. CABEÇALHO EM AZUL-MARINHO ESCURO (#070B1E a #0D1433) + DETALHE CYAN (#38BDF8) -->
+    <header class="sticky top-0 z-40 bg-gradient-to-r from-[#070B1E] to-[#0D1433] text-white border-b border-sky-400/30 shadow-lg">
+      <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3 flex-wrap">
+        <div class="flex items-center gap-3.5">
+          <!-- Logotipo Vetorial SVG Irecê Celular - Multi Mais -->
+          <div class="w-12 h-12 rounded-xl bg-[#070B1E] border border-sky-400/45 flex items-center justify-center shadow-md shrink-0 p-1">
+            <svg width="38" height="38" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="icGradMain" x1="20" y1="10" x2="100" y2="110" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#E0F7FF" />
+                  <stop offset="50%" stop-color="#7CE8FF" />
+                  <stop offset="100%" stop-color="#19B5D8" />
+                </linearGradient>
+              </defs>
+              <path d="M84 42V22C84 16.4772 79.5228 12 74 12H44C38.4772 12 34 16.4772 34 22V98C34 103.523 38.4772 108 44 108H74C79.5228 108 84 103.523 84 98V86" stroke="url(#icGradMain)" stroke-width="5.5" stroke-linecap="round" />
+              <path d="M51 12H67L65 17H53L51 12Z" fill="url(#icGradMain)" />
+              <circle cx="53.5" cy="34.5" r="7.5" fill="url(#icGradMain)" />
+              <path d="M53.5 47V73C53.5 85 62.5 93 74.5 93C82.5 93 89 89.2 93 83.2L82.5 76.2C80.3 79.3 77.6 80.8 74.5 80.8C69.2 80.8 65.8 77.2 65.8 71.5V66.5C65.8 60.8 69.2 57.2 74.5 57.2C77.8 57.2 80.5 58.8 82.6 62L93 54.8C89 48.8 82.4 45 74.2 45C69.8 45 65.8 46.2 62.6 48.5V47H53.5Z" fill="url(#icGradMain)" />
+            </svg>
           </div>
-          <div class="grid-2">
-            <div class="field span-2">
-              <label for="quickClientSelect">Seletor Rápido de Clientes Cadastrados</label>
-              <select id="quickClientSelect" onchange="applyQuickClient(this.value)">
-                <option value="">-- Selecione um cliente salvo ou preencha abaixo --</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="clientName">Nome Completo *</label>
-              <input type="text" id="clientName" placeholder="Nome completo do cliente" oninput="syncAll()" />
-            </div>
-            <div class="field">
-              <label for="clientPhone">WhatsApp / Telefone</label>
-              <input type="text" id="clientPhone" placeholder="(74) 99999-0000" maxlength="15" oninput="maskPhoneInput(this); syncAll();" />
-            </div>
-            <div class="field">
-              <label for="clientCpf">CPF (Opcional)</label>
-              <input type="text" id="clientCpf" placeholder="000.000.000-00" maxlength="14" oninput="maskCpfInput(this); syncAll();" />
-            </div>
-            <div class="field">
-              <label for="clientAddress">Endereço</label>
-              <input type="text" id="clientAddress" placeholder="Rua, número, bairro" oninput="syncAll()" />
-            </div>
-            <div class="field">
-              <label for="clientState">Estado (UF)</label>
-              <select id="clientState" onchange="onStateChange('clientState', 'clientCity', ''); syncAll();">
-                <option value="">Selecione o estado...</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="clientCity">Município</label>
-              <input type="text" id="clientCity" list="clientCityList" placeholder="Digite para buscar o município..." autocomplete="off" oninput="syncAll()" />
-              <datalist id="clientCityList"></datalist>
-            </div>
+          <div>
+            <h1 class="font-display text-lg sm:text-xl font-extrabold tracking-wide leading-tight">
+              <span class="text-[#7CE8FF]">IRECÊ</span> CELULAR <span class="text-sky-400 font-bold text-sm sm:text-base">· Multi Mais</span>
+            </h1>
+            <p class="text-xs text-slate-300 mt-0.5">
+              Av. Caraíbas, 475 - Centro - Irecê/BA · WhatsApp: (74) 99985-3504
+            </p>
           </div>
-        </section>
+        </div>
 
-        <!-- Seção 3: Dados do Aparelho e Senha -->
-        <section class="card">
-          <div class="card-header">
-            <h2 class="card-title"><span class="card-title-num">3</span> Dados do Aparelho e Senha</h2>
-          </div>
-          <div class="grid-2">
-            <div class="field">
-              <label for="brandSelect">Marca</label>
-              <select id="brandSelect" onchange="handleBrandSelectChange()">
-                <option value="">Selecione a marca...</option>
-              </select>
-              <input type="text" id="deviceBrandManual" placeholder="Digite a marca manualmente..." style="display:none; margin-top:4px;" oninput="syncAll()" />
-            </div>
-            <div class="field">
-              <label for="modelSelect">Modelo</label>
-              <select id="modelSelect" onchange="handleModelSelectChange()">
-                <option value="">Selecione o modelo...</option>
-              </select>
-              <input type="text" id="deviceModelManual" placeholder="Digite o modelo manualmente..." style="display:none; margin-top:4px;" oninput="syncAll()" />
-            </div>
-            <div class="field">
-              <label for="deviceImei">IMEI / Número de Série</label>
-              <input type="text" id="deviceImei" placeholder="Opcional" oninput="syncAll()" />
-            </div>
-            <div class="field">
-              <label for="devicePass">Senha Numérica / Alfanumérica</label>
-              <input type="text" id="devicePass" placeholder="Ex.: 1234 ou sem senha" oninput="syncAll()" />
-            </div>
-            <div class="field span-2">
-              <label for="deviceDefect">Defeito Relatado pelo Cliente</label>
-              <textarea id="deviceDefect" placeholder="Descreva detalhadamente o defeito informado pelo cliente..." oninput="syncAll()"></textarea>
-            </div>
-          </div>
-
-          <div style="margin-top:12px;">
-            <label style="display:block; margin-bottom:6px;">Senha Padrão 3x3</label>
-            <div class="pattern-box">
-              <canvas id="patternCanvas" width="156" height="156"></canvas>
-              <div class="pattern-info">
-                <div>
-                  <button type="button" class="btn btn-sm" onclick="clearPattern()">Limpar Padrão</button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- Seção 4: Checklist de Entrada e Registro Fotográfico -->
-        <section class="card">
-          <div class="card-header">
-            <h2 class="card-title"><span class="card-title-num">4</span> Checklist de Entrada e Registro Fotográfico</h2>
-            <button type="button" class="btn btn-sm" onclick="clearChecklist()">Desmarcar Tudo</button>
-          </div>
-          <div class="checklist-grid" id="checklistContainer"></div>
-
-          <div class="field" style="margin-top:12px;">
-            <label for="checklistExtraNote">Observação / Problema Adicional no Checklist</label>
-            <input type="text" id="checklistExtraNote" placeholder="Digite algum problema adicional pontual desta OS..." oninput="syncAll()" />
-          </div>
-
-          <div class="field photo-upload-box" style="margin-top:12px;">
-            <label>Registro Fotográfico de Entrada (até 4 fotos · exibidas em miniatura na 1ª Via — Loja)</label>
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button type="button" class="btn btn-primary btn-sm" onclick="openInAppCamera()">📷 Tirar Foto (Câmera)</button>
-              <button type="button" class="btn btn-sm" onclick="document.getElementById('devicePhotosInput').click()">🖼️ Escolher da Galeria</button>
-            </div>
-            <input type="file" id="deviceCameraInput" accept="image/*" capture="environment" style="display:none;" onchange="handleDevicePhotosUpload(event)" />
-            <input type="file" id="devicePhotosInput" accept="image/*" multiple style="display:none;" onchange="handleDevicePhotosUpload(event)" />
-            <div class="photo-thumbs-form" id="formPhotosPreview"></div>
-          </div>
-        </section>
-
-        <!-- Seção 5: Valor Previsto e Termos -->
-        <section class="card">
-          <div class="card-header">
-            <h2 class="card-title"><span class="card-title-num">5</span> Valor Previsto e Termos</h2>
-          </div>
-          <div class="grid-2">
-            <div class="field span-2">
-              <label for="osValue">Valor Previsto (R$)</label>
-              <input type="text" id="osValue" placeholder="R$ 0,00" oninput="formatCurrencyInput(this); syncAll();" />
-            </div>
-            <div class="field span-2">
-              <label for="osTerms">DECLARAÇÃO DE CONSENTIMENTO: Declaro estar ciente e de acordo com as condições desta Ordem de Serviço:</label>
-              <textarea id="osTerms" rows="4" oninput="syncAll()"></textarea>
-            </div>
-          </div>
-        </section>
+        <!-- Badge Sequencial OS #0001 -->
+        <div class="flex items-center gap-2">
+          <span id="headerOsBadge" class="inline-flex items-center px-4 py-1.5 rounded-full bg-sky-500/20 border-2 border-[#38BDF8] text-white font-display font-extrabold text-sm sm:text-base tracking-wider shadow-[0_0_18px_rgba(56,189,248,0.28)]">
+            OS #0001
+          </span>
+        </div>
       </div>
+    </header>
 
-      <!-- ======================================================================
-           4. PRÉ-VISUALIZAÇÃO A4 EM 2 VIAS E AÇÕES PRINCIPAIS
-           ====================================================================== -->
-      <aside class="preview-sticky">
-        <div class="preview-toolbar">
-          <div class="preview-toolbar-title">
-            <span class="live-dot"></span>
-            <span>Pré-visualização Folha A4 (2 Vias)</span>
+    <!-- NAVEGAÇÃO LIMPA COM 2 ABAS -->
+    <nav class="max-w-6xl w-full mx-auto px-4 mt-4" aria-label="Abas principais">
+      <div class="bg-white border border-slate-200 rounded-2xl p-1.5 grid grid-cols-2 gap-2 shadow-sm">
+        <button type="button" id="tabBtnNewOs" onclick="switchTab('new-os')" class="py-3 px-3 rounded-xl font-display font-bold text-sm sm:text-base transition flex items-center justify-center gap-2 bg-gradient-to-r from-[#070B1E] to-[#0D1433] text-white shadow">
+          <span>Nova Ordem de Serviço</span>
+        </button>
+        <button type="button" id="tabBtnOrders" onclick="switchTab('orders')" class="py-3 px-3 rounded-xl font-display font-bold text-sm sm:text-base transition flex items-center justify-center gap-2 bg-slate-100 text-slate-700 hover:bg-slate-200">
+          <span>Conferir Ordens de Serviço</span>
+          <span id="ordersCountBadge" class="px-2.5 py-0.5 text-xs font-extrabold rounded-full bg-sky-100 text-sky-800">0</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- ======================================================================
+         ABA 1: NOVA ORDEM DE SERVIÇO
+         ====================================================================== -->
+    <main id="viewNewOs" class="max-w-6xl w-full mx-auto px-4 py-5 space-y-5">
+
+      <!-- SEÇÃO 1 — DADOS DE ENTRADA -->
+      <section class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+        <div class="flex items-center justify-between gap-3 pb-3 mb-4 border-b border-slate-100 flex-wrap">
+          <h2 class="font-display font-extrabold text-base sm:text-lg text-[#070B1E] flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-lg bg-sky-100 text-sky-700 text-xs font-extrabold grid place-items-center">1</span>
+            Dados de Entrada
+          </h2>
+          <span class="text-xs font-semibold text-slate-500">CNPJ: 64.960.266/0001-23 · CEP 44860-089</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label for="osNumberInput" class="block text-xs font-bold text-slate-700 mb-1">Número da OS</label>
+            <input type="text" id="osNumberInput" readonly tabindex="-1" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-100 text-slate-900 font-extrabold text-sm cursor-default" />
+          </div>
+          <div>
+            <label for="osDateInput" class="block text-xs font-bold text-slate-700 mb-1">Data de Entrada</label>
+            <input type="date" id="osDateInput" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-sm focus:bg-white focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 outline-none" />
+          </div>
+          <div>
+            <label for="osTimeInput" class="block text-xs font-bold text-slate-700 mb-1">Hora de Entrada</label>
+            <input type="time" id="osTimeInput" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-sm focus:bg-white focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 outline-none" />
+          </div>
+        </div>
+      </section>
+
+      <!-- SEÇÃO 2 — DADOS DO CLIENTE -->
+      <section class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+        <div class="flex items-center justify-between gap-3 pb-3 mb-4 border-b border-slate-100 flex-wrap">
+          <h2 class="font-display font-extrabold text-base sm:text-lg text-[#070B1E] flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-lg bg-sky-100 text-sky-700 text-xs font-extrabold grid place-items-center">2</span>
+            Dados do Cliente
+          </h2>
+          <span id="clientLoadedTag" class="hidden text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">Cadastro carregado</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="clientName" class="block text-xs font-bold text-slate-700 mb-1">Nome Completo *</label>
+            <input type="text" id="clientName" list="savedClientsDatalist" autocomplete="off" placeholder="Digite o nome para buscar ou cadastrar..." oninput="handleClientNameInput()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-sm focus:bg-white focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 outline-none" />
+            <datalist id="savedClientsDatalist"></datalist>
+          </div>
+
+          <div>
+            <label for="clientPhone" class="block text-xs font-bold text-slate-700 mb-1">WhatsApp / Telefone</label>
+            <input type="text" id="clientPhone" maxlength="15" placeholder="(74) 99999-9999" oninput="maskPhone(this)" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-sm focus:bg-white focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 outline-none" />
+          </div>
+
+          <div>
+            <label for="clientCpf" class="block text-xs font-bold text-slate-700 mb-1">CPF (Opcional)</label>
+            <input type="text" id="clientCpf" maxlength="14" placeholder="000.000.000-00" oninput="maskCpf(this)" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-sm focus:bg-white focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 outline-none" />
+          </div>
+
+          <div>
+            <label for="clientAddress" class="block text-xs font-bold text-slate-700 mb-1">Endereço</label>
+            <input type="text" id="clientAddress" placeholder="Rua, número, bairro" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-sm focus:bg-white focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 outline-none" />
+          </div>
+
+          <div>
+            <label for="clientState" class="block text-xs font-bold text-slate-700 mb-1">Estado (UF)</label>
+            <select id="clientState" onchange="handleStateChange()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-sm focus:bg-white focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 outline-none"></select>
+          </div>
+
+          <div>
+            <label for="clientCity" class="block text-xs font-bold text-slate-700 mb-1">Município</label>
+            <input type="text" id="clientCity" list="clientCitiesDatalist" autocomplete="off" placeholder="Digite para buscar o município..." class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-sm focus:bg-white focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 outline-none" />
+            <datalist id="clientCitiesDatalist"></datalist>
           </div>
         </div>
 
-        <div class="preview-frame">
-          <article class="a4-sheet" id="a4Sheet">
-            <!-- 1ª VIA — LOJA -->
-            <div class="a4-copy">
-              <div class="a4-header">
-                <div class="a4-brand">
-                  <div class="a4-logo-box">
-                    <svg width="26" height="26" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <defs>
-                        <linearGradient id="icGradStore" x1="20" y1="10" x2="100" y2="110" gradientUnits="userSpaceOnUse">
-                          <stop offset="0%" stop-color="#E0F7FF" />
-                          <stop offset="50%" stop-color="#7CE8FF" />
-                          <stop offset="100%" stop-color="#19B5D8" />
-                        </linearGradient>
-                      </defs>
-                      <path d="M84 42V22C84 16.4772 79.5228 12 74 12H44C38.4772 12 34 16.4772 34 22V98C34 103.523 38.4772 108 44 108H74C79.5228 108 84 103.523 84 98V86" stroke="url(#icGradStore)" stroke-width="5.5" stroke-linecap="round" />
-                      <path d="M51 12H67L65 17H53L51 12Z" fill="url(#icGradStore)" />
-                      <circle cx="53.5" cy="34.5" r="7.5" fill="url(#icGradStore)" />
-                      <path d="M53.5 47V73C53.5 85 62.5 93 74.5 93C82.5 93 89 89.2 93 83.2L82.5 76.2C80.3 79.3 77.6 80.8 74.5 80.8C69.2 80.8 65.8 77.2 65.8 71.5V66.5C65.8 60.8 69.2 57.2 74.5 57.2C77.8 57.2 80.5 58.8 82.6 62L93 54.8C89 48.8 82.4 45 74.2 45C69.8 45 65.8 46.2 62.6 48.5V47H53.5Z" fill="url(#icGradStore)" />
-                    </svg>
-                    <div class="a4-logo-text-main"><span>IRECÊ</span> CELULAR</div>
-                    <div class="a4-logo-text-sub">Multi Mais</div>
-                  </div>
-                  <div>
-                    <span class="copy-badge">1ª VIA — LOJA</span>
-                    <div class="a4-shop-name">Irecê Celular - Multi Mais</div>
-                    <div class="a4-shop-meta">Av. Caraíbas, 475 · Centro · Irecê - BA · WhatsApp: (74) 99915-9001</div>
-                  </div>
-                </div>
-                <div class="a4-os-box">
-                  <div class="a4-os-num" id="pvOsNumber">OS #0001</div>
-                  <div class="a4-os-date" id="pvOsDateTime">Entrada: --/--/---- às --:--</div>
-                </div>
-              </div>
+        <!-- Rodapé da ficha do cliente -->
+        <div class="mt-4 pt-3 border-t border-dashed border-slate-200 flex items-center justify-end gap-2.5 flex-wrap">
+          <button type="button" onclick="clearClientSection()" class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-semibold text-xs sm:text-sm transition">
+            Limpar
+          </button>
+          <button type="button" id="btnDeleteClient" onclick="deleteLoadedClient()" class="hidden px-4 py-2 rounded-xl border border-red-200 bg-red-50 hover:bg-red-100 text-red-700 font-semibold text-xs sm:text-sm transition">
+            Excluir Cliente
+          </button>
+          <button type="button" id="btnSaveClient" onclick="saveOrUpdateClient()" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-semibold text-xs sm:text-sm shadow-sm transition">
+            Salvar Cliente
+          </button>
+        </div>
+      </section>
 
-              <div class="a4-section">
-                <div class="a4-section-title">
-                  <span>Dados do Cliente</span>
-                  <span id="pvTechnician" style="font-weight:700; color:#475569;">Atendente: —</span>
-                </div>
-                <div class="a4-grid-2">
-                  <div class="a4-row"><strong>Cliente:</strong> <span id="pvClientName">—</span></div>
-                  <div class="a4-row"><strong>WhatsApp:</strong> <span id="pvClientPhone">—</span></div>
-                  <div class="a4-row"><strong>CPF:</strong> <span id="pvClientCpf">—</span></div>
-                  <div class="a4-row"><strong>Cidade / UF:</strong> <span id="pvClientCityState">—</span></div>
-                  <div class="a4-row" style="grid-column: span 2;"><strong>Endereço:</strong> <span id="pvClientAddress">—</span></div>
-                </div>
-              </div>
-
-              <div class="a4-section">
-                <div class="a4-section-title">
-                  <span>Dados do Aparelho e Senha</span>
-                  <span id="pvOsValue" style="color:#0284C7;">Valor Previsto: R$ 0,00</span>
-                </div>
-                <div class="a4-device-pattern">
-                  <div class="a4-grid-2" style="flex:1;">
-                    <div class="a4-row"><strong>Marca:</strong> <span id="pvDeviceBrand">—</span></div>
-                    <div class="a4-row"><strong>Modelo:</strong> <span id="pvDeviceModel">—</span></div>
-                    <div class="a4-row"><strong>IMEI / Série:</strong> <span id="pvDeviceImei">—</span></div>
-                    <div class="a4-row"><strong>Senha:</strong> <span id="pvDevicePass">—</span></div>
-                  </div>
-                  <canvas id="a4PatternCanvasStore" class="a4-pattern-canvas" width="56" height="56"></canvas>
-                </div>
-              </div>
-
-              <div class="a4-section">
-                <div class="a4-section-title">Defeito Relatado e Checklist de Entrada</div>
-                <div class="a4-row" style="margin-bottom:3px;"><strong>Defeito Relatado:</strong> <span id="pvDeviceDefect">—</span></div>
-                <div class="a4-chips" id="pvChecklist"></div>
-                <div id="pvStorePhotosSection" style="display:none; margin-top:4px; border-top:1px dashed #CBD5E1; padding-top:3px;">
-                  <div style="font-size:0.57rem; font-weight:700; color:#334155;">Registro Fotográfico de Entrada:</div>
-                  <div class="a4-store-photos" id="pvStorePhotos"></div>
-                </div>
-              </div>
-
-              <div class="retirada-box">
-                <span>Retirado por: ________________________</span>
-                <span>CPF: ________________</span>
-                <span>Data: ___/___/_____</span>
-                <span>Assinatura: ______________________</span>
-              </div>
-            </div>
-
-            <!-- MARCAÇÃO DE CORTE ENTRE AS 2 VIAS -->
-            <div class="cut-line">✂ Corte aqui ✂</div>
-
-            <!-- 2ª VIA — CLIENTE -->
-            <div class="a4-copy">
-              <div class="a4-header">
-                <div class="a4-brand">
-                  <div class="a4-logo-box">
-                    <svg width="26" height="26" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <defs>
-                        <linearGradient id="icGradClient" x1="20" y1="10" x2="100" y2="110" gradientUnits="userSpaceOnUse">
-                          <stop offset="0%" stop-color="#E0F7FF" />
-                          <stop offset="50%" stop-color="#7CE8FF" />
-                          <stop offset="100%" stop-color="#19B5D8" />
-                        </linearGradient>
-                      </defs>
-                      <path d="M84 42V22C84 16.4772 79.5228 12 74 12H44C38.4772 12 34 16.4772 34 22V98C34 103.523 38.4772 108 44 108H74C79.5228 108 84 103.523 84 98V86" stroke="url(#icGradClient)" stroke-width="5.5" stroke-linecap="round" />
-                      <path d="M51 12H67L65 17H53L51 12Z" fill="url(#icGradClient)" />
-                      <circle cx="53.5" cy="34.5" r="7.5" fill="url(#icGradClient)" />
-                      <path d="M53.5 47V73C53.5 85 62.5 93 74.5 93C82.5 93 89 89.2 93 83.2L82.5 76.2C80.3 79.3 77.6 80.8 74.5 80.8C69.2 80.8 65.8 77.2 65.8 71.5V66.5C65.8 60.8 69.2 57.2 74.5 57.2C77.8 57.2 80.5 58.8 82.6 62L93 54.8C89 48.8 82.4 45 74.2 45C69.8 45 65.8 46.2 62.6 48.5V47H53.5Z" fill="url(#icGradClient)" />
-                    </svg>
-                    <div class="a4-logo-text-main"><span>IRECÊ</span> CELULAR</div>
-                    <div class="a4-logo-text-sub">Multi Mais</div>
-                  </div>
-                  <div>
-                    <span class="copy-badge client">2ª VIA — CLIENTE</span>
-                    <div class="a4-shop-name">Irecê Celular - Multi Mais</div>
-                    <div class="a4-shop-meta">Av. Caraíbas, 475 · Centro · Irecê - BA · WhatsApp: (74) 99915-9001</div>
-                  </div>
-                </div>
-                <div class="a4-os-box">
-                  <div class="a4-os-num" id="pvOsNumberClient">OS #0001</div>
-                  <div class="a4-os-date" id="pvOsDateTimeClient">Entrada: --/--/---- às --:--</div>
-                </div>
-              </div>
-
-              <div class="a4-section">
-                <div class="a4-section-title">
-                  <span>Dados do Cliente</span>
-                  <span id="pvTechnicianClient" style="font-weight:700; color:#475569;">Atendente: —</span>
-                </div>
-                <div class="a4-grid-2">
-                  <div class="a4-row"><strong>Cliente:</strong> <span id="pvClientNameClient">—</span></div>
-                  <div class="a4-row"><strong>WhatsApp:</strong> <span id="pvClientPhoneClient">—</span></div>
-                  <div class="a4-row"><strong>CPF:</strong> <span id="pvClientCpfClient">—</span></div>
-                  <div class="a4-row"><strong>Cidade / UF:</strong> <span id="pvClientCityStateClient">—</span></div>
-                  <div class="a4-row" style="grid-column: span 2;"><strong>Endereço:</strong> <span id="pvClientAddressClient">—</span></div>
-                </div>
-              </div>
-
-              <div class="a4-section">
-                <div class="a4-section-title">
-                  <span>Dados do Aparelho e Defeito</span>
-                  <span id="pvOsValueClient" style="color:#0284C7;">Valor Previsto: R$ 0,00</span>
-                </div>
-                <div class="a4-grid-2">
-                  <div class="a4-row"><strong>Marca:</strong> <span id="pvDeviceBrandClient">—</span></div>
-                  <div class="a4-row"><strong>Modelo:</strong> <span id="pvDeviceModelClient">—</span></div>
-                  <div class="a4-row" style="grid-column:span 2;"><strong>IMEI / Série:</strong> <span id="pvDeviceImeiClient">—</span></div>
-                  <div class="a4-row" style="grid-column:span 2;"><strong>Defeito Relatado:</strong> <span id="pvDeviceDefectClient">—</span></div>
-                </div>
-              </div>
-
-              <div class="a4-section">
-                <div class="a4-section-title">Checklist de Entrada</div>
-                <div class="a4-chips" id="pvChecklistClient"></div>
-              </div>
-
-              <div class="a4-section">
-                <div class="a4-section-title">DECLARAÇÃO DE CONSENTIMENTO: Declaro estar ciente e de acordo com as condições desta Ordem de Serviço:</div>
-                <div class="a4-terms" id="pvTermsClient"></div>
-              </div>
-
-              <div class="a4-signatures">
-                <div class="sig-line">Assinatura do Cliente</div>
-                <div class="sig-line">Assinatura da Loja · Irecê Celular - Multi Mais</div>
-              </div>
-            </div>
-          </article>
+      <!-- SEÇÃO 3 — IDENTIFICAÇÃO DO APARELHO E PADRÃO 3X3 -->
+      <section class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+        <div class="flex items-center justify-between gap-3 pb-3 mb-4 border-b border-slate-100">
+          <h2 class="font-display font-extrabold text-base sm:text-lg text-[#070B1E] flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-lg bg-sky-100 text-sky-700 text-xs font-extrabold grid place-items-center">3</span>
+            Identificação do Aparelho e Padrão 3x3
+          </h2>
         </div>
 
-        <!-- Ações principais abaixo da folha A4 -->
-        <div class="preview-bottom-actions">
-          <button type="button" class="btn" onclick="startFreshOrder(false)">Nova OS (Limpar Campos)</button>
-          <button type="button" class="btn btn-success" onclick="handleWhatsAppAndSave()">Enviar WhatsApp</button>
-          <button type="button" class="btn btn-primary" onclick="handlePrintAndSave()">Imprimir / PDF</button>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="brandSelect" class="block text-xs font-bold text-slate-700 mb-1">Marca</label>
+            <select id="brandSelect" onchange="handleBrandChange()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-sm focus:bg-white focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 outline-none"></select>
+            <input type="text" id="brandManualInput" placeholder="Digite o nome da marca..." class="hidden mt-2 w-full px-3 py-2.5 rounded-xl border border-sky-300 bg-sky-50/40 text-sm focus:bg-white focus:border-sky-500 outline-none" />
+          </div>
+
+          <div>
+            <label for="modelSelect" class="block text-xs font-bold text-slate-700 mb-1">Modelo</label>
+            <select id="modelSelect" onchange="handleModelChange()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-sm focus:bg-white focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 outline-none"></select>
+            <div id="modelManualWrapper" class="hidden mt-2 flex gap-2">
+              <input type="text" id="modelManualInput" placeholder="Digite o modelo do aparelho..." class="flex-1 px-3 py-2.5 rounded-xl border border-sky-300 bg-sky-50/40 text-sm focus:bg-white focus:border-sky-500 outline-none" />
+              <button type="button" onclick="saveNewModelToCatalog()" title="Salvar modelo na lista desta marca" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold whitespace-nowrap">
+                + Salvar na lista
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <label for="deviceImei" class="block text-xs font-bold text-slate-700 mb-1">IMEI / Nº de Série (Opcional)</label>
+            <input type="text" id="deviceImei" placeholder="Opcional" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-sm focus:bg-white focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 outline-none" />
+          </div>
+
+          <div>
+            <label for="devicePin" class="block text-xs font-bold text-slate-700 mb-1">Senha Numérica / PIN (Opcional)</label>
+            <input type="text" id="devicePin" placeholder="Ex.: 1234 ou sem senha" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-sm focus:bg-white focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 outline-none" />
+          </div>
         </div>
-      </aside>
+
+        <!-- Desenho Interativo Padrão 3x3 (sem texto de sequência numérica) -->
+        <div class="mt-4 pt-4 border-t border-slate-100">
+          <label class="block text-xs font-bold text-slate-700 mb-2">Senha de Desbloqueio · Padrão 3x3 (Toque ou arraste para desenhar)</label>
+          <div class="flex items-center gap-4 flex-wrap bg-slate-50 border border-slate-200 rounded-2xl p-3.5">
+            <canvas id="patternCanvas" width="168" height="168" class="rounded-xl bg-[#070B1E] border-2 border-sky-400/40 shadow-inner shrink-0"></canvas>
+            <div class="flex flex-col gap-2">
+              <p class="text-xs text-slate-600 max-w-xs">
+                Conecte os pontos na grade ao lado. O desenho será impresso exclusivamente na <strong>1ª Via — Loja</strong>.
+              </p>
+              <div>
+                <button type="button" onclick="clearPattern()" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-semibold text-xs transition">
+                  Limpar Padrão
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEÇÃO 4 — CHECKLIST DE ENTRADA E REGISTRO FOTOGRÁFICO AO VIVO -->
+      <section class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+        <div class="flex items-center justify-between gap-3 pb-3 mb-4 border-b border-slate-100 flex-wrap">
+          <h2 class="font-display font-extrabold text-base sm:text-lg text-[#070B1E] flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-lg bg-sky-100 text-sky-700 text-xs font-extrabold grid place-items-center">4</span>
+            Checklist de Entrada e Registro Fotográfico
+          </h2>
+          <button type="button" onclick="clearChecklist()" class="px-3 py-1.5 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-700 font-semibold text-xs transition">
+            Desmarcar Tudo
+          </button>
+        </div>
+
+        <div id="checklistGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+
+        <div class="mt-4">
+          <label for="checklistExtraNote" class="block text-xs font-bold text-slate-700 mb-1">Observação adicional do checklist (opcional)</label>
+          <input type="text" id="checklistExtraNote" placeholder="Alguma observação adicional pontual sobre o estado físico do aparelho..." class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-sm focus:bg-white focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 outline-none" />
+        </div>
+
+        <!-- Câmera Integrada ao Vivo -->
+        <div class="mt-4 pt-4 border-t border-slate-100">
+          <label class="block text-xs font-bold text-slate-700 mb-2">Fotos do Aparelho (até 4 fotos · impressas em miniatura na 1ª Via — Loja)</label>
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <button type="button" onclick="openLiveCamera()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#070B1E] to-[#0D1433] hover:opacity-95 text-white font-semibold text-xs sm:text-sm flex items-center gap-2 shadow-sm transition">
+              <span>📷 Abrir Câmera</span>
+            </button>
+            <button type="button" onclick="document.getElementById('galleryFileInput').click()" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-semibold text-xs sm:text-sm transition">
+              🖼️ Selecionar da Galeria
+            </button>
+            <input type="file" id="galleryFileInput" accept="image/*" multiple class="hidden" onchange="handleGalleryFiles(event)" />
+          </div>
+
+          <div id="photosGalleryPreview" class="mt-3 flex flex-wrap gap-3"></div>
+        </div>
+      </section>
+
+      <!-- SEÇÃO 5 — DEFEITO RELATADO, VALOR PREVISTO E TERMOS -->
+      <section class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+        <div class="flex items-center justify-between gap-3 pb-3 mb-4 border-b border-slate-100">
+          <h2 class="font-display font-extrabold text-base sm:text-lg text-[#070B1E] flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-lg bg-sky-100 text-sky-700 text-xs font-extrabold grid place-items-center">5</span>
+            Defeito Relatado, Valor Previsto e Termos
+          </h2>
+        </div>
+
+        <div class="space-y-4">
+          <div>
+            <label for="deviceDefect" class="block text-xs font-bold text-slate-700 mb-1">Defeito Relatado pelo Cliente *</label>
+            <textarea id="deviceDefect" rows="3" placeholder="Descreva detalhadamente o defeito informado pelo cliente..." class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-sm focus:bg-white focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 outline-none"></textarea>
+          </div>
+
+          <div>
+            <label for="osEstimatedValue" class="block text-xs font-bold text-slate-700 mb-1">Valor Previsto (R$)</label>
+            <input type="text" id="osEstimatedValue" placeholder="R$ 0,00" oninput="maskCurrency(this)" class="w-full sm:max-w-xs px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-sm font-bold text-slate-900 focus:bg-white focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 outline-none" />
+          </div>
+
+          <div>
+            <label for="osTerms" class="block text-xs font-bold text-slate-700 mb-1">Termos e Condições de Serviço (Declaração de Consentimento)</label>
+            <textarea id="osTerms" rows="3" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-xs text-slate-700 leading-relaxed focus:bg-white focus:border-sky-500 outline-none"></textarea>
+          </div>
+        </div>
+
+        <!-- Botões de Ação -->
+        <div class="mt-6 pt-4 border-t border-slate-200 flex items-center justify-end gap-3 flex-wrap">
+          <button type="button" onclick="resetOrderForm(false)" class="px-4 py-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-bold text-xs sm:text-sm transition">
+            Nova OS (Limpar Campos)
+          </button>
+          <button type="button" onclick="submitWhatsAppOrder()" class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-md transition flex items-center gap-2">
+            <span>Enviar WhatsApp</span>
+          </button>
+          <button type="button" onclick="submitPrintOrder()" class="px-5 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs sm:text-sm shadow-md transition flex items-center gap-2">
+            <span>Imprimir / PDF</span>
+          </button>
+        </div>
+      </section>
     </main>
+
+    <!-- ======================================================================
+         ABA 2: CONFERIR ORDENS DE SERVIÇO
+         ====================================================================== -->
+    <section id="viewOrders" class="hidden max-w-6xl w-full mx-auto px-4 py-5">
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+        <div class="flex items-center justify-between gap-3 pb-3 mb-4 border-b border-slate-100 flex-wrap">
+          <h2 class="font-display font-extrabold text-base sm:text-lg text-[#070B1E]">
+            Histórico de Ordens de Serviço Emitidas
+          </h2>
+          <button type="button" onclick="resetOrderForm(false); switchTab('new-os');" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs sm:text-sm transition">
+            + Nova Ordem de Serviço
+          </button>
+        </div>
+
+        <div class="mb-4">
+          <input type="text" id="ordersSearchInput" placeholder="Buscar por nº da OS, nome do cliente, telefone ou modelo do aparelho..." oninput="renderOrdersList()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-sm focus:bg-white focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 outline-none" />
+        </div>
+
+        <div id="ordersListContainer" class="space-y-3"></div>
+      </div>
+    </section>
   </div>
 
   <!-- ========================================================================
-       5. ABA 'CONFERIR ORDENS DE SERVIÇO'
+       FOLHA A4 PARA IMPRESSÃO / PDF EM 2 VIAS (OCULTA NA TELA, VISÍVEL EM @MEDIA PRINT)
        ======================================================================== -->
-  <section id="view-orders" class="view-section">
-    <div class="single-view-container">
-      <div class="card">
-        <div class="card-header">
-          <h2 class="card-title"><span class="card-title-num">OS</span> Conferir Ordens de Serviço</h2>
-          <button type="button" class="btn btn-primary btn-sm" onclick="startFreshOrder(false); switchView('new-os');">+ Nova Ordem de Serviço</button>
+  <div id="printArea" aria-hidden="true">
+    <div class="a4-sheet">
+      <!-- 1ª VIA — LOJA -->
+      <div class="a4-copy">
+        <div class="a4-header">
+          <div class="flex items-center gap-2.5">
+            <div class="bg-[#070B1E] border border-sky-400/50 rounded-md px-2 py-1 flex flex-col items-center">
+              <svg width="24" height="24" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M84 42V22C84 16.4772 79.5228 12 74 12H44C38.4772 12 34 16.4772 34 22V98C34 103.523 38.4772 108 44 108H74C79.5228 108 84 103.523 84 98V86" stroke="#7CE8FF" stroke-width="5.5" stroke-linecap="round" />
+                <path d="M51 12H67L65 17H53L51 12Z" fill="#7CE8FF" />
+                <circle cx="53.5" cy="34.5" r="7.5" fill="#7CE8FF" />
+                <path d="M53.5 47V73C53.5 85 62.5 93 74.5 93C82.5 93 89 89.2 93 83.2L82.5 76.2C80.3 79.3 77.6 80.8 74.5 80.8C69.2 80.8 65.8 77.2 65.8 71.5V66.5C65.8 60.8 69.2 57.2 74.5 57.2C77.8 57.2 80.5 58.8 82.6 62L93 54.8C89 48.8 82.4 45 74.2 45C69.8 45 65.8 46.2 62.6 48.5V47H53.5Z" fill="#7CE8FF" />
+              </svg>
+              <span class="text-[8px] font-extrabold tracking-wide leading-none text-white mt-0.5"><span class="text-[#7CE8FF]">IRECÊ</span> CELULAR</span>
+              <span class="text-[7px] italic font-semibold text-sky-400 leading-none">Multi Mais</span>
+            </div>
+            <div>
+              <span class="inline-block text-[8.5px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#38BDF8] text-[#070B1E] mb-0.5">1ª VIA — LOJA</span>
+              <div class="font-display font-extrabold text-[13px] leading-tight">Irecê Celular - Multi Mais</div>
+              <div class="text-[9px] text-slate-200">Av. Caraíbas, 475 - Centro - Irecê/BA · CEP 44860-089 · CNPJ 64.960.266/0001-23 · WhatsApp: (74) 99985-3504</div>
+            </div>
+          </div>
+          <div class="text-right bg-white/10 border border-sky-400/40 rounded-md px-2.5 py-1 shrink-0">
+            <div id="printStoreOsNum" class="font-display font-extrabold text-[13px] text-[#38BDF8]">OS #0001</div>
+            <div id="printStoreDateTime" class="text-[9px] text-slate-100">Entrada: --/--/---- às --:--</div>
+          </div>
         </div>
 
-        <div class="toolbar-inline">
-          <input type="text" id="orderSearch" placeholder="Buscar por Nº da OS, nome do cliente, telefone ou modelo..." oninput="renderOrdersHistory()" style="flex:1; min-width:220px;" />
+        <div class="a4-section">
+          <div class="a4-section-title">Dados do Cliente</div>
+          <div class="grid grid-cols-2 gap-x-3 gap-y-0.5 text-[10px]">
+            <div><strong>Cliente:</strong> <span id="printStoreClientName">—</span></div>
+            <div><strong>WhatsApp:</strong> <span id="printStoreClientPhone">—</span></div>
+            <div><strong>CPF:</strong> <span id="printStoreClientCpf">—</span></div>
+            <div><strong>Cidade / UF:</strong> <span id="printStoreClientCityState">—</span></div>
+            <div class="col-span-2"><strong>Endereço:</strong> <span id="printStoreClientAddress">—</span></div>
+          </div>
         </div>
 
-        <div class="list-box" id="ordersHistoryList"></div>
-      </div>
-    </div>
-  </section>
+        <div class="a4-section">
+          <div class="a4-section-title">
+            <span>Dados do Aparelho e Senha</span>
+            <span id="printStoreValue" class="text-sky-700 font-extrabold">Valor Previsto: R$ 0,00</span>
+          </div>
+          <div class="flex items-center justify-between gap-3">
+            <div class="grid grid-cols-2 gap-x-3 gap-y-0.5 text-[10px] flex-1">
+              <div><strong>Marca:</strong> <span id="printStoreBrand">—</span></div>
+              <div><strong>Modelo:</strong> <span id="printStoreModel">—</span></div>
+              <div><strong>IMEI / Série:</strong> <span id="printStoreImei">—</span></div>
+              <div><strong>Senha / PIN:</strong> <span id="printStorePin">—</span></div>
+            </div>
+            <!-- Desenho Gráfico do Padrão 3x3 exclusivo da Via da Loja (sem texto de números) -->
+            <canvas id="printPatternCanvas" width="58" height="58" class="rounded border border-slate-400 bg-[#070B1E] shrink-0"></canvas>
+          </div>
+        </div>
 
-  <!-- MODAL DE VISUALIZAÇÃO DETALHADA DA OS -->
-  <div class="detail-modal-backdrop" id="orderDetailModal" role="dialog" aria-modal="true">
-    <div class="detail-modal-box">
-      <div class="detail-modal-header">
-        <strong id="detailModalTitle" style="font-family:var(--font-display); font-size:1rem; color:var(--bg-navy);">Detalhes da OS</strong>
-        <button type="button" class="btn btn-sm" onclick="closeOrderDetailModal()">Fechar</button>
+        <div class="a4-section">
+          <div class="a4-section-title">Defeito Relatado e Checklist de Entrada</div>
+          <div class="text-[10px] mb-1"><strong>Defeito Relatado:</strong> <span id="printStoreDefect">—</span></div>
+          <div id="printStoreChecklist" class="text-[9.5px] text-slate-800"></div>
+          <div id="printStorePhotosWrap" class="hidden mt-1.5 pt-1 border-t border-dashed border-slate-300">
+            <div class="text-[8.5px] font-bold text-slate-600 mb-1">Registro Fotográfico de Entrada:</div>
+            <div id="printStorePhotos" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </div>
+
+        <div class="mt-0.5 px-2 py-1.5 border border-dashed border-slate-500 rounded bg-slate-50 text-[9.5px] font-bold text-slate-900 flex items-center justify-between gap-2 flex-wrap">
+          <span>Retirado por: __________________________</span>
+          <span>CPF: _________________</span>
+          <span>Data: ___/___/_____</span>
+          <span>Assinatura: ________________________</span>
+        </div>
       </div>
-      <div id="detailModalBody"></div>
-      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px; flex-wrap:wrap;" id="detailModalActions"></div>
+
+      <!-- LINHA PONTILHADA DE CORTE -->
+      <div class="cut-line">✂ Corte aqui ✂</div>
+
+      <!-- 2ª VIA — CLIENTE -->
+      <div class="a4-copy">
+        <div class="a4-header">
+          <div class="flex items-center gap-2.5">
+            <div class="bg-[#070B1E] border border-sky-400/50 rounded-md px-2 py-1 flex flex-col items-center">
+              <svg width="24" height="24" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M84 42V22C84 16.4772 79.5228 12 74 12H44C38.4772 12 34 16.4772 34 22V98C34 103.523 38.4772 108 44 108H74C79.5228 108 84 103.523 84 98V86" stroke="#7CE8FF" stroke-width="5.5" stroke-linecap="round" />
+                <path d="M51 12H67L65 17H53L51 12Z" fill="#7CE8FF" />
+                <circle cx="53.5" cy="34.5" r="7.5" fill="#7CE8FF" />
+                <path d="M53.5 47V73C53.5 85 62.5 93 74.5 93C82.5 93 89 89.2 93 83.2L82.5 76.2C80.3 79.3 77.6 80.8 74.5 80.8C69.2 80.8 65.8 77.2 65.8 71.5V66.5C65.8 60.8 69.2 57.2 74.5 57.2C77.8 57.2 80.5 58.8 82.6 62L93 54.8C89 48.8 82.4 45 74.2 45C69.8 45 65.8 46.2 62.6 48.5V47H53.5Z" fill="#7CE8FF" />
+              </svg>
+              <span class="text-[8px] font-extrabold tracking-wide leading-none text-white mt-0.5"><span class="text-[#7CE8FF]">IRECÊ</span> CELULAR</span>
+              <span class="text-[7px] italic font-semibold text-sky-400 leading-none">Multi Mais</span>
+            </div>
+            <div>
+              <span class="inline-block text-[8.5px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-slate-200 text-slate-900 mb-0.5">2ª VIA — CLIENTE</span>
+              <div class="font-display font-extrabold text-[13px] leading-tight">Irecê Celular - Multi Mais</div>
+              <div class="text-[9px] text-slate-200">Av. Caraíbas, 475 - Centro - Irecê/BA · CEP 44860-089 · CNPJ 64.960.266/0001-23 · WhatsApp: (74) 99985-3504</div>
+            </div>
+          </div>
+          <div class="text-right bg-white/10 border border-sky-400/40 rounded-md px-2.5 py-1 shrink-0">
+            <div id="printClientOsNum" class="font-display font-extrabold text-[13px] text-[#38BDF8]">OS #0001</div>
+            <div id="printClientDateTime" class="text-[9px] text-slate-100">Entrada: --/--/---- às --:--</div>
+          </div>
+        </div>
+
+        <div class="a4-section">
+          <div class="a4-section-title">Dados do Cliente</div>
+          <div class="grid grid-cols-2 gap-x-3 gap-y-0.5 text-[10px]">
+            <div><strong>Cliente:</strong> <span id="printClientName">—</span></div>
+            <div><strong>WhatsApp:</strong> <span id="printClientPhone">—</span></div>
+            <div><strong>CPF:</strong> <span id="printClientCpf">—</span></div>
+            <div><strong>Cidade / UF:</strong> <span id="printClientCityState">—</span></div>
+            <div class="col-span-2"><strong>Endereço:</strong> <span id="printClientAddress">—</span></div>
+          </div>
+        </div>
+
+        <div class="a4-section">
+          <div class="a4-section-title">
+            <span>Dados do Aparelho e Defeito</span>
+            <span id="printClientValue" class="text-sky-700 font-extrabold">Valor Previsto: R$ 0,00</span>
+          </div>
+          <div class="grid grid-cols-2 gap-x-3 gap-y-0.5 text-[10px]">
+            <div><strong>Marca:</strong> <span id="printClientBrand">—</span></div>
+            <div><strong>Modelo:</strong> <span id="printClientModel">—</span></div>
+            <div class="col-span-2"><strong>IMEI / Série:</strong> <span id="printClientImei">—</span></div>
+            <div class="col-span-2"><strong>Defeito Relatado:</strong> <span id="printClientDefect">—</span></div>
+          </div>
+        </div>
+
+        <div class="a4-section">
+          <div class="a4-section-title">Checklist de Entrada</div>
+          <div id="printClientChecklist" class="text-[9.5px] text-slate-800"></div>
+        </div>
+
+        <div class="a4-section">
+          <div class="a4-section-title">Declaração de Consentimento · Termos e Condições de Serviço</div>
+          <div id="printClientTerms" class="text-[8.8px] text-slate-700 whitespace-pre-line leading-snug"></div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-6 mt-3 pt-1 text-center">
+          <div class="border-t border-slate-600 pt-1 text-[9.5px] font-semibold text-slate-800">Assinatura do Cliente</div>
+          <div class="border-t border-slate-600 pt-1 text-[9.5px] font-semibold text-slate-800">Assinatura da Loja · Irecê Celular - Multi Mais</div>
+        </div>
+      </div>
     </div>
   </div>
 
-  <!-- MODAL DE CÂMERA AO VIVO INTEGRADA -->
-  <div class="camera-modal-backdrop" id="cameraModal" role="dialog" aria-modal="true" aria-labelledby="cameraModalTitle">
-    <div class="camera-modal-box">
-      <div class="camera-modal-header">
-        <span id="cameraModalTitle">📷 Câmera · Foto do Aparelho</span>
-        <button type="button" class="btn btn-sm btn-danger-light" onclick="closeInAppCamera()">Fechar</button>
+  <!-- ========================================================================
+       MODAL DE CÂMERA INTEGRADA AO VIVO (getUserMedia)
+       ======================================================================== -->
+  <div id="cameraModal" class="hidden fixed inset-0 z-50 bg-[#070B1E]/90 flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="w-full max-w-md bg-[#0D1433] border border-sky-400/40 rounded-2xl overflow-hidden shadow-2xl flex flex-col">
+      <div class="px-4 py-3 flex items-center justify-between border-b border-sky-400/20 text-white">
+        <span class="font-display font-bold text-sm">📷 Câmera ao Vivo · Foto do Aparelho</span>
+        <button type="button" onclick="closeLiveCamera()" class="px-3 py-1 rounded-lg bg-red-500/20 border border-red-400/40 text-red-200 text-xs font-bold hover:bg-red-500/30">
+          Fechar
+        </button>
       </div>
-      <div class="camera-video-wrap">
-        <video id="cameraVideoStream" autoplay playsinline muted></video>
+      <div class="relative w-full aspect-[3/4] bg-black flex items-center justify-center overflow-hidden">
+        <video id="liveCameraVideo" autoplay playsinline muted class="w-full h-full object-cover"></video>
       </div>
-      <div class="camera-modal-footer">
-        <button type="button" class="btn btn-sm" onclick="switchCameraFacing()">🔄 Virar Câmera</button>
-        <button type="button" class="btn btn-primary" onclick="capturePhotoFromStream()">📸 Capturar Foto</button>
+      <div class="px-4 py-3 bg-[#070B1E] flex items-center justify-between gap-3">
+        <button type="button" onclick="toggleCameraFacing()" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold transition">
+          🔄 Alternar Câmera
+        </button>
+        <button type="button" onclick="captureLivePhoto()" class="px-5 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-[#070B1E] text-xs sm:text-sm font-extrabold shadow transition">
+          📸 Capturar Foto
+        </button>
       </div>
     </div>
   </div>
 
-  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+  <!-- ========================================================================
+       MODAL DE DETALHES DA OS NO HISTÓRICO
+       ======================================================================== -->
+  <div id="orderDetailModal" class="hidden fixed inset-0 z-50 bg-[#070B1E]/75 flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="w-full max-w-xl max-h-[88vh] overflow-y-auto bg-white rounded-2xl border border-slate-200 shadow-2xl p-5">
+      <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-200">
+        <h3 id="detailModalTitle" class="font-display font-extrabold text-base text-[#070B1E]">Detalhes da OS</h3>
+        <button type="button" onclick="closeOrderDetailModal()" class="px-3 py-1 rounded-lg border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-100">
+          Fechar
+        </button>
+      </div>
+      <div id="detailModalBody" class="space-y-2 text-sm text-slate-700"></div>
+      <div id="detailModalFooter" class="mt-5 pt-3 border-t border-slate-200 flex justify-end gap-2 flex-wrap"></div>
+    </div>
+  </div>
+
+  <!-- CONTAINER DE NOTIFICAÇÕES TOAST -->
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm" aria-live="polite"></div>
 
   <script>
     /* ========================================================================
-       CONSTANTES, STORAGE E CATÁLOGOS INICIAIS
+       CHAVES DE ARMAZENAMENTO E CATÁLOGOS INICIAIS
        ======================================================================== */
     const STORAGE_KEYS = {
-      COUNTER: 'irece_celular_os_counter_v6',
-      ORDERS: 'irece_celular_os_history_v6',
-      CLIENTS: 'irece_celular_clients_v6',
-      CATALOG: 'irece_celular_catalog_v6'
+      COUNTER: 'irece_celular_os_counter_final',
+      ORDERS: 'irece_celular_os_history_final',
+      CLIENTS: 'irece_celular_clients_final',
+      CATALOG: 'irece_celular_brand_catalog_final'
     };
 
-    const CHECKLIST_ITEMS = [
-      'Não liga',
-      'Tela quebrada/trincada',
-      'Touch falhando',
-      'Sem chip',
-      'Sem cartão SD',
-      'Sem gaveta de chip',
-      'Câmera com avaria',
-      'Conector de carga danificado',
-      'Sinais de umidade/oxidação',
-      'Carcaça amassada/riscada'
+    const STORE_INFO = {
+      name: 'Irecê Celular - Multi Mais',
+      address: 'Av. Caraíbas, 475 - Centro - Irecê/BA',
+      cep: '44860-089',
+      cnpj: '64.960.266/0001-23',
+      whatsapp: '(74) 99985-3504'
+    };
+
+    const CHECKLIST_OPTIONS = [
+      'Liga normalmente',
+      'Tela trincada / quebrada',
+      'Touch funcionando',
+      'Câmera frontal / traseira',
+      'Microfone / Alto-falante',
+      'Conector de carga',
+      'Gaveta de chip / SD',
+      'Bateria inchada / descarregando rápido',
+      'Sinais de oxidação / umidade',
+      'Acompanha carregador / cabo',
+      'Acompanha capinha / película'
     ];
 
-    const BRAND_MODELS_CATALOG = {
+    const DEFAULT_BRAND_CATALOG = {
       Samsung: ['Galaxy A05s', 'Galaxy A15', 'Galaxy A25', 'Galaxy A35', 'Galaxy A54', 'Galaxy A55', 'Galaxy S23', 'Galaxy S24 Ultra', 'Galaxy M54'],
       Apple: ['iPhone 8 Plus', 'iPhone XR', 'iPhone 11', 'iPhone 12', 'iPhone 13', 'iPhone 13 Pro Max', 'iPhone 14', 'iPhone 14 Pro Max', 'iPhone 15', 'iPhone 15 Pro Max'],
       Motorola: ['Moto G24', 'Moto G34', 'Moto G54', 'Moto G84', 'Moto Edge 30', 'Moto Edge 40', 'Moto Edge 50 Fusion'],
       Xiaomi: ['Redmi 13C', 'Redmi Note 12', 'Redmi Note 13', 'Redmi Note 13 Pro', 'Poco X5 Pro', 'Poco X6 Pro', 'Poco M6 Pro'],
       Realme: ['Realme C53', 'Realme C55', 'Realme C67', 'Realme 11 Pro', 'Realme 12 Pro+'],
       LG: ['LG K22', 'LG K41s', 'LG K52', 'LG K62', 'LG Velvet'],
-      Asus: ['Zenfone 8', 'Zenfone 9', 'Zenfone 10', 'ROG Phone 6', 'ROG Phone 7']
+      Asus: ['Zenfone 8', 'Zenfone 9', 'Zenfone 10', 'ROG Phone 6', 'ROG Phone 7'],
+      Lenovo: ['Lenovo K14', 'Lenovo K13', 'Lenovo Legion Phone Duel', 'Lenovo Tab M10'],
+      Positivo: ['Positivo Twist 5', 'Positivo Twist 4 Pro', 'Positivo Q20', 'Positivo S514']
     };
 
-    const DEFAULT_TERMS = [
-      '1. Garantia de 30 (trinta) dias corridos sobre o serviço executado e peça substituída, restrita exclusivamente ao mesmo defeito, não cobrindo casos de mau uso.',
-      '2. Aparelhos não retirados no prazo de 90 (noventa) dias estarão sujeitos à cobrança de taxa de guarda de 5% ao mês. Após o prazo de 180 dias, os aparelhos serão descartados.'
+    const DEFAULT_TERMS_TEXT = [
+      '1. Garantia de 30 (trinta) dias corridos sobre o serviço executado e peças substituídas, restrita exclusivamente ao mesmo defeito reclamado, não cobrindo danos decorrentes de mau uso, quedas, contato com líquidos ou violação do selo de garantia.',
+      '2. Aparelhos não retirados no prazo de 90 (noventa) dias após a conclusão do serviço estarão sujeitos à cobrança de taxa de armazenagem de 5% ao mês sobre o valor do serviço. Após 180 (cento e oitenta) dias, os aparelhos serão considerados abandonados e poderão ser descartados ou alienados para custeio das despesas.'
     ].join('\n');
 
     const BRAZIL_STATES = [
@@ -1697,641 +727,194 @@
       { uf: 'SP', name: 'São Paulo' }, { uf: 'SE', name: 'Sergipe' }, { uf: 'TO', name: 'Tocantins' }
     ];
 
-    const FALLBACK_CITIES_BY_UF = {
-      BA: [
-        'Irecê', 'Lapão', 'João Dourado', 'São Gabriel', 'Presidente Dutra',
-        'Uibaí', 'Central', 'Jussara', 'Ibipeba', 'Barra do Mendes',
-        'Canarana', 'Cafarnaum', 'América Dourada', 'Morro do Chapéu',
-        'Xique-Xique', 'Itaguaçu da Bahia', 'Gentio do Ouro', 'Ibititá',
-        'Mulungu do Morro', 'Souto Soares', 'Salvador', 'Feira de Santana',
-        'Vitória da Conquista', 'Barreiras', 'Juazeiro'
-      ]
-    };
+    const FALLBACK_CITIES_BA = [
+      'Irecê', 'Lapão', 'João Dourado', 'São Gabriel', 'Presidente Dutra',
+      'Uibaí', 'Central', 'Jussara', 'Ibipeba', 'Barra do Mendes',
+      'Canarana', 'Cafarnaum', 'América Dourada', 'Morro do Chapéu',
+      'Xique-Xique', 'Itaguaçu da Bahia', 'Gentio do Ouro', 'Ibititá',
+      'Mulungu do Morro', 'Souto Soares', 'Salvador', 'Feira de Santana',
+      'Vitória da Conquista', 'Barreiras', 'Juazeiro'
+    ];
 
     const citiesCache = {};
     let osCounter = 1;
-    let patternSeq = [];
+    let loadedClientId = '';
+    let patternSequence = [];
     let isDrawingPattern = false;
-    let currentDevicePhotos = [];
-    let activeCameraStream = null;
-    let currentFacingMode = 'environment';
+    let devicePhotos = [];
+    let activeStream = null;
+    let cameraFacingMode = 'environment';
 
     /* ========================================================================
-       NAVEGAÇÃO, TOASTS E MÁSCARAS DE ENTRADA
+       UTILITÁRIOS: TOASTS, MÁSCARAS E CONTADOR SEQUENCIAL
        ======================================================================== */
-    function switchView(viewId) {
-      document.querySelectorAll('.view-section').forEach((sec) => {
-        sec.classList.toggle('active', sec.id === `view-${viewId}`);
-      });
-      document.querySelectorAll('.nav-tab').forEach((tab) => {
-        tab.classList.toggle('active', tab.dataset.view === viewId);
-      });
-    }
-
     function showToast(message, type = 'info') {
       const container = document.getElementById('toastContainer');
       const el = document.createElement('div');
-      el.className = `toast ${type}`;
+      const borderColor = type === 'success' ? 'border-l-emerald-500' : type === 'warn' ? 'border-l-amber-500' : 'border-l-sky-400';
+      el.className = `toast-anim bg-[#070B1E] text-white border border-sky-400/30 border-l-4 ${borderColor} rounded-xl px-4 py-3 text-xs sm:text-sm font-semibold shadow-xl`;
       el.textContent = message;
       container.appendChild(el);
       setTimeout(() => {
         el.style.opacity = '0';
-        el.style.transition = 'opacity 0.2s ease';
-        setTimeout(() => el.remove(), 220);
-      }, 2800);
+        el.style.transition = 'opacity 0.25s';
+        setTimeout(() => el.remove(), 260);
+      }, 3200);
     }
 
-    function padOsNumber(num) {
-      return String(Math.max(1, parseInt(num, 10) || 1)).padStart(4, '0');
+    function formatOsBadge(num) {
+      return `OS #${String(num).padStart(4, '0')}`;
     }
 
-    function maskPhoneInput(input) {
-      let digits = input.value.replace(/\D/g, '').slice(0, 11);
-      if (digits.length > 6) {
-        input.value = `(${digits.slice(0, 2)}) ${digits.slice(2, 7)}-${digits.slice(7)}`;
-      } else if (digits.length > 2) {
-        input.value = `(${digits.slice(0, 2)}) ${digits.slice(2)}`;
-      } else if (digits.length > 0) {
-        input.value = `(${digits}`;
-      } else {
-        input.value = '';
-      }
-    }
-
-    function maskCpfInput(input) {
-      let digits = input.value.replace(/\D/g, '').slice(0, 11);
-      if (digits.length > 9) {
-        input.value = `${digits.slice(0, 3)}.${digits.slice(3, 6)}.${digits.slice(6, 9)}-${digits.slice(9)}`;
-      } else if (digits.length > 6) {
-        input.value = `${digits.slice(0, 3)}.${digits.slice(3, 6)}.${digits.slice(6)}`;
-      } else if (digits.length > 3) {
-        input.value = `${digits.slice(0, 3)}.${digits.slice(3)}`;
-      } else {
-        input.value = digits;
-      }
-    }
-
-    function formatCurrencyInput(input) {
-      const digits = input.value.replace(/\D/g, '');
-      if (!digits) {
-        input.value = '';
-        return;
-      }
-      const amount = parseInt(digits, 10) / 100;
-      input.value = amount.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-    }
-
-    function getFormattedValue() {
-      const raw = document.getElementById('osValue').value.trim();
-      return raw || 'R$ 0,00';
-    }
-
-    /* ========================================================================
-       ESTADOS E MUNICÍPIOS DO BRASIL (API IBGE + FALLBACK)
-       ======================================================================== */
-    function populateStateSelects() {
-      const html = '<option value="">Selecione o estado...</option>' +
-        BRAZIL_STATES.map((st) => `<option value="${st.uf}">${st.uf} - ${st.name}</option>`).join('');
-      const el = document.getElementById('clientState');
-      if (el) el.innerHTML = html;
-    }
-
-    async function loadCitiesForUf(uf) {
-      if (!uf) return [];
-      if (citiesCache[uf]) return citiesCache[uf];
-      try {
-        const response = await fetch(`https://servicodados.ibge.gov.br/api/v1/localidades/estados/${uf}/municipios?orderBy=nome`);
-        if (!response.ok) throw new Error('Falha IBGE');
-        const data = await response.json();
-        const names = data.map((m) => m.nome);
-        citiesCache[uf] = names;
-        return names;
-      } catch {
-        const fallback = FALLBACK_CITIES_BY_UF[uf] || [];
-        citiesCache[uf] = fallback;
-        return fallback;
-      }
-    }
-
-    async function onStateChange(stateSelectId, citySelectId, desiredCity = '') {
-      const uf = document.getElementById(stateSelectId)?.value || '';
-      const cityInput = document.getElementById(citySelectId);
-      const cityDatalist = document.getElementById(`${citySelectId}List`);
-      if (!cityInput) return;
-
-      if (!uf) {
-        cityInput.value = '';
-        cityInput.placeholder = 'Selecione o estado ou digite o município...';
-        if (cityDatalist) cityDatalist.innerHTML = '';
-        return;
-      }
-
-      cityInput.placeholder = 'Carregando municípios...';
-      if (cityDatalist) cityDatalist.innerHTML = '';
-      const cities = await loadCitiesForUf(uf);
-
-      cityInput.placeholder = cities.length > 0 ? 'Digite para buscar o município...' : 'Digite o município...';
-      if (cityDatalist && cities.length > 0) {
-        cityDatalist.innerHTML = cities.map((c) => `<option value="${c}"></option>`).join('');
-      }
-
-      if (desiredCity) {
-        const match = cities.find((c) => c.toLowerCase() === desiredCity.toLowerCase());
-        cityInput.value = match || desiredCity;
-      }
-      syncAll();
-    }
-
-    /* ========================================================================
-       CONTADOR SEQUENCIAL DE OS (NUNCA REGRIDE) E DATA/HORA AUTOMÁTICA
-       ======================================================================== */
     function loadCounter() {
       const saved = parseInt(localStorage.getItem(STORAGE_KEYS.COUNTER), 10);
-      osCounter = Number.isFinite(saved) && saved >= 1 ? saved : 1;
-      updateCounterBadge();
-    }
-
-    function updateCounterBadge() {
-      const currentInput = document.getElementById('osNumber');
-      const num = currentInput && currentInput.value ? currentInput.value : padOsNumber(osCounter);
-      document.getElementById('topbarOsBadge').textContent = `OS #${num}`;
+      osCounter = !Number.isNaN(saved) && saved >= 1 ? saved : 1;
       localStorage.setItem(STORAGE_KEYS.COUNTER, String(osCounter));
+      syncCounterDisplay();
     }
 
-    function setOpeningDateTime() {
+    function advanceCounter() {
+      osCounter += 1;
+      localStorage.setItem(STORAGE_KEYS.COUNTER, String(osCounter));
+      syncCounterDisplay();
+    }
+
+    function syncCounterDisplay() {
+      const formatted = formatOsBadge(osCounter);
+      document.getElementById('headerOsBadge').textContent = formatted;
+      document.getElementById('osNumberInput').value = formatted;
+    }
+
+    function setNowDateTime() {
       const now = new Date();
       const yyyy = now.getFullYear();
       const mm = String(now.getMonth() + 1).padStart(2, '0');
       const dd = String(now.getDate()).padStart(2, '0');
       const hh = String(now.getHours()).padStart(2, '0');
       const min = String(now.getMinutes()).padStart(2, '0');
-
-      document.getElementById('osDate').value = `${yyyy}-${mm}-${dd}`;
-      document.getElementById('osTime').value = `${hh}:${min}`;
+      document.getElementById('osDateInput').value = `${yyyy}-${mm}-${dd}`;
+      document.getElementById('osTimeInput').value = `${hh}:${min}`;
     }
 
-    async function startFreshOrder(incrementCounter = false) {
-      if (incrementCounter) {
-        osCounter += 1;
+    function formatDateBR(isoDate) {
+      if (!isoDate || !isoDate.includes('-')) return isoDate || '--/--/----';
+      const [y, m, d] = isoDate.split('-');
+      return `${d}/${m}/${y}`;
+    }
+
+    function maskPhone(input) {
+      let v = input.value.replace(/\D/g, '').slice(0, 11);
+      if (v.length > 6) {
+        input.value = `(${v.slice(0, 2)}) ${v.slice(2, 7)}-${v.slice(7)}`;
+      } else if (v.length > 2) {
+        input.value = `(${v.slice(0, 2)}) ${v.slice(2)}`;
+      } else if (v.length > 0) {
+        input.value = `(${v}`;
       }
-      const numStr = padOsNumber(osCounter);
-      document.getElementById('osNumber').value = numStr;
-      updateCounterBadge();
-      setOpeningDateTime();
+    }
 
-      document.getElementById('osTechnician').value = '';
-      document.getElementById('quickClientSelect').value = '';
-      document.getElementById('clientName').value = '';
-      document.getElementById('clientPhone').value = '';
-      document.getElementById('clientCpf').value = '';
-      document.getElementById('clientAddress').value = '';
-      document.getElementById('clientState').value = 'BA';
-      await onStateChange('clientState', 'clientCity', 'Irecê');
+    function maskCpf(input) {
+      let v = input.value.replace(/\D/g, '').slice(0, 11);
+      if (v.length > 9) {
+        input.value = `${v.slice(0, 3)}.${v.slice(3, 6)}.${v.slice(6, 9)}-${v.slice(9)}`;
+      } else if (v.length > 6) {
+        input.value = `${v.slice(0, 3)}.${v.slice(3, 6)}.${v.slice(6)}`;
+      } else if (v.length > 3) {
+        input.value = `${v.slice(0, 3)}.${v.slice(3)}`;
+      }
+    }
 
-      document.getElementById('brandSelect').value = '';
-      document.getElementById('deviceBrandManual').style.display = 'none';
-      document.getElementById('deviceBrandManual').value = '';
-      populateModelSelect('');
-      document.getElementById('deviceModelManual').style.display = 'none';
-      document.getElementById('deviceModelManual').value = '';
-
-      document.getElementById('deviceImei').value = '';
-      document.getElementById('devicePass').value = '';
-      document.getElementById('deviceDefect').value = '';
-      document.getElementById('osValue').value = '';
-      document.getElementById('osTerms').value = DEFAULT_TERMS;
-      document.getElementById('checklistExtraNote').value = '';
-      currentDevicePhotos = [];
-      renderDevicePhotos();
-
-      clearPattern();
-      clearChecklist();
-      syncAll();
+    function maskCurrency(input) {
+      const digits = input.value.replace(/\D/g, '');
+      if (!digits) {
+        input.value = '';
+        return;
+      }
+      const value = (parseInt(digits, 10) / 100).toFixed(2);
+      const [intPart, decPart] = value.split('.');
+      const formattedInt = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      input.value = `R$ ${formattedInt},${decPart}`;
     }
 
     /* ========================================================================
-       CHECKLIST DE ENTRADA E REGISTRO FOTOGRÁFICO (CÂMERA AO VIVO + GALERIA)
+       NAVEGAÇÃO ENTRE AS 2 ABAS
        ======================================================================== */
-    function renderChecklistInputs() {
-      const container = document.getElementById('checklistContainer');
-      container.innerHTML = '';
-      CHECKLIST_ITEMS.forEach((item) => {
-        const label = document.createElement('label');
-        label.className = 'check-chip';
-        label.innerHTML = `<input type="checkbox" value="${item}" onchange="toggleChecklistChip(this); syncAll();" /> <span>${item}</span>`;
-        container.appendChild(label);
-      });
-    }
+    function switchTab(tabName) {
+      const viewNew = document.getElementById('viewNewOs');
+      const viewOrders = document.getElementById('viewOrders');
+      const btnNew = document.getElementById('tabBtnNewOs');
+      const btnOrders = document.getElementById('tabBtnOrders');
 
-    function toggleChecklistChip(checkbox) {
-      checkbox.closest('.check-chip').classList.toggle('checked', checkbox.checked);
-    }
-
-    function clearChecklist() {
-      document.querySelectorAll('#checklistContainer input[type="checkbox"]').forEach((cb) => {
-        cb.checked = false;
-        cb.closest('.check-chip').classList.remove('checked');
-      });
-      document.getElementById('checklistExtraNote').value = '';
-      syncAll();
-    }
-
-    function compressImageToDataUrl(file, maxDimension = 340, quality = 0.74) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => {
-          const img = new Image();
-          img.onload = () => {
-            const scale = Math.min(1, maxDimension / Math.max(img.width, img.height));
-            const canvas = document.createElement('canvas');
-            canvas.width = Math.max(1, Math.round(img.width * scale));
-            canvas.height = Math.max(1, Math.round(img.height * scale));
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            resolve(canvas.toDataURL('image/jpeg', quality));
-          };
-          img.onerror = reject;
-          img.src = reader.result;
-        };
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
-      });
-    }
-
-    async function handleDevicePhotosUpload(event) {
-      const files = Array.from(event.target.files || []);
-      if (!files.length) return;
-
-      const remainingSlots = 4 - currentDevicePhotos.length;
-      if (remainingSlots <= 0) {
-        event.target.value = '';
-        return showToast('Limite máximo de 4 fotos por Ordem de Serviço.', 'warn');
+      if (tabName === 'new-os') {
+        viewNew.classList.remove('hidden');
+        viewOrders.classList.add('hidden');
+        btnNew.className = 'py-3 px-3 rounded-xl font-display font-bold text-sm sm:text-base transition flex items-center justify-center gap-2 bg-gradient-to-r from-[#070B1E] to-[#0D1433] text-white shadow';
+        btnOrders.className = 'py-3 px-3 rounded-xl font-display font-bold text-sm sm:text-base transition flex items-center justify-center gap-2 bg-slate-100 text-slate-700 hover:bg-slate-200';
+      } else {
+        viewNew.classList.add('hidden');
+        viewOrders.classList.remove('hidden');
+        btnOrders.className = 'py-3 px-3 rounded-xl font-display font-bold text-sm sm:text-base transition flex items-center justify-center gap-2 bg-gradient-to-r from-[#070B1E] to-[#0D1433] text-white shadow';
+        btnNew.className = 'py-3 px-3 rounded-xl font-display font-bold text-sm sm:text-base transition flex items-center justify-center gap-2 bg-slate-100 text-slate-700 hover:bg-slate-200';
+        renderOrdersList();
       }
+    }
 
-      const selectedFiles = files.slice(0, remainingSlots);
-      for (const file of selectedFiles) {
-        try {
-          const dataUrl = await compressImageToDataUrl(file);
-          currentDevicePhotos.push(dataUrl);
-        } catch {
-          showToast('Não foi possível processar uma das imagens.', 'warn');
+    /* ========================================================================
+       IBGE: ESTADOS (UF) E SUGESTÕES DE MUNICÍPIOS EM TEMPO REAL
+       ======================================================================== */
+    async function initStatesAndCities() {
+      const stateSelect = document.getElementById('clientState');
+      let states = BRAZIL_STATES;
+      try {
+        const res = await fetch('https://servicodados.ibge.gov.br/api/v1/localidades/estados?orderBy=nome');
+        if (res.ok) {
+          const data = await res.json();
+          states = data.map((s) => ({ uf: s.sigla, name: s.nome }));
         }
+      } catch {
+        // Fallback local já carregado
       }
 
-      if (files.length > remainingSlots) {
-        showToast('Apenas as 4 primeiras fotos foram mantidas.', 'warn');
-      }
-
-      event.target.value = '';
-      renderDevicePhotos();
+      stateSelect.innerHTML = states
+        .map((s) => `<option value="${s.uf}">${s.uf} — ${s.name}</option>`)
+        .join('');
+      stateSelect.value = 'BA';
+      await handleStateChange('Irecê');
     }
 
-    function removeDevicePhoto(index) {
-      currentDevicePhotos.splice(index, 1);
-      renderDevicePhotos();
-    }
+    async function handleStateChange(defaultCity = '') {
+      const uf = document.getElementById('clientState').value || 'BA';
+      const cityInput = document.getElementById('clientCity');
+      const datalist = document.getElementById('clientCitiesDatalist');
 
-    async function openInAppCamera() {
-      if (currentDevicePhotos.length >= 4) {
-        return showToast('Limite máximo de 4 fotos por Ordem de Serviço.', 'warn');
+      if (defaultCity) {
+        cityInput.value = defaultCity;
       }
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        document.getElementById('deviceCameraInput').click();
+
+      if (citiesCache[uf]) {
+        datalist.innerHTML = citiesCache[uf].map((c) => `<option value="${c}"></option>`).join('');
         return;
       }
 
-      const modal = document.getElementById('cameraModal');
-      const video = document.getElementById('cameraVideoStream');
-
+      let cities = uf === 'BA' ? [...FALLBACK_CITIES_BA] : [];
       try {
-        stopCameraStream();
-        const stream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: { ideal: currentFacingMode } },
-          audio: false
-        });
-        activeCameraStream = stream;
-        video.srcObject = stream;
-        modal.classList.add('open');
+        const res = await fetch(`https://servicodados.ibge.gov.br/api/v1/localidades/estados/${uf}/municipios?orderBy=nome`);
+        if (res.ok) {
+          const data = await res.json();
+          cities = data.map((m) => m.nome);
+        }
       } catch {
-        showToast('Acesso direto à câmera indisponível. Abrindo seletor...', 'warn');
-        document.getElementById('deviceCameraInput').click();
-      }
-    }
-
-    function stopCameraStream() {
-      if (activeCameraStream) {
-        activeCameraStream.getTracks().forEach((track) => track.stop());
-        activeCameraStream = null;
-      }
-      const video = document.getElementById('cameraVideoStream');
-      if (video) video.srcObject = null;
-    }
-
-    function closeInAppCamera() {
-      stopCameraStream();
-      document.getElementById('cameraModal').classList.remove('open');
-    }
-
-    async function switchCameraFacing() {
-      currentFacingMode = currentFacingMode === 'environment' ? 'user' : 'environment';
-      await openInAppCamera();
-    }
-
-    function capturePhotoFromStream() {
-      const video = document.getElementById('cameraVideoStream');
-      if (!video || !video.videoWidth || !video.videoHeight) {
-        return showToast('Aguarde a imagem da câmera carregar.', 'warn');
+        // Usa fallback se estiver offline
       }
 
-      const maxDimension = 360;
-      const scale = Math.min(1, maxDimension / Math.max(video.videoWidth, video.videoHeight));
-      const canvas = document.createElement('canvas');
-      canvas.width = Math.max(1, Math.round(video.videoWidth * scale));
-      canvas.height = Math.max(1, Math.round(video.videoHeight * scale));
-
-      const ctx = canvas.getContext('2d');
-      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
-      const dataUrl = canvas.toDataURL('image/jpeg', 0.76);
-
-      currentDevicePhotos.push(dataUrl);
-      renderDevicePhotos();
-      closeInAppCamera();
-      showToast(`Foto ${currentDevicePhotos.length}/4 capturada!`, 'success');
-    }
-
-    function renderDevicePhotos() {
-      const formPreview = document.getElementById('formPhotosPreview');
-      const storePhotosWrap = document.getElementById('pvStorePhotosSection');
-      const storePhotosGrid = document.getElementById('pvStorePhotos');
-
-      formPreview.innerHTML = '';
-      storePhotosGrid.innerHTML = '';
-
-      currentDevicePhotos.forEach((src, index) => {
-        const item = document.createElement('div');
-        item.className = 'photo-thumb-item';
-        item.innerHTML = `
-          <img src="${src}" alt="Foto ${index + 1} do aparelho" />
-          <button type="button" class="photo-thumb-remove" title="Remover foto" onclick="removeDevicePhoto(${index})">×</button>
-        `;
-        formPreview.appendChild(item);
-
-        const a4Img = document.createElement('img');
-        a4Img.src = src;
-        a4Img.alt = `Registro ${index + 1}`;
-        a4Img.className = 'a4-store-photo-thumb';
-        storePhotosGrid.appendChild(a4Img);
-      });
-
-      storePhotosWrap.style.display = currentDevicePhotos.length > 0 ? 'block' : 'none';
-    }
-
-    function getSelectedChecklist() {
-      return Array.from(document.querySelectorAll('#checklistContainer input[type="checkbox"]:checked')).map((cb) => cb.value);
-    }
-
-    function setSelectedChecklist(items = []) {
-      const set = new Set(items);
-      document.querySelectorAll('#checklistContainer input[type="checkbox"]').forEach((cb) => {
-        cb.checked = set.has(cb.value);
-        cb.closest('.check-chip').classList.toggle('checked', cb.checked);
-      });
+      citiesCache[uf] = cities;
+      datalist.innerHTML = cities.map((c) => `<option value="${c}"></option>`).join('');
     }
 
     /* ========================================================================
-       SENHA PADRÃO 3X3 INTERATIVA (FORMULÁRIO + GRÁFICO NA 1ª VIA — LOJA)
+       CLIENTES: AUTOCOMPLETAR NO NOME COMPLETO + SALVAR / ATUALIZAR / EXCLUIR
        ======================================================================== */
-    const patternCanvas = document.getElementById('patternCanvas');
-    const patternCtx = patternCanvas.getContext('2d');
-    const a4PatternCanvasStore = document.getElementById('a4PatternCanvasStore');
-    const a4PatternCtxStore = a4PatternCanvasStore.getContext('2d');
-
-    function getGridPoints(size) {
-      const pad = size * 0.22;
-      const step = (size - pad * 2) / 2;
-      const points = [];
-      let num = 1;
-      for (let r = 0; r < 3; r++) {
-        for (let c = 0; c < 3; c++) {
-          points.push({ num: num++, x: pad + c * step, y: pad + r * step });
-        }
-      }
-      return points;
-    }
-
-    function drawPatternOnCanvas(ctx, size, seq, darkBg = true) {
-      ctx.clearRect(0, 0, size, size);
-      ctx.fillStyle = darkBg ? '#070B1E' : '#0F172A';
-      ctx.fillRect(0, 0, size, size);
-
-      const points = getGridPoints(size);
-
-      if (seq.length > 0) {
-        ctx.strokeStyle = '#38BDF8';
-        ctx.lineWidth = Math.max(2, size * 0.032);
-        ctx.lineCap = 'round';
-        ctx.lineJoin = 'round';
-        ctx.beginPath();
-        seq.forEach((n, i) => {
-          const pt = points[n - 1];
-          if (!pt) return;
-          if (i === 0) ctx.moveTo(pt.x, pt.y);
-          else ctx.lineTo(pt.x, pt.y);
-        });
-        ctx.stroke();
-      }
-
-      points.forEach((pt) => {
-        const isActive = seq.includes(pt.num);
-
-        ctx.beginPath();
-        ctx.arc(pt.x, pt.y, size * 0.072, 0, Math.PI * 2);
-        ctx.fillStyle = isActive ? '#0EA5E9' : 'rgba(148, 163, 184, 0.25)';
-        ctx.fill();
-
-        ctx.beginPath();
-        ctx.arc(pt.x, pt.y, size * 0.032, 0, Math.PI * 2);
-        ctx.fillStyle = isActive ? '#FFFFFF' : '#94A3B8';
-        ctx.fill();
-      });
-    }
-
-    function updatePatternVisuals() {
-      drawPatternOnCanvas(patternCtx, patternCanvas.width, patternSeq, true);
-      drawPatternOnCanvas(a4PatternCtxStore, a4PatternCanvasStore.width, patternSeq, false);
-    }
-
-    function clearPattern() {
-      patternSeq = [];
-      updatePatternVisuals();
-    }
-
-    function detectPatternHit(clientX, clientY) {
-      const rect = patternCanvas.getBoundingClientRect();
-      const scaleX = patternCanvas.width / rect.width;
-      const scaleY = patternCanvas.height / rect.height;
-      const x = (clientX - rect.left) * scaleX;
-      const y = (clientY - rect.top) * scaleY;
-      const points = getGridPoints(patternCanvas.width);
-      const hitRadius = patternCanvas.width * 0.115;
-
-      for (const pt of points) {
-        const dist = Math.hypot(x - pt.x, y - pt.y);
-        if (dist <= hitRadius && !patternSeq.includes(pt.num)) {
-          patternSeq.push(pt.num);
-          updatePatternVisuals();
-          break;
-        }
-      }
-    }
-
-    patternCanvas.addEventListener('pointerdown', (e) => {
-      e.preventDefault();
-      isDrawingPattern = true;
-      patternSeq = [];
-      detectPatternHit(e.clientX, e.clientY);
-    });
-
-    patternCanvas.addEventListener('pointermove', (e) => {
-      if (!isDrawingPattern) return;
-      detectPatternHit(e.clientX, e.clientY);
-    });
-
-    window.addEventListener('pointerup', () => {
-      isDrawingPattern = false;
-    });
-
-    /* ========================================================================
-       MARCA E MODELO (CATÁLOGO DINÂMICO + OPÇÃO MANUAL)
-       ======================================================================== */
-    function getBrandModelsCatalog() {
-      try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.CATALOG));
-        if (saved && typeof saved === 'object' && Object.keys(saved).length > 0) {
-          return saved;
-        }
-      } catch {}
-      const clone = JSON.parse(JSON.stringify(BRAND_MODELS_CATALOG));
-      localStorage.setItem(STORAGE_KEYS.CATALOG, JSON.stringify(clone));
-      return clone;
-    }
-
-    function populateBrandSelect() {
-      const catalog = getBrandModelsCatalog();
-      const brands = Object.keys(catalog).sort((a, b) => a.localeCompare(b, 'pt-BR'));
-      const brandSelect = document.getElementById('brandSelect');
-      const currentBrand = brandSelect ? brandSelect.value : '';
-
-      if (brandSelect) {
-        brandSelect.innerHTML = '<option value="">Selecione a marca...</option>' +
-          brands.map((b) => `<option value="${b}">${b}</option>`).join('') +
-          '<option value="__manual__">Outro / Manual (digitar marca)</option>';
-        if (currentBrand && (brands.includes(currentBrand) || currentBrand === '__manual__')) {
-          brandSelect.value = currentBrand;
-        }
-      }
-    }
-
-    function populateModelSelect(selectedBrand) {
-      const catalog = getBrandModelsCatalog();
-      const modelSelect = document.getElementById('modelSelect');
-      const models = selectedBrand && catalog[selectedBrand]
-        ? [...catalog[selectedBrand]].sort((a, b) => a.localeCompare(b, 'pt-BR'))
-        : [];
-
-      modelSelect.innerHTML = '<option value="">Selecione o modelo...</option>' +
-        models.map((m) => `<option value="${m}">${m}</option>`).join('') +
-        '<option value="__manual__">Outro / Manual (digitar modelo)</option>';
-    }
-
-    function handleBrandSelectChange() {
-      const brandSelect = document.getElementById('brandSelect');
-      const manualBrandInput = document.getElementById('deviceBrandManual');
-      if (brandSelect.value === '__manual__') {
-        manualBrandInput.style.display = 'block';
-        manualBrandInput.focus();
-        populateModelSelect('');
-      } else {
-        manualBrandInput.style.display = 'none';
-        manualBrandInput.value = '';
-        populateModelSelect(brandSelect.value);
-      }
-      document.getElementById('modelSelect').value = '';
-      document.getElementById('deviceModelManual').style.display = 'none';
-      document.getElementById('deviceModelManual').value = '';
-      syncAll();
-    }
-
-    function handleModelSelectChange() {
-      const modelSelect = document.getElementById('modelSelect');
-      const manualModelInput = document.getElementById('deviceModelManual');
-      if (modelSelect.value === '__manual__') {
-        manualModelInput.style.display = 'block';
-        manualModelInput.focus();
-      } else {
-        manualModelInput.style.display = 'none';
-        manualModelInput.value = '';
-      }
-      syncAll();
-    }
-
-    function getSelectedBrandValue() {
-      const sel = document.getElementById('brandSelect').value;
-      if (sel === '__manual__') return document.getElementById('deviceBrandManual').value.trim();
-      return sel.trim();
-    }
-
-    function getSelectedModelValue() {
-      const sel = document.getElementById('modelSelect').value;
-      if (sel === '__manual__') return document.getElementById('deviceModelManual').value.trim();
-      return sel.trim();
-    }
-
-    function setBrandAndModelInForm(brand, model) {
-      const brandSelect = document.getElementById('brandSelect');
-      const manualBrand = document.getElementById('deviceBrandManual');
-      const brandOptionExists = Array.from(brandSelect.options).some((o) => o.value === brand && brand !== '');
-
-      if (!brand) {
-        brandSelect.value = '';
-        manualBrand.style.display = 'none';
-        manualBrand.value = '';
-        populateModelSelect('');
-      } else if (brandOptionExists) {
-        brandSelect.value = brand;
-        manualBrand.style.display = 'none';
-        manualBrand.value = '';
-        populateModelSelect(brand);
-      } else {
-        brandSelect.value = '__manual__';
-        manualBrand.style.display = 'block';
-        manualBrand.value = brand;
-        populateModelSelect('');
-      }
-
-      const modelSelect = document.getElementById('modelSelect');
-      const manualModel = document.getElementById('deviceModelManual');
-      const modelOptionExists = Array.from(modelSelect.options).some((o) => o.value === model && model !== '');
-
-      if (!model) {
-        modelSelect.value = '';
-        manualModel.style.display = 'none';
-        manualModel.value = '';
-      } else if (modelOptionExists) {
-        modelSelect.value = model;
-        manualModel.style.display = 'none';
-        manualModel.value = '';
-      } else {
-        modelSelect.value = '__manual__';
-        manualModel.style.display = 'block';
-        manualModel.value = model;
-      }
-    }
-
-    /* ========================================================================
-       CLIENTES RÁPIDOS (SALVOS AUTOMATICAMENTE AO EMITIR OS)
-       ======================================================================== */
-    function getClients() {
+    function getSavedClients() {
       try {
         return JSON.parse(localStorage.getItem(STORAGE_KEYS.CLIENTS)) || [];
       } catch {
@@ -2339,141 +922,566 @@
       }
     }
 
-    function upsertQuickClient(clientData) {
-      if (!clientData.name) return;
-      const clients = getClients();
-      const idx = clients.findIndex((c) => c.name.toLowerCase() === clientData.name.toLowerCase());
+    function refreshClientsDatalist() {
+      const clients = getSavedClients();
+      const datalist = document.getElementById('savedClientsDatalist');
+      datalist.innerHTML = clients
+        .map((c) => `<option value="${c.name}" label="${c.phone ? `WhatsApp: ${c.phone}` : 'Cliente cadastrado'}"></option>`)
+        .join('');
+      updateClientButtonsState();
+    }
+
+    function updateClientButtonsState() {
+      const saveBtn = document.getElementById('btnSaveClient');
+      const delBtn = document.getElementById('btnDeleteClient');
+      const tag = document.getElementById('clientLoadedTag');
+      if (loadedClientId) {
+        saveBtn.textContent = 'Atualizar Cliente';
+        delBtn.classList.remove('hidden');
+        tag.classList.remove('hidden');
+      } else {
+        saveBtn.textContent = 'Salvar Cliente';
+        delBtn.classList.add('hidden');
+        tag.classList.add('hidden');
+      }
+    }
+
+    async function handleClientNameInput() {
+      const typed = document.getElementById('clientName').value.trim();
+      if (!typed) {
+        loadedClientId = '';
+        updateClientButtonsState();
+        return;
+      }
+      const clients = getSavedClients();
+      const match = clients.find((c) => c.name.toLowerCase() === typed.toLowerCase());
+      if (match) {
+        if (loadedClientId !== match.id) {
+          loadedClientId = match.id;
+          document.getElementById('clientPhone').value = match.phone || '';
+          document.getElementById('clientCpf').value = match.cpf || '';
+          document.getElementById('clientAddress').value = match.address || '';
+          document.getElementById('clientState').value = match.state || 'BA';
+          await handleStateChange(match.city || 'Irecê');
+          updateClientButtonsState();
+          showToast(`Dados de "${match.name}" preenchidos automaticamente!`, 'success');
+        }
+      } else {
+        loadedClientId = '';
+        updateClientButtonsState();
+      }
+    }
+
+    function upsertClientRecord(clientObj, silent = false) {
+      if (!clientObj.name) return null;
+      const clients = getSavedClients();
+      let idx = loadedClientId ? clients.findIndex((c) => c.id === loadedClientId) : -1;
+      if (idx === -1) {
+        idx = clients.findIndex((c) => c.name.toLowerCase() === clientObj.name.toLowerCase());
+      }
+      const isUpdate = idx >= 0;
       const record = {
-        id: idx >= 0 ? clients[idx].id : String(Date.now()),
-        name: clientData.name,
-        phone: clientData.phone || '',
-        cpf: clientData.cpf || '',
-        address: clientData.address || '',
-        state: clientData.state || 'BA',
-        city: clientData.city || 'Irecê'
+        id: isUpdate ? clients[idx].id : String(Date.now()),
+        name: clientObj.name,
+        phone: clientObj.phone || '',
+        cpf: clientObj.cpf || '',
+        address: clientObj.address || '',
+        state: clientObj.state || 'BA',
+        city: clientObj.city || 'Irecê'
       };
-      if (idx >= 0) {
+      if (isUpdate) {
         clients[idx] = record;
       } else {
         clients.unshift(record);
       }
       localStorage.setItem(STORAGE_KEYS.CLIENTS, JSON.stringify(clients));
-      populateQuickClientSelect();
+      loadedClientId = record.id;
+      refreshClientsDatalist();
+      if (!silent) {
+        showToast(isUpdate ? `Cliente "${record.name}" atualizado!` : `Cliente "${record.name}" salvo!`, 'success');
+      }
+      return record;
     }
 
-    function populateQuickClientSelect() {
-      const clients = getClients();
-      const sel = document.getElementById('quickClientSelect');
-      if (!sel) return;
-      sel.innerHTML = '<option value="">-- Selecione um cliente salvo ou preencha abaixo --</option>' +
-        clients.map((c) => `<option value="${c.id}">${c.name}${c.phone ? ` · ${c.phone}` : ''}</option>`).join('');
+    function saveOrUpdateClient() {
+      const name = document.getElementById('clientName').value.trim();
+      if (!name) {
+        document.getElementById('clientName').focus();
+        return showToast('Informe o Nome Completo do cliente antes de salvar.', 'warn');
+      }
+      upsertClientRecord({
+        name,
+        phone: document.getElementById('clientPhone').value.trim(),
+        cpf: document.getElementById('clientCpf').value.trim(),
+        address: document.getElementById('clientAddress').value.trim(),
+        state: document.getElementById('clientState').value || 'BA',
+        city: document.getElementById('clientCity').value.trim() || 'Irecê'
+      }, false);
     }
 
-    async function applyQuickClient(clientId) {
-      if (!clientId) return;
-      const client = getClients().find((c) => c.id === clientId);
-      if (!client) return;
-      document.getElementById('clientName').value = client.name || '';
-      document.getElementById('clientPhone').value = client.phone || '';
-      document.getElementById('clientCpf').value = client.cpf || '';
-      document.getElementById('clientAddress').value = client.address || '';
-      document.getElementById('clientState').value = client.state || 'BA';
-      await onStateChange('clientState', 'clientCity', client.city || 'Irecê');
-      syncAll();
-      showToast(`Dados de "${client.name}" preenchidos.`, 'success');
+    async function clearClientSection() {
+      loadedClientId = '';
+      document.getElementById('clientName').value = '';
+      document.getElementById('clientPhone').value = '';
+      document.getElementById('clientCpf').value = '';
+      document.getElementById('clientAddress').value = '';
+      document.getElementById('clientState').value = 'BA';
+      await handleStateChange('Irecê');
+      updateClientButtonsState();
+    }
+
+    async function deleteLoadedClient() {
+      if (!loadedClientId) return;
+      const clients = getSavedClients().filter((c) => c.id !== loadedClientId);
+      localStorage.setItem(STORAGE_KEYS.CLIENTS, JSON.stringify(clients));
+      loadedClientId = '';
+      refreshClientsDatalist();
+      await clearClientSection();
+      showToast('Cliente removido do cadastro.', 'warn');
     }
 
     /* ========================================================================
-       SINCRONIZAÇÃO EM TEMPO REAL COM A FOLHA A4 EM 2 VIAS
+       CATÁLOGO DE MARCAS E MODELOS (VINCULADO + CADASTRO MANUAL)
        ======================================================================== */
-    function formatDateBR(isoDate) {
-      if (!isoDate || !isoDate.includes('-')) return '--/--/----';
-      const [y, m, d] = isoDate.split('-');
-      return `${d}/${m}/${y}`;
+    function getBrandCatalog() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.CATALOG));
+        if (saved && typeof saved === 'object' && Object.keys(saved).length > 0) {
+          return saved;
+        }
+      } catch {}
+      localStorage.setItem(STORAGE_KEYS.CATALOG, JSON.stringify(DEFAULT_BRAND_CATALOG));
+      return { ...DEFAULT_BRAND_CATALOG };
     }
 
-    function syncAll() {
-      const osNum = padOsNumber(document.getElementById('osNumber').value || osCounter);
-      const osDate = document.getElementById('osDate').value;
-      const osTime = document.getElementById('osTime').value || '--:--';
-      const osTechnician = document.getElementById('osTechnician').value.trim() || '—';
+    function populateBrandSelect() {
+      const catalog = getBrandCatalog();
+      const brandSelect = document.getElementById('brandSelect');
+      const brands = Object.keys(catalog);
+      brandSelect.innerHTML =
+        `<option value="">Selecione a marca...</option>` +
+        brands.map((b) => `<option value="${b}">${b}</option>`).join('') +
+        `<option value="__OTHER__">Outra Marca / Digitar Manualmente</option>`;
+      handleBrandChange();
+    }
 
-      const clientName = document.getElementById('clientName').value.trim() || '—';
-      const clientPhone = document.getElementById('clientPhone').value.trim() || '—';
-      const clientCpf = document.getElementById('clientCpf').value.trim() || '—';
-      const clientAddress = document.getElementById('clientAddress').value.trim() || '—';
-      const cState = document.getElementById('clientState').value.trim();
-      const cCity = document.getElementById('clientCity').value.trim();
-      const cityStateLabel = cCity && cState ? `${cCity} - ${cState}` : (cCity || cState || '—');
+    function handleBrandChange() {
+      const brandVal = document.getElementById('brandSelect').value;
+      const brandManual = document.getElementById('brandManualInput');
+      const modelSelect = document.getElementById('modelSelect');
+      const modelManualWrap = document.getElementById('modelManualWrapper');
 
-      const deviceBrand = getSelectedBrandValue() || '—';
-      const deviceModel = getSelectedModelValue() || '—';
-      const deviceImei = document.getElementById('deviceImei').value.trim() || '—';
-      const devicePass = document.getElementById('devicePass').value.trim() || '—';
-      const deviceDefect = document.getElementById('deviceDefect').value.trim() || '—';
-      const formattedVal = getFormattedValue();
-      const termsVal = document.getElementById('osTerms').value.trim() || DEFAULT_TERMS;
+      if (brandVal === '__OTHER__') {
+        brandManual.classList.remove('hidden');
+        modelSelect.innerHTML = `<option value="__OTHER__">Outro Modelo / Digitar Manualmente</option>`;
+        modelSelect.value = '__OTHER__';
+        modelManualWrap.classList.remove('hidden');
+        return;
+      }
 
-      document.getElementById('topbarOsBadge').textContent = `OS #${osNum}`;
+      brandManual.classList.add('hidden');
+      brandManual.value = '';
 
-      // 1ª VIA — LOJA
-      document.getElementById('pvOsNumber').textContent = `OS #${osNum}`;
-      document.getElementById('pvOsDateTime').textContent = `Entrada: ${formatDateBR(osDate)} às ${osTime}`;
-      document.getElementById('pvTechnician').textContent = `Atendente: ${osTechnician}`;
-      document.getElementById('pvClientName').textContent = clientName;
-      document.getElementById('pvClientPhone').textContent = clientPhone;
-      document.getElementById('pvClientCpf').textContent = clientCpf;
-      document.getElementById('pvClientAddress').textContent = clientAddress;
-      document.getElementById('pvClientCityState').textContent = cityStateLabel;
-      document.getElementById('pvDeviceBrand').textContent = deviceBrand;
-      document.getElementById('pvDeviceModel').textContent = deviceModel;
-      document.getElementById('pvDeviceImei').textContent = deviceImei;
-      document.getElementById('pvDevicePass').textContent = devicePass;
-      document.getElementById('pvOsValue').textContent = `Valor Previsto: ${formattedVal}`;
-      document.getElementById('pvDeviceDefect').textContent = deviceDefect;
+      const catalog = getBrandCatalog();
+      const models = brandVal && catalog[brandVal] ? catalog[brandVal] : [];
+      modelSelect.innerHTML =
+        `<option value="">Selecione o modelo...</option>` +
+        models.map((m) => `<option value="${m}">${m}</option>`).join('') +
+        `<option value="__OTHER__">Outro Modelo / Digitar Manualmente</option>`;
+      modelManualWrap.classList.add('hidden');
+    }
 
-      // 2ª VIA — CLIENTE
-      document.getElementById('pvOsNumberClient').textContent = `OS #${osNum}`;
-      document.getElementById('pvOsDateTimeClient').textContent = `Entrada: ${formatDateBR(osDate)} às ${osTime}`;
-      document.getElementById('pvTechnicianClient').textContent = `Atendente: ${osTechnician}`;
-      document.getElementById('pvClientNameClient').textContent = clientName;
-      document.getElementById('pvClientPhoneClient').textContent = clientPhone;
-      document.getElementById('pvClientCpfClient').textContent = clientCpf;
-      document.getElementById('pvClientAddressClient').textContent = clientAddress;
-      document.getElementById('pvClientCityStateClient').textContent = cityStateLabel;
-      document.getElementById('pvDeviceBrandClient').textContent = deviceBrand;
-      document.getElementById('pvDeviceModelClient').textContent = deviceModel;
-      document.getElementById('pvDeviceImeiClient').textContent = deviceImei;
-      document.getElementById('pvDeviceDefectClient').textContent = deviceDefect;
-      document.getElementById('pvOsValueClient').textContent = `Valor Previsto: ${formattedVal}`;
-      document.getElementById('pvTermsClient').textContent = termsVal;
+    function handleModelChange() {
+      const modelVal = document.getElementById('modelSelect').value;
+      const modelManualWrap = document.getElementById('modelManualWrapper');
+      if (modelVal === '__OTHER__') {
+        modelManualWrap.classList.remove('hidden');
+        document.getElementById('modelManualInput').focus();
+      } else {
+        modelManualWrap.classList.add('hidden');
+        document.getElementById('modelManualInput').value = '';
+      }
+    }
 
-      const selected = getSelectedChecklist();
-      const extraNote = document.getElementById('checklistExtraNote').value.trim();
-      const allChecklistItems = extraNote ? [...selected, `Obs.: ${extraNote}`] : [...selected];
+    function saveNewModelToCatalog() {
+      const brandSelectVal = document.getElementById('brandSelect').value;
+      const brandName = brandSelectVal === '__OTHER__'
+        ? document.getElementById('brandManualInput').value.trim()
+        : brandSelectVal;
+      const newModelName = document.getElementById('modelManualInput').value.trim();
 
-      ['pvChecklist', 'pvChecklistClient'].forEach((containerId) => {
-        const pvCheck = document.getElementById(containerId);
-        pvCheck.innerHTML = '';
-        if (allChecklistItems.length === 0) {
-          pvCheck.innerHTML = '<span class="a4-chip">Nenhum item marcado na entrada</span>';
-        } else {
-          allChecklistItems.forEach((item) => {
-            const span = document.createElement('span');
-            span.className = 'a4-chip active';
-            span.textContent = `✓ ${item}`;
-            pvCheck.appendChild(span);
-          });
+      if (!brandName || !newModelName) {
+        return showToast('Informe a Marca e o novo Modelo para salvar na lista.', 'warn');
+      }
+
+      const catalog = getBrandCatalog();
+      if (!catalog[brandName]) {
+        catalog[brandName] = [];
+      }
+      if (!catalog[brandName].some((m) => m.toLowerCase() === newModelName.toLowerCase())) {
+        catalog[brandName].push(newModelName);
+        localStorage.setItem(STORAGE_KEYS.CATALOG, JSON.stringify(catalog));
+      }
+
+      populateBrandSelect();
+      document.getElementById('brandSelect').value = brandName;
+      handleBrandChange();
+      document.getElementById('modelSelect').value = newModelName;
+      showToast(`Modelo "${newModelName}" salvo em ${brandName}!`, 'success');
+    }
+
+    function getResolvedBrandAndModel() {
+      const brandSel = document.getElementById('brandSelect').value;
+      const brand = brandSel === '__OTHER__'
+        ? document.getElementById('brandManualInput').value.trim()
+        : brandSel;
+
+      const modelSel = document.getElementById('modelSelect').value;
+      const model = modelSel === '__OTHER__'
+        ? document.getElementById('modelManualInput').value.trim()
+        : modelSel;
+
+      return { brand, model };
+    }
+
+    /* ========================================================================
+       DESENHO INTERATIVO PADRÃO 3X3 (TOQUE / MOUSE, SEM SEQUÊNCIA NUMÉRICA)
+       ======================================================================== */
+    function getPatternDots(size) {
+      const step = size / 4;
+      const dots = [];
+      let index = 1;
+      for (let row = 1; row <= 3; row++) {
+        for (let col = 1; col <= 3; col++) {
+          dots.push({ id: index++, x: col * step, y: row * step });
+        }
+      }
+      return dots;
+    }
+
+    function renderPatternOnCanvas(canvas, sequence, isMini = false) {
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const size = canvas.width;
+      ctx.clearRect(0, 0, size, size);
+
+      const dots = getPatternDots(size);
+
+      // Linhas conectando os pontos desenhados
+      if (sequence.length > 0) {
+        ctx.strokeStyle = '#38BDF8';
+        ctx.lineWidth = isMini ? 2.2 : 3.5;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+        sequence.forEach((dotId, idx) => {
+          const pt = dots.find((d) => d.id === dotId);
+          if (!pt) return;
+          if (idx === 0) ctx.moveTo(pt.x, pt.y);
+          else ctx.lineTo(pt.x, pt.y);
+        });
+        ctx.stroke();
+      }
+
+      // Pontos da grade 3x3
+      dots.forEach((dot) => {
+        const activeIdx = sequence.indexOf(dot.id);
+        const isActive = activeIdx !== -1;
+        const isStart = activeIdx === 0;
+
+        ctx.beginPath();
+        ctx.arc(dot.x, dot.y, isMini ? (isActive ? 3.5 : 2.2) : (isActive ? 8 : 5), 0, Math.PI * 2);
+        ctx.fillStyle = isStart ? '#10B981' : isActive ? '#38BDF8' : 'rgba(255,255,255,0.35)';
+        ctx.fill();
+
+        if (!isMini && isActive) {
+          ctx.beginPath();
+          ctx.arc(dot.x, dot.y, 13, 0, Math.PI * 2);
+          ctx.strokeStyle = isStart ? 'rgba(16,185,129,0.55)' : 'rgba(56,189,248,0.45)';
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
         }
       });
+    }
 
-      renderDevicePhotos();
-      updatePatternVisuals();
+    function initPatternPad() {
+      const canvas = document.getElementById('patternCanvas');
+      const dots = getPatternDots(canvas.width);
+
+      const getCoords = (evt) => {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
+        const clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
+        return {
+          x: ((clientX - rect.left) / rect.width) * canvas.width,
+          y: ((clientY - rect.top) / rect.height) * canvas.height
+        };
+      };
+
+      const checkHit = (pos) => {
+        for (const d of dots) {
+          const dist = Math.hypot(pos.x - d.x, pos.y - d.y);
+          if (dist <= 20 && !patternSequence.includes(d.id)) {
+            patternSequence.push(d.id);
+            renderPatternOnCanvas(canvas, patternSequence, false);
+          }
+        }
+      };
+
+      const startDraw = (e) => {
+        e.preventDefault();
+        isDrawingPattern = true;
+        patternSequence = [];
+        checkHit(getCoords(e));
+      };
+
+      const moveDraw = (e) => {
+        if (!isDrawingPattern) return;
+        e.preventDefault();
+        checkHit(getCoords(e));
+      };
+
+      const endDraw = () => {
+        isDrawingPattern = false;
+      };
+
+      canvas.addEventListener('mousedown', startDraw);
+      canvas.addEventListener('mousemove', moveDraw);
+      window.addEventListener('mouseup', endDraw);
+
+      canvas.addEventListener('touchstart', startDraw, { passive: false });
+      canvas.addEventListener('touchmove', moveDraw, { passive: false });
+      window.addEventListener('touchend', endDraw);
+
+      renderPatternOnCanvas(canvas, patternSequence, false);
+    }
+
+    function clearPattern() {
+      patternSequence = [];
+      renderPatternOnCanvas(document.getElementById('patternCanvas'), patternSequence, false);
     }
 
     /* ========================================================================
-       SALVAMENTO AUTOMÁTICO, WHATSAPP E IMPRESSÃO PDF
+       CHECKLIST DE ENTRADA
        ======================================================================== */
+    function initChecklist() {
+      const grid = document.getElementById('checklistGrid');
+      grid.innerHTML = CHECKLIST_OPTIONS.map((item, idx) => `
+        <label class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:border-sky-400 hover:bg-sky-50/50 cursor-pointer select-none transition text-xs sm:text-sm font-medium text-slate-800">
+          <input type="checkbox" value="${item}" id="chk_${idx}" class="w-4 h-4 accent-sky-600 rounded cursor-pointer" />
+          <span>${item}</span>
+        </label>
+      `).join('');
+    }
+
+    function getSelectedChecklist() {
+      const checked = Array.from(document.querySelectorAll('#checklistGrid input[type="checkbox"]:checked')).map((el) => el.value);
+      const extra = document.getElementById('checklistExtraNote').value.trim();
+      if (extra) checked.push(`Obs.: ${extra}`);
+      return checked;
+    }
+
+    function clearChecklist() {
+      document.querySelectorAll('#checklistGrid input[type="checkbox"]').forEach((el) => {
+        el.checked = false;
+      });
+      document.getElementById('checklistExtraNote').value = '';
+    }
+
+    /* ========================================================================
+       CÂMERA AO VIVO INTEGRADA (getUserMedia) + GALERIA
+       ======================================================================== */
+    async function openLiveCamera() {
+      if (devicePhotos.length >= 4) {
+        return showToast('Limite máximo de 4 fotos por Ordem de Serviço atingido.', 'warn');
+      }
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        showToast('Câmera ao vivo indisponível neste navegador. Selecione da galeria.', 'warn');
+        document.getElementById('galleryFileInput').click();
+        return;
+      }
+
+      try {
+        if (activeStream) {
+          activeStream.getTracks().forEach((t) => t.stop());
+        }
+        activeStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: cameraFacingMode },
+          audio: false
+        });
+        const video = document.getElementById('liveCameraVideo');
+        video.srcObject = activeStream;
+        document.getElementById('cameraModal').classList.remove('hidden');
+      } catch {
+        showToast('Permissão de câmera negada ou indisponível. Use a galeria.', 'warn');
+        document.getElementById('galleryFileInput').click();
+      }
+    }
+
+    function toggleCameraFacing() {
+      cameraFacingMode = cameraFacingMode === 'environment' ? 'user' : 'environment';
+      openLiveCamera();
+    }
+
+    function captureLivePhoto() {
+      if (devicePhotos.length >= 4) {
+        closeLiveCamera();
+        return showToast('Limite de 4 fotos atingido.', 'warn');
+      }
+      const video = document.getElementById('liveCameraVideo');
+      if (!video || !video.videoWidth) return;
+
+      const maxDim = 720;
+      let w = video.videoWidth;
+      let h = video.videoHeight;
+      if (w > maxDim || h > maxDim) {
+        if (w > h) {
+          h = Math.round((h * maxDim) / w);
+          w = maxDim;
+        } else {
+          w = Math.round((w * maxDim) / h);
+          h = maxDim;
+        }
+      }
+
+      const offCanvas = document.createElement('canvas');
+      offCanvas.width = w;
+      offCanvas.height = h;
+      offCanvas.getContext('2d').drawImage(video, 0, 0, w, h);
+      const dataUrl = offCanvas.toDataURL('image/jpeg', 0.72);
+      devicePhotos.push(dataUrl);
+      renderFormPhotos();
+      closeLiveCamera();
+      showToast('Foto capturada e anexada à Ordem de Serviço!', 'success');
+    }
+
+    function closeLiveCamera() {
+      if (activeStream) {
+        activeStream.getTracks().forEach((t) => t.stop());
+        activeStream = null;
+      }
+      document.getElementById('cameraModal').classList.add('hidden');
+    }
+
+    function handleGalleryFiles(event) {
+      const files = Array.from(event.target.files || []);
+      if (!files.length) return;
+
+      const remaining = 4 - devicePhotos.length;
+      if (remaining <= 0) {
+        event.target.value = '';
+        return showToast('Limite máximo de 4 fotos atingido.', 'warn');
+      }
+
+      files.slice(0, remaining).forEach((file) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const maxDim = 720;
+            let w = img.width;
+            let h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w > h) {
+                h = Math.round((h * maxDim) / w);
+                w = maxDim;
+              } else {
+                w = Math.round((w * maxDim) / h);
+                h = maxDim;
+              }
+            }
+            const c = document.createElement('canvas');
+            c.width = w;
+            c.height = h;
+            c.getContext('2d').drawImage(img, 0, 0, w, h);
+            devicePhotos.push(c.toDataURL('image/jpeg', 0.72));
+            renderFormPhotos();
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      event.target.value = '';
+    }
+
+    function removeDevicePhoto(index) {
+      devicePhotos.splice(index, 1);
+      renderFormPhotos();
+    }
+
+    function renderFormPhotos() {
+      const container = document.getElementById('photosGalleryPreview');
+      container.innerHTML = devicePhotos.map((src, idx) => `
+        <div class="relative w-20 h-20 rounded-xl overflow-hidden border border-slate-300 bg-slate-900 shadow-sm">
+          <img src="${src}" alt="Foto ${idx + 1}" class="w-full h-full object-cover" />
+          <button type="button" onclick="removeDevicePhoto(${idx})" title="Remover foto" class="absolute top-1 right-1 w-5 h-5 rounded-full bg-red-600 text-white text-xs font-extrabold flex items-center justify-center shadow">
+            ×
+          </button>
+        </div>
+      `).join('');
+    }
+
+    /* ========================================================================
+       COLETA, VALIDAÇÃO, SALVAMENTO E GERAÇÃO DA FOLHA A4 EM 2 VIAS
+       ======================================================================== */
+    function collectOrderData() {
+      const clientName = document.getElementById('clientName').value.trim();
+      const deviceDefect = document.getElementById('deviceDefect').value.trim();
+
+      if (!clientName) {
+        document.getElementById('clientName').focus();
+        showToast('Preencha o Nome Completo do cliente.', 'warn');
+        return null;
+      }
+      if (!deviceDefect) {
+        document.getElementById('deviceDefect').focus();
+        showToast('Informe o Defeito Relatado pelo cliente.', 'warn');
+        return null;
+      }
+
+      const { brand, model } = getResolvedBrandAndModel();
+      const clientPhone = document.getElementById('clientPhone').value.trim();
+      const clientCpf = document.getElementById('clientCpf').value.trim();
+      const clientAddress = document.getElementById('clientAddress').value.trim();
+      const clientState = document.getElementById('clientState').value || 'BA';
+      const clientCity = document.getElementById('clientCity').value.trim() || 'Irecê';
+
+      // Salva ou atualiza o cliente automaticamente no cadastro rápido
+      upsertClientRecord({
+        name: clientName,
+        phone: clientPhone,
+        cpf: clientCpf,
+        address: clientAddress,
+        state: clientState,
+        city: clientCity
+      }, true);
+
+      return {
+        id: String(Date.now()),
+        osNumber: osCounter,
+        osCode: formatOsBadge(osCounter),
+        date: document.getElementById('osDateInput').value,
+        time: document.getElementById('osTimeInput').value,
+        clientName,
+        clientPhone,
+        clientCpf,
+        clientAddress,
+        clientState,
+        clientCity,
+        brand: brand || 'Não informada',
+        model: model || 'Não informado',
+        imei: document.getElementById('deviceImei').value.trim(),
+        pin: document.getElementById('devicePin').value.trim(),
+        patternSequence: [...patternSequence],
+        checklist: getSelectedChecklist(),
+        photos: [...devicePhotos],
+        defect: deviceDefect,
+        estimatedValue: document.getElementById('osEstimatedValue').value.trim() || 'R$ 0,00',
+        terms: document.getElementById('osTerms').value.trim() || DEFAULT_TERMS_TEXT
+      };
+    }
+
     function getOrdersHistory() {
       try {
         return JSON.parse(localStorage.getItem(STORAGE_KEYS.ORDERS)) || [];
@@ -2482,242 +1490,297 @@
       }
     }
 
-    function setOrdersHistory(list) {
-      localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(list));
-      document.getElementById('navOrdersCount').textContent = list.length;
+    function saveOrderToHistory(order) {
+      const orders = getOrdersHistory();
+      orders.unshift(order);
+      localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(orders));
+      updateOrdersBadgeCount();
     }
 
-    function collectCurrentOrderData() {
-      return {
-        osNumber: padOsNumber(document.getElementById('osNumber').value || osCounter),
-        osDate: document.getElementById('osDate').value,
-        osTime: document.getElementById('osTime').value,
-        osTechnician: document.getElementById('osTechnician').value.trim(),
-        clientName: document.getElementById('clientName').value.trim(),
-        clientPhone: document.getElementById('clientPhone').value.trim(),
-        clientCpf: document.getElementById('clientCpf').value.trim(),
-        clientAddress: document.getElementById('clientAddress').value.trim(),
-        clientState: document.getElementById('clientState').value.trim(),
-        clientCity: document.getElementById('clientCity').value.trim(),
-        deviceBrand: getSelectedBrandValue(),
-        deviceModel: getSelectedModelValue(),
-        deviceImei: document.getElementById('deviceImei').value.trim(),
-        devicePass: document.getElementById('devicePass').value.trim(),
-        patternSeq: [...patternSeq],
-        deviceDefect: document.getElementById('deviceDefect').value.trim(),
-        checklist: getSelectedChecklist(),
-        checklistExtraNote: document.getElementById('checklistExtraNote').value.trim(),
-        devicePhotos: [...currentDevicePhotos],
-        osValue: document.getElementById('osValue').value.trim(),
-        osTerms: document.getElementById('osTerms').value,
-        updatedAt: new Date().toISOString()
-      };
+    function updateOrdersBadgeCount() {
+      document.getElementById('ordersCountBadge').textContent = String(getOrdersHistory().length);
     }
 
-    function autoSaveCurrentOrder() {
-      const data = collectCurrentOrderData();
-      const history = getOrdersHistory();
-      const idx = history.findIndex((item) => item.osNumber === data.osNumber);
-      const isNew = idx === -1;
+    function populateA4PrintTemplate(order) {
+      const dateTimeText = `Entrada: ${formatDateBR(order.date)} às ${order.time || '--:--'}`;
+      const cityStateText = `${order.city || 'Irecê'} - ${order.state || 'BA'}`;
+      const checklistText = order.checklist && order.checklist.length > 0
+        ? order.checklist.join(' · ')
+        : 'Nenhuma observação marcada no checklist.';
 
-      if (idx >= 0) {
-        history[idx] = data;
+      // 1ª VIA — LOJA
+      document.getElementById('printStoreOsNum').textContent = order.osCode;
+      document.getElementById('printStoreDateTime').textContent = dateTimeText;
+      document.getElementById('printStoreClientName').textContent = order.clientName;
+      document.getElementById('printStoreClientPhone').textContent = order.clientPhone || '—';
+      document.getElementById('printStoreClientCpf').textContent = order.clientCpf || '—';
+      document.getElementById('printStoreClientCityState').textContent = cityStateText;
+      document.getElementById('printStoreClientAddress').textContent = order.clientAddress || '—';
+      document.getElementById('printStoreValue').textContent = `Valor Previsto: ${order.estimatedValue}`;
+      document.getElementById('printStoreBrand').textContent = order.brand;
+      document.getElementById('printStoreModel').textContent = order.model;
+      document.getElementById('printStoreImei').textContent = order.imei || '—';
+      document.getElementById('printStorePin').textContent = order.pin || '—';
+      document.getElementById('printStoreDefect').textContent = order.defect;
+      document.getElementById('printStoreChecklist').textContent = checklistText;
+
+      // Desenho gráfico do Padrão 3x3 apenas na Via da Loja
+      renderPatternOnCanvas(document.getElementById('printPatternCanvas'), order.patternSequence || [], true);
+
+      // Miniaturas das fotos apenas na Via da Loja
+      const photosWrap = document.getElementById('printStorePhotosWrap');
+      const photosGrid = document.getElementById('printStorePhotos');
+      if (order.photos && order.photos.length > 0) {
+        photosWrap.classList.remove('hidden');
+        photosGrid.innerHTML = order.photos
+          .map((src, i) => `<img src="${src}" alt="Foto ${i + 1}" class="w-11 h-11 rounded border border-slate-400 object-cover" />`)
+          .join('');
       } else {
-        history.unshift(data);
+        photosWrap.classList.add('hidden');
+        photosGrid.innerHTML = '';
       }
 
-      try {
-        setOrdersHistory(history);
-      } catch {
-        const compactHistory = history.map((item) => item.osNumber === data.osNumber ? { ...data, devicePhotos: [] } : item);
-        setOrdersHistory(compactHistory);
-        showToast('OS salva (fotos mantidas na impressão atual por limite de espaço).', 'warn');
-      }
-
-      upsertQuickClient({
-        name: data.clientName,
-        phone: data.clientPhone,
-        cpf: data.clientCpf,
-        address: data.clientAddress,
-        state: data.clientState,
-        city: data.clientCity
-      });
-
-      renderOrdersHistory();
-
-      if (isNew) {
-        const numericCurrent = parseInt(data.osNumber, 10) || osCounter;
-        if (numericCurrent >= osCounter) {
-          osCounter = numericCurrent + 1;
-          localStorage.setItem(STORAGE_KEYS.COUNTER, String(osCounter));
-        }
-      }
-      showToast(`OS #${data.osNumber} salva no histórico!`, 'success');
+      // 2ª VIA — CLIENTE
+      document.getElementById('printClientOsNum').textContent = order.osCode;
+      document.getElementById('printClientDateTime').textContent = dateTimeText;
+      document.getElementById('printClientClientName').textContent = order.clientName;
+      document.getElementById('printClientClientPhone').textContent = order.clientPhone || '—';
+      document.getElementById('printClientClientCpf').textContent = order.clientCpf || '—';
+      document.getElementById('printClientCityState').textContent = cityStateText;
+      document.getElementById('printClientAddress').textContent = order.clientAddress || '—';
+      document.getElementById('printClientValue').textContent = `Valor Previsto: ${order.estimatedValue}`;
+      document.getElementById('printClientBrand').textContent = order.brand;
+      document.getElementById('printClientModel').textContent = order.model;
+      document.getElementById('printClientImei').textContent = order.imei || '—';
+      document.getElementById('printClientDefect').textContent = order.defect;
+      document.getElementById('printClientChecklist').textContent = checklistText;
+      document.getElementById('printClientTerms').textContent = order.terms;
     }
 
-    function handleWhatsAppAndSave() {
-      const clientName = document.getElementById('clientName').value.trim();
-      if (!clientName) {
-        document.getElementById('clientName').focus();
-        return showToast('Informe o Nome Completo do cliente antes de enviar.', 'warn');
-      }
-      autoSaveCurrentOrder();
-      sendWhatsApp(collectCurrentOrderData());
-    }
+    function buildWhatsAppMessage(order) {
+      const checklistStr = order.checklist && order.checklist.length > 0
+        ? order.checklist.join(', ')
+        : 'Sem observações adicionais';
 
-    function handlePrintAndSave() {
-      const clientName = document.getElementById('clientName').value.trim();
-      if (!clientName) {
-        document.getElementById('clientName').focus();
-        return showToast('Informe o Nome Completo do cliente antes de imprimir/gerar PDF.', 'warn');
-      }
-      autoSaveCurrentOrder();
-      window.print();
-    }
-
-    function sendWhatsApp(data) {
-      const rawPhone = (data.clientPhone || '').replace(/\D/g, '');
-      const phoneWithCountry = rawPhone.length >= 10 ? (rawPhone.startsWith('55') ? rawPhone : `55${rawPhone}`) : '';
-      const combinedChecklist = data.checklistExtraNote
-        ? [...(data.checklist || []), `Obs.: ${data.checklistExtraNote}`]
-        : (data.checklist || []);
-      const checklistText = combinedChecklist.length ? combinedChecklist.join(', ') : 'Nenhum item marcado';
-
-      const msg = [
-        `*Irecê Celular - Multi Mais*`,
-        `*ORDEM DE SERVIÇO #${data.osNumber}*`,
-        `Entrada: ${formatDateBR(data.osDate)} às ${data.osTime || '--:--'}`,
+      return [
+        `*${STORE_INFO.name}*`,
+        `${STORE_INFO.address}`,
+        `----------------------------------`,
+        `*COMPROVANTE DE ORDEM DE SERVIÇO*`,
+        `*${order.osCode}* · Entrada: ${formatDateBR(order.date)} às ${order.time || '--:--'}`,
         ``,
-        `*Cliente:* ${data.clientName || 'Não informado'}`,
-        `*Aparelho:* ${data.deviceBrand || ''} ${data.deviceModel || ''}`.trim(),
-        data.deviceImei ? `*IMEI/Série:* ${data.deviceImei}` : null,
-        `*Defeito Relatado:* ${data.deviceDefect || 'Não informado'}`,
-        `*Checklist:* ${checklistText}`,
-        `*Valor Previsto:* ${data.osValue || 'R$ 0,00'}`,
+        `*Cliente:* ${order.clientName}`,
+        order.clientPhone ? `*Telefone:* ${order.clientPhone}` : null,
+        `*Aparelho:* ${order.brand} ${order.model}`,
+        order.imei ? `*IMEI / Série:* ${order.imei}` : null,
+        `*Defeito Relatado:* ${order.defect}`,
+        `*Checklist:* ${checklistStr}`,
+        `*Valor Previsto:* ${order.estimatedValue}`,
         ``,
-        `_Av. Caraíbas, 475 · Centro · Irecê - BA_`
-      ].filter(Boolean).join('\n');
+        `*Condições de Serviço:*`,
+        `• Garantia de 30 dias sobre o serviço executado e peças substituídas (não cobre mau uso).`,
+        `• Aparelhos não retirados em 90 dias estão sujeitos à taxa de guarda de 5% ao mês e descarte após 180 dias.`,
+        ``,
+        `Dúvidas? Fale conosco: ${STORE_INFO.whatsapp}`
+      ].filter((line) => line !== null).join('\n');
+    }
 
-      const url = phoneWithCountry
-        ? `https://wa.me/${phoneWithCountry}?text=${encodeURIComponent(msg)}`
-        : `https://wa.me/?text=${encodeURIComponent(msg)}`;
-
-      window.open(url, '_blank', 'noopener');
+    function openWhatsAppForOrder(order) {
+      const rawDigits = (order.clientPhone || '').replace(/\D/g, '');
+      const message = encodeURIComponent(buildWhatsAppMessage(order));
+      let url = `https://wa.me/?text=${message}`;
+      if (rawDigits.length >= 10) {
+        const fullNumber = rawDigits.startsWith('55') ? rawDigits : `55${rawDigits}`;
+        url = `https://wa.me/${fullNumber}?text=${message}`;
+      }
+      window.open(url, '_blank', 'noopener,noreferrer');
     }
 
     /* ========================================================================
-       CONFERIR ORDENS DE SERVIÇO (HISTÓRICO — EXCLUSÃO NÃO REGRIDE CONTADOR)
+       AÇÕES PRINCIPAIS: ENVIAR WHATSAPP, IMPRIMIR / PDF E NOVA OS
        ======================================================================== */
-    async function loadOrderIntoForm(osNumber, autoPrint = false) {
-      const order = getOrdersHistory().find((o) => o.osNumber === osNumber);
+    function submitWhatsAppOrder() {
+      const order = collectOrderData();
       if (!order) return;
 
-      closeOrderDetailModal();
-      document.getElementById('osNumber').value = order.osNumber;
-      document.getElementById('osDate').value = order.osDate || '';
-      document.getElementById('osTime').value = order.osTime || '';
-      document.getElementById('osTechnician').value = order.osTechnician || '';
+      saveOrderToHistory(order);
+      advanceCounter();
+      showToast(`${order.osCode} salva! Abrindo WhatsApp...`, 'success');
+      openWhatsAppForOrder(order);
+      resetOrderForm(true);
+    }
 
-      document.getElementById('clientName').value = order.clientName || '';
-      document.getElementById('clientPhone').value = order.clientPhone || '';
-      document.getElementById('clientCpf').value = order.clientCpf || '';
-      document.getElementById('clientAddress').value = order.clientAddress || '';
-      document.getElementById('clientState').value = order.clientState || 'BA';
-      await onStateChange('clientState', 'clientCity', order.clientCity || 'Irecê');
+    function submitPrintOrder() {
+      const order = collectOrderData();
+      if (!order) return;
 
-      setBrandAndModelInForm(order.deviceBrand || '', order.deviceModel || '');
-      document.getElementById('deviceImei').value = order.deviceImei || '';
-      document.getElementById('devicePass').value = order.devicePass || '';
-      document.getElementById('deviceDefect').value = order.deviceDefect || '';
-      document.getElementById('osValue').value = order.osValue || '';
-      document.getElementById('osTerms').value = order.osTerms || DEFAULT_TERMS;
-      document.getElementById('checklistExtraNote').value = order.checklistExtraNote || '';
-      currentDevicePhotos = Array.isArray(order.devicePhotos) ? [...order.devicePhotos] : [];
+      saveOrderToHistory(order);
+      populateA4PrintTemplate(order);
+      advanceCounter();
+      showToast(`${order.osCode} salva! Preparando impressão A4 em 2 vias...`, 'success');
 
-      patternSeq = Array.isArray(order.patternSeq) ? [...order.patternSeq] : [];
-      setSelectedChecklist(order.checklist || []);
-      syncAll();
-      switchView('new-os');
-      if (autoPrint) {
-        setTimeout(() => window.print(), 180);
-      } else {
-        showToast(`OS #${order.osNumber} carregada na visualização A4.`, 'info');
+      setTimeout(() => {
+        window.print();
+        resetOrderForm(true);
+      }, 200);
+    }
+
+    async function resetOrderForm(afterSave = false) {
+      setNowDateTime();
+      syncCounterDisplay();
+      await clearClientSection();
+
+      document.getElementById('brandSelect').value = '';
+      handleBrandChange();
+      document.getElementById('deviceImei').value = '';
+      document.getElementById('devicePin').value = '';
+      clearPattern();
+
+      clearChecklist();
+      devicePhotos = [];
+      renderFormPhotos();
+
+      document.getElementById('deviceDefect').value = '';
+      document.getElementById('osEstimatedValue').value = '';
+      document.getElementById('osTerms').value = DEFAULT_TERMS_TEXT;
+
+      if (!afterSave) {
+        showToast('Campos limpos. Pronto para preencher.', 'info');
       }
     }
 
-    function openOrderDetailModal(osNumber) {
-      const order = getOrdersHistory().find((o) => o.osNumber === osNumber);
-      if (!order) return;
+    /* ========================================================================
+       ABA 2: CONFERIR ORDENS DE SERVIÇO (BUSCA, REIMPRESSÃO, WHATSAPP E EXCLUSÃO)
+       ======================================================================== */
+    function renderOrdersList() {
+      const query = document.getElementById('ordersSearchInput').value.trim().toLowerCase();
+      const orders = getOrdersHistory();
+      const container = document.getElementById('ordersListContainer');
 
-      const combinedChecklist = order.checklistExtraNote
-        ? [...(order.checklist || []), `Obs.: ${order.checklistExtraNote}`]
-        : (order.checklist || []);
-
-      document.getElementById('detailModalTitle').textContent = `Ordem de Serviço #${order.osNumber}`;
-      document.getElementById('detailModalBody').innerHTML = `
-        <div class="detail-grid">
-          <div><strong>Data/Hora:</strong> ${formatDateBR(order.osDate)} às ${order.osTime || '--:--'}</div>
-          <div><strong>Atendente:</strong> ${order.osTechnician || '—'}</div>
-          <div><strong>Cliente:</strong> ${order.clientName || '—'}</div>
-          <div><strong>WhatsApp:</strong> ${order.clientPhone || '—'}</div>
-          <div><strong>CPF:</strong> ${order.clientCpf || '—'}</div>
-          <div><strong>Cidade/UF:</strong> ${order.clientCity || '—'} - ${order.clientState || '—'}</div>
-          <div class="detail-full"><strong>Endereço:</strong> ${order.clientAddress || '—'}</div>
-          <div><strong>Aparelho:</strong> ${order.deviceBrand || ''} ${order.deviceModel || ''}</div>
-          <div><strong>IMEI/Série:</strong> ${order.deviceImei || '—'}</div>
-          <div><strong>Senha:</strong> ${order.devicePass || '—'}</div>
-          <div><strong>Valor Previsto:</strong> ${order.osValue || 'R$ 0,00'}</div>
-          <div class="detail-full"><strong>Defeito Relatado:</strong> ${order.deviceDefect || '—'}</div>
-          <div class="detail-full"><strong>Checklist:</strong> ${combinedChecklist.length ? combinedChecklist.join(', ') : 'Nenhum item marcado'}</div>
-        </div>
-      `;
-
-      document.getElementById('detailModalActions').innerHTML = `
-        <button type="button" class="btn btn-sm" onclick="loadOrderIntoForm('${order.osNumber}', false)">Reabrir na OS</button>
-        <button type="button" class="btn btn-success btn-sm" onclick="sendOrderWhatsAppByNumber('${order.osNumber}')">Reenviar WhatsApp</button>
-        <button type="button" class="btn btn-primary btn-sm" onclick="loadOrderIntoForm('${order.osNumber}', true)">Reimprimir</button>
-      `;
-
-      document.getElementById('orderDetailModal').classList.add('open');
-    }
-
-    function closeOrderDetailModal() {
-      document.getElementById('orderDetailModal').classList.remove('open');
-    }
-
-    function sendOrderWhatsAppByNumber(osNumber) {
-      const order = getOrdersHistory().find((o) => o.osNumber === osNumber);
-      if (order) sendWhatsApp(order);
-    }
-
-    function deleteOrderFromHistory(osNumber) {
-      setOrdersHistory(getOrdersHistory().filter((o) => o.osNumber !== osNumber));
-      renderOrdersHistory();
-      showToast(`OS #${osNumber} excluída (contador sequencial preservado).`, 'warn');
-    }
-
-    function renderOrdersHistory() {
-      const listEl = document.getElementById('ordersHistoryList');
-      const query = (document.getElementById('orderSearch')?.value || '').toLowerCase().trim();
-      const history = getOrdersHistory();
-      document.getElementById('navOrdersCount').textContent = history.length;
-
-      const filtered = history.filter((item) => {
-        const text = `${item.osNumber} ${item.clientName} ${item.clientPhone || ''} ${item.deviceBrand} ${item.deviceModel}`.toLowerCase();
-        return !query || text.includes(query);
+      const filtered = orders.filter((o) => {
+        if (!query) return true;
+        return (
+          (o.osCode || '').toLowerCase().includes(query) ||
+          (o.clientName || '').toLowerCase().includes(query) ||
+          (o.clientPhone || '').toLowerCase().includes(query) ||
+          (o.brand || '').toLowerCase().includes(query) ||
+          (o.model || '').toLowerCase().includes(query)
+        );
       });
 
       if (filtered.length === 0) {
-        listEl.innerHTML = '<div style="padding:18px; text-align:center; color:var(--text-muted); font-size:0.85rem;">Nenhuma Ordem de Serviço encontrada.</div>';
+        container.innerHTML = `
+          <div class="text-center py-10 px-4 border border-dashed border-slate-300 rounded-2xl bg-slate-50 text-slate-500 text-sm">
+            Nenhuma Ordem de Serviço encontrada.
+          </div>
+        `;
         return;
       }
 
-      listEl.innerHTML = '';
-      filtered.forEach((item) => {
-        const row = document.createElement('div');
-        row.className = 'list-item';
-        row.innerHTML = `
-          <div class="list-item-main">
-            <div class="list-item-title">OS #${item.osNumber} · ${item.clientName || 'Cliente não informado'}</div>
-            <div class="list-item-sub">${item.deviceBrand || ''} ${item.deviceModel || ''}${item.clientPhone ? ` · Tel.: ${item.clientPhone}` : ''} · Entrada: ${formatDateBR(item.osDate)} às ${item.osTime || '--:--'} · Valor: ${item.osValue || 'R$ 0,00'}</div>
-          </div
+      container.innerHTML = filtered.map((o) => `
+        <div class="border border-slate-200 rounded-xl p-4 bg-slate-50/70 hover:bg-white transition flex items-center justify-between gap-3 flex-wrap">
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2.5 py-0.5 rounded-full bg-[#070B1E] text-[#38BDF8] font-display font-extrabold text-xs">${o.osCode}</span>
+              <span class="font-bold text-sm text-slate-900">${o.clientName}</span>
+              ${o.clientPhone ? `<span class="text-xs text-slate-500">· ${o.clientPhone}</span>` : ''}
+            </div>
+            <div class="text-xs text-slate-600 mt-1">
+              <strong>Aparelho:</strong> ${o.brand} ${o.model} · <strong>Entrada:</strong> ${formatDateBR(o.date)} às ${o.time || '--:--'} · <strong>Valor:</strong> ${o.estimatedValue || 'R$ 0,00'}
+            </div>
+            <div class="text-xs text-slate-500 mt-0.5 truncate">
+              <strong>Defeito:</strong> ${o.defect}
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 flex-wrap">
+            <button type="button" onclick="openOrderDetail('${o.id}')" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-xs font-bold text-slate-700">
+              Detalhes
+            </button>
+            <button type="button" onclick="reprintOrder('${o.id}')" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold">
+              Imprimir A4
+            </button>
+            <button type="button" onclick="resendOrderWhatsApp('${o.id}')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+              WhatsApp
+            </button>
+            <button type="button" onclick="deleteOrderRecord('${o.id}')" class="px-3 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 border border-red-200 text-red-700 text-xs font-bold">
+              Excluir
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function findOrderById(id) {
+      return getOrdersHistory().find((o) => o.id === id);
+    }
+
+    function reprintOrder(id) {
+      const order = findOrderById(id);
+      if (!order) return;
+      populateA4PrintTemplate(order);
+      setTimeout(() => window.print(), 150);
+    }
+
+    function resendOrderWhatsApp(id) {
+      const order = findOrderById(id);
+      if (!order) return;
+      openWhatsAppForOrder(order);
+    }
+
+    function deleteOrderRecord(id) {
+      // Remove apenas o registro do histórico; o contador osCounter NUNCA regride
+      const updated = getOrdersHistory().filter((o) => o.id !== id);
+      localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(updated));
+      updateOrdersBadgeCount();
+      renderOrdersList();
+      showToast(`Registro excluído. Próxima emissão permanece ${formatOsBadge(osCounter)}.`, 'warn');
+    }
+
+    function openOrderDetail(id) {
+      const o = findOrderById(id);
+      if (!o) return;
+      document.getElementById('detailModalTitle').textContent = `${o.osCode} · ${o.clientName}`;
+      document.getElementById('detailModalBody').innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm">
+          <div><strong>Entrada:</strong> ${formatDateBR(o.date)} às ${o.time || '--:--'}</div>
+          <div><strong>Valor Previsto:</strong> ${o.estimatedValue || 'R$ 0,00'}</div>
+          <div><strong>WhatsApp:</strong> ${o.clientPhone || '—'}</div>
+          <div><strong>CPF:</strong> ${o.clientCpf || '—'}</div>
+          <div class="sm:col-span-2"><strong>Endereço:</strong> ${o.clientAddress || '—'} (${o.clientCity || 'Irecê'} - ${o.clientState || 'BA'})</div>
+          <div><strong>Aparelho:</strong> ${o.brand} ${o.model}</div>
+          <div><strong>IMEI / Série:</strong> ${o.imei || '—'}</div>
+          <div class="sm:col-span-2"><strong>Defeito Relatado:</strong> ${o.defect}</div>
+          <div class="sm:col-span-2"><strong>Checklist:</strong> ${o.checklist && o.checklist.length ? o.checklist.join(', ') : '—'}</div>
+        </div>
+      `;
+      document.getElementById('detailModalFooter').innerHTML = `
+        <button type="button" onclick="closeOrderDetailModal(); resendOrderWhatsApp('${o.id}')" class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">Enviar WhatsApp</button>
+        <button type="button" onclick="closeOrderDetailModal(); reprintOrder('${o.id}')" class="px-3.5 py-2 rounded-xl bg-sky-600 text-white text-xs font-bold">Imprimir / PDF</button>
+      `;
+      document.getElementById('orderDetailModal').classList.remove('hidden');
+    }
+
+    function closeOrderDetailModal() {
+      document.getElementById('orderDetailModal').classList.add('hidden');
+    }
+
+    /* ========================================================================
+       INICIALIZAÇÃO DO SISTEMA
+       ======================================================================== */
+    window.addEventListener('DOMContentLoaded', async () => {
+      loadCounter();
+      setNowDateTime();
+      document.getElementById('osTerms').value = DEFAULT_TERMS_TEXT;
+
+      refreshClientsDatalist();
+      populateBrandSelect();
+      initChecklist();
+      initPatternPad();
+      updateOrdersBadgeCount();
+      await initStatesAndCities();
+    });
+  </script>
+</body>
+</html>
+```
