@@ -863,29 +863,31 @@
     .via-box {
       border: 1.5px solid #0D1433;
       border-radius: 6px;
-      padding: 8px 11px;
+      padding: 6px 10px;
       background: #fff;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      overflow: hidden;
     }
 
     .via-cut-line {
-      border-top: 1.5px dashed #64748B;
-      margin: 7px 0;
+      border-top: 1.5px dashed #475569;
+      margin: 4px 0;
       position: relative;
       text-align: center;
-      height: 10px;
+      height: 8px;
     }
 
     .via-cut-line span {
       background: #fff;
       padding: 0 8px;
-      font-size: 7.5pt;
-      color: #475569;
+      font-size: 7pt;
+      font-weight: 700;
+      color: #334155;
       position: relative;
       top: -7px;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.6px;
     }
 
     .via-header {
@@ -893,8 +895,8 @@
       justify-content: space-between;
       align-items: center;
       border-bottom: 1.5px solid #0D1433;
-      padding-bottom: 5px;
-      margin-bottom: 6px;
+      padding-bottom: 4px;
+      margin-bottom: 4px;
     }
 
     .via-brand {
@@ -904,16 +906,16 @@
     }
 
     .via-brand-title {
-      font-size: 11pt;
+      font-size: 10.5pt;
       font-weight: 800;
       color: #070B1E;
       line-height: 1.1;
     }
 
     .via-brand-sub {
-      font-size: 7.2pt;
+      font-size: 7pt;
       color: #334155;
-      line-height: 1.25;
+      line-height: 1.2;
     }
 
     .via-os-meta {
@@ -925,30 +927,31 @@
       background: #070B1E;
       color: #38BDF8;
       font-weight: 800;
-      font-size: 7.5pt;
-      padding: 2px 7px;
+      font-size: 7pt;
+      padding: 1.5px 6px;
       border-radius: 4px;
       text-transform: uppercase;
-      margin-bottom: 2px;
+      margin-bottom: 1px;
     }
 
     .via-os-number {
-      font-size: 11pt;
+      font-size: 10.5pt;
       font-weight: 800;
       color: #070B1E;
+      line-height: 1.1;
     }
 
     .via-os-date {
-      font-size: 7.2pt;
+      font-size: 7pt;
       color: #334155;
     }
 
     .via-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 4px 10px;
-      font-size: 7.8pt;
-      line-height: 1.3;
+      gap: 3px 10px;
+      font-size: 7.5pt;
+      line-height: 1.24;
     }
 
     .via-full {
@@ -957,7 +960,7 @@
 
     .via-field {
       border-bottom: 1px solid #E2E8F0;
-      padding-bottom: 2px;
+      padding-bottom: 1.5px;
     }
 
     .via-field strong {
@@ -967,10 +970,10 @@
 
     .via-store-extras {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       align-items: flex-start;
-      margin-top: 5px;
-      padding-top: 5px;
+      margin-top: 4px;
+      padding-top: 4px;
       border-top: 1px solid #CBD5E1;
     }
 
@@ -982,10 +985,10 @@
     }
 
     .via-pattern-wrap span {
-      font-size: 6.8pt;
+      font-size: 6.5pt;
       font-weight: 700;
       color: #070B1E;
-      margin-bottom: 2px;
+      margin-bottom: 1px;
     }
 
     .via-photos-wrap {
@@ -994,10 +997,10 @@
 
     .via-photos-wrap span {
       display: block;
-      font-size: 6.8pt;
+      font-size: 6.5pt;
       font-weight: 700;
       color: #070B1E;
-      margin-bottom: 3px;
+      margin-bottom: 2px;
     }
 
     .via-photos-grid {
@@ -1007,36 +1010,36 @@
     }
 
     .via-photos-grid img {
-      width: 54px;
-      height: 42px;
+      width: 48px;
+      height: 36px;
       object-fit: cover;
       border: 1px solid #94A3B8;
       border-radius: 3px;
     }
 
     .via-terms {
-      font-size: 6.6pt;
-      line-height: 1.28;
+      font-size: 6.3pt;
+      line-height: 1.22;
       color: #1E293B;
       background: #F8FAFC;
       border: 1px solid #CBD5E1;
       border-radius: 4px;
-      padding: 4px 7px;
-      margin-top: 5px;
+      padding: 3px 6px;
+      margin-top: 4px;
     }
 
     .via-signatures {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 24px;
-      margin-top: 14px;
+      margin-top: 10px;
       padding-top: 2px;
     }
 
     .sig-line {
       border-top: 1px solid #0F172A;
       text-align: center;
-      font-size: 7.2pt;
+      font-size: 7pt;
       font-weight: 600;
       color: #0F172A;
       padding-top: 2px;
@@ -1045,14 +1048,16 @@
     @media print {
       @page {
         size: A4 portrait;
-        margin: 6mm;
+        margin: 5mm;
       }
 
       html, body {
         background: #fff !important;
         margin: 0 !important;
         padding: 0 !important;
-        height: auto !important;
+        width: 200mm !important;
+        height: 287mm !important;
+        overflow: hidden !important;
       }
 
       .app-header,
@@ -1065,18 +1070,26 @@
       #printSheet {
         display: block !important;
         width: 100% !important;
+        height: 287mm !important;
+        overflow: hidden !important;
       }
 
       .print-page {
-        height: 283mm;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
+        height: 285mm !important;
+        max-height: 285mm !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
       }
 
       .via-box {
-        height: 137mm;
-        page-break-inside: avoid;
+        height: 138mm !important;
+        max-height: 138mm !important;
+        box-sizing: border-box !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
       }
     }
   </style>
@@ -1274,18 +1287,18 @@
           </div>
         </div>
 
-        <!-- SEÇÃO 4: OBSERVAÇÕES DE ENTRADA & REGISTRO FOTOGRÁFICO -->
+        <!-- SEÇÃO 4: DEFEITO RELATADO & REGISTRO FOTOGRÁFICO -->
         <div class="card">
           <div class="card-header">
             <div class="card-title">
               <span class="section-num">4</span>
-              Observações de Entrada &amp; Fotos do Aparelho
+              Defeito Relatado &amp; Fotos do Aparelho
             </div>
           </div>
 
           <div class="form-group">
-            <label for="checklistNotes">Observações da Inspeção / Checklist</label>
-            <textarea id="checklistNotes" placeholder="Descreva o estado do aparelho na entrada (ex: tela trincada, sem gaveta de chip, marcas de uso, não liga para testes...)"></textarea>
+            <label for="reportedDefect">Defeito Relatado pelo Cliente <span class="required-star">*</span></label>
+            <textarea id="reportedDefect" placeholder="Descreva o problema informado pelo cliente e o estado do aparelho na entrada..." required></textarea>
           </div>
 
           <!-- CÂMERA AO VIVO -->
@@ -1316,19 +1329,19 @@
           </div>
         </div>
 
-        <!-- SEÇÃO 5: DEFEITO RELATADO, VALOR PREVISTO E TERMOS -->
+        <!-- SEÇÃO 5: REPARO A SER FEITO, VALOR PREVISTO E TERMOS -->
         <div class="card">
           <div class="card-header">
             <div class="card-title">
               <span class="section-num">5</span>
-              Defeito Relatado, Valor Previsto &amp; Termos de Garantia
+              Reparo a Ser Feito, Valor Previsto &amp; Termos de Garantia
             </div>
           </div>
 
           <div class="grid grid-2">
             <div class="form-group full">
-              <label for="reportedDefect">Defeito Relatado pelo Cliente <span class="required-star">*</span></label>
-              <textarea id="reportedDefect" placeholder="Descreva o problema informado pelo cliente e o serviço solicitado..." required></textarea>
+              <label for="repairService">Reparo a Ser Feito</label>
+              <textarea id="repairService" placeholder="Descreva o serviço técnico ou reparo a ser executado..."></textarea>
             </div>
 
             <div class="form-group">
@@ -2254,10 +2267,11 @@
           pattern: [...patternSequence]
         },
         checklist: {
-          notes: document.getElementById('checklistNotes').value.trim()
+          notes: document.getElementById('repairService').value.trim()
         },
         photos: [...capturedPhotos],
         defect: document.getElementById('reportedDefect').value.trim(),
+        repairService: document.getElementById('repairService').value.trim(),
         estimatedValue: document.getElementById('estimatedValue').value.trim(),
         estimatedDeadline: document.getElementById('estimatedDeadline').value.trim(),
         updatedAt: new Date().toISOString()
@@ -2347,7 +2361,7 @@
       const dateParts = os.date ? os.date.split('-').reverse().join('/') : '';
       const valText = os.estimatedValue ? `R$ ${os.estimatedValue}` : 'Sob análise / A combinar';
       const deadlineText = os.estimatedDeadline || 'A confirmar';
-      const notesText = os.checklist && os.checklist.notes ? os.checklist.notes : 'Nenhuma observação adicional';
+      const repairText = os.repairService || (os.checklist && os.checklist.notes) || 'A definir após análise';
 
       return [
         `*IRECÊ CELULAR - MULTI MAIS*`,
@@ -2359,7 +2373,7 @@
         `*Aparelho:* ${os.device.brand} ${os.device.model}`,
         os.device.imei ? `*IMEI/Série:* ${os.device.imei}` : null,
         `*Defeito Relatado:* ${os.defect}`,
-        `*Obs. Entrada:* ${notesText}`,
+        `*Reparo a Ser Feito:* ${repairText}`,
         `*Valor Previsto:* ${valText}`,
         `*Previsão:* ${deadlineText}`,
         `--------------------------------`,
@@ -2418,7 +2432,7 @@
 
     function buildViaHtml(os, isStoreCopy) {
       const dateStr = os.date ? os.date.split('-').reverse().join('/') : '';
-      const notesStr = os.checklist && os.checklist.notes ? os.checklist.notes : 'Nenhuma observação';
+      const repairStr = os.repairService || (os.checklist && os.checklist.notes) || 'A definir';
       const patternImg = isStoreCopy ? renderPatternToDataUrl(os.device.pattern, 82) : '';
       const photosHtml = (isStoreCopy && os.photos && os.photos.length > 0)
         ? os.photos.map(src => `<img src="${src}" alt="Foto" />`).join('')
@@ -2453,7 +2467,7 @@
               <div class="via-field"><strong>IMEI/Série:</strong> ${escapeHtml(os.device.imei || 'Não informado')}</div>
               <div class="via-field via-full"><strong>Acessórios:</strong> ${escapeHtml(os.device.accessories || 'Nenhum')}</div>
               <div class="via-field via-full"><strong>Defeito Relatado:</strong> ${escapeHtml(os.defect)}</div>
-              <div class="via-field via-full"><strong>Obs. Entrada:</strong> ${escapeHtml(notesStr)}</div>
+              <div class="via-field via-full"><strong>Reparo a Ser Feito:</strong> ${escapeHtml(repairStr)}</div>
               <div class="via-field"><strong>Valor Previsto:</strong> ${os.estimatedValue ? 'R$ ' + escapeHtml(os.estimatedValue) : 'Sob análise'}</div>
               <div class="via-field"><strong>Previsão / Senha:</strong> ${escapeHtml(os.estimatedDeadline || 'A confirmar')}${isStoreCopy && os.device.password ? ` &bull; <strong>Senha:</strong> ${escapeHtml(os.device.password)}` : ''}</div>
             </div>
@@ -2474,7 +2488,7 @@
             ` : ''}
 
             <div class="via-terms">
-              <strong>TERMOS:</strong> Garantia de <strong>30 dias</strong> restrita ao serviço executado e peças substituídas (exclui mau uso, quedas, líquidos ou violação de selo). Aparelhos não retirados após <strong>90 dias</strong> terão taxa de armazenamento de <strong>5% ao mês</strong> e após <strong>180 dias</strong> serão descartados para custeio das despesas.
+              <strong>TERMOS:</strong> Garantia de <strong>30 dias</strong> restrita ao serviço executado e peças substituídas (exclui mau uso, quedas, líquidos ou violação de selo). Aparelhos não retirados após <strong>90 dias</strong> terão taxa de armazenamento de <strong>5% ao mês</strong> e após <strong>180 dias</strong> serão descartados.
             </div>
           </div>
 
@@ -2538,10 +2552,11 @@
           <title>Imprimir Ordem de Serviço</title>
           <style>
             ${styles}
-            body { background: #fff; margin: 0; padding: 6mm; }
-            #printSheet { display: block !important; }
-            .print-page { height: 283mm; display: flex; flex-direction: column; justify-content: space-between; }
-            .via-box { height: 137mm; }
+            @page { size: A4 portrait; margin: 5mm; }
+            html, body { background: #fff; margin: 0; padding: 0; width: 200mm; height: 287mm; overflow: hidden; }
+            #printSheet { display: block !important; width: 100%; height: 287mm; }
+            .print-page { height: 285mm; max-height: 285mm; display: flex; flex-direction: column; justify-content: space-between; }
+            .via-box { height: 138mm; max-height: 138mm; box-sizing: border-box; }
           </style>
         </head>
         <body>
@@ -2689,7 +2704,7 @@
       drawPatternOnCanvas(document.getElementById('patternCanvas'), patternSequence, true);
       updatePatternStatusUI();
 
-      document.getElementById('checklistNotes').value = (os.checklist && os.checklist.notes) ? os.checklist.notes : '';
+      document.getElementById('repairService').value = os.repairService || (os.checklist && os.checklist.notes) || '';
 
       capturedPhotos = Array.isArray(os.photos) ? [...os.photos] : [];
       renderPhotoGallery();
