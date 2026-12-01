@@ -653,13 +653,7 @@
     }
 
     .history-toolbar input {
-      flex: 2;
-      min-width: 220px;
-    }
-
-    .history-toolbar select {
-      flex: 1;
-      min-width: 160px;
+      width: 100%;
     }
 
     .os-list {
@@ -706,19 +700,6 @@
       padding: 3px 10px;
       border-radius: 6px;
     }
-
-    .status-pill {
-      font-size: 0.74rem;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 999px;
-    }
-
-    .status-aberta { background: #E0F2FE; color: #0369A1; }
-    .status-analise { background: #FEF3C7; color: #B45309; }
-    .status-pronta { background: #DCFCE7; color: #15803D; }
-    .status-entregue { background: #F1F5F9; color: #475569; }
-    .status-cancelada { background: #FFE4E6; color: #BE123C; }
 
     .os-item-client {
       font-weight: 700;
@@ -977,7 +958,7 @@
       font-weight: 700;
     }
 
-    /* 1ª VIA — PADRÃO 3x3 ACIMA (ÁREA AZUL) E FOTOS AMPLAS EMBAIXO (ÁREA VERDE) */
+    /* 1ª VIA — PADRÃO 3x3 ACIMA E FOTOS AMPLAS EMBAIXO */
     .via-store-extras {
       display: flex;
       flex-direction: column;
@@ -1485,14 +1466,6 @@
 
         <div class="history-toolbar">
           <input type="text" id="historySearch" placeholder="Buscar por nº da OS, nome do cliente, telefone ou modelo..." oninput="renderHistory()" />
-          <select id="historyStatusFilter" onchange="renderHistory()">
-            <option value="ALL">Todos os Status</option>
-            <option value="Aberta">Aberta</option>
-            <option value="Em Análise">Em Análise</option>
-            <option value="Pronta">Pronta</option>
-            <option value="Entregue">Entregue</option>
-            <option value="Cancelada">Cancelada</option>
-          </select>
         </div>
 
         <div id="osHistoryList" class="os-list"></div>
@@ -1617,7 +1590,6 @@
     ];
 
     let currentEditingOsNumber = null;
-    let currentEditingStatus = 'Aberta';
     let selectedClientId = null;
     let capturedPhotos = [];
     let cameraStream = null;
@@ -2330,7 +2302,6 @@
         formattedNumber: formatOsNum(osNum),
         date: document.getElementById('osDate').value,
         time: document.getElementById('osTime').value,
-        status: currentEditingOsNumber ? currentEditingStatus : 'Aberta',
         client: {
           name: document.getElementById('clientName').value.trim(),
           phone: document.getElementById('clientPhone').value.trim(),
@@ -2395,7 +2366,6 @@
 
       commitCounterIfNeeded(data.number);
       currentEditingOsNumber = data.number;
-      currentEditingStatus = data.status;
       updateOsHeaderDisplay();
       return data;
     }
@@ -2411,7 +2381,6 @@
     async function startNewOS(silent = false) {
       stopCamera();
       currentEditingOsNumber = null;
-      currentEditingStatus = 'Aberta';
       selectedClientId = null;
       document.getElementById('osForm').reset();
       setCurrentDateTime();
@@ -2845,26 +2814,11 @@
     /* =====================================================================
        HISTORY MANAGEMENT
     ===================================================================== */
-    function getStatusBadgeClass(status) {
-      switch (status) {
-        case 'Aberta': return 'status-aberta';
-        case 'Em Análise': return 'status-analise';
-        case 'Pronta': return 'status-pronta';
-        case 'Entregue': return 'status-entregue';
-        case 'Cancelada': return 'status-cancelada';
-        default: return 'status-aberta';
-      }
-    }
-
     function renderHistory() {
       const container = document.getElementById('osHistoryList');
       const search = (document.getElementById('historySearch').value || '').toLowerCase().trim();
-      const statusFilter = document.getElementById('historyStatusFilter').value;
 
       let orders = getOrders();
-      if (statusFilter !== 'ALL') {
-        orders = orders.filter(o => o.status === statusFilter);
-      }
       if (search) {
         orders = orders.filter(o =>
           (o.formattedNumber || '').toLowerCase().includes(search) ||
@@ -2879,7 +2833,7 @@
         container.innerHTML = `
           <div class="empty-state">
             <strong>Nenhuma Ordem de Serviço encontrada.</strong>
-            <p style="font-size:0.84rem; margin-top:4px;">Crie uma nova OS ou ajuste os filtros de busca acima.</p>
+            <p style="font-size:0.84rem; margin-top:4px;">Crie uma nova OS ou ajuste o termo de busca acima.</p>
           </div>
         `;
         return;
@@ -2895,7 +2849,6 @@
           <div class="os-item-main">
             <div class="os-item-top">
               <span class="os-num-tag">OS ${escapeHtml(os.formattedNumber)}</span>
-              <span class="status-pill ${getStatusBadgeClass(os.status)}">${escapeHtml(os.status)}</span>
               <span style="font-size:0.78rem; color:#64748B;">${escapeHtml(dateStr)} ${escapeHtml(os.time)}</span>
             </div>
             <div class="os-item-client">${escapeHtml(os.client.name)} ${os.client.phone ? `&bull; <span style="font-weight:500; color:#475569;">${escapeHtml(os.client.phone)}</span>` : ''}</div>
@@ -2908,13 +2861,6 @@
           </div>
 
           <div class="os-item-actions">
-            <select aria-label="Alterar status" style="padding:6px 8px; font-size:0.78rem; width:auto;" onchange="quickChangeStatus(${os.number}, this.value)">
-              <option value="Aberta" ${os.status === 'Aberta' ? 'selected' : ''}>Aberta</option>
-              <option value="Em Análise" ${os.status === 'Em Análise' ? 'selected' : ''}>Em Análise</option>
-              <option value="Pronta" ${os.status === 'Pronta' ? 'selected' : ''}>Pronta</option>
-              <option value="Entregue" ${os.status === 'Entregue' ? 'selected' : ''}>Entregue</option>
-              <option value="Cancelada" ${os.status === 'Cancelada' ? 'selected' : ''}>Cancelada</option>
-            </select>
             <button type="button" class="btn btn-outline btn-sm" onclick="loadOrderForEdit(${os.number})">&#9998;&#65039; Editar</button>
             <button type="button" class="btn btn-whatsapp btn-sm" onclick="reSendWhatsApp(${os.number})">&#128172; WhatsApp</button>
             <button type="button" class="btn btn-cyan btn-sm" onclick="rePrintOrder(${os.number})">&#128424;&#65039; Imprimir</button>
@@ -2925,25 +2871,12 @@
       });
     }
 
-    function quickChangeStatus(osNum, newStatus) {
-      const orders = getOrders();
-      const idx = orders.findIndex(o => Number(o.number) === Number(osNum));
-      if (idx >= 0) {
-        orders[idx].status = newStatus;
-        orders[idx].updatedAt = new Date().toISOString();
-        saveOrders(orders);
-        renderHistory();
-        showToast(`Status da OS ${formatOsNum(osNum)} alterado para ${newStatus}.`);
-      }
-    }
-
     async function loadOrderForEdit(osNum) {
       const os = getOrders().find(o => Number(o.number) === Number(osNum));
       if (!os) return;
 
       stopCamera();
       currentEditingOsNumber = os.number;
-      currentEditingStatus = os.status || 'Aberta';
       updateOsHeaderDisplay();
 
       document.getElementById('osDate').value = os.date || '';
