@@ -446,6 +446,7 @@
       display: flex;
       flex-direction: column;
       gap: 5px;
+      position: relative;
     }
 
     .form-group.full {
@@ -502,6 +503,62 @@
     textarea {
       resize: vertical;
       min-height: 76px;
+    }
+
+    /* ================= CLIENT SUGGESTIONS DROPDOWN ================= */
+    .client-suggestions-dropdown {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      margin-top: 4px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--cyan-500);
+      border-radius: var(--radius-sm);
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18);
+      max-height: 230px;
+      overflow-y: auto;
+      z-index: 45;
+    }
+
+    .client-suggestions-dropdown.open {
+      display: block;
+    }
+
+    .client-suggestion-item {
+      width: 100%;
+      text-align: left;
+      background: #fff;
+      border: none;
+      border-bottom: 1px solid var(--slate-100);
+      padding: 9px 12px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transition: background 0.14s ease;
+    }
+
+    .client-suggestion-item:last-child {
+      border-bottom: none;
+    }
+
+    .client-suggestion-item:hover,
+    .client-suggestion-item:focus {
+      background: #F0F9FF;
+      outline: none;
+    }
+
+    .client-suggestion-name {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--navy-900);
+    }
+
+    .client-suggestion-sub {
+      font-size: 0.74rem;
+      color: var(--slate-500);
     }
 
     .inline-action-row {
@@ -1459,10 +1516,11 @@
           </div>
 
           <div class="grid grid-3">
-            <div class="form-group">
+            <div class="form-group" id="clientNameGroup">
               <label for="clientName">Nome Completo <span class="required-star">*</span></label>
-              <input type="text" id="clientName" list="savedClientsList" placeholder="Digite o nome para buscar ou cadastrar..." autocomplete="off" required />
+              <input type="text" id="clientName" list="savedClientsList" placeholder="Digite o primeiro nome ou nome completo..." autocomplete="off" required />
               <datalist id="savedClientsList"></datalist>
+              <div class="client-suggestions-dropdown" id="clientSuggestionsDropdown" role="listbox" aria-label="Clientes cadastrados"></div>
             </div>
             <div class="form-group">
               <label for="clientPhone">Telefone / WhatsApp</label>
@@ -1802,6 +1860,7 @@
     let cameraStream = null;
     let patternSequence = [];
     let isDrawingPattern = false;
+    let lastPatternPos = null;
     let currentCatalogModalType = 'brand';
     let unsubMeta = null;
     let unsubOrders = null;
@@ -1907,6 +1966,7 @@
         localStorage.setItem(STORAGE_KEYS.CLIENTS, JSON.stringify(list));
       } catch {}
       renderClientAutocomplete();
+      renderClientSuggestions(document.getElementById('clientName')?.value || '', false);
     }
 
     function getCatalog() {
@@ -2059,7 +2119,7 @@
     }
 
     /* =====================================================================
-       CLIENT AUTOCOMPLETE & CRUD IN SECTION 2
+       CLIENT AUTOCOMPLETE, LIVE SEARCH DROPDOWN & CRUD IN SECTION 2
     ===================================================================== */
     function renderClientAutocomplete() {
       const datalist = document.getElementById('savedClientsList');
@@ -2076,6 +2136,92 @@
         datalist.appendChild(opt);
       });
     }
+
+    function closeClientSuggestions() {
+      const dropdown = document.getElementById('clientSuggestionsDropdown');
+      if (dropdown) dropdown.classList.remove('open');
+    }
+
+    function renderClientSuggestions(query = '', shouldOpen = true) {
+      const dropdown = document.getElementById('clientSuggestionsDropdown');
+      if (!dropdown) return;
+
+      const q = (query || '').trim().toLowerCase();
+      if (!q) {
+        dropdown.innerHTML = '';
+        dropdown.classList.remove('open');
+        return;
+      }
+
+      const qDigits = q.replace(/\D/g, '');
+      const clients = getClients()
+        .filter(c => {
+          const nameMatch = (c.name || '').toLowerCase().includes(q);
+          const phoneDigits = (c.phone || '').replace(/\D/g, '');
+          const phoneMatch = qDigits.length > 0 && phoneDigits.includes(qDigits);
+          return nameMatch || phoneMatch;
+        })
+        .sort((a, b) => {
+          const aStarts = (a.name || '').toLowerCase().startsWith(q) ? 0 : 1;
+          const bStarts = (b.name || '').toLowerCase().startsWith(q) ? 0 : 1;
+          if (aStarts !== bStarts) return aStarts - bStarts;
+          return (a.name || '').localeCompare(b.name || '');
+        })
+        .slice(0, 8);
+
+      if (clients.length === 0) {
+        dropdown.innerHTML = '';
+        dropdown.classList.remove('open');
+        return;
+      }
+
+      dropdown.innerHTML = '';
+      clients.forEach(c => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'client-suggestion-item';
+        const locationParts = [c.city, c.state].filter(Boolean).join('/');
+        const metaLine = [c.phone, locationParts].filter(Boolean).join(' • ') || 'Sem telefone cadastrado';
+        btn.innerHTML = `
+          <span class="client-suggestion-name">${escapeHtml(c.name || '')}</span>
+          <span class="client-suggestion-sub">${escapeHtml(metaLine)}</span>
+        `;
+        btn.addEventListener('mousedown', (ev) => {
+          ev.preventDefault();
+          selectClientFromSuggestion(c.id);
+        });
+        dropdown.appendChild(btn);
+      });
+
+      if (shouldOpen) {
+        dropdown.classList.add('open');
+      }
+    }
+
+    async function applyClientRecord(clientObj, showFeedback = true) {
+      if (!clientObj) return;
+      selectedClientId = clientObj.id;
+      document.getElementById('clientName').value = clientObj.name || '';
+      document.getElementById('clientPhone').value = clientObj.phone || '';
+      document.getElementById('clientCpf').value = clientObj.cpf || '';
+      document.getElementById('clientAddress').value = clientObj.address || '';
+
+      const uf = clientObj.state || 'BA';
+      document.getElementById('clientState').value = uf;
+      await loadCitiesForState(uf, clientObj.city || (uf === 'BA' ? 'Irecê' : ''));
+      updateClientActionState();
+      closeClientSuggestions();
+      if (showFeedback) {
+        showToast(`Cliente "${clientObj.name}" carregado.`);
+      }
+    }
+
+    window.selectClientFromSuggestion = async function(clientId) {
+      const clientObj = getClients().find(c => c.id === clientId);
+      if (clientObj) {
+        await applyClientRecord(clientObj, true);
+      }
+    };
 
     function updateClientActionState() {
       const indicator = document.getElementById('clientEditIndicator');
@@ -2100,24 +2246,20 @@
           selectedClientId = null;
           updateClientActionState();
         }
+        closeClientSuggestions();
         return;
       }
+
+      renderClientSuggestions(typedName, true);
 
       const clients = getClients();
       const exactMatch = clients.find(c => (c.name || '').trim().toLowerCase() === typedName.toLowerCase());
 
       if (exactMatch) {
         if (selectedClientId !== exactMatch.id) {
-          selectedClientId = exactMatch.id;
-          document.getElementById('clientPhone').value = exactMatch.phone || '';
-          document.getElementById('clientCpf').value = exactMatch.cpf || '';
-          document.getElementById('clientAddress').value = exactMatch.address || '';
-
-          const uf = exactMatch.state || 'BA';
-          document.getElementById('clientState').value = uf;
-          await loadCitiesForState(uf, exactMatch.city || (uf === 'BA' ? 'Irecê' : ''));
-          updateClientActionState();
-          showToast(`Cliente "${exactMatch.name}" carregado.`);
+          await applyClientRecord(exactMatch, true);
+        } else {
+          closeClientSuggestions();
         }
       } else if (selectedClientId) {
         selectedClientId = null;
@@ -2189,6 +2331,7 @@
       writeClientsCache(clients);
       selectedClientId = savedId;
       updateClientActionState();
+      closeClientSuggestions();
 
       try {
         await setDoc(doc(clientsColRef, savedId), payload);
@@ -2200,6 +2343,7 @@
 
     window.clearClientFields = async function(silent = false) {
       selectedClientId = null;
+      closeClientSuggestions();
       document.getElementById('clientName').value = '';
       document.getElementById('clientPhone').value = '';
       document.getElementById('clientCpf').value = '';
@@ -2424,7 +2568,7 @@
     }
 
     /* =====================================================================
-       3x3 UNLOCK PATTERN (GRAPHIC ONLY)
+       3x3 UNLOCK PATTERN (GRAPHIC ONLY + INTERPOLATION FOR 9 NODES)
     ===================================================================== */
     const PATTERN_NODES = [];
     (function buildPatternNodes() {
@@ -2513,12 +2657,32 @@
       }
 
       function checkNodeHit(pos) {
+        let added = false;
         for (const node of PATTERN_NODES) {
           const dist = Math.hypot(pos.x - node.x, pos.y - node.y);
-          if (dist <= 18 && !patternSequence.includes(node.id)) {
+          if (dist <= 20 && !patternSequence.includes(node.id)) {
             patternSequence.push(node.id);
-            updatePatternStatusUI();
+            added = true;
           }
+        }
+        if (added) {
+          updatePatternStatusUI();
+        }
+      }
+
+      function scanSegment(fromPos, toPos) {
+        if (!fromPos) {
+          checkNodeHit(toPos);
+          return;
+        }
+        const dist = Math.hypot(toPos.x - fromPos.x, toPos.y - fromPos.y);
+        const steps = Math.max(1, Math.ceil(dist / 8));
+        for (let s = 1; s <= steps; s++) {
+          const t = s / steps;
+          checkNodeHit({
+            x: fromPos.x + (toPos.x - fromPos.x) * t,
+            y: fromPos.y + (toPos.y - fromPos.y) * t
+          });
         }
       }
 
@@ -2527,6 +2691,7 @@
         isDrawingPattern = true;
         patternSequence = [];
         const pos = getCanvasPos(e);
+        lastPatternPos = pos;
         checkNodeHit(pos);
         drawPatternOnCanvas(canvas, patternSequence, true, pos);
         updatePatternStatusUI();
@@ -2536,13 +2701,15 @@
         if (!isDrawingPattern) return;
         e.preventDefault();
         const pos = getCanvasPos(e);
-        checkNodeHit(pos);
+        scanSegment(lastPatternPos, pos);
+        lastPatternPos = pos;
         drawPatternOnCanvas(canvas, patternSequence, true, pos);
       }
 
       function onEnd() {
         if (!isDrawingPattern) return;
         isDrawingPattern = false;
+        lastPatternPos = null;
         drawPatternOnCanvas(canvas, patternSequence, true, null);
         updatePatternStatusUI();
       }
@@ -2569,6 +2736,7 @@
 
     window.clearPattern = function() {
       patternSequence = [];
+      lastPatternPos = null;
       drawPatternOnCanvas(document.getElementById('patternCanvas'), [], true);
       updatePatternStatusUI();
     };
@@ -2758,6 +2926,7 @@
       stopCamera();
       currentEditingOsNumber = null;
       selectedClientId = null;
+      closeClientSuggestions();
       document.getElementById('osForm').reset();
       setCurrentDateTime();
       document.getElementById('clientState').value = 'BA';
@@ -2843,7 +3012,7 @@
         .replace(/"/g, '&quot;');
     }
 
-    function renderPatternToDataUrl(seq, size = 72) {
+    function renderPatternToDataUrl(seq, size = 120) {
       if (!seq || seq.length === 0) return '';
       const c = document.createElement('canvas');
       c.width = size;
@@ -2867,7 +3036,7 @@
       const dateStr = os.date ? os.date.split('-').reverse().join('/') : '';
       const deviceStr = [os.device.brand, os.device.model].filter(Boolean).join(' ') || 'Não especificado';
       const repairStr = os.repair ? os.repair : 'Sob avaliação técnica';
-      const patternImg = isStoreCopy ? renderPatternToDataUrl(os.device.pattern, 72) : '';
+      const patternImg = isStoreCopy ? renderPatternToDataUrl(os.device.pattern, 120) : '';
       const photosToRender = (isStoreCopy && Array.isArray(os.photos)) ? os.photos.slice(0, MAX_PHOTOS) : [];
       const photosHtml = photosToRender.length > 0
         ? photosToRender.map(src => `<img src="${src}" alt="Foto" />`).join('')
@@ -2914,8 +3083,8 @@
               ${patternImg ? `
                 <div class="via-pattern-top-row">
                   <div class="via-pattern-wrap">
-                    <span>Padrão 3x3:</span>
-                    <img src="${patternImg}" width="42" height="42" alt="Padrão" />
+                    <span>Padrão 3x3 (${os.device.pattern.length} pts):</span>
+                    <img src="${patternImg}" width="44" height="44" alt="Padrão" />
                   </div>
                 </div>
               ` : ''}
@@ -3102,6 +3271,7 @@
       document.getElementById('clientPhone').value = os.client?.phone || '';
       document.getElementById('clientCpf').value = os.client?.cpf || '';
       document.getElementById('clientAddress').value = os.client?.address || '';
+      closeClientSuggestions();
 
       const matchedClient = getClients().find(c => (c.name || '').trim().toLowerCase() === (os.client?.name || '').trim().toLowerCase());
       selectedClientId = matchedClient ? matchedClient.id : null;
@@ -3183,8 +3353,23 @@
       initPatternPad();
       await initStatesAndCities();
 
-      document.getElementById('clientName').addEventListener('input', handleClientNameInput);
-      document.getElementById('clientName').addEventListener('change', handleClientNameInput);
+      const clientNameInput = document.getElementById('clientName');
+      clientNameInput.addEventListener('input', handleClientNameInput);
+      clientNameInput.addEventListener('change', handleClientNameInput);
+      clientNameInput.addEventListener('focus', () => {
+        if (clientNameInput.value.trim()) {
+          renderClientSuggestions(clientNameInput.value.trim(), true);
+        }
+      });
+      clientNameInput.addEventListener('blur', () => {
+        setTimeout(() => closeClientSuggestions(), 160);
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('#clientNameGroup')) {
+          closeClientSuggestions();
+        }
+      });
 
       document.getElementById('deviceBrand').addEventListener('change', (e) => {
         renderModelOptions(e.target.value);
