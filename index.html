@@ -977,14 +977,14 @@
       font-weight: 700;
     }
 
-    /* 1ª VIA — ÁREA VERMELHA: FOTOS MAIORES OCUPANDO A ÁREA LIVRE */
+    /* 1ª VIA — ÁREA VERMELHA: ATÉ 3 FOTOS AMPLAS EM FILEIRA */
     .via-store-extras {
       display: flex;
-      gap: 12px;
-      align-items: flex-start;
+      gap: 10px;
+      align-items: center;
       flex: 1;
-      margin-top: 4px;
-      padding-top: 4px;
+      margin-top: 3px;
+      padding-top: 3px;
       border-top: 1px solid #CBD5E1;
       overflow: hidden;
     }
@@ -997,7 +997,7 @@
     }
 
     .via-pattern-wrap span {
-      font-size: 6.4pt;
+      font-size: 6.2pt;
       font-weight: 700;
       color: #050818;
       margin-bottom: 2px;
@@ -1008,51 +1008,43 @@
       height: 100%;
       display: flex;
       flex-direction: column;
+      justify-content: center;
     }
 
     .via-photos-wrap > span {
       display: block;
-      font-size: 6.5pt;
+      font-size: 6.3pt;
       font-weight: 700;
       color: #050818;
-      margin-bottom: 3px;
+      margin-bottom: 2px;
     }
 
     .via-photos-grid {
-      display: flex;
-      flex-wrap: wrap;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
       gap: 6px;
-      align-items: center;
-      flex: 1;
+      width: 100%;
+      height: 76px;
     }
 
     .via-photos-grid img {
-      width: 118px;
-      height: 82px;
+      width: 100%;
+      height: 76px;
       object-fit: cover;
-      border: 1px solid #475569;
+      border: 1.2px solid #475569;
       border-radius: 5px;
+      display: block;
     }
 
-    .via-photos-grid.photos-1 img {
-      width: 168px;
-      height: 86px;
-    }
-
-    .via-photos-grid.photos-2 img {
-      width: 138px;
-      height: 86px;
-    }
-
-    /* 2ª VIA — ÁREA AZUL: CUIDADOS E PRESERVAÇÃO DO APARELHO */
+    /* 2ª VIA — ÁREA AZUL: 1 ORIENTAÇÃO POR LINHA (COLUNA ÚNICA AMPLIADA) */
     .via-care-box {
       flex: 1;
-      margin-top: 4px;
+      margin-top: 3px;
       background: #F0F9FF;
       border: 1px solid #BAE6FD;
       border-left: 3.5px solid #0284C7;
       border-radius: 5px;
-      padding: 5px 8px;
+      padding: 4px 8px;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -1060,21 +1052,21 @@
     }
 
     .via-care-title {
-      font-size: 7pt;
+      font-size: 6.9pt;
       font-weight: 800;
       color: #0369A1;
       text-transform: uppercase;
       letter-spacing: 0.3px;
-      margin-bottom: 3px;
+      margin-bottom: 2px;
     }
 
     .via-care-list {
       list-style: none;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 2.5px 10px;
-      font-size: 6.45pt;
-      line-height: 1.25;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5px;
+      font-size: 6.35pt;
+      line-height: 1.18;
       color: #0F172A;
     }
 
@@ -1097,7 +1089,7 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 24px;
-      margin-top: 6px;
+      margin-top: 5px;
     }
 
     .sig-line {
@@ -1390,7 +1382,7 @@
                 &#128247; Abrir Câmera ao Vivo
               </button>
               <span style="font-size: 0.78rem; color: var(--slate-500);">
-                Registre o estado do aparelho na entrada (até 4 fotos)
+                Registre o estado do aparelho na entrada (até 3 fotos)
               </span>
             </div>
 
@@ -1560,6 +1552,8 @@
   <div class="toast-container" id="toastContainer"></div>
 
   <script>
+    const MAX_PHOTOS = 3;
+
     /* =====================================================================
        STORAGE KEYS & INITIAL STATE
     ===================================================================== */
@@ -1657,8 +1651,7 @@
       const orders = getOrders();
       const maxInOrders = orders.reduce((max, o) => Math.max(max, Number(o.number) || 0), 0);
       const storedCounter = Number(localStorage.getItem(STORAGE_KEYS.COUNTER)) || 0;
-      const next = Math.max(storedCounter, maxInOrders) + 1;
-      return next;
+      return Math.max(storedCounter, maxInOrders) + 1;
     }
 
     function commitCounterIfNeeded(osNum) {
@@ -1930,11 +1923,7 @@
         datalist.appendChild(opt);
       });
 
-      if (defaultCity) {
-        cityInput.value = defaultCity;
-      } else {
-        cityInput.value = '';
-      }
+      cityInput.value = defaultCity || '';
     }
 
     /* =====================================================================
@@ -2219,11 +2208,11 @@
     }
 
     /* =====================================================================
-       LIVE CAMERA & PHOTO CAPTURE
+       LIVE CAMERA & PHOTO CAPTURE (MAX 3 PHOTOS)
     ===================================================================== */
     async function startCamera() {
-      if (capturedPhotos.length >= 4) {
-        showToast('Limite máximo de 4 fotos atingido.');
+      if (capturedPhotos.length >= MAX_PHOTOS) {
+        showToast(`Limite máximo de ${MAX_PHOTOS} fotos atingido.`);
         return;
       }
 
@@ -2258,8 +2247,8 @@
     }
 
     function capturePhoto() {
-      if (capturedPhotos.length >= 4) {
-        showToast('Limite de 4 fotos por OS atingido.');
+      if (capturedPhotos.length >= MAX_PHOTOS) {
+        showToast(`Limite de ${MAX_PHOTOS} fotos por OS atingido.`);
         stopCamera();
         return;
       }
@@ -2282,9 +2271,9 @@
       const dataUrl = canvas.toDataURL('image/jpeg', 0.72);
       capturedPhotos.push(dataUrl);
       renderPhotoGallery();
-      showToast(`Foto ${capturedPhotos.length}/4 capturada!`);
+      showToast(`Foto ${capturedPhotos.length}/${MAX_PHOTOS} capturada!`);
 
-      if (capturedPhotos.length >= 4) {
+      if (capturedPhotos.length >= MAX_PHOTOS) {
         stopCamera();
       }
     }
@@ -2297,7 +2286,7 @@
     function renderPhotoGallery() {
       const gallery = document.getElementById('photoGallery');
       gallery.innerHTML = '';
-      capturedPhotos.forEach((src, idx) => {
+      capturedPhotos.slice(0, MAX_PHOTOS).forEach((src, idx) => {
         const div = document.createElement('div');
         div.className = 'photo-thumb';
         div.innerHTML = `
@@ -2336,7 +2325,7 @@
           password: document.getElementById('devicePassword').value.trim(),
           pattern: [...patternSequence]
         },
-        photos: [...capturedPhotos],
+        photos: capturedPhotos.slice(0, MAX_PHOTOS),
         defect: document.getElementById('reportedDefect').value.trim(),
         repair: document.getElementById('repairDescription').value.trim(),
         estimatedValue: document.getElementById('estimatedValue').value.trim(),
@@ -2672,11 +2661,10 @@
       const deviceStr = [os.device.brand, os.device.model].filter(Boolean).join(' ') || 'Não especificado';
       const repairStr = os.repair ? os.repair : 'Sob avaliação técnica';
       const patternImg = isStoreCopy ? renderPatternToDataUrl(os.device.pattern, 86) : '';
-      const photoCount = (os.photos && os.photos.length) || 0;
-      const photoSizeClass = photoCount === 1 ? 'photos-1' : (photoCount === 2 ? 'photos-2' : '');
-      const photosHtml = (isStoreCopy && photoCount > 0)
-        ? os.photos.map(src => `<img src="${src}" alt="Foto" />`).join('')
-        : '<span style="font-size:6.5pt;color:#64748B;font-weight:400;">Nenhuma foto anexada</span>';
+      const photosToRender = (isStoreCopy && Array.isArray(os.photos)) ? os.photos.slice(0, MAX_PHOTOS) : [];
+      const photosHtml = photosToRender.length > 0
+        ? photosToRender.map(src => `<img src="${src}" alt="Foto" />`).join('')
+        : '<span style="font-size:6.4pt;color:#64748B;font-weight:400;grid-column:1/-1;">Nenhuma foto anexada</span>';
 
       return `
         <div class="via-box">
@@ -2723,18 +2711,20 @@
                 </div>
               ` : ''}
               <div class="via-photos-wrap">
-                <span>Registro Fotográfico de Entrada:</span>
-                <div class="via-photos-grid ${photoSizeClass}">${photosHtml}</div>
+                <span>Registro Fotográfico de Entrada (até 3 fotos):</span>
+                <div class="via-photos-grid">${photosHtml}</div>
               </div>
             </div>
           ` : `
             <div class="via-care-box">
               <div class="via-care-title">Cuidados e Preservação do Seu Aparelho</div>
               <ul class="via-care-list">
-                <li><strong>Quedas e Impactos:</strong> Use capa protetora e película; evite pressões ou sentar sobre o aparelho.</li>
-                <li><strong>Água e Umidade:</strong> Evite contato com líquidos, chuva, vapor de banheiro ou suor excessivo.</li>
-                <li><strong>Carregamento Seguro:</strong> Utilize carregadores e cabos de boa procedência; evite usar o aparelho na tomada.</li>
-                <li><strong>Temperatura e Backup:</strong> Não deixe ao sol ou em carros fechados; faça backup periódico dos seus dados.</li>
+                <li><strong>Quedas e Impactos:</strong> Utilize capa protetora e película; evite pressões, bolsas pesadas ou sentar sobre o aparelho.</li>
+                <li><strong>Água e Umidade:</strong> Evite contato com líquidos, chuva, respingos, vapor de banheiro ou suor excessivo.</li>
+                <li><strong>Carregamento Seguro:</strong> Use carregadores e cabos de procedência; evite usar o aparelho enquanto carrega.</li>
+                <li><strong>Temperatura:</strong> Não deixe o aparelho exposto ao sol direto, fontes de calor ou dentro de carros fechados.</li>
+                <li><strong>Conector e Botões:</strong> Evite objetos metálicos ou poeira na entrada de carga e pressione os botões com suavidade.</li>
+                <li><strong>Tela e Backup:</strong> Evite álcool, solventes ou limpeza abrasiva na tela; faça backup periódico dos seus dados.</li>
               </ul>
             </div>
           `}
@@ -2958,7 +2948,7 @@
       document.getElementById('reportedDefect').value = os.defect || '';
       document.getElementById('repairDescription').value = os.repair || '';
 
-      capturedPhotos = Array.isArray(os.photos) ? [...os.photos] : [];
+      capturedPhotos = Array.isArray(os.photos) ? os.photos.slice(0, MAX_PHOTOS) : [];
       renderPhotoGallery();
 
       document.getElementById('estimatedValue').value = os.estimatedValue || '';
