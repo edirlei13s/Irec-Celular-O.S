@@ -1715,31 +1715,6 @@
     </div>
   </div>
 
-  <!-- ================= MODAL CARTÃO VISUAL WHATSAPP ================= -->
-  <div class="modal-backdrop" id="whatsappCardModal">
-    <div class="modal-card" style="max-width: 460px;">
-      <div class="modal-header" style="margin-bottom: 6px;">
-        <h3>&#128172; Comprovante da Ordem de Serviço</h3>
-        <button type="button" class="modal-close" onclick="closeWhatsAppCardModal()">&times;</button>
-      </div>
-      <p style="font-size: 0.78rem; color: var(--slate-500); margin-bottom: 10px;">
-        Confira o comprovante com a logo da loja abaixo e escolha entre enviar direto para o WhatsApp ou baixar a imagem.
-      </p>
-      <div style="text-align:center; background:#050818; padding:10px; border-radius:12px; margin-bottom:12px;">
-        <img id="whatsappCardPreviewImg" alt="Comprovante OS Irecê Celular" style="max-width:100%; border-radius:8px; display:block; margin:0 auto;" />
-      </div>
-      <div style="display:flex; flex-wrap:wrap; justify-content:flex-end; gap:8px;">
-        <button type="button" class="btn btn-outline btn-sm" onclick="closeWhatsAppCardModal()">Fechar</button>
-        <button type="button" class="btn btn-primary btn-sm" id="btnDownloadWaCard">
-          &#11015;&#65039; Baixar Imagem
-        </button>
-        <button type="button" class="btn btn-whatsapp btn-sm" id="btnOpenWaChat">
-          &#128172; Enviar Direto no WhatsApp
-        </button>
-      </div>
-    </div>
-  </div>
-
   <!-- ================= ÁREA DE IMPRESSÃO A4 (2 VIAS EM FOLHA ÚNICA) ================= -->
   <div id="printSheet"></div>
 
@@ -2827,132 +2802,9 @@
         `*Valor Previsto:* ${valText}`,
         `*Previsão:* ${deadlineText}`,
         `━━━━━━━━━━━━━━━━━━━━━━`,
-        `_Garantia de 30 dias sobre o serviço executado e peças substituídas. Aparelhos não retirados em 90 dias terão taxa de 5%/mês e após 180 dias serão descartados._`,
+        `_Garantia de 30 dias sobre o serviço executado e peças substituídas. Aparelhos não retirados em 90 dias terão taxa de armazenamento de 5%/mês e após 180 dias serão descartados._`,
         `Av Caraíbas, 475, Centro - Irecê - BA`
       ].filter(Boolean).join('\n');
-    }
-
-    function generateWhatsAppBrandedCard(os) {
-      const canvas = document.createElement('canvas');
-      canvas.width = 760;
-      canvas.height = 540;
-      const ctx = canvas.getContext('2d');
-
-      ctx.fillStyle = '#050818';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      ctx.strokeStyle = '#38BDF8';
-      ctx.lineWidth = 3;
-      ctx.strokeRect(14, 14, canvas.width - 28, canvas.height - 28);
-
-      ctx.save();
-      ctx.translate(38, 32);
-      ctx.strokeStyle = '#7DD3FC';
-      ctx.lineWidth = 3.5;
-      ctx.lineCap = 'round';
-      ctx.beginPath();
-      ctx.moveTo(42, 16);
-      ctx.lineTo(42, 10);
-      ctx.quadraticCurveTo(42, 4, 36, 4);
-      ctx.lineTo(14, 4);
-      ctx.quadraticCurveTo(8, 4, 8, 10);
-      ctx.lineTo(8, 66);
-      ctx.quadraticCurveTo(8, 72, 14, 72);
-      ctx.lineTo(36, 72);
-      ctx.quadraticCurveTo(42, 72, 42, 66);
-      ctx.lineTo(42, 60);
-      ctx.stroke();
-
-      ctx.fillStyle = '#E0F2FE';
-      ctx.beginPath();
-      ctx.arc(24, 19, 4.8, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.fillStyle = '#BAE6FD';
-      ctx.fillRect(19.5, 28, 8.5, 19);
-      ctx.beginPath();
-      ctx.arc(36, 46, 16.5, Math.PI * 0.2, Math.PI * 1.0, false);
-      ctx.lineTo(28, 46);
-      ctx.arc(36, 46, 8, Math.PI * 1.0, Math.PI * 0.2, true);
-      ctx.closePath();
-      ctx.fill();
-
-      ctx.beginPath();
-      ctx.arc(36, 39, 15, Math.PI * 1.15, Math.PI * 1.82, false);
-      ctx.lineTo(44, 34);
-      ctx.arc(36, 39, 7.5, Math.PI * 1.82, Math.PI * 1.15, true);
-      ctx.closePath();
-      ctx.fill();
-      ctx.restore();
-
-      ctx.fillStyle = '#E0F2FE';
-      ctx.font = '800 26px Inter, Arial, sans-serif';
-      ctx.fillText('IRECÊ CELULAR', 112, 62);
-
-      ctx.fillStyle = '#7DD3FC';
-      ctx.font = 'italic 600 20px Georgia, serif';
-      ctx.fillText('Multi Mais', 112, 87);
-
-      ctx.fillStyle = '#94A3B8';
-      ctx.font = '500 12px Inter, Arial, sans-serif';
-      ctx.fillText('Av Caraíbas, 475, Centro - Irecê - BA', 112, 106);
-
-      ctx.fillStyle = 'rgba(56, 189, 248, 0.16)';
-      ctx.fillRect(545, 36, 175, 64);
-      ctx.strokeStyle = '#38BDF8';
-      ctx.lineWidth = 1.5;
-      ctx.strokeRect(545, 36, 175, 64);
-
-      ctx.fillStyle = '#38BDF8';
-      ctx.font = '800 22px Inter, Arial, sans-serif';
-      ctx.fillText(`OS ${os.formattedNumber}`, 565, 68);
-
-      const dateStr = os.date ? os.date.split('-').reverse().join('/') : '';
-      ctx.fillStyle = '#CBD5E1';
-      ctx.font = '500 12px Inter, Arial, sans-serif';
-      ctx.fillText(`${dateStr} • ${os.time}`, 565, 89);
-
-      ctx.strokeStyle = 'rgba(56, 189, 248, 0.35)';
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      ctx.moveTo(36, 124);
-      ctx.lineTo(724, 124);
-      ctx.stroke();
-
-      const deviceName = [os.device.brand, os.device.model].filter(Boolean).join(' ') || 'Não especificado';
-      const valText = os.estimatedValue ? `R$ ${os.estimatedValue}` : 'Sob análise';
-      const lines = [
-        ['Cliente:', os.client.name],
-        ['Aparelho:', deviceName + (os.device.imei ? `  |  IMEI: ${os.device.imei}` : '')],
-        ['Defeito Relatado:', os.defect.slice(0, 62)],
-        ['Reparo a Ser Feito:', (os.repair || 'Sob avaliação técnica').slice(0, 62)],
-        ['Valor Previsto:', `${valText}   •   Previsão: ${os.estimatedDeadline || 'A confirmar'}`]
-      ];
-
-      let y = 165;
-      lines.forEach(([label, val]) => {
-        ctx.fillStyle = '#7DD3FC';
-        ctx.font = '700 15px Inter, Arial, sans-serif';
-        ctx.fillText(label, 38, y);
-
-        ctx.fillStyle = '#F8FAFC';
-        ctx.font = '500 15px Inter, Arial, sans-serif';
-        ctx.fillText(val, 200, y);
-
-        ctx.strokeStyle = 'rgba(255,255,255,0.08)';
-        ctx.beginPath();
-        ctx.moveTo(38, y + 14);
-        ctx.lineTo(722, y + 14);
-        ctx.stroke();
-        y += 52;
-      });
-
-      ctx.fillStyle = '#94A3B8';
-      ctx.font = '500 11.5px Inter, Arial, sans-serif';
-      ctx.fillText('Garantia de 30 dias válida exclusivamente para o serviço executado e peças substituídas.', 38, 455);
-      ctx.fillText('Aparelhos não retirados em 90 dias: taxa de 5%/mês. Após 180 dias serão descartados.', 38, 475);
-
-      return canvas.toDataURL('image/png');
     }
 
     function openWhatsAppForOS(os) {
@@ -2963,50 +2815,13 @@
         ? `https://wa.me/${digits.startsWith('55') ? digits : '55' + digits}?text=${text}`
         : `https://wa.me/?text=${text}`;
 
-      const cardDataUrl = generateWhatsAppBrandedCard(os);
-      document.getElementById('whatsappCardPreviewImg').src = cardDataUrl;
-
-      document.getElementById('btnDownloadWaCard').onclick = () => {
-        const a = document.createElement('a');
-        a.href = cardDataUrl;
-        a.download = `OS_${os.number}_IreceCelular.png`;
-        a.click();
-        showToast('Imagem da OS baixada!');
-      };
-
-      document.getElementById('btnOpenWaChat').onclick = async () => {
-        try {
-          if (navigator.share && navigator.canShare) {
-            const resp = await fetch(cardDataUrl);
-            const blob = await resp.blob();
-            const file = new File([blob], `OS_${os.number}_IreceCelular.png`, { type: 'image/png' });
-            if (navigator.canShare({ files: [file] })) {
-              await navigator.share({
-                files: [file],
-                title: `OS ${os.formattedNumber} - Irecê Celular`,
-                text: rawMessage
-              });
-              closeWhatsAppCardModal();
-              return;
-            }
-          }
-        } catch (err) {
-          if (err && err.name === 'AbortError') return;
-        }
-        window.open(waUrl, '_blank', 'noopener,noreferrer');
-      };
-
-      document.getElementById('whatsappCardModal').classList.add('open');
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
     }
-
-    window.closeWhatsAppCardModal = function() {
-      document.getElementById('whatsappCardModal').classList.remove('open');
-    };
 
     window.handleSaveAndWhatsApp = async function() {
       const saved = await persistCurrentOS();
       if (!saved) return;
-      showToast(`OS ${saved.formattedNumber} salva na nuvem!`);
+      showToast(`OS ${saved.formattedNumber} salva na nuvem! Abrindo WhatsApp...`);
       openWhatsAppForOS(saved);
     };
 
