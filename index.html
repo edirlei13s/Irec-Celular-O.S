@@ -2662,7 +2662,7 @@
     }
 
     /* =====================================================================
-       3x3 UNLOCK PATTERN (GRAPHIC ONLY + INTERPOLATION + DIRECTION ARROWS)
+       3x3 UNLOCK PATTERN (DIRECT HIT ONLY + SIDE-OFFSET ARROWS)
     ===================================================================== */
     const PATTERN_NODES = [];
     (function buildPatternNodes() {
@@ -2675,27 +2675,38 @@
       }
     })();
 
-    function getSegmentArrowPoints(x1, y1, x2, y2, headLen = 9) {
+    function getSideArrowPoints(x1, y1, x2, y2, headLen = 8, sideOffset = 8.5, flipSide = false) {
       const dx = x2 - x1;
       const dy = y2 - y1;
       const dist = Math.hypot(dx, dy);
-      if (dist < 10) return null;
+      if (dist < 14) return null;
 
       const angle = Math.atan2(dy, dx);
-      const tipX = x1 + dx * 0.62;
-      const tipY = y1 + dy * 0.62;
-      const spread = Math.PI / 6;
+      const ux = dx / dist;
+      const uy = dy / dist;
+      const sign = flipSide ? 1 : -1;
+      const nx = -uy * sign;
+      const ny = ux * sign;
 
+      const baseX = x1 + dx * 0.56 + nx * sideOffset;
+      const baseY = y1 + dy * 0.56 + ny * sideOffset;
+
+      const tipX = baseX + ux * (headLen * 0.55);
+      const tipY = baseY + uy * (headLen * 0.55);
+      const tailX = baseX - ux * (headLen * 0.45);
+      const tailY = baseY - uy * (headLen * 0.45);
+
+      const spread = Math.PI / 5.5;
       const leftX = tipX - headLen * Math.cos(angle - spread);
       const leftY = tipY - headLen * Math.sin(angle - spread);
       const rightX = tipX - headLen * Math.cos(angle + spread);
       const rightY = tipY - headLen * Math.sin(angle + spread);
 
-      return { tipX, tipY, leftX, leftY, rightX, rightY };
+      return { tipX, tipY, tailX, tailY, leftX, leftY, rightX, rightY };
     }
 
-    function drawArrowOnCanvas(ctx, x1, y1, x2, y2, color, scale) {
-      const pts = getSegmentArrowPoints(x1, y1, x2, y2, 8.5 * scale);
+    function drawArrowOnCanvas(ctx, x1, y1, x2, y2, color, scale, index = 0) {
+      const pts = getSideArrowPoints(x1, y1, x2, y2, 7.5 * scale, 8.5 * scale, index % 2 === 1);
       if (!pts) return;
 
       ctx.save();
@@ -2741,18 +2752,18 @@
           ctx.lineTo(pointerPos.x, pointerPos.y);
         }
         ctx.strokeStyle = strokeColor;
-        ctx.lineWidth = 3.5 * scale;
+        ctx.lineWidth = 3.2 * scale;
         ctx.lineCap = 'round';
         ctx.lineJoin = 'round';
         ctx.stroke();
         ctx.restore();
 
         for (let i = 1; i < points.length; i++) {
-          drawArrowOnCanvas(ctx, points[i - 1].x, points[i - 1].y, points[i].x, points[i].y, strokeColor, scale);
+          drawArrowOnCanvas(ctx, points[i - 1].x, points[i - 1].y, points[i].x, points[i].y, strokeColor, scale, i - 1);
         }
         if (pointerPos && points.length > 0) {
           const lastPt = points[points.length - 1];
-          drawArrowOnCanvas(ctx, lastPt.x, lastPt.y, pointerPos.x, pointerPos.y, strokeColor, scale);
+          drawArrowOnCanvas(ctx, lastPt.x, lastPt.y, pointerPos.x, pointerPos.y, strokeColor, scale, points.length - 1);
         }
       }
 
@@ -2763,7 +2774,7 @@
         const isStart = sequence[0] === node.id;
 
         ctx.beginPath();
-        ctx.arc(x, y, (active ? 11 : 7) * scale, 0, Math.PI * 2);
+        ctx.arc(x, y, (active ? 10.5 : 7) * scale, 0, Math.PI * 2);
         if (active) {
           ctx.fillStyle = isStart
             ? (darkBg ? 'rgba(16, 185, 129, 0.28)' : 'rgba(16, 185, 129, 0.25)')
@@ -2772,7 +2783,7 @@
         }
 
         ctx.beginPath();
-        ctx.arc(x, y, (active ? 5 : 3.8) * scale, 0, Math.PI * 2);
+        ctx.arc(x, y, (active ? 4.8 : 3.8) * scale, 0, Math.PI * 2);
         ctx.fillStyle = active
           ? (isStart ? '#10B981' : (darkBg ? '#38BDF8' : '#0284C7'))
           : (darkBg ? '#64748B' : '#475569');
@@ -2798,29 +2809,13 @@
         let added = false;
         for (const node of PATTERN_NODES) {
           const dist = Math.hypot(pos.x - node.x, pos.y - node.y);
-          if (dist <= 24 && !patternSequence.includes(node.id)) {
+          if (dist <= 20 && !patternSequence.includes(node.id)) {
             patternSequence.push(node.id);
             added = true;
           }
         }
         if (added) {
           updatePatternStatusUI();
-        }
-      }
-
-      function scanSegment(fromPos, toPos) {
-        if (!fromPos) {
-          checkNodeHit(toPos);
-          return;
-        }
-        const dist = Math.hypot(toPos.x - fromPos.x, toPos.y - fromPos.y);
-        const steps = Math.max(1, Math.ceil(dist / 6));
-        for (let s = 1; s <= steps; s++) {
-          const t = s / steps;
-          checkNodeHit({
-            x: fromPos.x + (toPos.x - fromPos.x) * t,
-            y: fromPos.y + (toPos.y - fromPos.y) * t
-          });
         }
       }
 
@@ -2839,8 +2834,8 @@
         if (!isDrawingPattern) return;
         e.preventDefault();
         const pos = getCanvasPos(e);
-        scanSegment(lastPatternPos, pos);
         lastPatternPos = pos;
+        checkNodeHit(pos);
         drawPatternOnCanvas(canvas, patternSequence, true, pos);
       }
 
@@ -2855,7 +2850,7 @@
             x: (clientX - rect.left) * (canvas.width / rect.width),
             y: (clientY - rect.top) * (canvas.height / rect.height)
           };
-          scanSegment(lastPatternPos, endPos);
+          checkNodeHit(endPos);
         }
         isDrawingPattern = false;
         lastPatternPos = null;
@@ -3175,7 +3170,7 @@
       for (let i = 1; i < points.length; i++) {
         const p1 = points[i - 1];
         const p2 = points[i];
-        const arrow = getSegmentArrowPoints(p1.x, p1.y, p2.x, p2.y, 11);
+        const arrow = getSideArrowPoints(p1.x, p1.y, p2.x, p2.y, 9.5, 9.5, (i - 1) % 2 === 1);
         if (arrow) {
           arrowsMarkup.push(
             `<polygon points="${arrow.tipX.toFixed(1)},${arrow.tipY.toFixed(1)} ${arrow.leftX.toFixed(1)},${arrow.leftY.toFixed(1)} ${arrow.rightX.toFixed(1)},${arrow.rightY.toFixed(1)}" fill="#0284C7" />`
@@ -3197,7 +3192,7 @@
       return `
         <svg class="via-pattern-svg" viewBox="0 0 170 170" xmlns="http://www.w3.org/2000/svg" aria-label="Padrão 3x3">
           <rect x="2" y="2" width="166" height="166" rx="14" fill="#F8FAFC" stroke="#94A3B8" stroke-width="3" />
-          ${points.length > 1 ? `<polyline points="${polylineStr}" fill="none" stroke="#0284C7" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />` : ''}
+          ${points.length > 1 ? `<polyline points="${polylineStr}" fill="none" stroke="#0284C7" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" />` : ''}
           ${arrowsMarkup.join('')}
           ${nodesMarkup}
         </svg>
