@@ -884,7 +884,7 @@
       align-items: center;
       border-bottom: 1.5px solid #050818;
       padding-bottom: 3px;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
     .via-brand {
@@ -894,8 +894,8 @@
     }
 
     .via-logo-badge {
-      width: 30px;
-      height: 30px;
+      width: 28px;
+      height: 28px;
       border-radius: 6px;
       background: #050818;
       display: flex;
@@ -905,7 +905,7 @@
     }
 
     .via-brand-title {
-      font-size: 10pt;
+      font-size: 9.8pt;
       font-weight: 800;
       color: #050818;
       line-height: 1.08;
@@ -922,9 +922,9 @@
     }
 
     .via-brand-sub {
-      font-size: 6.5pt;
+      font-size: 6.4pt;
       color: #334155;
-      line-height: 1.15;
+      line-height: 1.12;
     }
 
     .via-os-meta {
@@ -936,7 +936,7 @@
       background: #050818;
       color: #7DD3FC;
       font-weight: 800;
-      font-size: 6.6pt;
+      font-size: 6.5pt;
       padding: 1px 5px;
       border-radius: 3px;
       text-transform: uppercase;
@@ -944,23 +944,23 @@
     }
 
     .via-os-number {
-      font-size: 10pt;
+      font-size: 9.8pt;
       font-weight: 800;
       color: #050818;
       line-height: 1.08;
     }
 
     .via-os-date {
-      font-size: 6.5pt;
+      font-size: 6.4pt;
       color: #334155;
     }
 
     .via-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 2px 8px;
-      font-size: 7.1pt;
-      line-height: 1.2;
+      gap: 1.5px 8px;
+      font-size: 7pt;
+      line-height: 1.18;
     }
 
     .via-full {
@@ -977,15 +977,16 @@
       font-weight: 700;
     }
 
-    /* 1ª VIA — ÁREA VERMELHA: ATÉ 3 FOTOS AMPLAS EM FILEIRA */
+    /* 1ª VIA — ÁREA VERMELHA: FOTOS AMPLAS OCUPANDO TODA A ALTURA ENTRE TERMOS E ASSINATURA */
     .via-store-extras {
       display: flex;
       gap: 10px;
-      align-items: center;
+      align-items: stretch;
       flex: 1;
-      margin-top: 3px;
+      margin-top: 4px;
       padding-top: 3px;
       border-top: 1px solid #CBD5E1;
+      min-height: 0;
       overflow: hidden;
     }
 
@@ -993,11 +994,12 @@
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
       flex-shrink: 0;
     }
 
     .via-pattern-wrap span {
-      font-size: 6.2pt;
+      font-size: 6.3pt;
       font-weight: 700;
       color: #050818;
       margin-bottom: 2px;
@@ -1005,10 +1007,9 @@
 
     .via-photos-wrap {
       flex: 1;
-      height: 100%;
       display: flex;
       flex-direction: column;
-      justify-content: center;
+      min-height: 0;
     }
 
     .via-photos-wrap > span {
@@ -1024,78 +1025,89 @@
       grid-template-columns: repeat(3, 1fr);
       gap: 6px;
       width: 100%;
-      height: 76px;
+      flex: 1;
+      min-height: 0;
     }
 
     .via-photos-grid img {
       width: 100%;
-      height: 76px;
+      height: 152px;
+      max-height: 100%;
       object-fit: cover;
       border: 1.2px solid #475569;
       border-radius: 5px;
       display: block;
     }
 
-    /* 2ª VIA — ÁREA AZUL: 1 ORIENTAÇÃO POR LINHA (COLUNA ÚNICA AMPLIADA) */
+    /* 2ª VIA — ÁREA AZUL: CADA ORIENTAÇÃO SEPARADA EM SUA PRÓPRIA LINHA */
     .via-care-box {
       flex: 1;
-      margin-top: 3px;
+      margin-top: 4px;
       background: #F0F9FF;
       border: 1px solid #BAE6FD;
       border-left: 3.5px solid #0284C7;
       border-radius: 5px;
-      padding: 4px 8px;
+      padding: 6px 9px;
       display: flex;
       flex-direction: column;
-      justify-content: center;
+      justify-content: space-between;
       overflow: hidden;
     }
 
     .via-care-title {
-      font-size: 6.9pt;
+      font-size: 7.2pt;
       font-weight: 800;
       color: #0369A1;
       text-transform: uppercase;
-      letter-spacing: 0.3px;
-      margin-bottom: 2px;
+      letter-spacing: 0.35px;
+      margin-bottom: 3px;
+      border-bottom: 1px solid #BAE6FD;
+      padding-bottom: 2px;
     }
 
     .via-care-list {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 1.5px;
-      font-size: 6.35pt;
-      line-height: 1.18;
+      justify-content: space-between;
+      flex: 1;
+      gap: 2.5px;
+      font-size: 6.65pt;
+      line-height: 1.24;
       color: #0F172A;
+    }
+
+    .via-care-list li {
+      display: block;
     }
 
     .via-care-list li strong {
       color: #0369A1;
+      font-weight: 700;
     }
 
     .via-terms {
-      font-size: 5.9pt;
-      line-height: 1.18;
+      font-size: 5.85pt;
+      line-height: 1.15;
       color: #1E293B;
       background: #F8FAFC;
       border: 1px solid #CBD5E1;
       border-radius: 4px;
-      padding: 2.5px 5px;
-      margin-top: 3px;
+      padding: 2px 5px;
+      margin-top: 2.5px;
     }
 
     .via-signatures {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 24px;
-      margin-top: 5px;
+      margin-top: 6px;
     }
 
     .sig-line {
       border-top: 1px solid #0F172A;
       text-align: center;
-      font-size: 6.5pt;
+      font-size: 6.4pt;
       font-weight: 600;
       color: #0F172A;
       padding-top: 1px;
@@ -2636,7 +2648,7 @@
         .replace(/"/g, '&quot;');
     }
 
-    function renderPatternToDataUrl(seq, size = 76) {
+    function renderPatternToDataUrl(seq, size = 86) {
       if (!seq || seq.length === 0) return '';
       const c = document.createElement('canvas');
       c.width = size;
@@ -2707,7 +2719,7 @@
               ${patternImg ? `
                 <div class="via-pattern-wrap">
                   <span>Padrão 3x3</span>
-                  <img src="${patternImg}" width="64" height="64" alt="Padrão" />
+                  <img src="${patternImg}" width="66" height="66" alt="Padrão" />
                 </div>
               ` : ''}
               <div class="via-photos-wrap">
@@ -2717,14 +2729,17 @@
             </div>
           ` : `
             <div class="via-care-box">
-              <div class="via-care-title">Cuidados e Preservação do Seu Aparelho</div>
+              <div class="via-care-title">Orientações de Cuidado e Preservação do Seu Aparelho</div>
               <ul class="via-care-list">
-                <li><strong>Quedas e Impactos:</strong> Utilize capa protetora e película; evite pressões, bolsas pesadas ou sentar sobre o aparelho.</li>
+                <li><strong>Quedas e Impactos:</strong> Utilize capa protetora e película de qualidade; evite pressões ou sentar sobre o aparelho.</li>
                 <li><strong>Água e Umidade:</strong> Evite contato com líquidos, chuva, respingos, vapor de banheiro ou suor excessivo.</li>
-                <li><strong>Carregamento Seguro:</strong> Use carregadores e cabos de procedência; evite usar o aparelho enquanto carrega.</li>
-                <li><strong>Temperatura:</strong> Não deixe o aparelho exposto ao sol direto, fontes de calor ou dentro de carros fechados.</li>
-                <li><strong>Conector e Botões:</strong> Evite objetos metálicos ou poeira na entrada de carga e pressione os botões com suavidade.</li>
-                <li><strong>Tela e Backup:</strong> Evite álcool, solventes ou limpeza abrasiva na tela; faça backup periódico dos seus dados.</li>
+                <li><strong>Carregamento Seguro:</strong> Use carregadores e cabos de boa procedência; evite mexer no aparelho enquanto carrega.</li>
+                <li><strong>Temperatura:</strong> Não deixe o aparelho exposto ao sol direto, fontes de calor ou dentro de veículos fechados.</li>
+                <li><strong>Conector de Carga:</strong> Mantenha a entrada limpa e seca; nunca introduza objetos metálicos para limpar.</li>
+                <li><strong>Botões Físicos:</strong> Pressione os botões de volume e energia com suavidade, evitando força excessiva ou umidade.</li>
+                <li><strong>Limpeza da Tela:</strong> Utilize apenas pano seco ou levemente umedecido; evite álcool, solventes ou produtos abrasivos.</li>
+                <li><strong>Backup de Dados:</strong> Realize cópias de segurança periódicas de fotos, contatos e conversas em nuvem ou computador.</li>
+                <li><strong>Selo e Garantia:</strong> Conserve esta Ordem de Serviço e mantenha intacto o selo interno de garantia da assistência.</li>
               </ul>
             </div>
           `}
