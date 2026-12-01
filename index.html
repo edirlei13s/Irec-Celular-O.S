@@ -1217,6 +1217,13 @@
       color: #050818;
     }
 
+    .via-pattern-svg {
+      width: 48px;
+      height: 48px;
+      display: block;
+      flex-shrink: 0;
+    }
+
     .via-photos-wrap {
       flex: 1;
       display: flex;
@@ -3095,13 +3102,33 @@
         .replace(/"/g, '&quot;');
     }
 
-    function renderPatternToDataUrl(seq, size = 120) {
+    function buildPatternSvg(seq) {
       if (!Array.isArray(seq) || seq.length === 0) return '';
-      const c = document.createElement('canvas');
-      c.width = size;
-      c.height = size;
-      drawPatternOnCanvas(c, seq, false, null);
-      return c.toDataURL('image/png');
+
+      const points = seq
+        .map(nodeId => PATTERN_NODES.find(n => n.id === nodeId))
+        .filter(Boolean);
+
+      const polylineStr = points.map(p => `${p.x},${p.y}`).join(' ');
+
+      const nodesMarkup = PATTERN_NODES.map(node => {
+        const active = seq.includes(node.id);
+        const isStart = seq[0] === node.id;
+        const fill = active ? (isStart ? '#059669' : '#0284C7') : '#475569';
+        const r = active ? 5.2 : 3.8;
+        const halo = active
+          ? `<circle cx="${node.x}" cy="${node.y}" r="10" fill="${isStart ? 'rgba(5,150,105,0.2)' : 'rgba(2,132,199,0.18)'}" />`
+          : '';
+        return `${halo}<circle cx="${node.x}" cy="${node.y}" r="${r}" fill="${fill}" />`;
+      }).join('');
+
+      return `
+        <svg class="via-pattern-svg" viewBox="0 0 170 170" xmlns="http://www.w3.org/2000/svg" aria-label="Padrão 3x3">
+          <rect x="2" y="2" width="166" height="166" rx="14" fill="#F8FAFC" stroke="#94A3B8" stroke-width="3" />
+          ${points.length > 1 ? `<polyline points="${polylineStr}" fill="none" stroke="#0284C7" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />` : ''}
+          ${nodesMarkup}
+        </svg>
+      `;
     }
 
     function getOfficialLogoSvg(size = 24) {
@@ -3119,7 +3146,7 @@
       const dateStr = os.date ? os.date.split('-').reverse().join('/') : '';
       const deviceStr = [os.device.brand, os.device.model].filter(Boolean).join(' ') || 'Não especificado';
       const repairStr = os.repair ? os.repair : 'Sob avaliação técnica';
-      const patternImg = isStoreCopy ? renderPatternToDataUrl(os.device.pattern, 120) : '';
+      const patternSvg = isStoreCopy ? buildPatternSvg(os.device.pattern) : '';
       const photosToRender = (isStoreCopy && Array.isArray(os.photos)) ? os.photos.slice(0, MAX_PHOTOS) : [];
       const photosHtml = photosToRender.length > 0
         ? photosToRender.map(src => `<img src="${src}" alt="Foto" />`).join('')
@@ -3163,11 +3190,11 @@
 
           ${isStoreCopy ? `
             <div class="via-store-extras">
-              ${patternImg ? `
+              ${patternSvg ? `
                 <div class="via-pattern-top-row">
                   <div class="via-pattern-wrap">
                     <span>Padrão 3x3 (${os.device.pattern.length} pts):</span>
-                    <img src="${patternImg}" width="44" height="44" alt="Padrão" />
+                    ${patternSvg}
                   </div>
                 </div>
               ` : ''}
