@@ -505,8 +505,8 @@
       min-height: 76px;
     }
 
-    /* ================= CLIENT SUGGESTIONS DROPDOWN ================= */
-    .client-suggestions-dropdown {
+    /* ================= AUTOCOMPLETE SUGGESTIONS DROPDOWN ================= */
+    .suggestions-dropdown {
       display: none;
       position: absolute;
       top: 100%;
@@ -522,11 +522,11 @@
       z-index: 45;
     }
 
-    .client-suggestions-dropdown.open {
+    .suggestions-dropdown.open {
       display: block;
     }
 
-    .client-suggestion-item {
+    .suggestion-item {
       width: 100%;
       text-align: left;
       background: #fff;
@@ -540,23 +540,23 @@
       transition: background 0.14s ease;
     }
 
-    .client-suggestion-item:last-child {
+    .suggestion-item:last-child {
       border-bottom: none;
     }
 
-    .client-suggestion-item:hover,
-    .client-suggestion-item:focus {
+    .suggestion-item:hover,
+    .suggestion-item:focus {
       background: #F0F9FF;
       outline: none;
     }
 
-    .client-suggestion-name {
+    .suggestion-title {
       font-size: 0.88rem;
       font-weight: 700;
       color: var(--navy-900);
     }
 
-    .client-suggestion-sub {
+    .suggestion-sub {
       font-size: 0.74rem;
       color: var(--slate-500);
     }
@@ -1186,8 +1186,8 @@
       display: flex;
       flex-direction: column;
       flex: 1;
-      margin-top: 3px;
-      padding-top: 3px;
+      margin-top: 2.5px;
+      padding-top: 2.5px;
       border-top: 1px solid #CBD5E1;
       min-height: 0;
       overflow: hidden;
@@ -1197,7 +1197,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      margin-bottom: 3px;
+      margin-bottom: 2.5px;
       flex-shrink: 0;
     }
 
@@ -1206,7 +1206,7 @@
       align-items: center;
       gap: 6px;
       background: #F8FAFC;
-      border: 1px solid #CBD5E1;
+      border: 1px solid #94A3B8;
       border-radius: 5px;
       padding: 2px 6px;
     }
@@ -1244,7 +1244,7 @@
 
     .via-photos-grid img {
       width: 100%;
-      height: 142px;
+      height: 112px;
       max-height: 100%;
       object-fit: cover;
       border: 1.2px solid #475569;
@@ -1313,7 +1313,7 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 24px;
-      margin-top: 6px;
+      margin-top: 5px;
       flex-shrink: 0;
     }
 
@@ -1374,6 +1374,10 @@
         page-break-inside: avoid !important;
         break-inside: avoid !important;
         overflow: hidden !important;
+      }
+
+      .via-photos-grid img {
+        height: 106px !important;
       }
 
       .via-cut-line {
@@ -1520,7 +1524,7 @@
               <label for="clientName">Nome Completo <span class="required-star">*</span></label>
               <input type="text" id="clientName" list="savedClientsList" placeholder="Digite o primeiro nome ou nome completo..." autocomplete="off" required />
               <datalist id="savedClientsList"></datalist>
-              <div class="client-suggestions-dropdown" id="clientSuggestionsDropdown" role="listbox" aria-label="Clientes cadastrados"></div>
+              <div class="suggestions-dropdown" id="clientSuggestionsDropdown" role="listbox" aria-label="Clientes cadastrados"></div>
             </div>
             <div class="form-group">
               <label for="clientPhone">Telefone / WhatsApp</label>
@@ -1539,10 +1543,11 @@
               <label for="clientState">Estado (UF)</label>
               <select id="clientState"></select>
             </div>
-            <div class="form-group">
+            <div class="form-group" id="clientCityGroup">
               <label for="clientCity">Município</label>
               <input type="text" id="clientCity" list="ibgeCitiesList" placeholder="Digite para buscar o município..." autocomplete="off" />
               <datalist id="ibgeCitiesList"></datalist>
+              <div class="suggestions-dropdown" id="citySuggestionsDropdown" role="listbox" aria-label="Municípios"></div>
             </div>
           </div>
 
@@ -1862,9 +1867,14 @@
     let isDrawingPattern = false;
     let lastPatternPos = null;
     let currentCatalogModalType = 'brand';
+    let currentStateCities = [...FALLBACK_BA_CITIES];
     let unsubMeta = null;
     let unsubOrders = null;
     let unsubClients = null;
+
+    function normalizeText(str) {
+      return (str || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+    }
 
     /* =====================================================================
        AUTHENTICATION LOGIC
@@ -2146,24 +2156,25 @@
       const dropdown = document.getElementById('clientSuggestionsDropdown');
       if (!dropdown) return;
 
-      const q = (query || '').trim().toLowerCase();
-      if (!q) {
+      const raw = (query || '').trim();
+      if (!raw) {
         dropdown.innerHTML = '';
         dropdown.classList.remove('open');
         return;
       }
 
-      const qDigits = q.replace(/\D/g, '');
+      const q = normalizeText(raw);
+      const qDigits = raw.replace(/\D/g, '');
       const clients = getClients()
         .filter(c => {
-          const nameMatch = (c.name || '').toLowerCase().includes(q);
+          const nameMatch = normalizeText(c.name).includes(q);
           const phoneDigits = (c.phone || '').replace(/\D/g, '');
           const phoneMatch = qDigits.length > 0 && phoneDigits.includes(qDigits);
           return nameMatch || phoneMatch;
         })
         .sort((a, b) => {
-          const aStarts = (a.name || '').toLowerCase().startsWith(q) ? 0 : 1;
-          const bStarts = (b.name || '').toLowerCase().startsWith(q) ? 0 : 1;
+          const aStarts = normalizeText(a.name).startsWith(q) ? 0 : 1;
+          const bStarts = normalizeText(b.name).startsWith(q) ? 0 : 1;
           if (aStarts !== bStarts) return aStarts - bStarts;
           return (a.name || '').localeCompare(b.name || '');
         })
@@ -2179,12 +2190,12 @@
       clients.forEach(c => {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'client-suggestion-item';
+        btn.className = 'suggestion-item';
         const locationParts = [c.city, c.state].filter(Boolean).join('/');
         const metaLine = [c.phone, locationParts].filter(Boolean).join(' • ') || 'Sem telefone cadastrado';
         btn.innerHTML = `
-          <span class="client-suggestion-name">${escapeHtml(c.name || '')}</span>
-          <span class="client-suggestion-sub">${escapeHtml(metaLine)}</span>
+          <span class="suggestion-title">${escapeHtml(c.name || '')}</span>
+          <span class="suggestion-sub">${escapeHtml(metaLine)}</span>
         `;
         btn.addEventListener('mousedown', (ev) => {
           ev.preventDefault();
@@ -2211,6 +2222,7 @@
       await loadCitiesForState(uf, clientObj.city || (uf === 'BA' ? 'Irecê' : ''));
       updateClientActionState();
       closeClientSuggestions();
+      closeCitySuggestions();
       if (showFeedback) {
         showToast(`Cliente "${clientObj.name}" carregado.`);
       }
@@ -2253,7 +2265,7 @@
       renderClientSuggestions(typedName, true);
 
       const clients = getClients();
-      const exactMatch = clients.find(c => (c.name || '').trim().toLowerCase() === typedName.toLowerCase());
+      const exactMatch = clients.find(c => normalizeText(c.name) === normalizeText(typedName));
 
       if (exactMatch) {
         if (selectedClientId !== exactMatch.id) {
@@ -2291,7 +2303,7 @@
       }
       if (targetIdx === -1) {
         targetIdx = clients.findIndex(c =>
-          (c.name || '').trim().toLowerCase() === name.toLowerCase() ||
+          normalizeText(c.name) === normalizeText(name) ||
           (phone && c.phone && c.phone.replace(/\D/g, '') === phone.replace(/\D/g, ''))
         );
       }
@@ -2344,6 +2356,7 @@
     window.clearClientFields = async function(silent = false) {
       selectedClientId = null;
       closeClientSuggestions();
+      closeCitySuggestions();
       document.getElementById('clientName').value = '';
       document.getElementById('clientPhone').value = '';
       document.getElementById('clientCpf').value = '';
@@ -2376,8 +2389,64 @@
     };
 
     /* =====================================================================
-       IBGE STATES & CITIES
+       IBGE STATES & CITIES (WITH LIVE SEARCH DROPDOWN)
     ===================================================================== */
+    function closeCitySuggestions() {
+      const dropdown = document.getElementById('citySuggestionsDropdown');
+      if (dropdown) dropdown.classList.remove('open');
+    }
+
+    function renderCitySuggestions(query = '', shouldOpen = true) {
+      const dropdown = document.getElementById('citySuggestionsDropdown');
+      if (!dropdown) return;
+
+      const raw = (query || '').trim();
+      if (!raw) {
+        dropdown.innerHTML = '';
+        dropdown.classList.remove('open');
+        return;
+      }
+
+      const q = normalizeText(raw);
+      const matches = currentStateCities
+        .filter(cityName => normalizeText(cityName).includes(q))
+        .sort((a, b) => {
+          const aStarts = normalizeText(a).startsWith(q) ? 0 : 1;
+          const bStarts = normalizeText(b).startsWith(q) ? 0 : 1;
+          if (aStarts !== bStarts) return aStarts - bStarts;
+          return a.localeCompare(b);
+        })
+        .slice(0, 8);
+
+      if (matches.length === 0) {
+        dropdown.innerHTML = '';
+        dropdown.classList.remove('open');
+        return;
+      }
+
+      dropdown.innerHTML = '';
+      matches.forEach(cityName => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'suggestion-item';
+        const uf = document.getElementById('clientState')?.value || 'BA';
+        btn.innerHTML = `
+          <span class="suggestion-title">${escapeHtml(cityName)}</span>
+          <span class="suggestion-sub">${escapeHtml(uf)}</span>
+        `;
+        btn.addEventListener('mousedown', (ev) => {
+          ev.preventDefault();
+          document.getElementById('clientCity').value = cityName;
+          closeCitySuggestions();
+        });
+        dropdown.appendChild(btn);
+      });
+
+      if (shouldOpen) {
+        dropdown.classList.add('open');
+      }
+    }
+
     async function initStatesAndCities() {
       const stateSelect = document.getElementById('clientState');
       let states = FALLBACK_STATES;
@@ -2405,6 +2474,7 @@
 
       stateSelect.addEventListener('change', () => {
         const uf = stateSelect.value;
+        closeCitySuggestions();
         loadCitiesForState(uf, uf === 'BA' ? 'Irecê' : '');
       });
     }
@@ -2424,6 +2494,7 @@
         }
       } catch {}
 
+      currentStateCities = cities;
       datalist.innerHTML = '';
       cities.forEach(cityName => {
         const opt = document.createElement('option');
@@ -2660,7 +2731,7 @@
         let added = false;
         for (const node of PATTERN_NODES) {
           const dist = Math.hypot(pos.x - node.x, pos.y - node.y);
-          if (dist <= 20 && !patternSequence.includes(node.id)) {
+          if (dist <= 24 && !patternSequence.includes(node.id)) {
             patternSequence.push(node.id);
             added = true;
           }
@@ -2676,7 +2747,7 @@
           return;
         }
         const dist = Math.hypot(toPos.x - fromPos.x, toPos.y - fromPos.y);
-        const steps = Math.max(1, Math.ceil(dist / 8));
+        const steps = Math.max(1, Math.ceil(dist / 6));
         for (let s = 1; s <= steps; s++) {
           const t = s / steps;
           checkNodeHit({
@@ -2706,8 +2777,19 @@
         drawPatternOnCanvas(canvas, patternSequence, true, pos);
       }
 
-      function onEnd() {
+      function onEnd(e) {
         if (!isDrawingPattern) return;
+        if (e && (e.changedTouches?.[0] || typeof e.clientX === 'number')) {
+          const rect = canvas.getBoundingClientRect();
+          const touch = e.changedTouches?.[0];
+          const clientX = touch ? touch.clientX : e.clientX;
+          const clientY = touch ? touch.clientY : e.clientY;
+          const endPos = {
+            x: (clientX - rect.left) * (canvas.width / rect.width),
+            y: (clientY - rect.top) * (canvas.height / rect.height)
+          };
+          scanSegment(lastPatternPos, endPos);
+        }
         isDrawingPattern = false;
         lastPatternPos = null;
         drawPatternOnCanvas(canvas, patternSequence, true, null);
@@ -2927,6 +3009,7 @@
       currentEditingOsNumber = null;
       selectedClientId = null;
       closeClientSuggestions();
+      closeCitySuggestions();
       document.getElementById('osForm').reset();
       setCurrentDateTime();
       document.getElementById('clientState').value = 'BA';
@@ -3013,7 +3096,7 @@
     }
 
     function renderPatternToDataUrl(seq, size = 120) {
-      if (!seq || seq.length === 0) return '';
+      if (!Array.isArray(seq) || seq.length === 0) return '';
       const c = document.createElement('canvas');
       c.width = size;
       c.height = size;
@@ -3175,6 +3258,7 @@
             #printSheet { display: block !important; position: static !important; width: 100%; height: auto; }
             .print-page { width: 100%; height: auto; display: block; page-break-inside: avoid; break-inside: avoid; page-break-after: avoid; break-after: avoid; }
             .via-box { height: 132mm; max-height: 132mm; overflow: hidden; page-break-inside: avoid; break-inside: avoid; }
+            .via-photos-grid img { height: 106px !important; }
             .via-cut-line { margin: 4mm 0; }
           </style>
         </head>
@@ -3201,16 +3285,16 @@
     ===================================================================== */
     window.renderHistory = function() {
       const container = document.getElementById('osHistoryList');
-      const search = (document.getElementById('historySearch').value || '').toLowerCase().trim();
+      const search = normalizeText(document.getElementById('historySearch').value || '');
 
       let orders = getOrders();
       if (search) {
         orders = orders.filter(o =>
-          (o.formattedNumber || '').toLowerCase().includes(search) ||
-          (o.client?.name || '').toLowerCase().includes(search) ||
-          (o.client?.phone || '').toLowerCase().includes(search) ||
-          (o.device?.brand || '').toLowerCase().includes(search) ||
-          (o.device?.model || '').toLowerCase().includes(search)
+          normalizeText(o.formattedNumber || '').includes(search) ||
+          normalizeText(o.client?.name || '').includes(search) ||
+          normalizeText(o.client?.phone || '').includes(search) ||
+          normalizeText(o.device?.brand || '').includes(search) ||
+          normalizeText(o.device?.model || '').includes(search)
         );
       }
 
@@ -3272,8 +3356,9 @@
       document.getElementById('clientCpf').value = os.client?.cpf || '';
       document.getElementById('clientAddress').value = os.client?.address || '';
       closeClientSuggestions();
+      closeCitySuggestions();
 
-      const matchedClient = getClients().find(c => (c.name || '').trim().toLowerCase() === (os.client?.name || '').trim().toLowerCase());
+      const matchedClient = getClients().find(c => normalizeText(c.name) === normalizeText(os.client?.name));
       selectedClientId = matchedClient ? matchedClient.id : null;
       updateClientActionState();
 
@@ -3365,9 +3450,25 @@
         setTimeout(() => closeClientSuggestions(), 160);
       });
 
+      const clientCityInput = document.getElementById('clientCity');
+      clientCityInput.addEventListener('input', () => {
+        renderCitySuggestions(clientCityInput.value, true);
+      });
+      clientCityInput.addEventListener('focus', () => {
+        if (clientCityInput.value.trim()) {
+          renderCitySuggestions(clientCityInput.value.trim(), true);
+        }
+      });
+      clientCityInput.addEventListener('blur', () => {
+        setTimeout(() => closeCitySuggestions(), 160);
+      });
+
       document.addEventListener('click', (e) => {
         if (!e.target.closest('#clientNameGroup')) {
           closeClientSuggestions();
+        }
+        if (!e.target.closest('#clientCityGroup')) {
+          closeCitySuggestions();
         }
       });
 
