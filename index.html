@@ -511,7 +511,7 @@
       border: 1px solid rgba(16, 185, 129, 0.35);
     }
 
-    /* ================= CAMERA & PHOTOS ================= */
+    /* ================= CAMERA & PHOTOS (MEDIUM THUMBNAILS) ================= */
     .camera-box {
       background: var(--slate-50);
       border: 1.5px dashed var(--slate-300);
@@ -977,13 +977,16 @@
       font-weight: 700;
     }
 
+    /* 1ª VIA — ÁREA VERMELHA: FOTOS MAIORES OCUPANDO A ÁREA LIVRE */
     .via-store-extras {
       display: flex;
-      gap: 10px;
-      align-items: center;
-      margin-top: 3px;
-      padding-top: 3px;
+      gap: 12px;
+      align-items: flex-start;
+      flex: 1;
+      margin-top: 4px;
+      padding-top: 4px;
       border-top: 1px solid #CBD5E1;
+      overflow: hidden;
     }
 
     .via-pattern-wrap {
@@ -994,36 +997,89 @@
     }
 
     .via-pattern-wrap span {
-      font-size: 6.2pt;
-      font-weight: 700;
-      color: #050818;
-      margin-bottom: 1px;
-    }
-
-    .via-photos-wrap {
-      flex: 1;
-    }
-
-    .via-photos-wrap span {
-      display: block;
-      font-size: 6.2pt;
+      font-size: 6.4pt;
       font-weight: 700;
       color: #050818;
       margin-bottom: 2px;
     }
 
+    .via-photos-wrap {
+      flex: 1;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .via-photos-wrap > span {
+      display: block;
+      font-size: 6.5pt;
+      font-weight: 700;
+      color: #050818;
+      margin-bottom: 3px;
+    }
+
     .via-photos-grid {
       display: flex;
       flex-wrap: wrap;
-      gap: 4px;
+      gap: 6px;
+      align-items: center;
+      flex: 1;
     }
 
     .via-photos-grid img {
-      width: 72px;
-      height: 52px;
+      width: 118px;
+      height: 82px;
       object-fit: cover;
-      border: 1px solid #64748B;
-      border-radius: 4px;
+      border: 1px solid #475569;
+      border-radius: 5px;
+    }
+
+    .via-photos-grid.photos-1 img {
+      width: 168px;
+      height: 86px;
+    }
+
+    .via-photos-grid.photos-2 img {
+      width: 138px;
+      height: 86px;
+    }
+
+    /* 2ª VIA — ÁREA AZUL: CUIDADOS E PRESERVAÇÃO DO APARELHO */
+    .via-care-box {
+      flex: 1;
+      margin-top: 4px;
+      background: #F0F9FF;
+      border: 1px solid #BAE6FD;
+      border-left: 3.5px solid #0284C7;
+      border-radius: 5px;
+      padding: 5px 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .via-care-title {
+      font-size: 7pt;
+      font-weight: 800;
+      color: #0369A1;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      margin-bottom: 3px;
+    }
+
+    .via-care-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5px 10px;
+      font-size: 6.45pt;
+      line-height: 1.25;
+      color: #0F172A;
+    }
+
+    .via-care-list li strong {
+      color: #0369A1;
     }
 
     .via-terms {
@@ -1041,7 +1097,7 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 24px;
-      margin-top: 8px;
+      margin-top: 6px;
     }
 
     .sig-line {
@@ -1810,10 +1866,12 @@
       const target = clients.find(c => c.id === selectedClientId);
       if (!target) return;
 
+      if (!confirm(`Deseja realmente excluir o cadastro de "${target.name}"?`)) return;
+
       const filtered = clients.filter(c => c.id !== selectedClientId);
       saveClients(filtered);
       await clearClientFields(true);
-      showToast(`Cadastro de "${target.name}" excluído.`);
+      showToast('Cadastro do cliente excluído.');
     }
 
     /* =====================================================================
@@ -2613,10 +2671,12 @@
       const dateStr = os.date ? os.date.split('-').reverse().join('/') : '';
       const deviceStr = [os.device.brand, os.device.model].filter(Boolean).join(' ') || 'Não especificado';
       const repairStr = os.repair ? os.repair : 'Sob avaliação técnica';
-      const patternImg = isStoreCopy ? renderPatternToDataUrl(os.device.pattern, 74) : '';
-      const photosHtml = (isStoreCopy && os.photos && os.photos.length > 0)
+      const patternImg = isStoreCopy ? renderPatternToDataUrl(os.device.pattern, 86) : '';
+      const photoCount = (os.photos && os.photos.length) || 0;
+      const photoSizeClass = photoCount === 1 ? 'photos-1' : (photoCount === 2 ? 'photos-2' : '');
+      const photosHtml = (isStoreCopy && photoCount > 0)
         ? os.photos.map(src => `<img src="${src}" alt="Foto" />`).join('')
-        : '<span style="font-size:6.2pt;color:#64748B;font-weight:400;">Nenhuma foto anexada</span>';
+        : '<span style="font-size:6.5pt;color:#64748B;font-weight:400;">Nenhuma foto anexada</span>';
 
       return `
         <div class="via-box">
@@ -2649,25 +2709,35 @@
               <div class="via-field"><strong>Valor Previsto:</strong> ${os.estimatedValue ? 'R$ ' + escapeHtml(os.estimatedValue) : 'Sob análise'}</div>
             </div>
 
-            ${isStoreCopy ? `
-              <div class="via-store-extras">
-                ${patternImg ? `
-                  <div class="via-pattern-wrap">
-                    <span>Padrão 3x3</span>
-                    <img src="${patternImg}" width="54" height="54" alt="Padrão" />
-                  </div>
-                ` : ''}
-                <div class="via-photos-wrap">
-                  <span>Registro Fotográfico de Entrada:</span>
-                  <div class="via-photos-grid">${photosHtml}</div>
-                </div>
-              </div>
-            ` : ''}
-
             <div class="via-terms">
               <strong>TERMOS:</strong> Garantia de <strong>30 dias</strong> restrita ao serviço executado e peças substituídas (exclui mau uso, quedas, líquidos ou violação de selo). Aparelhos não retirados após <strong>90 dias</strong> terão taxa de armazenamento de <strong>5% ao mês</strong> e após <strong>180 dias</strong> serão descartados.
             </div>
           </div>
+
+          ${isStoreCopy ? `
+            <div class="via-store-extras">
+              ${patternImg ? `
+                <div class="via-pattern-wrap">
+                  <span>Padrão 3x3</span>
+                  <img src="${patternImg}" width="64" height="64" alt="Padrão" />
+                </div>
+              ` : ''}
+              <div class="via-photos-wrap">
+                <span>Registro Fotográfico de Entrada:</span>
+                <div class="via-photos-grid ${photoSizeClass}">${photosHtml}</div>
+              </div>
+            </div>
+          ` : `
+            <div class="via-care-box">
+              <div class="via-care-title">Cuidados e Preservação do Seu Aparelho</div>
+              <ul class="via-care-list">
+                <li><strong>Quedas e Impactos:</strong> Use capa protetora e película; evite pressões ou sentar sobre o aparelho.</li>
+                <li><strong>Água e Umidade:</strong> Evite contato com líquidos, chuva, vapor de banheiro ou suor excessivo.</li>
+                <li><strong>Carregamento Seguro:</strong> Utilize carregadores e cabos de boa procedência; evite usar o aparelho na tomada.</li>
+                <li><strong>Temperatura e Backup:</strong> Não deixe ao sol ou em carros fechados; faça backup periódico dos seus dados.</li>
+              </ul>
+            </div>
+          `}
 
           <div class="via-signatures">
             <div class="sig-line">Assinatura do Cliente</div>
@@ -2910,6 +2980,9 @@
     }
 
     function deleteOrder(osNum) {
+      if (!confirm(`Deseja excluir a Ordem de Serviço ${formatOsNum(osNum)}? O contador sequencial não será reduzido.`)) {
+        return;
+      }
       const currentCounter = Number(localStorage.getItem(STORAGE_KEYS.COUNTER)) || 0;
       const maxExisting = getOrders().reduce((max, o) => Math.max(max, Number(o.number) || 0), 0);
       localStorage.setItem(STORAGE_KEYS.COUNTER, String(Math.max(currentCounter, maxExisting)));
