@@ -1218,8 +1218,8 @@
     }
 
     .via-pattern-svg {
-      width: 48px;
-      height: 48px;
+      width: 52px;
+      height: 52px;
       display: block;
       flex-shrink: 0;
     }
@@ -2108,7 +2108,21 @@
       }, 2800);
     }
 
-    window.switchTab = function(tabId) {
+    function hasUnsavedFormContent() {
+      if (currentEditingOsNumber !== null) return true;
+      const name = (document.getElementById('clientName')?.value || '').trim();
+      const phone = (document.getElementById('clientPhone')?.value || '').trim();
+      const defect = (document.getElementById('reportedDefect')?.value || '').trim();
+      const repair = (document.getElementById('repairDescription')?.value || '').trim();
+      const val = (document.getElementById('estimatedValue')?.value || '').trim();
+      return Boolean(name || phone || defect || repair || val || patternSequence.length > 0 || capturedPhotos.length > 0);
+    }
+
+    window.switchTab = async function(tabId) {
+      if (tabId === 'tab-new' && hasUnsavedFormContent()) {
+        await startNewOS(true);
+      }
+
       document.querySelectorAll('.nav-tab').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.tab === tabId);
       });
@@ -2117,6 +2131,8 @@
       });
       if (tabId === 'tab-history') {
         renderHistory();
+      } else if (tabId === 'tab-new') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     };
 
@@ -2646,7 +2662,7 @@
     }
 
     /* =====================================================================
-       3x3 UNLOCK PATTERN (GRAPHIC ONLY + INTERPOLATION FOR 9 NODES)
+       3x3 UNLOCK PATTERN (GRAPHIC ONLY + INTERPOLATION + DIRECTION ARROWS)
     ===================================================================== */
     const PATTERN_NODES = [];
     (function buildPatternNodes() {
@@ -2658,6 +2674,40 @@
         }
       }
     })();
+
+    function getSegmentArrowPoints(x1, y1, x2, y2, headLen = 9) {
+      const dx = x2 - x1;
+      const dy = y2 - y1;
+      const dist = Math.hypot(dx, dy);
+      if (dist < 10) return null;
+
+      const angle = Math.atan2(dy, dx);
+      const tipX = x1 + dx * 0.62;
+      const tipY = y1 + dy * 0.62;
+      const spread = Math.PI / 6;
+
+      const leftX = tipX - headLen * Math.cos(angle - spread);
+      const leftY = tipY - headLen * Math.sin(angle - spread);
+      const rightX = tipX - headLen * Math.cos(angle + spread);
+      const rightY = tipY - headLen * Math.sin(angle + spread);
+
+      return { tipX, tipY, leftX, leftY, rightX, rightY };
+    }
+
+    function drawArrowOnCanvas(ctx, x1, y1, x2, y2, color, scale) {
+      const pts = getSegmentArrowPoints(x1, y1, x2, y2, 8.5 * scale);
+      if (!pts) return;
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(pts.tipX, pts.tipY);
+      ctx.lineTo(pts.leftX, pts.leftY);
+      ctx.lineTo(pts.rightX, pts.rightY);
+      ctx.closePath();
+      ctx.fillStyle = color;
+      ctx.fill();
+      ctx.restore();
+    }
 
     function drawPatternOnCanvas(canvas, sequence, darkBg = true, pointerPos = null) {
       const ctx = canvas.getContext('2d');
@@ -2674,26 +2724,36 @@
         ctx.strokeRect(0.75, 0.75, size - 1.5, size - 1.5);
       }
 
-      if (sequence.length > 0) {
+      const strokeColor = darkBg ? '#38BDF8' : '#0284C7';
+      const points = sequence
+        .map(nodeId => PATTERN_NODES.find(n => n.id === nodeId))
+        .filter(Boolean)
+        .map(node => ({ x: node.x * scale, y: node.y * scale }));
+
+      if (points.length > 0) {
         ctx.save();
         ctx.beginPath();
-        sequence.forEach((nodeId, i) => {
-          const node = PATTERN_NODES.find(n => n.id === nodeId);
-          if (!node) return;
-          const x = node.x * scale;
-          const y = node.y * scale;
-          if (i === 0) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
+        points.forEach((pt, i) => {
+          if (i === 0) ctx.moveTo(pt.x, pt.y);
+          else ctx.lineTo(pt.x, pt.y);
         });
         if (pointerPos) {
           ctx.lineTo(pointerPos.x, pointerPos.y);
         }
-        ctx.strokeStyle = darkBg ? '#38BDF8' : '#0284C7';
+        ctx.strokeStyle = strokeColor;
         ctx.lineWidth = 3.5 * scale;
         ctx.lineCap = 'round';
         ctx.lineJoin = 'round';
         ctx.stroke();
         ctx.restore();
+
+        for (let i = 1; i < points.length; i++) {
+          drawArrowOnCanvas(ctx, points[i - 1].x, points[i - 1].y, points[i].x, points[i].y, strokeColor, scale);
+        }
+        if (pointerPos && points.length > 0) {
+          const lastPt = points[points.length - 1];
+          drawArrowOnCanvas(ctx, lastPt.x, lastPt.y, pointerPos.x, pointerPos.y, strokeColor, scale);
+        }
       }
 
       PATTERN_NODES.forEach((node) => {
@@ -3111,6 +3171,18 @@
 
       const polylineStr = points.map(p => `${p.x},${p.y}`).join(' ');
 
+      const arrowsMarkup = [];
+      for (let i = 1; i < points.length; i++) {
+        const p1 = points[i - 1];
+        const p2 = points[i];
+        const arrow = getSegmentArrowPoints(p1.x, p1.y, p2.x, p2.y, 11);
+        if (arrow) {
+          arrowsMarkup.push(
+            `<polygon points="${arrow.tipX.toFixed(1)},${arrow.tipY.toFixed(1)} ${arrow.leftX.toFixed(1)},${arrow.leftY.toFixed(1)} ${arrow.rightX.toFixed(1)},${arrow.rightY.toFixed(1)}" fill="#0284C7" />`
+          );
+        }
+      }
+
       const nodesMarkup = PATTERN_NODES.map(node => {
         const active = seq.includes(node.id);
         const isStart = seq[0] === node.id;
@@ -3126,6 +3198,7 @@
         <svg class="via-pattern-svg" viewBox="0 0 170 170" xmlns="http://www.w3.org/2000/svg" aria-label="Padrão 3x3">
           <rect x="2" y="2" width="166" height="166" rx="14" fill="#F8FAFC" stroke="#94A3B8" stroke-width="3" />
           ${points.length > 1 ? `<polyline points="${polylineStr}" fill="none" stroke="#0284C7" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />` : ''}
+          ${arrowsMarkup.join('')}
           ${nodesMarkup}
         </svg>
       `;
@@ -3193,7 +3266,7 @@
               ${patternSvg ? `
                 <div class="via-pattern-top-row">
                   <div class="via-pattern-wrap">
-                    <span>Padrão 3x3 (${os.device.pattern.length} pts):</span>
+                    <span>Padrão 3×3:</span>
                     ${patternSvg}
                   </div>
                 </div>
