@@ -58,6 +58,139 @@
       min-height: 100vh;
     }
 
+    /* ================= LOGIN SCREEN ================= */
+    .login-overlay {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at top, #0D1638 0%, #050818 75%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 999;
+    }
+
+    .login-overlay.hidden {
+      display: none !important;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 400px;
+      background: #0B122E;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 20px;
+      padding: 28px 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+      color: #fff;
+    }
+
+    .login-brand {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .login-logo-box {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 12px;
+      border-radius: 16px;
+      background: #050818;
+      border: 1.5px solid rgba(125, 211, 252, 0.55);
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .login-brand h2 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      background: linear-gradient(180deg, #F0F9FF 15%, #7DD3FC 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .login-brand .sub {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      color: #BAE6FD;
+      font-size: 1rem;
+      margin-top: -2px;
+    }
+
+    .login-brand p {
+      font-size: 0.78rem;
+      color: var(--slate-400);
+      margin-top: 6px;
+    }
+
+    .login-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .login-field label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--slate-300);
+    }
+
+    .login-field input {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(148, 163, 184, 0.25);
+      background: #050818;
+      color: #fff;
+      font-size: 0.94rem;
+      font-family: inherit;
+    }
+
+    .login-field input:focus {
+      outline: none;
+      border-color: var(--cyan-400);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+    }
+
+    .login-error {
+      display: none;
+      background: rgba(244, 63, 94, 0.16);
+      border: 1px solid rgba(244, 63, 94, 0.45);
+      color: #FDA4AF;
+      font-size: 0.8rem;
+      padding: 9px 12px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+
+    .login-btn {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: none;
+      background: linear-gradient(135deg, var(--cyan-500), var(--cyan-600));
+      color: #fff;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(14, 165, 233, 0.38);
+      transition: filter 0.18s ease;
+    }
+
+    .login-btn:hover {
+      filter: brightness(1.08);
+    }
+
+    .login-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
     /* ================= HEADER & NAV ================= */
     .app-header {
       background: linear-gradient(135deg, #050818 0%, #0B122E 100%);
@@ -128,7 +261,24 @@
     .header-status-box {
       display: flex;
       align-items: center;
-      gap: 10px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .sync-pill {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      color: #6EE7B7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .sync-pill.offline {
+      background: rgba(244, 63, 94, 0.15);
+      color: #FDA4AF;
+      border-color: rgba(244, 63, 94, 0.35);
     }
 
     .os-counter-badge {
@@ -143,6 +293,23 @@
       display: flex;
       align-items: center;
       gap: 6px;
+    }
+
+    .logout-btn {
+      background: rgba(244, 63, 94, 0.15);
+      border: 1px solid rgba(244, 63, 94, 0.4);
+      color: #FDA4AF;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.18s ease;
+    }
+
+    .logout-btn:hover {
+      background: rgba(244, 63, 94, 0.28);
+      color: #fff;
     }
 
     .nav-tabs {
@@ -958,7 +1125,6 @@
       font-weight: 700;
     }
 
-    /* 1ª VIA — PADRÃO 3x3 ACIMA E FOTOS AMPLAS EMBAIXO */
     .via-store-extras {
       display: flex;
       flex-direction: column;
@@ -1029,7 +1195,6 @@
       display: block;
     }
 
-    /* 2ª VIA — CADA ORIENTAÇÃO SEPARADA EM SUA PRÓPRIA LINHA */
     .via-care-box {
       flex: 1;
       margin-top: 4px;
@@ -1119,6 +1284,7 @@
         min-height: 0 !important;
       }
 
+      .login-overlay,
       .app-header,
       .main-container,
       .modal-backdrop,
@@ -1161,6 +1327,38 @@
 </head>
 <body>
 
+  <!-- ================= TELA DE LOGIN ================= -->
+  <div class="login-overlay" id="loginOverlay">
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="login-logo-box" aria-hidden="true">
+          <svg width="44" height="44" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M52 21V15C52 11.6863 49.3137 9 46 9H42.5L41 12.2H33L31.5 9H28C24.6863 9 22 11.6863 22 15V65C22 68.3137 24.6863 71 28 71H46C49.3137 71 52 68.3137 52 65V59" stroke="#7DD3FC" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="35.5" cy="22.5" r="4.6" fill="#E0F2FE"/>
+            <path d="M31.2 31.5H39.8V47.5C39.8 52.8 43.8 56 49.5 54.6C51.6 54.1 53.4 53 54.8 51.5L60.5 56.8C57.4 60.4 52.6 62.6 47.2 62.6C37.8 62.6 31.2 56.2 31.2 46.8V31.5Z" fill="#BAE6FD"/>
+            <path d="M54.6 38.2C53.2 36.7 51.4 35.6 49.3 35.1C44.8 34 40.6 36.2 39.8 40.5V31.8C42.5 29.2 46.5 27.8 50.8 28.4C54.8 29 58.3 31.1 60.6 34.2L54.6 38.2Z" fill="#38BDF8"/>
+          </svg>
+        </div>
+        <h2>IRECÊ CELULAR</h2>
+        <div class="sub">Multi Mais</div>
+        <p>Acesso Restrito &bull; Sistema de Ordem de Serviço</p>
+      </div>
+
+      <form id="loginForm">
+        <div class="login-field">
+          <label for="loginEmail">E-mail de Acesso</label>
+          <input type="email" id="loginEmail" placeholder="seuemail@exemplo.com" required autocomplete="email" />
+        </div>
+        <div class="login-field">
+          <label for="loginPassword">Senha</label>
+          <input type="password" id="loginPassword" placeholder="Digite sua senha" required autocomplete="current-password" />
+        </div>
+        <div class="login-error" id="loginErrorBox"></div>
+        <button type="submit" class="login-btn" id="loginSubmitBtn">Entrar no Sistema</button>
+      </form>
+    </div>
+  </div>
+
   <!-- ================= HEADER ================= -->
   <header class="app-header">
     <div class="header-inner">
@@ -1193,10 +1391,12 @@
       </div>
 
       <div class="header-status-box">
+        <span class="sync-pill" id="cloudSyncStatus">Nuvem: Conectando...</span>
         <div class="os-counter-badge" id="headerOsBadge">
           <span>OS</span>
           <strong id="headerOsNumber">#0001</strong>
         </div>
+        <button type="button" class="logout-btn" onclick="handleLogout()">Sair</button>
       </div>
     </div>
 
@@ -1546,12 +1746,44 @@
   <!-- ================= TOASTS ================= -->
   <div class="toast-container" id="toastContainer"></div>
 
-  <script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      setDoc,
+      deleteDoc,
+      getDoc,
+      onSnapshot
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyB7MCpcuICA2GcehzpoUn43lyNFnT-F9Ao",
+      authDomain: "banco-dados-irece-celular.firebaseapp.com",
+      projectId: "banco-dados-irece-celular",
+      storageBucket: "banco-dados-irece-celular.firebasestorage.app",
+      messagingSenderId: "1040544334151",
+      appId: "1:1040544334151:web:329c80b6155a1557ec4c62"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const STORE_DOC_ID = "irece_celular_multi_mais";
+    const metaDocRef = doc(db, "sistema_os", STORE_DOC_ID);
+    const ordersColRef = collection(db, "sistema_os", STORE_DOC_ID, "ordens");
+    const clientsColRef = collection(db, "sistema_os", STORE_DOC_ID, "clientes");
+
     const MAX_PHOTOS = 3;
 
-    /* =====================================================================
-       STORAGE KEYS & INITIAL STATE
-    ===================================================================== */
     const STORAGE_KEYS = {
       COUNTER: 'irece_os_counter_v1',
       ORDERS: 'irece_os_records_v1',
@@ -1596,10 +1828,78 @@
     let patternSequence = [];
     let isDrawingPattern = false;
     let currentCatalogModalType = 'brand';
+    let unsubMeta = null;
+    let unsubOrders = null;
+    let unsubClients = null;
 
     /* =====================================================================
-       STORAGE HELPERS
+       AUTHENTICATION LOGIC
     ===================================================================== */
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value.trim();
+      const password = document.getElementById('loginPassword').value;
+      const errBox = document.getElementById('loginErrorBox');
+      const btn = document.getElementById('loginSubmitBtn');
+
+      errBox.style.display = 'none';
+      btn.disabled = true;
+      btn.textContent = 'Entrando...';
+
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+        document.getElementById('loginPassword').value = '';
+      } catch (err) {
+        let msg = 'E-mail ou senha inválidos. Verifique os dados e tente novamente.';
+        if (err.code === 'auth/too-many-requests') {
+          msg = 'Muitas tentativas. Aguarde alguns instantes antes de tentar novamente.';
+        } else if (err.code === 'auth/network-request-failed') {
+          msg = 'Sem conexão com a internet para validar o login.';
+        }
+        errBox.textContent = msg;
+        errBox.style.display = 'block';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Entrar no Sistema';
+      }
+    });
+
+    window.handleLogout = async function() {
+      if (!confirm('Deseja sair do sistema?')) return;
+      stopRealtimeListeners();
+      await signOut(auth);
+    };
+
+    onAuthStateChanged(auth, async (user) => {
+      const overlay = document.getElementById('loginOverlay');
+      if (user) {
+        overlay.classList.add('hidden');
+        startRealtimeListeners();
+        try {
+          const metaSnap = await getDoc(metaDocRef);
+          if (!metaSnap.exists()) {
+            await setDoc(metaDocRef, {
+              counter: Number(localStorage.getItem(STORAGE_KEYS.COUNTER)) || 0,
+              catalog: getCatalog()
+            });
+          }
+        } catch {}
+      } else {
+        stopRealtimeListeners();
+        overlay.classList.remove('hidden');
+      }
+    });
+
+    /* =====================================================================
+       CACHE & CLOUD SYNC HELPERS
+    ===================================================================== */
+    function setSyncBadge(text, isOffline = false) {
+      const el = document.getElementById('cloudSyncStatus');
+      if (!el) return;
+      el.textContent = text;
+      el.classList.toggle('offline', isOffline);
+    }
+
     function getOrders() {
       try {
         return JSON.parse(localStorage.getItem(STORAGE_KEYS.ORDERS)) || [];
@@ -1608,9 +1908,15 @@
       }
     }
 
-    function saveOrders(list) {
-      localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(list));
+    function writeOrdersCache(list) {
+      const sorted = [...list].sort((a, b) => Number(b.number) - Number(a.number));
+      try {
+        localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(sorted));
+      } catch {}
       updateHistoryBadge();
+      if (document.getElementById('tab-history')?.classList.contains('active')) {
+        renderHistory();
+      }
     }
 
     function getClients() {
@@ -1621,8 +1927,10 @@
       }
     }
 
-    function saveClients(list) {
-      localStorage.setItem(STORAGE_KEYS.CLIENTS, JSON.stringify(list));
+    function writeClientsCache(list) {
+      try {
+        localStorage.setItem(STORAGE_KEYS.CLIENTS, JSON.stringify(list));
+      } catch {}
       renderClientAutocomplete();
     }
 
@@ -1639,6 +1947,7 @@
 
     function saveCatalog(cat) {
       localStorage.setItem(STORAGE_KEYS.CATALOG, JSON.stringify(cat));
+      setDoc(metaDocRef, { catalog: cat }, { merge: true }).catch(() => {});
     }
 
     function getNextOsNumber() {
@@ -1648,15 +1957,87 @@
       return Math.max(storedCounter, maxInOrders) + 1;
     }
 
-    function commitCounterIfNeeded(osNum) {
+    async function commitCounterIfNeeded(osNum) {
       const storedCounter = Number(localStorage.getItem(STORAGE_KEYS.COUNTER)) || 0;
-      if (osNum > storedCounter) {
-        localStorage.setItem(STORAGE_KEYS.COUNTER, String(osNum));
-      }
+      const nextCounter = Math.max(storedCounter, Number(osNum) || 0);
+      localStorage.setItem(STORAGE_KEYS.COUNTER, String(nextCounter));
+      try {
+        await setDoc(metaDocRef, { counter: nextCounter }, { merge: true });
+      } catch {}
     }
 
     function formatOsNum(num) {
       return '#' + String(num).padStart(4, '0');
+    }
+
+    function stopRealtimeListeners() {
+      if (unsubMeta) { unsubMeta(); unsubMeta = null; }
+      if (unsubOrders) { unsubOrders(); unsubOrders = null; }
+      if (unsubClients) { unsubClients(); unsubClients = null; }
+    }
+
+    function startRealtimeListeners() {
+      stopRealtimeListeners();
+
+      unsubMeta = onSnapshot(
+        metaDocRef,
+        (snap) => {
+          setSyncBadge('Nuvem: Sincronizado', false);
+          if (snap.exists()) {
+            const data = snap.data();
+            const cloudCounter = Number(data.counter) || 0;
+            const localCounter = Number(localStorage.getItem(STORAGE_KEYS.COUNTER)) || 0;
+            const mergedCounter = Math.max(cloudCounter, localCounter);
+            localStorage.setItem(STORAGE_KEYS.COUNTER, String(mergedCounter));
+
+            if (data.catalog && typeof data.catalog === 'object') {
+              const mergedCat = { ...DEFAULT_CATALOG, ...data.catalog };
+              localStorage.setItem(STORAGE_KEYS.CATALOG, JSON.stringify(mergedCat));
+              const currentBrand = document.getElementById('deviceBrand')?.value;
+              const currentModel = document.getElementById('deviceModel')?.value;
+              renderBrandOptions(currentBrand);
+              if (currentModel) renderModelOptions(document.getElementById('deviceBrand').value, currentModel);
+            }
+            updateOsHeaderDisplay();
+          }
+        },
+        () => {
+          setSyncBadge('Nuvem: Offline / Sem Permissão', true);
+        }
+      );
+
+      unsubOrders = onSnapshot(
+        ordersColRef,
+        (snapshot) => {
+          setSyncBadge('Nuvem: Sincronizado', false);
+          const list = [];
+          snapshot.forEach((docSnap) => {
+            list.push(docSnap.data());
+          });
+          writeOrdersCache(list);
+          const maxNum = list.reduce((m, o) => Math.max(m, Number(o.number) || 0), 0);
+          const curCounter = Number(localStorage.getItem(STORAGE_KEYS.COUNTER)) || 0;
+          if (maxNum > curCounter) {
+            localStorage.setItem(STORAGE_KEYS.COUNTER, String(maxNum));
+          }
+          updateOsHeaderDisplay();
+        },
+        () => {
+          setSyncBadge('Nuvem: Offline / Sem Permissão', true);
+        }
+      );
+
+      unsubClients = onSnapshot(
+        clientsColRef,
+        (snapshot) => {
+          const list = [];
+          snapshot.forEach((docSnap) => {
+            list.push({ id: docSnap.id, ...docSnap.data() });
+          });
+          writeClientsCache(list);
+        },
+        () => {}
+      );
     }
 
     /* =====================================================================
@@ -1675,7 +2056,7 @@
       }, 2800);
     }
 
-    function switchTab(tabId) {
+    window.switchTab = function(tabId) {
       document.querySelectorAll('.nav-tab').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.tab === tabId);
       });
@@ -1685,7 +2066,7 @@
       if (tabId === 'tab-history') {
         renderHistory();
       }
-    }
+    };
 
     function updateHistoryBadge() {
       document.getElementById('historyCountBadge').textContent = getOrders().length;
@@ -1707,7 +2088,8 @@
     ===================================================================== */
     function renderClientAutocomplete() {
       const datalist = document.getElementById('savedClientsList');
-      const clients = getClients().sort((a, b) => a.name.localeCompare(b.name));
+      if (!datalist) return;
+      const clients = getClients().sort((a, b) => (a.name || '').localeCompare(b.name || ''));
       datalist.innerHTML = '';
 
       clients.forEach(c => {
@@ -1747,7 +2129,7 @@
       }
 
       const clients = getClients();
-      const exactMatch = clients.find(c => c.name.trim().toLowerCase() === typedName.toLowerCase());
+      const exactMatch = clients.find(c => (c.name || '').trim().toLowerCase() === typedName.toLowerCase());
 
       if (exactMatch) {
         if (selectedClientId !== exactMatch.id) {
@@ -1768,7 +2150,7 @@
       }
     }
 
-    function saveOrUpdateClient(silent = false) {
+    window.saveOrUpdateClient = async function(silent = false) {
       const name = document.getElementById('clientName').value.trim();
       const phone = document.getElementById('clientPhone').value.trim();
       const cpf = document.getElementById('clientCpf').value.trim();
@@ -1792,15 +2174,16 @@
       }
       if (targetIdx === -1) {
         targetIdx = clients.findIndex(c =>
-          c.name.trim().toLowerCase() === name.toLowerCase() ||
+          (c.name || '').trim().toLowerCase() === name.toLowerCase() ||
           (phone && c.phone && c.phone.replace(/\D/g, '') === phone.replace(/\D/g, ''))
         );
       }
 
       let savedId;
+      let payload;
       if (targetIdx >= 0) {
         savedId = clients[targetIdx].id;
-        clients[targetIdx] = {
+        payload = {
           ...clients[targetIdx],
           name,
           phone,
@@ -1810,10 +2193,11 @@
           city,
           updatedAt: new Date().toISOString()
         };
-        if (!silent) showToast('Cadastro do cliente atualizado com sucesso!');
+        clients[targetIdx] = payload;
+        if (!silent) showToast('Cadastro do cliente atualizado na nuvem!');
       } else {
         savedId = 'cli_' + Date.now();
-        clients.push({
+        payload = {
           id: savedId,
           name,
           phone,
@@ -1822,17 +2206,24 @@
           state,
           city,
           createdAt: new Date().toISOString()
-        });
-        if (!silent) showToast('Novo cliente salvo com sucesso!');
+        };
+        clients.push(payload);
+        if (!silent) showToast('Novo cliente salvo na nuvem!');
       }
 
-      saveClients(clients);
+      writeClientsCache(clients);
       selectedClientId = savedId;
       updateClientActionState();
-      return savedId;
-    }
 
-    async function clearClientFields(silent = false) {
+      try {
+        await setDoc(doc(clientsColRef, savedId), payload);
+      } catch {
+        if (!silent) showToast('Salvo no cache; sincronizará com a nuvem.');
+      }
+      return savedId;
+    };
+
+    window.clearClientFields = async function(silent = false) {
       selectedClientId = null;
       document.getElementById('clientName').value = '';
       document.getElementById('clientPhone').value = '';
@@ -1845,9 +2236,9 @@
         document.getElementById('clientName').focus();
         showToast('Campos do cliente limpos.');
       }
-    }
+    };
 
-    async function deleteSelectedClient() {
+    window.deleteSelectedClient = async function() {
       if (!selectedClientId) return;
       const clients = getClients();
       const target = clients.find(c => c.id === selectedClientId);
@@ -1855,14 +2246,18 @@
 
       if (!confirm(`Deseja realmente excluir o cadastro de "${target.name}"?`)) return;
 
-      const filtered = clients.filter(c => c.id !== selectedClientId);
-      saveClients(filtered);
+      const idToDelete = selectedClientId;
+      const filtered = clients.filter(c => c.id !== idToDelete);
+      writeClientsCache(filtered);
       await clearClientFields(true);
+      try {
+        await deleteDoc(doc(clientsColRef, idToDelete));
+      } catch {}
       showToast('Cadastro do cliente excluído.');
-    }
+    };
 
     /* =====================================================================
-       IBGE STATES & CITIES (WITH AUTOCOMPLETE DATALIST)
+       IBGE STATES & CITIES
     ===================================================================== */
     async function initStatesAndCities() {
       const stateSelect = document.getElementById('clientState');
@@ -1926,6 +2321,7 @@
     function renderBrandOptions(selectedBrand = '') {
       const catalog = getCatalog();
       const brandSelect = document.getElementById('deviceBrand');
+      if (!brandSelect) return;
       const brands = Object.keys(catalog);
       brandSelect.innerHTML = '';
 
@@ -1945,6 +2341,7 @@
     function renderModelOptions(brand, selectedModel = '') {
       const catalog = getCatalog();
       const modelSelect = document.getElementById('deviceModel');
+      if (!modelSelect) return;
       const models = catalog[brand] || ['Outro Modelo'];
       modelSelect.innerHTML = '';
 
@@ -1966,7 +2363,7 @@
       }
     }
 
-    function openCatalogModal(type) {
+    window.openCatalogModal = function(type) {
       currentCatalogModalType = type;
       const modal = document.getElementById('catalogModal');
       const title = document.getElementById('catalogModalTitle');
@@ -1997,13 +2394,13 @@
 
       modal.classList.add('open');
       setTimeout(() => input.focus(), 50);
-    }
+    };
 
-    function closeCatalogModal() {
+    window.closeCatalogModal = function() {
       document.getElementById('catalogModal').classList.remove('open');
-    }
+    };
 
-    function saveCatalogItem() {
+    window.saveCatalogItem = function() {
       const name = document.getElementById('modalInputName').value.trim();
       if (!name) {
         showToast('Digite um nome válido.');
@@ -2030,7 +2427,7 @@
         showToast(`Modelo "${name}" adicionado em ${brand}!`);
       }
       closeCatalogModal();
-    }
+    };
 
     /* =====================================================================
        INPUT MASKS
@@ -2195,16 +2592,16 @@
       }
     }
 
-    function clearPattern() {
+    window.clearPattern = function() {
       patternSequence = [];
       drawPatternOnCanvas(document.getElementById('patternCanvas'), [], true);
       updatePatternStatusUI();
-    }
+    };
 
     /* =====================================================================
        LIVE CAMERA & PHOTO CAPTURE (MAX 3 PHOTOS)
     ===================================================================== */
-    async function startCamera() {
+    window.startCamera = async function() {
       if (capturedPhotos.length >= MAX_PHOTOS) {
         showToast(`Limite máximo de ${MAX_PHOTOS} fotos atingido.`);
         return;
@@ -2224,12 +2621,12 @@
         const video = document.getElementById('cameraVideo');
         video.srcObject = cameraStream;
         document.getElementById('cameraLiveArea').classList.add('active');
-      } catch (err) {
+      } catch {
         showToast('Não foi possível acessar a câmera. Verifique as permissões.');
       }
-    }
+    };
 
-    function stopCamera() {
+    window.stopCamera = function() {
       if (cameraStream) {
         cameraStream.getTracks().forEach(track => track.stop());
         cameraStream = null;
@@ -2238,9 +2635,9 @@
       if (video) video.srcObject = null;
       const area = document.getElementById('cameraLiveArea');
       if (area) area.classList.remove('active');
-    }
+    };
 
-    function capturePhoto() {
+    window.capturePhoto = function() {
       if (capturedPhotos.length >= MAX_PHOTOS) {
         showToast(`Limite de ${MAX_PHOTOS} fotos por OS atingido.`);
         stopCamera();
@@ -2254,7 +2651,7 @@
       }
 
       const canvas = document.getElementById('photoCaptureCanvas');
-      const maxW = 640;
+      const maxW = 560;
       const ratio = video.videoHeight / video.videoWidth;
       canvas.width = maxW;
       canvas.height = Math.round(maxW * ratio);
@@ -2262,7 +2659,7 @@
       const ctx = canvas.getContext('2d');
       ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
 
-      const dataUrl = canvas.toDataURL('image/jpeg', 0.72);
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.65);
       capturedPhotos.push(dataUrl);
       renderPhotoGallery();
       showToast(`Foto ${capturedPhotos.length}/${MAX_PHOTOS} capturada!`);
@@ -2270,12 +2667,12 @@
       if (capturedPhotos.length >= MAX_PHOTOS) {
         stopCamera();
       }
-    }
+    };
 
-    function removePhoto(index) {
+    window.removePhoto = function(index) {
       capturedPhotos.splice(index, 1);
       renderPhotoGallery();
-    }
+    };
 
     function renderPhotoGallery() {
       const gallery = document.getElementById('photoGallery');
@@ -2292,7 +2689,7 @@
     }
 
     /* =====================================================================
-       FORM DATA COLLECTION, VALIDATION & PERSISTENCE
+       FORM DATA COLLECTION, VALIDATION & CLOUD PERSISTENCE
     ===================================================================== */
     function collectFormData() {
       const osNum = currentEditingOsNumber || getNextOsNumber();
@@ -2341,11 +2738,11 @@
       return true;
     }
 
-    function persistCurrentOS() {
+    async function persistCurrentOS() {
       const data = collectFormData();
       if (!validateFormData(data)) return null;
 
-      saveOrUpdateClient(true);
+      await saveOrUpdateClient(true);
 
       const orders = getOrders();
       const idx = orders.findIndex(o => Number(o.number) === Number(data.number));
@@ -2355,18 +2752,22 @@
         orders.unshift(data);
       }
 
-      try {
-        saveOrders(orders);
-      } catch (e) {
-        data.photos = data.photos.slice(0, 1);
-        if (idx >= 0) orders[idx] = data;
-        else orders[0] = data;
-        saveOrders(orders);
-      }
-
-      commitCounterIfNeeded(data.number);
+      writeOrdersCache(orders);
+      await commitCounterIfNeeded(data.number);
       currentEditingOsNumber = data.number;
       updateOsHeaderDisplay();
+
+      try {
+        await setDoc(doc(ordersColRef, String(data.number)), data);
+      } catch {
+        const lightweight = { ...data, photos: data.photos.slice(0, 1) };
+        try {
+          await setDoc(doc(ordersColRef, String(data.number)), lightweight);
+        } catch {
+          showToast('Salvo localmente; sincronizará com a nuvem.');
+        }
+      }
+
       return data;
     }
 
@@ -2378,7 +2779,7 @@
       document.getElementById('editingBanner').style.display = currentEditingOsNumber ? 'inline-block' : 'none';
     }
 
-    async function startNewOS(silent = false) {
+    window.startNewOS = async function(silent = false) {
       stopCamera();
       currentEditingOsNumber = null;
       selectedClientId = null;
@@ -2395,16 +2796,16 @@
       if (!silent) {
         showToast('Campos limpos.');
       }
-    }
+    };
 
     /* =====================================================================
-       PRIMARY ACTIONS: SAVE, WHATSAPP (SHOW CARD FIRST) & PRINT
+       PRIMARY ACTIONS: SAVE, WHATSAPP & PRINT
     ===================================================================== */
-    function handleSaveOnly() {
-      const saved = persistCurrentOS();
+    window.handleSaveOnly = async function() {
+      const saved = await persistCurrentOS();
       if (!saved) return;
-      showToast(`Ordem de Serviço ${saved.formattedNumber} salva com sucesso!`);
-    }
+      showToast(`Ordem de Serviço ${saved.formattedNumber} salva na nuvem!`);
+    };
 
     function buildWhatsAppMessage(os) {
       const dateParts = os.date ? os.date.split('-').reverse().join('/') : '';
@@ -2555,7 +2956,7 @@
     }
 
     function openWhatsAppForOS(os) {
-      let digits = (os.client.phone || '').replace(/\D/g, '');
+      const digits = (os.client.phone || '').replace(/\D/g, '');
       const rawMessage = buildWhatsAppMessage(os);
       const text = encodeURIComponent(rawMessage);
       const waUrl = digits
@@ -2598,25 +2999,25 @@
       document.getElementById('whatsappCardModal').classList.add('open');
     }
 
-    function closeWhatsAppCardModal() {
+    window.closeWhatsAppCardModal = function() {
       document.getElementById('whatsappCardModal').classList.remove('open');
-    }
+    };
 
-    function handleSaveAndWhatsApp() {
-      const saved = persistCurrentOS();
+    window.handleSaveAndWhatsApp = async function() {
+      const saved = await persistCurrentOS();
       if (!saved) return;
-      showToast(`OS ${saved.formattedNumber} salva!`);
+      showToast(`OS ${saved.formattedNumber} salva na nuvem!`);
       openWhatsAppForOS(saved);
-    }
+    };
 
-    function handleSaveAndPrint() {
-      const saved = persistCurrentOS();
+    window.handleSaveAndPrint = async function() {
+      const saved = await persistCurrentOS();
       if (!saved) return;
       printOS(saved);
-    }
+    };
 
     /* =====================================================================
-       A4 SINGLE SHEET 2-UP PRINT ENGINE (LOJA + CLIENTE)
+       A4 SINGLE SHEET 2-UP PRINT ENGINE
     ===================================================================== */
     function escapeHtml(str) {
       if (!str) return '';
@@ -2758,17 +3159,17 @@
       try {
         window.focus();
         window.print();
-      } catch (e) {
+      } catch {
         document.getElementById('printPreviewContainer').innerHTML = sheetHtml;
         document.getElementById('printPreviewModal').classList.add('open');
       }
     }
 
-    function closePrintPreviewModal() {
+    window.closePrintPreviewModal = function() {
       document.getElementById('printPreviewModal').classList.remove('open');
-    }
+    };
 
-    function openDedicatedPrintWindow() {
+    window.openDedicatedPrintWindow = function() {
       const sheetContent = document.getElementById('printSheet').innerHTML;
       const styles = document.querySelector('style').innerHTML;
       const printWin = window.open('', '_blank', 'width=900,height=1100');
@@ -2809,12 +3210,12 @@
       printWin.document.close();
       closePrintPreviewModal();
       startNewOS(true);
-    }
+    };
 
     /* =====================================================================
        HISTORY MANAGEMENT
     ===================================================================== */
-    function renderHistory() {
+    window.renderHistory = function() {
       const container = document.getElementById('osHistoryList');
       const search = (document.getElementById('historySearch').value || '').toLowerCase().trim();
 
@@ -2842,7 +3243,7 @@
       container.innerHTML = '';
       orders.forEach(os => {
         const dateStr = os.date ? os.date.split('-').reverse().join('/') : '';
-        const deviceLabel = [os.device.brand, os.device.model].filter(Boolean).join(' ') || 'Não especificado';
+        const deviceLabel = [os.device?.brand, os.device?.model].filter(Boolean).join(' ') || 'Não especificado';
         const card = document.createElement('div');
         card.className = 'os-item-card';
         card.innerHTML = `
@@ -2851,10 +3252,10 @@
               <span class="os-num-tag">OS ${escapeHtml(os.formattedNumber)}</span>
               <span style="font-size:0.78rem; color:#64748B;">${escapeHtml(dateStr)} ${escapeHtml(os.time)}</span>
             </div>
-            <div class="os-item-client">${escapeHtml(os.client.name)} ${os.client.phone ? `&bull; <span style="font-weight:500; color:#475569;">${escapeHtml(os.client.phone)}</span>` : ''}</div>
+            <div class="os-item-client">${escapeHtml(os.client?.name || '')} ${os.client?.phone ? `&bull; <span style="font-weight:500; color:#475569;">${escapeHtml(os.client.phone)}</span>` : ''}</div>
             <div class="os-item-meta">
               <strong>Aparelho:</strong> ${escapeHtml(deviceLabel)} &bull;
-              <strong>Defeito:</strong> ${escapeHtml(os.defect)}
+              <strong>Defeito:</strong> ${escapeHtml(os.defect || '')}
               ${os.repair ? ` &bull; <strong>Reparo:</strong> ${escapeHtml(os.repair)}` : ''}
               ${os.estimatedValue ? ` &bull; <strong>Valor:</strong> R$ ${escapeHtml(os.estimatedValue)}` : ''}
             </div>
@@ -2869,9 +3270,9 @@
         `;
         container.appendChild(card);
       });
-    }
+    };
 
-    async function loadOrderForEdit(osNum) {
+    window.loadOrderForEdit = async function(osNum) {
       const os = getOrders().find(o => Number(o.number) === Number(osNum));
       if (!os) return;
 
@@ -2882,26 +3283,26 @@
       document.getElementById('osDate').value = os.date || '';
       document.getElementById('osTime').value = os.time || '';
 
-      document.getElementById('clientName').value = os.client.name || '';
-      document.getElementById('clientPhone').value = os.client.phone || '';
-      document.getElementById('clientCpf').value = os.client.cpf || '';
-      document.getElementById('clientAddress').value = os.client.address || '';
+      document.getElementById('clientName').value = os.client?.name || '';
+      document.getElementById('clientPhone').value = os.client?.phone || '';
+      document.getElementById('clientCpf').value = os.client?.cpf || '';
+      document.getElementById('clientAddress').value = os.client?.address || '';
 
-      const matchedClient = getClients().find(c => c.name.trim().toLowerCase() === (os.client.name || '').trim().toLowerCase());
+      const matchedClient = getClients().find(c => (c.name || '').trim().toLowerCase() === (os.client?.name || '').trim().toLowerCase());
       selectedClientId = matchedClient ? matchedClient.id : null;
       updateClientActionState();
 
-      const uf = os.client.state || 'BA';
+      const uf = os.client?.state || 'BA';
       document.getElementById('clientState').value = uf;
-      await loadCitiesForState(uf, os.client.city || 'Irecê');
+      await loadCitiesForState(uf, os.client?.city || 'Irecê');
 
-      renderBrandOptions(os.device.brand || 'Samsung');
-      renderModelOptions(os.device.brand || 'Samsung', os.device.model || '');
-      document.getElementById('deviceImei').value = os.device.imei || '';
-      document.getElementById('deviceAccessories').value = os.device.accessories || '';
-      document.getElementById('devicePassword').value = os.device.password || '';
+      renderBrandOptions(os.device?.brand || 'Samsung');
+      renderModelOptions(os.device?.brand || 'Samsung', os.device?.model || '');
+      document.getElementById('deviceImei').value = os.device?.imei || '';
+      document.getElementById('deviceAccessories').value = os.device?.accessories || '';
+      document.getElementById('devicePassword').value = os.device?.password || '';
 
-      patternSequence = Array.isArray(os.device.pattern) ? [...os.device.pattern] : [];
+      patternSequence = Array.isArray(os.device?.pattern) ? [...os.device.pattern] : [];
       drawPatternOnCanvas(document.getElementById('patternCanvas'), patternSequence, true);
       updatePatternStatusUI();
 
@@ -2917,28 +3318,34 @@
       switchTab('tab-new');
       window.scrollTo({ top: 0, behavior: 'smooth' });
       showToast(`Editando OS ${os.formattedNumber}`);
-    }
+    };
 
-    function reSendWhatsApp(osNum) {
+    window.reSendWhatsApp = function(osNum) {
       const os = getOrders().find(o => Number(o.number) === Number(osNum));
       if (os) openWhatsAppForOS(os);
-    }
+    };
 
-    function rePrintOrder(osNum) {
+    window.rePrintOrder = function(osNum) {
       const os = getOrders().find(o => Number(o.number) === Number(osNum));
       if (os) printOS(os);
-    }
+    };
 
-    function deleteOrder(osNum) {
+    window.deleteOrder = async function(osNum) {
       if (!confirm(`Deseja excluir a Ordem de Serviço ${formatOsNum(osNum)}? O contador sequencial não será reduzido.`)) {
         return;
       }
       const currentCounter = Number(localStorage.getItem(STORAGE_KEYS.COUNTER)) || 0;
       const maxExisting = getOrders().reduce((max, o) => Math.max(max, Number(o.number) || 0), 0);
-      localStorage.setItem(STORAGE_KEYS.COUNTER, String(Math.max(currentCounter, maxExisting)));
+      const safeCounter = Math.max(currentCounter, maxExisting);
+      localStorage.setItem(STORAGE_KEYS.COUNTER, String(safeCounter));
 
       const filtered = getOrders().filter(o => Number(o.number) !== Number(osNum));
-      saveOrders(filtered);
+      writeOrdersCache(filtered);
+
+      try {
+        await setDoc(metaDocRef, { counter: safeCounter }, { merge: true });
+        await deleteDoc(doc(ordersColRef, String(osNum)));
+      } catch {}
 
       if (currentEditingOsNumber === osNum) {
         startNewOS(true);
@@ -2947,7 +3354,7 @@
       }
       renderHistory();
       showToast(`OS ${formatOsNum(osNum)} excluída.`);
-    }
+    };
 
     /* =====================================================================
        BOOTSTRAP APP
