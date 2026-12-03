@@ -2398,7 +2398,7 @@
         const modelStr = [s.deviceBrand, s.deviceModel].filter(Boolean).join(' ') || 'Aparelho';
         const valStr = formatCentsAsCurrency(s.serviceValueCents || 0);
         return `${modelStr}${s.notes ? ' (' + s.notes + ')' : ''} - ${valStr}`;
-      }).join('; ');
+      }).join('\n');
 
       const openIds = new Set(openList.map((s) => s.id));
       const updatedOld = [];
@@ -2426,7 +2426,7 @@
         serviceValueCents: remainingCents,
         partValueCents: 0,
         paymentStatus: 'Não Pago',
-        notes: `Saldo restante. Relação anterior: ${oldSummaryList} | Total anterior: ${formatCentsAsCurrency(totalOpenCents)} | Valor abatido: ${formatCentsAsCurrency(paidNowCents)} | Restante: ${formatCentsAsCurrency(remainingCents)}`,
+        notes: `Relação anterior:\n${oldSummaryList}\nTotal anterior: ${formatCentsAsCurrency(totalOpenCents)}\nValor abatido: ${formatCentsAsCurrency(paidNowCents)}\nRestante em aberto: ${formatCentsAsCurrency(remainingCents)}`,
         photos: [],
         createdAt: nowTs,
         updatedAt: nowTs
