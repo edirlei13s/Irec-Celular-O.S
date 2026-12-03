@@ -2,49 +2,47 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Phonefix — Unlock • Reparo • Soluções Mobile</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23040814'/%3E%3Cg transform='rotate(16 32 32)'%3E%3Crect x='19' y='9' width='26' height='46' rx='5' stroke='%23F8FAFC' stroke-width='3' fill='%23061026'/%3E%3Crect x='26' y='30' width='12' height='10' rx='2' fill='%23F8FAFC'/%3E%3Cpath d='M28 30V26C28 23.8 29.8 22 32 22C34.2 22 36 23.8 36 26V30' stroke='%23F8FAFC' stroke-width='2.5' fill='none'/%3E%3C/g%3E%3Cellipse cx='32' cy='38' rx='22' ry='8' transform='rotate(-18 32 38)' stroke='%231D8BFF' stroke-width='3.5' fill='none'/%3E%3C/svg%3E" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phonefix — Serviços Realizados &amp; Controle de Pagamentos</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' rx='18' fill='%23040B1A'/%3E%3Cg transform='translate(40 34) rotate(-22)'%3E%3Crect x='-15' y='-23' width='30' height='46' rx='6' fill='%23F8FAFC'/%3E%3Crect x='-12' y='-17' width='24' height='34' rx='3' fill='%23061026'/%3E%3Crect x='-5.5' y='-2' width='11' height='9' rx='2' fill='%2338BDF8'/%3E%3Cpath d='M-3 -2V-5.5A3 3 0 0 1 3 -5.5V-2' stroke='%2338BDF8' stroke-width='2' fill='none'/%3E%3C/g%3E%3Cellipse cx='40' cy='38' rx='31' ry='11' transform='rotate(-16 40 38)' stroke='%2338BDF8' stroke-width='5' fill='none'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Pacifico&display=swap" rel="stylesheet" />
+
+  <!-- Firebase Compat SDKs (optional realtime cloud sync with automatic localStorage fallback) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
   <style>
     :root {
-      --navy-950: #040814;
-      --navy-900: #071026;
-      --navy-800: #0C1A3E;
-      --navy-700: #14295C;
-      --blue-400: #38BDF8;
-      --blue-500: #1D8BFF;
-      --blue-600: #0066FF;
-      --cyan-300: #7DD3FC;
-      --cyan-400: #38BDF8;
-      --cyan-500: #0EA5E9;
-      --cyan-600: #0284C7;
-      --slate-50: #F8FAFC;
-      --slate-100: #F1F5F9;
-      --slate-200: #E2E8F0;
-      --slate-300: #CBD5E1;
-      --slate-400: #94A3B8;
-      --slate-500: #64748B;
-      --slate-600: #475569;
-      --slate-700: #334155;
-      --slate-800: #1E293B;
-      --slate-900: #0F172A;
-      --emerald-500: #10B981;
-      --emerald-600: #059669;
-      --amber-500: #F59E0B;
-      --amber-600: #D97706;
-      --rose-500: #F43F5E;
-      --rose-600: #E11D48;
+      --bg-deep: #040916;
+      --bg-tech: #071229;
+      --bg-card-dark: #0A1733;
+      --accent-blue: #22A7FF;
+      --accent-cyan: #38BDF8;
+      --accent-glow: rgba(34, 167, 255, 0.28);
+      --surface: #FFFFFF;
+      --surface-soft: #F8FAFC;
+      --surface-muted: #F1F5F9;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --text-main: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --success: #10B981;
+      --success-dark: #059669;
+      --warning: #F59E0B;
+      --danger: #EF4444;
+      --danger-dark: #DC2626;
       --whatsapp: #25D366;
       --whatsapp-dark: #128C7E;
-      --radius-sm: 8px;
-      --radius-md: 12px;
-      --radius-lg: 16px;
-      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
-      --shadow-lg: 0 10px 25px rgba(4, 8, 20, 0.22);
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 8px 24px rgba(4, 9, 22, 0.08);
+      --shadow-lg: 0 16px 38px rgba(4, 9, 22, 0.22);
     }
 
     * {
@@ -56,361 +54,338 @@
 
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--slate-100);
-      color: var(--slate-800);
+      background-color: var(--surface-muted);
+      color: var(--text-main);
       line-height: 1.5;
       min-height: 100vh;
+      overflow-x: hidden;
     }
 
-    /* ================= HEADER & PHONEFIX BRANDING ================= */
-    .app-header {
-      background:
-        radial-gradient(circle at 18% 20%, rgba(29, 139, 255, 0.22) 0%, transparent 45%),
-        radial-gradient(circle at 85% 80%, rgba(0, 102, 255, 0.18) 0%, transparent 45%),
-        linear-gradient(135deg, #030610 0%, #071128 55%, #040918 100%);
-      color: #fff;
-      padding: 14px 20px;
+    /* ==================== HEADER & PHONEFIX BRANDING ==================== */
+    .phonefix-header {
       position: sticky;
       top: 0;
-      z-index: 50;
-      border-bottom: 1.5px solid rgba(29, 139, 255, 0.38);
-      box-shadow: 0 6px 24px rgba(3, 6, 16, 0.6);
+      z-index: 60;
+      background:
+        radial-gradient(circle at 12% 25%, rgba(34, 167, 255, 0.22), transparent 42%),
+        radial-gradient(circle at 88% 20%, rgba(14, 165, 233, 0.18), transparent 45%),
+        linear-gradient(135deg, #030712 0%, #07142E 52%, #040B1A 100%);
+      color: #FFFFFF;
+      border-bottom: 1px solid rgba(56, 189, 248, 0.26);
+      box-shadow: 0 8px 28px rgba(3, 7, 18, 0.45);
+      padding: 14px 18px 12px;
     }
 
-    .header-inner {
-      max-width: 980px;
+    .header-container {
+      max-width: 920px;
       margin: 0 auto;
+    }
+
+    .header-top-row {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
       gap: 12px;
     }
 
-    .brand-group {
+    .brand-lockup {
       display: flex;
       align-items: center;
       gap: 14px;
     }
 
-    .brand-logo-wrap {
-      width: 62px;
-      height: 62px;
-      border-radius: 15px;
-      background: radial-gradient(circle at 50% 45%, #0B1D42 0%, #040814 85%);
+    .brand-emblem-box {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      background: linear-gradient(160deg, rgba(15, 36, 78, 0.9), rgba(4, 10, 24, 0.96));
       border: 1.5px solid rgba(56, 189, 248, 0.45);
-      box-shadow: 0 0 22px rgba(29, 139, 255, 0.34), inset 0 0 12px rgba(29, 139, 255, 0.18);
+      box-shadow: 0 0 22px rgba(34, 167, 255, 0.28), inset 0 0 12px rgba(56, 189, 248, 0.14);
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
     }
 
-    .brand-text .phonefix-wordmark {
-      font-size: 1.55rem;
+    .brand-titles {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-wordmark {
+      font-size: 1.65rem;
       font-weight: 900;
       font-style: italic;
       letter-spacing: -0.5px;
       line-height: 1.05;
-      display: flex;
-      align-items: baseline;
+      color: #FFFFFF;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
     }
 
-    .brand-text .phonefix-wordmark .word-phone {
-      background: linear-gradient(180deg, #FFFFFF 20%, #CBD5E1 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    .brand-wordmark .fix-highlight {
+      color: #29B6F6;
+      text-shadow: 0 0 18px rgba(41, 182, 246, 0.45);
     }
 
-    .brand-text .phonefix-wordmark .word-fix {
-      background: linear-gradient(180deg, #38BDF8 10%, #0066FF 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .brand-text .phonefix-services-bar {
-      font-size: 0.67rem;
+    .brand-services-line {
+      font-size: 0.68rem;
       font-weight: 700;
-      letter-spacing: 1.45px;
-      color: #E2E8F0;
+      letter-spacing: 1.4px;
+      color: #BAE6FD;
       text-transform: uppercase;
-      margin-top: 3px;
-    }
-
-    .brand-text .phonefix-slogan {
-      font-size: 0.76rem;
-      color: #94A3B8;
       margin-top: 2px;
     }
 
-    .brand-text .phonefix-slogan span {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-style: italic;
-      font-weight: 600;
-      color: #38BDF8;
+    .brand-tagline-script {
+      font-family: 'Pacifico', cursive;
+      font-size: 0.88rem;
+      font-weight: 400;
+      color: #7DD3FC;
+      line-height: 1.25;
+      margin-top: 2px;
     }
 
-    .header-status-box {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .sync-pill {
+    .sync-status-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 5px 11px;
+      gap: 7px;
+      padding: 6px 12px;
       border-radius: 999px;
-      font-size: 0.72rem;
+      font-size: 0.76rem;
       font-weight: 700;
-      background: rgba(29, 139, 255, 0.14);
+      background: rgba(15, 36, 78, 0.78);
       border: 1px solid rgba(56, 189, 248, 0.35);
-      color: #BAE6FD;
+      color: #E0F2FE;
+      backdrop-filter: blur(6px);
     }
 
     .sync-dot {
-      width: 7px;
-      height: 7px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
+      background: #F59E0B;
+      box-shadow: 0 0 8px #F59E0B;
+    }
+
+    .sync-status-pill.cloud .sync-dot {
       background: #10B981;
       box-shadow: 0 0 8px #10B981;
     }
 
-    .sync-dot.local {
-      background: #38BDF8;
-      box-shadow: 0 0 8px #38BDF8;
-    }
-
-    .nav-tabs {
-      max-width: 980px;
-      margin: 14px auto 0;
-      display: flex;
+    /* ==================== NAVIGATION TABS ==================== */
+    .tabs-nav {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
       gap: 8px;
+      margin-top: 14px;
     }
 
-    .nav-tab {
-      flex: 1;
+    .tab-btn {
       background: rgba(255, 255, 255, 0.06);
-      color: var(--slate-300);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      padding: 10px 14px;
-      border-radius: 10px;
-      font-size: 0.86rem;
-      font-weight: 600;
+      color: #CBD5E1;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 7px;
-      transition: all 0.2s ease;
+      transition: all 0.18s ease;
     }
 
-    .nav-tab:hover {
-      background: rgba(29, 139, 255, 0.16);
-      color: #fff;
+    .tab-btn:hover {
+      background: rgba(34, 167, 255, 0.14);
+      color: #FFFFFF;
     }
 
-    .nav-tab.active {
-      background: linear-gradient(135deg, var(--blue-500), var(--blue-600));
-      color: #fff;
-      border-color: var(--blue-400);
-      box-shadow: 0 4px 14px rgba(0, 102, 255, 0.42);
+    .tab-btn.active {
+      background: linear-gradient(135deg, #0EA5E9, #0284C7);
+      color: #FFFFFF;
+      border-color: #7DD3FC;
+      box-shadow: 0 4px 16px rgba(14, 165, 233, 0.38);
     }
 
-    .tab-badge {
-      background: rgba(4, 8, 20, 0.5);
-      color: #fff;
+    .tab-count-badge {
+      background: rgba(4, 9, 22, 0.45);
+      color: #FFFFFF;
       padding: 1px 7px;
       border-radius: 999px;
       font-size: 0.72rem;
-      font-weight: 700;
+      font-weight: 800;
     }
 
-    /* ================= MAIN CONTAINER ================= */
-    .main-container {
-      max-width: 980px;
-      margin: 20px auto 48px;
-      padding: 0 16px;
+    /* ==================== MAIN LAYOUT & VERTICAL LIST ==================== */
+    .app-main {
+      max-width: 920px;
+      margin: 20px auto 56px;
+      padding: 0 14px;
     }
 
-    .tab-panel {
+    .tab-section {
       display: none;
     }
 
-    .tab-panel.active {
+    .tab-section.active {
       display: block;
-      animation: fadeIn 0.22s ease;
+      animation: tabFade 0.2s ease;
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
+    @keyframes tabFade {
+      from { opacity: 0; transform: translateY(5px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* ================= CARDS & VERTICAL LIST FORM ================= */
     .card {
-      background: #FFFFFF;
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      border: 1px solid var(--slate-200);
-      box-shadow: var(--shadow-sm);
       padding: 20px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
     }
 
-    .card-header {
+    .card-title-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
       padding-bottom: 12px;
       margin-bottom: 16px;
-      border-bottom: 1px solid var(--slate-100);
+      border-bottom: 1px solid var(--surface-muted);
     }
 
-    .card-title {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--navy-900);
-    }
-
-    .section-num {
-      width: 26px;
-      height: 26px;
-      border-radius: 8px;
-      background: linear-gradient(135deg, var(--navy-800), var(--navy-950));
-      color: var(--blue-400);
-      font-size: 0.8rem;
+    .card-heading {
+      font-size: 1.02rem;
       font-weight: 800;
-      display: inline-flex;
+      color: var(--bg-tech);
+      display: flex;
       align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
+      gap: 8px;
     }
 
-    .vertical-list {
-      display: flex;
-      flex-direction: column;
+    /* Mandatory single-column vertical list for all form fields */
+    .vertical-field-list {
+      display: grid;
+      grid-template-columns: 1fr;
       gap: 14px;
     }
 
-    .form-group {
+    .field-item {
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 6px;
       position: relative;
     }
 
-    label {
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--slate-700);
+    .field-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-secondary);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
+      gap: 8px;
     }
 
-    .required-star {
-      color: var(--rose-500);
-      font-weight: 700;
+    .req-star {
+      color: var(--danger);
+      font-weight: 800;
+    }
+
+    .optional-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
     }
 
     input[type="text"],
     input[type="tel"],
-    input[type="number"],
     input[type="date"],
     input[type="time"],
     select,
     textarea {
       width: 100%;
       padding: 11px 13px;
-      border: 1.5px solid var(--slate-200);
+      border: 1.5px solid var(--border);
       border-radius: var(--radius-sm);
       font-family: inherit;
       font-size: 0.94rem;
-      color: var(--slate-900);
-      background-color: #fff;
-      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+      color: var(--text-main);
+      background: #FFFFFF;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
     }
 
     input:focus,
     select:focus,
     textarea:focus {
       outline: none;
-      border-color: var(--blue-500);
-      box-shadow: 0 0 0 3px rgba(29, 139, 255, 0.15);
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 3px rgba(34, 167, 255, 0.16);
     }
 
     textarea {
+      min-height: 88px;
       resize: vertical;
-      min-height: 82px;
     }
 
-    /* Currency Input with Fixed R$ */
-    .currency-input-wrap {
-      position: relative;
+    /* Fixed "R$" prefix input wrapper */
+    .currency-field-wrap {
       display: flex;
-      align-items: center;
+      align-items: stretch;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: #FFFFFF;
+      overflow: hidden;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .currency-field-wrap:focus-within {
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 3px rgba(34, 167, 255, 0.16);
     }
 
     .currency-prefix {
-      position: absolute;
-      left: 13px;
-      font-size: 0.94rem;
-      font-weight: 700;
-      color: var(--slate-600);
-      pointer-events: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 13px;
+      background: var(--surface-muted);
+      color: var(--bg-tech);
+      font-weight: 800;
+      font-size: 0.92rem;
+      border-right: 1.5px solid var(--border);
       user-select: none;
     }
 
-    .currency-input-wrap input {
-      padding-left: 42px;
+    .currency-field-wrap input {
+      border: none !important;
+      box-shadow: none !important;
       font-weight: 700;
-      color: var(--navy-900);
+      font-variant-numeric: tabular-nums;
+      background: transparent;
     }
 
-    .inline-action-row {
+    /* Inline action row (e.g., input + "+ Marca" / "+ Modelo") */
+    .input-with-action {
       display: flex;
       gap: 8px;
       align-items: stretch;
     }
 
-    .inline-action-row .autocomplete-wrap {
+    .input-with-action .autocomplete-box {
       flex: 1;
     }
 
-    /* Interactive Autocomplete Dropdown */
-    .autocomplete-wrap {
+    /* ==================== REAL-TIME AUTOCOMPLETE DROPDOWN ==================== */
+    .autocomplete-box {
       position: relative;
       width: 100%;
-    }
-
-    .autocomplete-clear-btn {
-      position: absolute;
-      right: 10px;
-      top: 50%;
-      transform: translateY(-50%);
-      background: var(--slate-200);
-      color: var(--slate-700);
-      border: none;
-      width: 22px;
-      height: 22px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: none;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .autocomplete-clear-btn.visible {
-      display: flex;
     }
 
     .autocomplete-dropdown {
@@ -419,58 +394,140 @@
       top: calc(100% + 4px);
       left: 0;
       right: 0;
-      background: #fff;
-      border: 1.5px solid var(--blue-500);
+      background: #FFFFFF;
+      border: 1.5px solid var(--accent-blue);
       border-radius: var(--radius-sm);
       box-shadow: var(--shadow-lg);
-      max-height: 230px;
+      max-height: 220px;
       overflow-y: auto;
-      z-index: 60;
+      z-index: 45;
     }
 
     .autocomplete-dropdown.open {
       display: block;
     }
 
-    .autocomplete-item {
-      padding: 10px 12px;
+    .autocomplete-option {
+      padding: 10px 13px;
       cursor: pointer;
-      border-bottom: 1px solid var(--slate-100);
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 8px;
-      font-size: 0.88rem;
-      color: var(--slate-800);
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid var(--surface-muted);
+      transition: background 0.12s ease;
     }
 
-    .autocomplete-item:last-child {
+    .autocomplete-option:last-child {
       border-bottom: none;
     }
 
-    .autocomplete-item:hover,
-    .autocomplete-item.active {
+    .autocomplete-option:hover {
       background: #EFF6FF;
-      color: var(--navy-900);
     }
 
-    .autocomplete-item-sub {
+    .autocomplete-opt-main {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .autocomplete-opt-sub {
       font-size: 0.75rem;
-      color: var(--slate-500);
+      color: var(--text-muted);
     }
 
-    .client-footer-actions {
+    .autocomplete-opt-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #E0F2FE;
+      color: #0369A1;
+      white-space: nowrap;
+    }
+
+    .autocomplete-clear-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: var(--surface-muted);
+      color: var(--text-secondary);
+      border: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .autocomplete-clear-btn.visible {
+      display: inline-flex;
+    }
+
+    /* ==================== PHOTOS (UP TO 4 PER SERVICE) ==================== */
+    .photo-upload-zone {
+      border: 1.5px dashed var(--border-strong);
+      background: var(--surface-soft);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .photo-actions-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      justify-content: flex-end;
-      gap: 8px;
-      margin-top: 14px;
-      padding-top: 12px;
-      border-top: 1px dashed var(--slate-200);
+      gap: 10px;
     }
 
-    /* ================= BUTTONS ================= */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .photo-card {
+      position: relative;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      border: 1.5px solid var(--border);
+      background: var(--bg-deep);
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      cursor: pointer;
+      display: block;
+    }
+
+    .photo-delete-btn {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(220, 38, 38, 0.92);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ==================== BUTTONS & ACTION BAR ==================== */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -479,13 +536,12 @@
       padding: 10px 16px;
       border-radius: var(--radius-sm);
       font-family: inherit;
-      font-size: 0.86rem;
-      font-weight: 600;
+      font-size: 0.88rem;
+      font-weight: 700;
       cursor: pointer;
-      border: 1px solid transparent;
-      transition: all 0.18s ease;
+      border: 1.5px solid transparent;
+      transition: all 0.16s ease;
       text-decoration: none;
-      white-space: nowrap;
     }
 
     .btn:active {
@@ -498,333 +554,249 @@
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, var(--navy-800), var(--navy-950));
-      color: #fff;
-      border-color: var(--navy-700);
+      background: linear-gradient(135deg, #07142E, #040B1A);
+      color: #FFFFFF;
+      border-color: #1E3A8A;
     }
 
     .btn-primary:hover {
-      background: var(--navy-700);
+      background: #0F234A;
     }
 
     .btn-cyan {
-      background: linear-gradient(135deg, var(--blue-500), var(--blue-600));
-      color: #fff;
-      box-shadow: 0 2px 8px rgba(0, 102, 255, 0.32);
+      background: linear-gradient(135deg, #0EA5E9, #0284C7);
+      color: #FFFFFF;
     }
 
     .btn-cyan:hover {
       filter: brightness(1.06);
     }
 
-    .btn-outline {
-      background: #fff;
-      color: var(--slate-700);
-      border-color: var(--slate-300);
-    }
-
-    .btn-outline:hover {
-      background: var(--slate-50);
-      border-color: var(--slate-400);
-    }
-
-    .btn-danger-outline {
-      background: #fff;
-      color: var(--rose-600);
-      border-color: rgba(244, 63, 94, 0.35);
-    }
-
-    .btn-danger-outline:hover {
-      background: #FFF1F2;
+    .btn-success {
+      background: linear-gradient(135deg, #10B981, #059669);
+      color: #FFFFFF;
     }
 
     .btn-whatsapp {
-      background: linear-gradient(135deg, var(--whatsapp), var(--whatsapp-dark));
-      color: #fff;
-      box-shadow: 0 3px 10px rgba(37, 211, 102, 0.3);
+      background: linear-gradient(135deg, #25D366, #128C7E);
+      color: #FFFFFF;
+      box-shadow: 0 3px 12px rgba(37, 211, 102, 0.28);
     }
 
     .btn-whatsapp:hover {
       filter: brightness(1.05);
     }
 
-    .btn-emerald {
-      background: linear-gradient(135deg, var(--emerald-500), var(--emerald-600));
-      color: #fff;
+    .btn-outline {
+      background: #FFFFFF;
+      color: var(--text-main);
+      border-color: var(--border-strong);
     }
 
-    /* ================= CAMERA & PHOTOS (UP TO 4) ================= */
-    .camera-box {
-      background: var(--slate-50);
-      border: 1.5px dashed var(--slate-300);
-      border-radius: var(--radius-md);
-      padding: 14px;
+    .btn-outline:hover {
+      background: var(--surface-soft);
     }
 
-    .camera-controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-      margin-bottom: 10px;
+    .btn-danger-outline {
+      background: #FFFFFF;
+      color: var(--danger-dark);
+      border-color: rgba(239, 68, 68, 0.35);
     }
 
-    .camera-live-area {
-      display: none;
-      margin-top: 10px;
-      background: var(--navy-950);
-      border-radius: 12px;
-      overflow: hidden;
-      border: 2px solid var(--blue-500);
-      max-width: 480px;
+    .btn-danger-outline:hover {
+      background: #FEF2F2;
     }
 
-    .camera-live-area.active {
-      display: block;
-    }
-
-    .camera-live-area video {
-      width: 100%;
-      max-height: 300px;
-      object-fit: cover;
-      display: block;
-      background: #000;
-    }
-
-    .camera-live-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 12px;
-      background: var(--navy-900);
-      gap: 8px;
-    }
-
-    .photo-gallery {
+    .form-action-bar {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-      gap: 12px;
-      margin-top: 12px;
-    }
-
-    .photo-thumb {
-      position: relative;
-      border-radius: 10px;
-      overflow: hidden;
-      border: 1.5px solid var(--slate-300);
-      aspect-ratio: 4 / 3;
-      background: var(--navy-950);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .photo-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .photo-remove-btn {
-      position: absolute;
-      top: 6px;
-      right: 6px;
-      width: 26px;
-      height: 26px;
-      border-radius: 999px;
-      background: rgba(225, 29, 72, 0.94);
-      color: #fff;
-      border: none;
-      font-size: 0.85rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
-    }
-
-    /* ================= ACTION BAR ================= */
-    .action-bar {
-      display: flex;
-      flex-wrap: wrap;
+      grid-template-columns: repeat(3, 1fr);
       gap: 10px;
-      justify-content: flex-end;
-      padding: 16px 20px;
-      background: #fff;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      border: 1px solid var(--slate-200);
+      padding: 14px;
       box-shadow: var(--shadow-md);
       position: sticky;
       bottom: 12px;
       z-index: 30;
     }
 
-    @media (max-width: 640px) {
-      .action-bar {
+    @media (max-width: 600px) {
+      .form-action-bar {
+        grid-template-columns: 1fr;
         position: static;
-        flex-direction: column;
       }
-      .action-bar .btn {
-        width: 100%;
-        padding: 12px;
+      .tabs-nav {
+        gap: 6px;
       }
-      .nav-tab {
-        font-size: 0.8rem;
-        padding: 10px 8px;
+      .tab-btn {
+        font-size: 0.78rem;
+        padding: 9px 6px;
       }
     }
 
-    /* ================= TAB 2: SERVIÇOS ================= */
-    .filter-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    .filter-pill-btn {
-      padding: 7px 14px;
-      border-radius: 999px;
-      border: 1.5px solid var(--slate-200);
-      background: #fff;
-      color: var(--slate-600);
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.16s ease;
-    }
-
-    .filter-pill-btn.active {
-      background: var(--navy-900);
-      color: #fff;
-      border-color: var(--navy-900);
-    }
-
-    .filter-pill-btn.unpaid.active {
-      background: var(--amber-600);
-      border-color: var(--amber-600);
-      color: #fff;
-    }
-
-    .filter-pill-btn.paid.active {
-      background: var(--emerald-600);
-      border-color: var(--emerald-600);
-      color: #fff;
-    }
-
-    .services-list {
-      display: grid;
-      gap: 12px;
-      margin-top: 16px;
-    }
-
-    .service-item-card {
-      background: #fff;
-      border: 1px solid var(--slate-200);
+    /* ==================== SERVICES TAB: CLIENT REPORT BAR & CARDS ==================== */
+    .client-open-report-bar {
+      margin-top: 10px;
+      background: linear-gradient(135deg, #050D1F 0%, #0B1E42 100%);
+      color: #FFFFFF;
+      border: 1px solid rgba(56, 189, 248, 0.42);
       border-radius: var(--radius-md);
-      padding: 16px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 14px;
-      box-shadow: var(--shadow-sm);
-      transition: border-color 0.2s ease;
-    }
-
-    .service-item-card:hover {
-      border-color: var(--blue-500);
-    }
-
-    .service-item-main {
-      flex: 1;
-      min-width: 240px;
-    }
-
-    .service-item-top {
+      padding: 13px 15px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
-      margin-bottom: 6px;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 6px 18px rgba(4, 9, 22, 0.16);
     }
 
-    .pay-badge {
+    .open-report-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .open-report-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #7DD3FC;
+    }
+
+    .open-report-summary {
+      font-size: 0.8rem;
+      color: #E2E8F0;
+    }
+
+    .status-pills-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0;
+    }
+
+    .filter-pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-pill.active {
+      background: var(--bg-tech);
+      color: #FFFFFF;
+      border-color: var(--bg-tech);
+    }
+
+    .service-cards-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .service-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .service-card-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .service-client-name {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .payment-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
       font-size: 0.74rem;
       font-weight: 800;
-      padding: 3px 10px;
-      border-radius: 999px;
     }
 
-    .pay-badge.paid {
+    .badge-paid {
       background: #DCFCE7;
       color: #15803D;
     }
 
-    .pay-badge.unpaid {
-      background: #FEF3C7;
-      color: #B45309;
+    .badge-unpaid {
+      background: #FEE2E2;
+      color: #B91C1C;
     }
 
-    .service-value-tag {
+    .service-details-grid {
       font-size: 0.85rem;
-      font-weight: 800;
-      color: var(--navy-900);
-      background: #EFF6FF;
-      border: 1px solid #BFDBFE;
-      padding: 2px 9px;
-      border-radius: 6px;
-    }
-
-    .service-item-client {
-      font-weight: 700;
-      font-size: 0.98rem;
-      color: var(--slate-900);
-    }
-
-    .service-item-meta {
-      font-size: 0.82rem;
-      color: var(--slate-600);
-      margin-top: 4px;
-      line-height: 1.45;
-    }
-
-    .service-item-photos {
+      color: var(--text-secondary);
       display: flex;
-      gap: 6px;
-      margin-top: 8px;
-      flex-wrap: wrap;
+      flex-direction: column;
+      gap: 4px;
     }
 
-    .service-item-photos img {
-      width: 54px;
-      height: 42px;
+    .service-value-highlight {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--bg-tech);
+    }
+
+    .service-thumbs-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .service-thumbs-row img {
+      width: 64px;
+      height: 48px;
       object-fit: cover;
-      border-radius: 6px;
-      border: 1px solid var(--slate-300);
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
       cursor: pointer;
     }
 
-    .service-item-actions {
+    .service-card-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--surface-muted);
     }
 
-    /* ================= TAB 3: PAGAMENTO (FINANCEIRO) ================= */
+    /* ==================== PAYMENT / FINANCIAL REPORT TAB ==================== */
     .finance-summary-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      grid-template-columns: repeat(2, 1fr);
       gap: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 600px) {
+      .finance-summary-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     .finance-stat-card {
-      background: #fff;
-      border: 1px solid var(--slate-200);
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 16px;
+      padding: 15px;
       box-shadow: var(--shadow-sm);
     }
 
@@ -832,69 +804,72 @@
       font-size: 0.76rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.4px;
-      color: var(--slate-500);
-      margin-bottom: 4px;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
     }
 
     .finance-stat-value {
-      font-size: 1.35rem;
-      font-weight: 800;
-      color: var(--navy-900);
+      font-size: 1.32rem;
+      font-weight: 900;
+      margin-top: 4px;
+      font-variant-numeric: tabular-nums;
     }
 
-    .finance-stat-card.income .finance-stat-value { color: var(--emerald-600); }
-    .finance-stat-card.pending .finance-stat-value { color: var(--amber-600); }
-    .finance-stat-card.expense .finance-stat-value { color: var(--rose-600); }
-    .finance-stat-card.net {
-      background: linear-gradient(135deg, var(--navy-900), var(--navy-950));
-      border-color: var(--blue-500);
-    }
-    .finance-stat-card.net .finance-stat-label { color: #93C5FD; }
-    .finance-stat-card.net .finance-stat-value { color: #fff; }
+    .val-in { color: #059669; }
+    .val-pending { color: #D97706; }
+    .val-out { color: #DC2626; }
+    .val-net { color: #0284C7; }
 
     .ledger-list {
-      display: grid;
+      display: flex;
+      flex-direction: column;
       gap: 10px;
     }
 
     .ledger-row {
       display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      justify-content: space-between;
+      gap: 12px;
       padding: 12px 14px;
       border-radius: var(--radius-sm);
-      border: 1px solid var(--slate-200);
-      background: #fff;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
     }
 
-    .ledger-amount {
+    .ledger-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .ledger-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .ledger-sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .ledger-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
       font-weight: 800;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
+      white-space: nowrap;
     }
 
-    .ledger-amount.in { color: var(--emerald-600); }
-    .ledger-amount.pend { color: var(--amber-600); }
-    .ledger-amount.out { color: var(--rose-600); }
-
-    .empty-state {
-      text-align: center;
-      padding: 40px 20px;
-      background: #fff;
-      border-radius: var(--radius-lg);
-      border: 1px dashed var(--slate-300);
-      color: var(--slate-500);
-    }
-
-    /* ================= MODAL ================= */
+    /* ==================== MODALS & TOASTS ==================== */
     .modal-backdrop {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(4, 8, 20, 0.72);
-      z-index: 100;
+      background: rgba(3, 7, 18, 0.72);
+      z-index: 120;
       align-items: center;
       justify-content: center;
       padding: 16px;
@@ -904,8 +879,8 @@
       display: flex;
     }
 
-    .modal-card {
-      background: #fff;
+    .modal-box {
+      background: #FFFFFF;
       border-radius: var(--radius-lg);
       width: 100%;
       max-width: 440px;
@@ -913,43 +888,36 @@
       box-shadow: var(--shadow-lg);
     }
 
-    .modal-header {
+    .modal-head {
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       margin-bottom: 14px;
     }
 
-    .modal-header h3 {
+    .modal-head h3 {
       font-size: 1rem;
-      font-weight: 700;
-      color: var(--navy-900);
+      font-weight: 800;
+      color: var(--bg-tech);
     }
 
-    .modal-close {
+    .modal-x {
       background: none;
       border: none;
       font-size: 1.4rem;
-      color: var(--slate-400);
+      line-height: 1;
+      color: var(--text-muted);
       cursor: pointer;
     }
 
-    /* ================= FOOTER ================= */
-    .app-footer {
-      max-width: 980px;
-      margin: 0 auto 32px;
-      padding: 14px 16px;
-      text-align: center;
-      font-size: 0.78rem;
-      color: var(--slate-500);
+    .lightbox-img {
+      max-width: 92vw;
+      max-height: 86vh;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lg);
     }
 
-    .app-footer strong {
-      color: var(--navy-900);
-    }
-
-    /* ================= TOAST ================= */
-    .toast-container {
+    .toast-stack {
       position: fixed;
       bottom: 20px;
       left: 50%;
@@ -961,661 +929,523 @@
       pointer-events: none;
     }
 
-    .toast {
-      background: var(--navy-950);
-      color: #fff;
-      border: 1px solid var(--blue-500);
+    .toast-msg {
+      background: var(--bg-deep);
+      color: #FFFFFF;
+      border: 1px solid var(--accent-cyan);
       padding: 10px 18px;
       border-radius: 999px;
       font-size: 0.84rem;
-      font-weight: 600;
-      box-shadow: 0 8px 24px rgba(4, 8, 20, 0.4);
-      animation: fadeIn 0.2s ease;
+      font-weight: 700;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .empty-box {
+      text-align: center;
+      padding: 36px 16px;
+      border: 1.5px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      color: var(--text-muted);
+      background: var(--surface-soft);
     }
   </style>
 </head>
 <body>
 
-  <!-- ================= HEADER ================= -->
-  <header class="app-header">
-    <div class="header-inner">
-      <div class="brand-group">
-        <div class="brand-logo-wrap" aria-hidden="true">
-          <!-- Emblema Phonefix: Smartphone branco inclinado + cadeado + órbita azul gradiente -->
-          <svg width="48" height="48" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="pfOrbitGrad" x1="12" y1="68" x2="84" y2="34" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#0052D4"/>
-                <stop offset="50%" stop-color="#1D8BFF"/>
-                <stop offset="100%" stop-color="#38BDF8"/>
-              </linearGradient>
-              <linearGradient id="pfPhoneBody" x1="30" y1="14" x2="66" y2="78" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#FFFFFF"/>
-                <stop offset="100%" stop-color="#CBD5E1"/>
-              </linearGradient>
-            </defs>
-            <!-- Arco traseiro da órbita -->
-            <path d="M22 46C14 52 13 61 23 66C36 72 64 66 78 54C84 48 84 41 76 38" stroke="url(#pfOrbitGrad)" stroke-width="5.5" stroke-linecap="round" opacity="0.55"/>
-            <!-- Smartphone inclinado -->
-            <g transform="rotate(16 48 46)">
-              <rect x="30" y="14" width="36" height="64" rx="7" fill="#061026" stroke="url(#pfPhoneBody)" stroke-width="4.2"/>
-              <rect x="43" y="19" width="10" height="2.4" rx="1.2" fill="#E2E8F0"/>
-              <!-- Cadeado central -->
-              <path d="M41 43V37.5C41 33.6 44.1 30.5 48 30.5C51.9 30.5 55 33.6 55 37.5V43" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round"/>
-              <rect x="38" y="42" width="20" height="15" rx="3.2" fill="#FFFFFF"/>
-              <circle cx="48" cy="48.5" r="2" fill="#061026"/>
-              <path d="M48 50V53" stroke="#061026" stroke-width="2" stroke-linecap="round"/>
-            </g>
-            <!-- Arco frontal da órbita azul -->
-            <path d="M16 53C13 60 21 67 36 68C54 69 75 60 82 48C85 43 83 39 78 37" stroke="url(#pfOrbitGrad)" stroke-width="6.2" stroke-linecap="round"/>
-          </svg>
-        </div>
-        <div class="brand-text">
-          <div class="phonefix-wordmark">
-            <span class="word-phone">Phone</span><span class="word-fix">fix</span>
+  <!-- ==================== HEADER ==================== -->
+  <header class="phonefix-header">
+    <div class="header-container">
+      <div class="header-top-row">
+        <div class="brand-lockup">
+          <div class="brand-emblem-box" aria-hidden="true">
+            <!-- Custom Phonefix SVG: tilted smartphone with padlock + blue orbital ring -->
+            <svg width="48" height="48" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="pfOrbitGrad" x1="8" y1="20" x2="72" y2="58" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#0284C7"/>
+                  <stop offset="50%" stop-color="#38BDF8"/>
+                  <stop offset="100%" stop-color="#7DD3FC"/>
+                </linearGradient>
+              </defs>
+              <g transform="translate(40 34) rotate(-22)">
+                <rect x="-15" y="-23" width="30" height="46" rx="5.5" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2"/>
+                <rect x="-11.5" y="-17.5" width="23" height="34.5" rx="2.5" fill="#07132C"/>
+                <rect x="-2.5" y="-21" width="5" height="1.6" rx="0.8" fill="#64748B"/>
+                <!-- Central Padlock -->
+                <rect x="-5.5" y="-2.5" width="11" height="9" rx="2" fill="#38BDF8"/>
+                <path d="M-3 -2.5V-6A3 3 0 0 1 3 -6V-2.5" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" fill="none"/>
+                <circle cx="0" cy="2" r="1.3" fill="#07132C"/>
+              </g>
+              <ellipse cx="40" cy="39" rx="32" ry="11.5" transform="rotate(-16 40 39)" stroke="url(#pfOrbitGrad)" stroke-width="4.6" fill="none"/>
+            </svg>
           </div>
-          <div class="phonefix-services-bar">UNLOCK &bull; REPARO &bull; SOLUÇÕES MOBILE</div>
-          <div class="phonefix-slogan">Seu aparelho sempre <span>funcionando!</span></div>
+
+          <div class="brand-titles">
+            <div class="brand-wordmark">Phone<span class="fix-highlight">fix</span></div>
+            <div class="brand-services-line">UNLOCK &bull; REPARO &bull; SOLUÇÕES MOBILE</div>
+            <div class="brand-tagline-script">Seu aparelho sempre funcionando!</div>
+          </div>
+        </div>
+
+        <div class="sync-status-pill" id="syncStatusPill">
+          <span class="sync-dot"></span>
+          <span id="syncStatusText">Modo Local</span>
         </div>
       </div>
 
-      <div class="header-status-box">
-        <div class="sync-pill" id="syncStatusPill" title="Status de armazenamento">
-          <span class="sync-dot local" id="syncStatusDot"></span>
-          <span id="syncStatusText">Salvo no Dispositivo</span>
-        </div>
-      </div>
+      <nav class="tabs-nav" aria-label="Abas do sistema">
+        <button type="button" class="tab-btn active" id="tabBtnNew" onclick="switchTab('tab-new')">
+          <span>&#10133;</span> Novo Registro
+        </button>
+        <button type="button" class="tab-btn" id="tabBtnServices" onclick="switchTab('tab-services')">
+          <span>&#128736;&#65039;</span> Serviços
+          <span class="tab-count-badge" id="servicesCountBadge">0</span>
+        </button>
+        <button type="button" class="tab-btn" id="tabBtnPayment" onclick="switchTab('tab-payment')">
+          <span>&#128176;</span> Pagamento
+        </button>
+      </nav>
     </div>
-
-    <nav class="nav-tabs" aria-label="Navegação Principal">
-      <button type="button" class="nav-tab active" data-tab="tab-new" onclick="switchTab('tab-new')">
-        <span>&#128221;</span> Novo Registro
-      </button>
-      <button type="button" class="nav-tab" data-tab="tab-services" onclick="switchTab('tab-services')">
-        <span>&#128295;</span> Serviços
-        <span class="tab-badge" id="servicesCountBadge">0</span>
-      </button>
-      <button type="button" class="nav-tab" data-tab="tab-payment" onclick="switchTab('tab-payment')">
-        <span>&#128176;</span> Pagamento
-      </button>
-    </nav>
   </header>
 
-  <!-- ================= MAIN CONTENT ================= -->
-  <main class="main-container">
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="app-main">
 
-    <!-- ==================== ABA 1: NOVO REGISTRO ==================== -->
-    <section id="tab-new" class="tab-panel active">
+    <!-- ==================== TAB 1: NOVO REGISTRO ==================== -->
+    <section id="tab-new" class="tab-section active">
       <form id="serviceForm" onsubmit="return false;">
-
-        <!-- SEÇÃO 1: DATA E HORA -->
         <div class="card">
-          <div class="card-header">
-            <div class="card-title">
-              <span class="section-num">1</span>
-              Data e Hora do Atendimento
-            </div>
-            <span id="editingBanner" style="display:none; font-size:0.78rem; font-weight:700; color:#0066FF; background:#DBEAFE; padding:4px 10px; border-radius:999px;">
+          <div class="card-title-row">
+            <h2 class="card-heading">Registro de Serviço Realizado</h2>
+            <span id="editingServiceBadge" style="display:none; font-size:0.76rem; font-weight:800; color:#0284C7; background:#E0F2FE; padding:4px 10px; border-radius:999px;">
               Editando Serviço
             </span>
           </div>
 
-          <div class="vertical-list">
-            <div class="form-group">
-              <label for="serviceDate">Data</label>
-              <input type="date" id="serviceDate" />
+          <div class="vertical-field-list">
+            <!-- 1. Data -->
+            <div class="field-item">
+              <label class="field-label" for="serviceDate">Data <span class="req-star">*</span></label>
+              <input type="date" id="serviceDate" required />
             </div>
-            <div class="form-group">
-              <label for="serviceTime">Hora</label>
-              <input type="time" id="serviceTime" />
-            </div>
-          </div>
-        </div>
 
-        <!-- SEÇÃO 2: DADOS DO CLIENTE (EM LISTA VERTICAL) -->
-        <div class="card">
-          <div class="card-header">
-            <div class="card-title">
-              <span class="section-num">2</span>
-              Dados do Cliente
+            <!-- 2. Hora -->
+            <div class="field-item">
+              <label class="field-label" for="serviceTime">Hora <span class="req-star">*</span></label>
+              <input type="time" id="serviceTime" required />
             </div>
-            <span id="clientEditIndicator" style="display:none; font-size:0.75rem; font-weight:700; color:#059669; background:#DCFCE7; padding:3px 10px; border-radius:999px;">
-              Cliente carregado
-            </span>
-          </div>
 
-          <div class="vertical-list">
-            <div class="form-group">
-              <label for="clientName">Nome Completo <span class="required-star">*</span></label>
-              <div class="autocomplete-wrap">
-                <input type="text" id="clientName" placeholder="Digite o nome para buscar ou cadastrar..." autocomplete="off" required />
-                <div class="autocomplete-dropdown" id="formClientDropdown"></div>
+            <!-- 3. Nome do Cliente (Autocomplete) -->
+            <div class="field-item">
+              <label class="field-label" for="clientName">Nome do Cliente <span class="req-star">*</span></label>
+              <div class="autocomplete-box" id="clientAutocompleteBox">
+                <input type="text" id="clientName" placeholder="Digite o nome do cliente..." autocomplete="off" required />
+                <div class="autocomplete-dropdown" id="clientDropdown"></div>
               </div>
             </div>
 
-            <div class="form-group">
-              <label for="clientPhone">Telefone / WhatsApp</label>
+            <!-- 4. Telefone / WhatsApp -->
+            <div class="field-item">
+              <label class="field-label" for="clientPhone">Telefone / WhatsApp</label>
               <input type="tel" id="clientPhone" placeholder="(74) 99999-9999" maxlength="16" />
             </div>
 
-            <div class="form-group">
-              <label for="clientCpf">CPF (Opcional)</label>
+            <!-- 5. CPF -->
+            <div class="field-item">
+              <label class="field-label" for="clientCpf">CPF <span class="optional-tag">(Opcional)</span></label>
               <input type="text" id="clientCpf" placeholder="000.000.000-00" maxlength="14" />
             </div>
 
-            <div class="form-group">
-              <label for="clientAddress">Endereço (Rua, Nº, Bairro)</label>
-              <input type="text" id="clientAddress" placeholder="Ex: Av. Principal, 120, Centro" />
+            <!-- 6. Endereço -->
+            <div class="field-item">
+              <label class="field-label" for="clientAddress">Endereço</label>
+              <input type="text" id="clientAddress" placeholder="Rua, número, bairro..." />
             </div>
 
-            <div class="form-group">
-              <label for="clientState">Estado (UF)</label>
+            <!-- 7. Estado (UF) -->
+            <div class="field-item">
+              <label class="field-label" for="clientState">Estado (UF)</label>
               <select id="clientState"></select>
             </div>
 
-            <div class="form-group">
-              <label for="clientCity">Município</label>
-              <div class="autocomplete-wrap">
+            <!-- 8. Município (Autocomplete / IBGE) -->
+            <div class="field-item">
+              <label class="field-label" for="clientCity">Município</label>
+              <div class="autocomplete-box" id="cityAutocompleteBox">
                 <input type="text" id="clientCity" placeholder="Digite para buscar o município..." autocomplete="off" />
                 <div class="autocomplete-dropdown" id="cityDropdown"></div>
               </div>
             </div>
-          </div>
 
-          <div class="client-footer-actions">
-            <button type="button" class="btn btn-outline btn-sm" onclick="clearClientFields()">
-              &#129529; Limpar
-            </button>
-            <button type="button" class="btn btn-danger-outline btn-sm" id="deleteClientBtn" style="display:none;" onclick="deleteSelectedClient()">
-              &#128465;&#65039; Excluir Cliente
-            </button>
-            <button type="button" class="btn btn-emerald btn-sm" id="saveClientBtn" onclick="saveOrUpdateClient()">
-              &#128190; Salvar Cliente
-            </button>
-          </div>
-        </div>
-
-        <!-- SEÇÃO 3: DADOS DO SERVIÇO REALIZADO & FOTOS (EM LISTA VERTICAL) -->
-        <div class="card">
-          <div class="card-header">
-            <div class="card-title">
-              <span class="section-num">3</span>
-              Dados do Aparelho, Serviço &amp; Fotos
-            </div>
-          </div>
-
-          <div class="vertical-list">
-            <div class="form-group">
-              <label for="deviceBrand">Marca do Aparelho</label>
-              <div class="inline-action-row">
-                <div class="autocomplete-wrap">
-                  <input type="text" id="deviceBrand" placeholder="Digite para escolher a marca..." autocomplete="off" />
+            <!-- 9. Marca do Aparelho (Autocomplete + "+ Marca") -->
+            <div class="field-item">
+              <label class="field-label" for="deviceBrand">Marca do Aparelho</label>
+              <div class="input-with-action">
+                <div class="autocomplete-box" id="brandAutocompleteBox">
+                  <input type="text" id="deviceBrand" placeholder="Digite ou escolha a marca..." autocomplete="off" />
                   <div class="autocomplete-dropdown" id="brandDropdown"></div>
                 </div>
-                <button type="button" class="btn btn-outline btn-sm" title="Cadastrar nova marca" onclick="openCatalogModal('brand')">+ Marca</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="openCatalogModal('brand')">+ Marca</button>
               </div>
             </div>
 
-            <div class="form-group">
-              <label for="deviceModel">Modelo do Aparelho</label>
-              <div class="inline-action-row">
-                <div class="autocomplete-wrap">
-                  <input type="text" id="deviceModel" placeholder="Digite para escolher o modelo..." autocomplete="off" />
+            <!-- 10. Modelo do Aparelho (Autocomplete + "+ Modelo") -->
+            <div class="field-item">
+              <label class="field-label" for="deviceModel">Modelo do Aparelho</label>
+              <div class="input-with-action">
+                <div class="autocomplete-box" id="modelAutocompleteBox">
+                  <input type="text" id="deviceModel" placeholder="Digite ou escolha o modelo..." autocomplete="off" />
                   <div class="autocomplete-dropdown" id="modelDropdown"></div>
                 </div>
-                <button type="button" class="btn btn-outline btn-sm" title="Cadastrar novo modelo" onclick="openCatalogModal('model')">+ Modelo</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="openCatalogModal('model')">+ Modelo</button>
               </div>
             </div>
 
-            <div class="form-group">
-              <label for="serviceValue">Valor do Serviço</label>
-              <div class="currency-input-wrap">
+            <!-- 11. Valor do Serviço (Fixed R$ + Centavo Mask 0,00) -->
+            <div class="field-item">
+              <label class="field-label" for="serviceValue">
+                Valor do Serviço <span class="req-star">*</span>
+                <span class="optional-tag">Digite apenas números</span>
+              </label>
+              <div class="currency-field-wrap">
                 <span class="currency-prefix">R$</span>
-                <input type="text" id="serviceValue" inputmode="numeric" value="0,00" placeholder="0,00" />
+                <input type="text" id="serviceValue" inputmode="numeric" value="0,00" required />
               </div>
             </div>
 
-            <div class="form-group">
-              <label for="partValue">Valor da Peça (Opcional)</label>
-              <div class="currency-input-wrap">
+            <!-- 12. Valor da Peça (Optional, Fixed R$ + Centavo Mask 0,00) -->
+            <div class="field-item">
+              <label class="field-label" for="partValue">
+                Valor da Peça <span class="optional-tag">(Opcional — entra nas saídas)</span>
+              </label>
+              <div class="currency-field-wrap">
                 <span class="currency-prefix">R$</span>
-                <input type="text" id="partValue" inputmode="numeric" value="0,00" placeholder="0,00" />
+                <input type="text" id="partValue" inputmode="numeric" value="0,00" />
               </div>
             </div>
 
-            <div class="form-group">
-              <label for="paymentStatus">Situação do Pagamento</label>
+            <!-- 13. Situação do Pagamento -->
+            <div class="field-item">
+              <label class="field-label" for="paymentStatus">Situação do Pagamento</label>
               <select id="paymentStatus">
-                <option value="Não Pago">Não Pago (Em Aberto)</option>
+                <option value="Não Pago">Não Pago</option>
                 <option value="Pago">Pago</option>
               </select>
             </div>
 
-            <div class="form-group">
-              <label for="repairExecuted">Reparo Executado <span class="required-star">*</span></label>
-              <textarea id="repairExecuted" placeholder="Descreva o serviço ou reparo executado no aparelho (ex: Troca de tela, desbloqueio, conector de carga, software)..." required></textarea>
+            <!-- 14. Reparo Executado / Observações -->
+            <div class="field-item">
+              <label class="field-label" for="serviceNotes">Reparo Executado / Observações</label>
+              <textarea id="serviceNotes" placeholder="Descreva o reparo realizado, desbloqueio, troca de peça ou observações..."></textarea>
             </div>
 
-            <!-- ANEXO DE ATÉ 4 FOTOS -->
-            <div class="form-group">
-              <label>Fotos do Aparelho / Serviço (Até 4 fotos)</label>
-              <div class="camera-box">
-                <div class="camera-controls">
-                  <button type="button" class="btn btn-primary btn-sm" onclick="startCamera()">
-                    &#128247; Câmera ao Vivo
-                  </button>
-                  <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('galleryFileInput').click()">
-                    &#128444;&#65039; Escolher da Galeria
-                  </button>
-                  <input type="file" id="galleryFileInput" accept="image/*" multiple style="display:none;" onchange="handleGalleryFiles(event)" />
-                  <span id="photoCounterLabel" style="font-size: 0.78rem; color: var(--slate-500); font-weight:600;">
-                    0/4 fotos anexadas
+            <!-- 15. Fotos do Serviço (Até 4 fotos) -->
+            <div class="field-item">
+              <label class="field-label">
+                Fotos do Serviço <span class="optional-tag" id="photoCounterLabel">(0/4 fotos)</span>
+              </label>
+              <div class="photo-upload-zone">
+                <div class="photo-actions-row">
+                  <label class="btn btn-primary btn-sm" style="cursor:pointer;">
+                    &#128247; Adicionar Foto
+                    <input type="file" id="photoInput" accept="image/*" multiple style="display:none;" onchange="handlePhotoFiles(this.files)" />
+                  </label>
+                  <span style="font-size:0.78rem; color:var(--text-muted);">
+                    Anexe até 4 imagens por serviço. Clique na miniatura para ampliar.
                   </span>
                 </div>
-
-                <div class="camera-live-area" id="cameraLiveArea">
-                  <video id="cameraVideo" autoplay playsinline muted></video>
-                  <div class="camera-live-bar">
-                    <button type="button" class="btn btn-cyan btn-sm" onclick="capturePhoto()">
-                      &#128248; Capturar Foto
-                    </button>
-                    <button type="button" class="btn btn-danger-outline btn-sm" onclick="stopCamera()">
-                      Fechar Câmera
-                    </button>
-                  </div>
-                </div>
-
-                <canvas id="photoCaptureCanvas" style="display:none;"></canvas>
-                <div class="photo-gallery" id="photoGallery"></div>
+                <div class="photo-grid" id="formPhotoGrid"></div>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- BARRA DE AÇÕES PRINCIPAIS (SEM IMPRIMIR/PDF) -->
-        <div class="action-bar">
-          <button type="button" class="btn btn-outline" onclick="startNewService()">
+        <div class="form-action-bar">
+          <button type="button" class="btn btn-outline" onclick="clearServiceForm(false)">
             &#129529; Limpar
           </button>
-          <button type="button" class="btn btn-cyan" onclick="handleSaveService()">
+          <button type="button" class="btn btn-primary" onclick="saveServiceRecord(false)">
             &#128190; Salvar Serviço
           </button>
-          <button type="button" class="btn btn-whatsapp" onclick="handleSaveAndWhatsApp()">
+          <button type="button" class="btn btn-whatsapp" onclick="saveServiceRecord(true)">
             &#128172; WhatsApp
           </button>
         </div>
       </form>
     </section>
 
-    <!-- ==================== ABA 2: SERVIÇOS ==================== -->
-    <section id="tab-services" class="tab-panel">
+    <!-- ==================== TAB 2: SERVIÇOS ==================== -->
+    <section id="tab-services" class="tab-section">
       <div class="card">
-        <div class="card-header">
-          <div class="card-title">
-            <span class="section-num">&#128295;</span>
-            Consulta de Serviços por Cliente
+        <div class="card-title-row">
+          <h2 class="card-heading">Consulta de Serviços &amp; Clientes</h2>
+        </div>
+
+        <div class="vertical-field-list">
+          <!-- Filtrar por Cliente com Autocomplete em Tempo Real -->
+          <div class="field-item">
+            <label class="field-label" for="clientFilterInput">Filtrar por Cliente</label>
+            <div class="autocomplete-box" id="serviceClientFilterBox">
+              <input
+                type="text"
+                id="clientFilterInput"
+                placeholder="Digite o nome do cliente para consultar..."
+                autocomplete="off"
+              />
+              <button
+                type="button"
+                class="autocomplete-clear-btn"
+                id="clearClientFilterBtn"
+                title="Limpar filtro de cliente"
+                onclick="clearClientFilter()"
+              >&times;</button>
+              <div class="autocomplete-dropdown" id="serviceClientDropdown"></div>
+            </div>
+
+            <!-- Barra Enviar Em Aberto (WhatsApp) posicionada logo abaixo do nome consultado -->
+            <div class="client-open-report-bar" id="clientOpenReportBar">
+              <div class="open-report-meta">
+                <span class="open-report-title" id="openReportTitle">Relatório em Aberto — Todos os Clientes</span>
+                <span class="open-report-summary" id="openReportSummary">0 serviço(s) não pago(s) &bull; Total: R$ 0,00</span>
+              </div>
+              <button type="button" class="btn btn-whatsapp btn-sm" onclick="sendOpenServicesWhatsApp()">
+                &#128172; Enviar Em Aberto (WhatsApp)
+              </button>
+            </div>
+          </div>
+
+          <!-- Busca Geral -->
+          <div class="field-item">
+            <label class="field-label" for="servicesTextSearch">Buscar por Aparelho, Modelo ou Serviço</label>
+            <input
+              type="text"
+              id="servicesTextSearch"
+              placeholder="Ex: iPhone 13, Redmi Note, troca de tela, FRP..."
+              oninput="renderServicesTab()"
+            />
           </div>
         </div>
 
-        <!-- Filtro Interativo por Cliente à medida que digita -->
-        <div class="form-group">
-          <label for="serviceClientFilterInput">Filtrar Cliente (digite o nome ou telefone)</label>
-          <div class="autocomplete-wrap">
-            <input type="text" id="serviceClientFilterInput" placeholder="Digite o nome do cliente para filtrar..." autocomplete="off" />
-            <button type="button" class="autocomplete-clear-btn" id="clearServiceClientFilterBtn" title="Limpar filtro" onclick="clearServiceClientFilter()">&times;</button>
-            <div class="autocomplete-dropdown" id="serviceClientFilterDropdown"></div>
+        <!-- Filtros rápidos de pagamento -->
+        <div class="status-pills-row">
+          <button type="button" class="filter-pill active" id="pillAll" onclick="setPaymentFilter('ALL')">Todos</button>
+          <button type="button" class="filter-pill" id="pillUnpaid" onclick="setPaymentFilter('Não Pago')">Não Pagos</button>
+          <button type="button" class="filter-pill" id="pillPaid" onclick="setPaymentFilter('Pago')">Já Pagos</button>
+        </div>
+
+        <div class="service-cards-list" id="servicesListContainer"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: PAGAMENTO ==================== -->
+    <section id="tab-payment" class="tab-section">
+      <!-- Resumo Financeiro -->
+      <div class="finance-summary-grid">
+        <div class="finance-stat-card">
+          <div class="finance-stat-label">Entradas (Serviços Pagos)</div>
+          <div class="finance-stat-value val-in" id="finTotalPaid">R$ 0,00</div>
+        </div>
+        <div class="finance-stat-card">
+          <div class="finance-stat-label">A Receber (Não Pagos)</div>
+          <div class="finance-stat-value val-pending" id="finTotalPending">R$ 0,00</div>
+        </div>
+        <div class="finance-stat-card">
+          <div class="finance-stat-label">Saídas / Despesas</div>
+          <div class="finance-stat-value val-out" id="finTotalOutflows">R$ 0,00</div>
+        </div>
+        <div class="finance-stat-card">
+          <div class="finance-stat-label">Saldo Líquido</div>
+          <div class="finance-stat-value val-net" id="finNetBalance">R$ 0,00</div>
+        </div>
+      </div>
+
+      <!-- Registrar Saída / Despesa -->
+      <div class="card">
+        <div class="card-title-row">
+          <h2 class="card-heading">Registrar Saída / Despesa</h2>
+        </div>
+
+        <div class="vertical-field-list">
+          <div class="field-item">
+            <label class="field-label" for="expenseDescription">Descrição da Saída</label>
+            <input type="text" id="expenseDescription" placeholder="Ex: Compra de tela, cola, ferramenta, energia..." />
           </div>
 
-          <!-- Botão abaixo do nome consultado para enviar relatório de serviços em aberto do cliente -->
-          <div id="clientPendingReportBar" style="margin-top: 10px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; background: #F0FDF4; border: 1px solid #BBF7D0; border-radius: 10px;">
-            <span id="clientPendingSummaryText" style="font-size: 0.82rem; font-weight: 600; color: #166534;">
-              Relatório de serviços em aberto
-            </span>
-            <button type="button" class="btn btn-whatsapp btn-sm" id="btnSendClientPendingWa" onclick="sendPendingServicesWhatsApp()">
-              &#128172; Enviar Em Aberto (WhatsApp)
+          <div class="field-item">
+            <label class="field-label" for="expenseValue">
+              Valor da Saída <span class="optional-tag">(Opcional)</span>
+            </label>
+            <div class="currency-field-wrap">
+              <span class="currency-prefix">R$</span>
+              <input type="text" id="expenseValue" inputmode="numeric" value="0,00" />
+            </div>
+          </div>
+
+          <div class="field-item">
+            <button type="button" class="btn btn-primary" onclick="addExpenseRecord()">
+              &#10133; Registrar Saída
             </button>
           </div>
         </div>
-
-        <!-- Filtros por Situação de Pagamento -->
-        <div class="filter-pills">
-          <button type="button" class="filter-pill-btn active" data-payfilter="ALL" onclick="setPaymentFilter('ALL')">
-            Todos (<span id="countAllServices">0</span>)
-          </button>
-          <button type="button" class="filter-pill-btn unpaid" data-payfilter="Não Pago" onclick="setPaymentFilter('Não Pago')">
-            Não Pagos (<span id="countUnpaidServices">0</span>)
-          </button>
-          <button type="button" class="filter-pill-btn paid" data-payfilter="Pago" onclick="setPaymentFilter('Pago')">
-            Já Pagos (<span id="countPaidServices">0</span>)
-          </button>
-        </div>
-
-        <div id="servicesListContainer" class="services-list"></div>
-      </div>
-    </section>
-
-    <!-- ==================== ABA 3: PAGAMENTO ==================== -->
-    <section id="tab-payment" class="tab-panel">
-      <div class="finance-summary-grid">
-        <div class="finance-stat-card income">
-          <div class="finance-stat-label">Entradas (Serviços Pagos)</div>
-          <div class="finance-stat-value" id="statTotalPaid">R$ 0,00</div>
-        </div>
-        <div class="finance-stat-card pending">
-          <div class="finance-stat-label">A Receber (Não Pagos)</div>
-          <div class="finance-stat-value" id="statTotalUnpaid">R$ 0,00</div>
-        </div>
-        <div class="finance-stat-card expense">
-          <div class="finance-stat-label">Saídas / Peças</div>
-          <div class="finance-stat-value" id="statTotalParts">R$ 0,00</div>
-        </div>
-        <div class="finance-stat-card net">
-          <div class="finance-stat-label">Saldo Líquido (Pagos - Peças)</div>
-          <div class="finance-stat-value" id="statNetBalance">R$ 0,00</div>
-        </div>
       </div>
 
+      <!-- Extrato Geral Unificado -->
       <div class="card">
-        <div class="card-header">
-          <div class="card-title">
-            <span class="section-num">&#128202;</span>
-            Relatório Geral de Receitas e Movimentações
-          </div>
-          <select id="financeFilterSelect" style="width:auto; padding:7px 12px; font-size:0.82rem;" onchange="renderFinanceReport()">
-            <option value="ALL">Todas as Movimentações</option>
-            <option value="Pago">Somente Entradas Pagas</option>
-            <option value="Não Pago">Somente Valores a Receber</option>
-            <option value="PECAS">Somente Saídas (Peças)</option>
-          </select>
+        <div class="card-title-row">
+          <h2 class="card-heading">Extrato Geral de Entradas e Saídas</h2>
         </div>
-
-        <div id="financeLedgerContainer" class="ledger-list"></div>
+        <div class="ledger-list" id="financialLedgerContainer"></div>
       </div>
     </section>
-
   </main>
 
-  <!-- ================= FOOTER ================= -->
-  <footer class="app-footer">
-    <strong>Phonefix</strong> — Unlock &bull; Reparo &bull; Soluções Mobile &bull; <em>Seu aparelho sempre funcionando!</em>
-  </footer>
-
-  <!-- ================= MODAL CADASTRO RÁPIDO MARCA / MODELO ================= -->
+  <!-- ==================== MODAL CADASTRO MARCA / MODELO ==================== -->
   <div class="modal-backdrop" id="catalogModal">
-    <div class="modal-card">
-      <div class="modal-header">
+    <div class="modal-box">
+      <div class="modal-head">
         <h3 id="catalogModalTitle">Cadastrar</h3>
-        <button type="button" class="modal-close" onclick="closeCatalogModal()">&times;</button>
+        <button type="button" class="modal-x" onclick="closeCatalogModal()">&times;</button>
       </div>
-      <div class="form-group" id="modalBrandSelectWrap" style="margin-bottom: 12px; display:none;">
-        <label for="modalBrandSelect">Marca Vinculada</label>
-        <select id="modalBrandSelect"></select>
-      </div>
-      <div class="form-group" style="margin-bottom: 16px;">
-        <label for="modalInputName" id="modalInputLabel">Nome</label>
-        <input type="text" id="modalInputName" placeholder="Digite aqui..." />
-      </div>
-      <div style="display:flex; justify-content:flex-end; gap:8px;">
-        <button type="button" class="btn btn-outline btn-sm" onclick="closeCatalogModal()">Cancelar</button>
-        <button type="button" class="btn btn-cyan btn-sm" onclick="saveCatalogItem()">Salvar</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ================= MODAL VISUALIZAÇÃO DE FOTO ================= -->
-  <div class="modal-backdrop" id="photoPreviewModal" onclick="closePhotoPreviewModal()">
-    <div class="modal-card" style="max-width: 560px; padding: 14px;" onclick="event.stopPropagation()">
-      <div class="modal-header" style="margin-bottom: 8px;">
-        <h3>&#128247; Foto do Aparelho / Serviço</h3>
-        <button type="button" class="modal-close" onclick="closePhotoPreviewModal()">&times;</button>
-      </div>
-      <img id="photoPreviewModalImg" src="" alt="Foto ampliada" style="width:100%; max-height:70vh; object-fit:contain; border-radius:10px; background:#040814;" />
-    </div>
-  </div>
-
-  <!-- ================= MODAL CARTÃO VISUAL WHATSAPP ================= -->
-  <div class="modal-backdrop" id="whatsappCardModal">
-    <div class="modal-card" style="max-width: 460px;">
-      <div class="modal-header" style="margin-bottom: 6px;">
-        <h3>&#128172; Comprovante — Phonefix</h3>
-        <button type="button" class="modal-close" onclick="closeWhatsAppCardModal()">&times;</button>
-      </div>
-      <p style="font-size: 0.78rem; color: var(--slate-500); margin-bottom: 10px;">
-        Confira o comprovante abaixo e envie diretamente pelo WhatsApp ou baixe a imagem.
-      </p>
-      <div style="text-align:center; background:#040814; padding:10px; border-radius:12px; margin-bottom:12px;">
-        <img id="whatsappCardPreviewImg" alt="Comprovante Phonefix" style="max-width:100%; border-radius:8px; display:block; margin:0 auto;" />
-      </div>
-      <div style="display:flex; flex-wrap:wrap; justify-content:flex-end; gap:8px;">
-        <button type="button" class="btn btn-outline btn-sm" onclick="closeWhatsAppCardModal()">Fechar</button>
-        <button type="button" class="btn btn-primary btn-sm" id="btnDownloadWaCard">
-          &#11015;&#65039; Baixar Imagem
-        </button>
-        <button type="button" class="btn btn-whatsapp btn-sm" id="btnOpenWaChat">
-          &#128172; Enviar no WhatsApp
-        </button>
+      <div class="vertical-field-list">
+        <div class="field-item" id="catalogBrandPickerGroup" style="display:none;">
+          <label class="field-label" for="catalogBrandPicker">Marca Vinculada</label>
+          <select id="catalogBrandPicker"></select>
+        </div>
+        <div class="field-item">
+          <label class="field-label" id="catalogNameLabel" for="catalogNameInput">Nome</label>
+          <input type="text" id="catalogNameInput" placeholder="Digite aqui..." />
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:6px;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="closeCatalogModal()">Cancelar</button>
+          <button type="button" class="btn btn-cyan btn-sm" onclick="saveCatalogEntry()">Salvar</button>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- ================= TOASTS ================= -->
-  <div class="toast-container" id="toastContainer"></div>
+  <!-- ==================== MODAL LIGHTBOX DE FOTO ==================== -->
+  <div class="modal-backdrop" id="photoLightboxModal" onclick="closePhotoLightbox()">
+    <img id="photoLightboxImg" class="lightbox-img" alt="Visualização ampliada da foto" onclick="event.stopPropagation()" />
+  </div>
 
-  <!-- Firebase SDK (compatível com ambientes com ou sem configuração de nuvem) -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
-    window.__firebaseBridge = {
-      enabled: false,
-      db: null,
-      uid: null,
-      appId: typeof __app_id !== 'undefined' ? __app_id : 'phonefix-mobile-app',
-      async saveServiceDoc(record) {
-        if (!this.enabled || !this.db || !this.uid) return;
-        try {
-          const ref = doc(this.db, 'artifacts', this.appId, 'users', this.uid, 'services', record.id);
-          await setDoc(ref, record);
-        } catch (err) {
-          console.warn('Firestore saveServiceDoc fallback local:', err);
-        }
-      },
-      async deleteServiceDoc(id) {
-        if (!this.enabled || !this.db || !this.uid) return;
-        try {
-          const ref = doc(this.db, 'artifacts', this.appId, 'users', this.uid, 'services', id);
-          await deleteDoc(ref);
-        } catch (err) {
-          console.warn('Firestore deleteServiceDoc fallback local:', err);
-        }
-      },
-      async saveClientDoc(client) {
-        if (!this.enabled || !this.db || !this.uid) return;
-        try {
-          const ref = doc(this.db, 'artifacts', this.appId, 'users', this.uid, 'clients', client.id);
-          await setDoc(ref, client);
-        } catch (err) {
-          console.warn('Firestore saveClientDoc fallback local:', err);
-        }
-      },
-      async deleteClientDoc(id) {
-        if (!this.enabled || !this.db || !this.uid) return;
-        try {
-          const ref = doc(this.db, 'artifacts', this.appId, 'users', this.uid, 'clients', id);
-          await deleteDoc(ref);
-        } catch (err) {
-          console.warn('Firestore deleteClientDoc fallback local:', err);
-        }
-      }
-    };
-
-    (async function initCloudSync() {
-      try {
-        if (typeof __firebase_config === 'undefined' || !__firebase_config) return;
-        const config = typeof __firebase_config === 'string' ? JSON.parse(__firebase_config) : __firebase_config;
-        if (!config || !config.apiKey) return;
-
-        const app = initializeApp(config);
-        const auth = getAuth(app);
-        const db = getFirestore(app);
-        window.__firebaseBridge.db = db;
-
-        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-          await signInWithCustomToken(auth, __initial_auth_token);
-        } else {
-          await signInAnonymously(auth);
-        }
-
-        onAuthStateChanged(auth, (user) => {
-          if (!user) return;
-          window.__firebaseBridge.uid = user.uid;
-          window.__firebaseBridge.enabled = true;
-
-          const dot = document.getElementById('syncStatusDot');
-          const txt = document.getElementById('syncStatusText');
-          if (dot) dot.classList.remove('local');
-          if (txt) txt.textContent = 'Nuvem Conectada';
-
-          const appId = window.__firebaseBridge.appId;
-          const servicesCol = collection(db, 'artifacts', appId, 'users', user.uid, 'services');
-          onSnapshot(servicesCol, (snap) => {
-            if (snap.empty) return;
-            const cloudList = [];
-            snap.forEach(d => cloudList.push(d.data()));
-            cloudList.sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
-            localStorage.setItem('phonefix_services_v1', JSON.stringify(cloudList));
-            if (typeof window.refreshAllViews === 'function') window.refreshAllViews();
-          }, (err) => console.warn('Snapshot services:', err));
-
-          const clientsCol = collection(db, 'artifacts', appId, 'users', user.uid, 'clients');
-          onSnapshot(clientsCol, (snap) => {
-            if (snap.empty) return;
-            const cloudClients = [];
-            snap.forEach(d => cloudClients.push(d.data()));
-            localStorage.setItem('phonefix_clients_v1', JSON.stringify(cloudClients));
-          }, (err) => console.warn('Snapshot clients:', err));
-        });
-      } catch (e) {
-        console.info('Operando em modo armazenamento local.');
-      }
-    })();
-  </script>
+  <!-- ==================== TOAST STACK ==================== -->
+  <div class="toast-stack" id="toastStack"></div>
 
   <script>
     /* =====================================================================
-       STORAGE KEYS & DEFAULT CATALOG
+       1. FIREBASE CONFIG (OPTIONAL) & STORAGE KEYS
     ===================================================================== */
+    // Fill firebaseConfig to enable realtime cloud sync across devices;
+    // when apiKey is empty, the app seamlessly uses localStorage persistence.
+    const FIREBASE_CONFIG = {
+      apiKey: "",
+      authDomain: "",
+      projectId: "",
+      storageBucket: "",
+      messagingSenderId: "",
+      appId: ""
+    };
+
     const STORAGE_KEYS = {
       SERVICES: 'phonefix_services_v1',
       CLIENTS: 'phonefix_clients_v1',
-      CATALOG: 'phonefix_catalog_v1'
+      CATALOG: 'phonefix_catalog_v1',
+      EXPENSES: 'phonefix_expenses_v1'
     };
 
     const DEFAULT_CATALOG = {
-      'Samsung': ['Galaxy A10', 'Galaxy A14', 'Galaxy A15', 'Galaxy A24', 'Galaxy A34', 'Galaxy A54', 'Galaxy A55', 'Galaxy S21', 'Galaxy S22', 'Galaxy S23', 'Galaxy S24 Ultra', 'Outro Modelo'],
-      'Apple': ['iPhone 7', 'iPhone 8 Plus', 'iPhone XR', 'iPhone 11', 'iPhone 12', 'iPhone 13', 'iPhone 13 Pro Max', 'iPhone 14', 'iPhone 14 Pro Max', 'iPhone 15', 'iPhone 15 Pro Max', 'Outro Modelo'],
-      'Motorola': ['Moto G22', 'Moto G23', 'Moto G24', 'Moto G32', 'Moto G52', 'Moto G54', 'Moto G84', 'Moto Edge 30', 'Moto Edge 40', 'Outro Modelo'],
-      'Xiaomi': ['Redmi 9A', 'Redmi 10C', 'Redmi 12', 'Redmi 13C', 'Redmi Note 11', 'Redmi Note 12', 'Redmi Note 13', 'Poco X5 Pro', 'Poco X6 Pro', 'Outro Modelo'],
-      'Realme': ['Realme C53', 'Realme C55', 'Realme C67', 'Realme 11 Pro', 'Outro Modelo'],
-      'LG': ['K22', 'K41S', 'K51S', 'K52', 'K61', 'Outro Modelo'],
-      'Outro': ['Outro Modelo']
+      'Samsung': ['Galaxy A05', 'Galaxy A14', 'Galaxy A15', 'Galaxy A24', 'Galaxy A34', 'Galaxy A54', 'Galaxy A55', 'Galaxy S21', 'Galaxy S22', 'Galaxy S23', 'Galaxy S24 Ultra'],
+      'Apple': ['iPhone 8 Plus', 'iPhone XR', 'iPhone 11', 'iPhone 12', 'iPhone 13', 'iPhone 13 Pro Max', 'iPhone 14', 'iPhone 14 Pro Max', 'iPhone 15', 'iPhone 15 Pro Max', 'iPhone 16'],
+      'Motorola': ['Moto G23', 'Moto G24', 'Moto G34', 'Moto G54', 'Moto G84', 'Moto Edge 30', 'Moto Edge 40', 'Moto Edge 50'],
+      'Xiaomi': ['Redmi 12', 'Redmi 13C', 'Redmi Note 11', 'Redmi Note 12', 'Redmi Note 13', 'Poco X5 Pro', 'Poco X6 Pro'],
+      'Realme': ['Realme C53', 'Realme C55', 'Realme C67', 'Realme 12'],
+      'LG': ['K22', 'K41S', 'K52', 'K61']
     };
 
-    const FALLBACK_STATES = [
-      { sigla: 'BA', nome: 'Bahia' },
-      { sigla: 'AC', nome: 'Acre' }, { sigla: 'AL', nome: 'Alagoas' }, { sigla: 'AP', nome: 'Amapá' },
-      { sigla: 'AM', nome: 'Amazonas' }, { sigla: 'CE', nome: 'Ceará' }, { sigla: 'DF', nome: 'Distrito Federal' },
-      { sigla: 'ES', nome: 'Espírito Santo' }, { sigla: 'GO', nome: 'Goiás' }, { sigla: 'MA', nome: 'Maranhão' },
-      { sigla: 'MT', nome: 'Mato Grosso' }, { sigla: 'MS', nome: 'Mato Grosso do Sul' }, { sigla: 'MG', nome: 'Minas Gerais' },
-      { sigla: 'PA', nome: 'Pará' }, { sigla: 'PB', nome: 'Paraíba' }, { sigla: 'PR', nome: 'Paraná' },
-      { sigla: 'PE', nome: 'Pernambuco' }, { sigla: 'PI', nome: 'Piauí' }, { sigla: 'RJ', nome: 'Rio de Janeiro' },
-      { sigla: 'RN', nome: 'Rio Grande do Norte' }, { sigla: 'RS', nome: 'Rio Grande do Sul' }, { sigla: 'RO', nome: 'Rondônia' },
-      { sigla: 'RR', nome: 'Roraima' }, { sigla: 'SC', nome: 'Santa Catarina' }, { sigla: 'SP', nome: 'São Paulo' },
-      { sigla: 'SE', nome: 'Sergipe' }, { sigla: 'TO', nome: 'Tocantins' }
+    const BRAZIL_STATES = [
+      { uf: 'BA', name: 'Bahia' },
+      { uf: 'AC', name: 'Acre' }, { uf: 'AL', name: 'Alagoas' }, { uf: 'AP', name: 'Amapá' },
+      { uf: 'AM', name: 'Amazonas' }, { uf: 'CE', name: 'Ceará' }, { uf: 'DF', name: 'Distrito Federal' },
+      { uf: 'ES', name: 'Espírito Santo' }, { uf: 'GO', name: 'Goiás' }, { uf: 'MA', name: 'Maranhão' },
+      { uf: 'MT', name: 'Mato Grosso' }, { uf: 'MS', name: 'Mato Grosso do Sul' }, { uf: 'MG', name: 'Minas Gerais' },
+      { uf: 'PA', name: 'Pará' }, { uf: 'PB', name: 'Paraíba' }, { uf: 'PR', name: 'Paraná' },
+      { uf: 'PE', name: 'Pernambuco' }, { uf: 'PI', name: 'Piauí' }, { uf: 'RJ', name: 'Rio de Janeiro' },
+      { uf: 'RN', name: 'Rio Grande do Norte' }, { uf: 'RS', name: 'Rio Grande do Sul' }, { uf: 'RO', name: 'Rondônia' },
+      { uf: 'RR', name: 'Roraima' }, { uf: 'SC', name: 'Santa Catarina' }, { uf: 'SP', name: 'São Paulo' },
+      { uf: 'SE', name: 'Sergipe' }, { uf: 'TO', name: 'Tocantins' }
     ];
 
-    const FALLBACK_BA_CITIES = [
+    const BAHIA_CITIES_FALLBACK = [
       'Irecê', 'Lapão', 'João Dourado', 'São Gabriel', 'Presidente Dutra', 'Uibaí',
       'Central', 'Jussara', 'Ibipeba', 'Barra do Mendes', 'Canarana', 'Barro Alto',
       'Cafarnaum', 'Mulungu do Morro', 'Souto Soares', 'América Dourada', 'Morro do Chapéu',
       'Xique-Xique', 'Gentio do Ouro', 'Itaguaçu da Bahia', 'Ibititá', 'Salvador', 'Feira de Santana'
     ];
 
-    let editingServiceId = null;
-    let selectedClientId = null;
-    let capturedPhotos = [];
-    let cameraStream = null;
-    let currentCatalogModalType = 'brand';
-    let currentCitiesList = [...FALLBACK_BA_CITIES];
+    /* =====================================================================
+       2. RUNTIME STATE
+    ===================================================================== */
+    let servicesData = [];
+    let clientsData = [];
+    let catalogData = {};
+    let expensesData = [];
+    let ibgeCitiesCache = {};
 
-    // Filtros da aba Serviços
-    let serviceClientQuery = '';
-    let servicePaymentFilter = 'ALL';
+    let editingServiceId = null;
+    let formPhotos = [];
+    let activePaymentFilter = 'ALL';
+    let selectedClientFilterName = '';
+    let catalogModalMode = 'brand';
+    let firestoreDb = null;
+    let isCloudSynced = false;
 
     /* =====================================================================
-       STORAGE & CURRENCY HELPERS
+       3. CURRENCY & INPUT MASK HELPERS (FIXED R$ + CENTAVO MASK 0,00)
     ===================================================================== */
-    function getServices() {
-      try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEYS.SERVICES)) || [];
-      } catch {
-        return [];
-      }
+    function formatCentsToBRL(cents) {
+      const safeCents = Math.max(0, Number(cents) || 0);
+      const reais = Math.floor(safeCents / 100);
+      const rem = String(safeCents % 100).padStart(2, '0');
+      const reaisFormatted = reais.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      return `${reaisFormatted},${rem}`;
     }
 
-    function saveServices(list) {
-      localStorage.setItem(STORAGE_KEYS.SERVICES, JSON.stringify(list));
-      updateServicesBadge();
+    function parseBRLInputToCents(formattedStr) {
+      const digits = String(formattedStr || '').replace(/\D/g, '');
+      return digits ? parseInt(digits, 10) : 0;
     }
 
-    function getClients() {
-      try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEYS.CLIENTS)) || [];
-      } catch {
-        return [];
-      }
+    function formatCentsAsCurrency(cents) {
+      return `R$ ${formatCentsToBRL(cents)}`;
     }
 
-    function saveClients(list) {
-      localStorage.setItem(STORAGE_KEYS.CLIENTS, JSON.stringify(list));
+    function attachCentavoMask(inputEl) {
+      inputEl.addEventListener('input', (e) => {
+        const cents = parseBRLInputToCents(e.target.value);
+        e.target.value = formatCentsToBRL(cents);
+      });
+      inputEl.addEventListener('focus', (e) => {
+        setTimeout(() => {
+          const len = e.target.value.length;
+          e.target.setSelectionRange(len, len);
+        }, 0);
+      });
     }
 
-    function getCatalog() {
-      try {
-        const stored = JSON.parse(localStorage.getItem(STORAGE_KEYS.CATALOG));
-        if (stored && typeof stored === 'object' && Object.keys(stored).length > 0) {
-          return stored;
-        }
-      } catch {}
-      localStorage.setItem(STORAGE_KEYS.CATALOG, JSON.stringify(DEFAULT_CATALOG));
-      return { ...DEFAULT_CATALOG };
+    function maskPhoneInput(val) {
+      const d = String(val || '').replace(/\D/g, '').slice(0, 11);
+      if (d.length <= 2) return d;
+      if (d.length <= 6) return `(${d.slice(0, 2)}) ${d.slice(2)}`;
+      if (d.length <= 10) return `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}`;
+      return `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`;
     }
 
-    function saveCatalog(cat) {
-      localStorage.setItem(STORAGE_KEYS.CATALOG, JSON.stringify(cat));
-    }
-
-    function formatCurrencyDigits(rawValue) {
-      const digits = String(rawValue || '').replace(/\D/g, '');
-      const cents = parseInt(digits || '0', 10);
-      const amount = (cents / 100).toFixed(2);
-      const [intPart, decPart] = amount.split('.');
-      const formattedInt = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-      return `${formattedInt},${decPart}`;
-    }
-
-    function parseCurrencyToNumber(formattedStr) {
-      if (typeof formattedStr === 'number') return formattedStr;
-      if (!formattedStr) return 0;
-      const cleaned = String(formattedStr).replace(/[^\d,-]/g, '').replace(/\./g, '').replace(',', '.');
-      const num = parseFloat(cleaned);
-      return isNaN(num) ? 0 : num;
-    }
-
-    function formatNumberToBRL(num) {
-      const val = Number(num) || 0;
-      return val.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    function maskCpfInput(val) {
+      const d = String(val || '').replace(/\D/g, '').slice(0, 11);
+      if (d.length <= 3) return d;
+      if (d.length <= 6) return `${d.slice(0, 3)}.${d.slice(3)}`;
+      if (d.length <= 9) return `${d.slice(0, 3)}.${d.slice(3, 6)}.${d.slice(6)}`;
+      return `${d.slice(0, 3)}.${d.slice(3, 6)}.${d.slice(6, 9)}-${d.slice(9)}`;
     }
 
     function escapeHtml(str) {
@@ -1627,47 +1457,545 @@
         .replace(/"/g, '&quot;');
     }
 
-    /* =====================================================================
-       UI, TOAST & TAB NAVIGATION
-    ===================================================================== */
-    function showToast(message) {
-      const container = document.getElementById('toastContainer');
+    function showToast(msg) {
+      const stack = document.getElementById('toastStack');
       const el = document.createElement('div');
-      el.className = 'toast';
-      el.textContent = message;
-      container.appendChild(el);
+      el.className = 'toast-msg';
+      el.textContent = msg;
+      stack.appendChild(el);
       setTimeout(() => {
         el.style.opacity = '0';
         el.style.transition = 'opacity 0.25s ease';
         setTimeout(() => el.remove(), 260);
-      }, 2800);
+      }, 2600);
     }
 
-    function switchTab(tabId) {
-      document.querySelectorAll('.nav-tab').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.tab === tabId);
-      });
-      document.querySelectorAll('.tab-panel').forEach(panel => {
-        panel.classList.toggle('active', panel.id === tabId);
-      });
-      if (tabId === 'tab-services') {
-        renderServicesTab();
-      } else if (tabId === 'tab-payment') {
-        renderFinanceReport();
+    /* =====================================================================
+       4. PERSISTENCE (FIRESTORE + LOCALSTORAGE FALLBACK)
+    ===================================================================== */
+    function loadFromLocalStorage() {
+      try {
+        servicesData = JSON.parse(localStorage.getItem(STORAGE_KEYS.SERVICES)) || [];
+      } catch { servicesData = []; }
+
+      try {
+        clientsData = JSON.parse(localStorage.getItem(STORAGE_KEYS.CLIENTS)) || [];
+      } catch { clientsData = []; }
+
+      try {
+        const storedCat = JSON.parse(localStorage.getItem(STORAGE_KEYS.CATALOG));
+        catalogData = (storedCat && Object.keys(storedCat).length > 0) ? storedCat : { ...DEFAULT_CATALOG };
+      } catch { catalogData = { ...DEFAULT_CATALOG }; }
+
+      try {
+        expensesData = JSON.parse(localStorage.getItem(STORAGE_KEYS.EXPENSES)) || [];
+      } catch { expensesData = []; }
+    }
+
+    function persistAllLocal() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.SERVICES, JSON.stringify(servicesData));
+        localStorage.setItem(STORAGE_KEYS.CLIENTS, JSON.stringify(clientsData));
+        localStorage.setItem(STORAGE_KEYS.CATALOG, JSON.stringify(catalogData));
+        localStorage.setItem(STORAGE_KEYS.EXPENSES, JSON.stringify(expensesData));
+      } catch (err) {
+        console.warn('Erro ao salvar no localStorage:', err);
+      }
+      updateServicesCountBadge();
+    }
+
+    async function syncCollectionToCloud(collectionName, items) {
+      if (!isCloudSynced || !firestoreDb) return;
+      try {
+        const batch = firestoreDb.batch();
+        const colRef = firestoreDb.collection(`phonefix_${collectionName}`);
+        items.forEach((item) => {
+          if (item && item.id) {
+            batch.set(colRef.doc(String(item.id)), item, { merge: true });
+          }
+        });
+        await batch.commit();
+      } catch (err) {
+        console.warn(`Falha ao sincronizar ${collectionName} no Firestore:`, err);
       }
     }
 
-    function updateServicesBadge() {
-      document.getElementById('servicesCountBadge').textContent = getServices().length;
+    async function deleteDocFromCloud(collectionName, docId) {
+      if (!isCloudSynced || !firestoreDb || !docId) return;
+      try {
+        await firestoreDb.collection(`phonefix_${collectionName}`).doc(String(docId)).delete();
+      } catch (err) {
+        console.warn(`Falha ao remover ${docId} de ${collectionName}:`, err);
+      }
     }
 
-    window.refreshAllViews = function () {
-      updateServicesBadge();
-      renderServicesTab();
-      renderFinanceReport();
-    };
+    async function initFirebaseIfConfigured() {
+      if (!FIREBASE_CONFIG.apiKey || !FIREBASE_CONFIG.projectId || typeof firebase === 'undefined') {
+        setSyncBadge(false);
+        return;
+      }
 
-    function setCurrentDateTime() {
+      try {
+        if (!firebase.apps.length) {
+          firebase.initializeApp(FIREBASE_CONFIG);
+        }
+        await firebase.auth().signInAnonymously();
+        firestoreDb = firebase.firestore();
+        isCloudSynced = true;
+        setSyncBadge(true);
+
+        firestoreDb.collection('phonefix_services').onSnapshot((snap) => {
+          const cloudServices = [];
+          snap.forEach((doc) => cloudServices.push({ id: doc.id, ...doc.data() }));
+          if (cloudServices.length > 0 || servicesData.length === 0) {
+            servicesData = cloudServices.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+            localStorage.setItem(STORAGE_KEYS.SERVICES, JSON.stringify(servicesData));
+            updateServicesCountBadge();
+            renderServicesTab();
+            renderPaymentTab();
+          }
+        });
+
+        firestoreDb.collection('phonefix_clients').onSnapshot((snap) => {
+          const cloudClients = [];
+          snap.forEach((doc) => cloudClients.push({ id: doc.id, ...doc.data() }));
+          if (cloudClients.length > 0) {
+            clientsData = cloudClients;
+            localStorage.setItem(STORAGE_KEYS.CLIENTS, JSON.stringify(clientsData));
+          }
+        });
+
+        firestoreDb.collection('phonefix_expenses').onSnapshot((snap) => {
+          const cloudExpenses = [];
+          snap.forEach((doc) => cloudExpenses.push({ id: doc.id, ...doc.data() }));
+          if (cloudExpenses.length > 0 || expensesData.length === 0) {
+            expensesData = cloudExpenses.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+            localStorage.setItem(STORAGE_KEYS.EXPENSES, JSON.stringify(expensesData));
+            renderPaymentTab();
+          }
+        });
+      } catch (err) {
+        console.warn('Firebase não conectado, mantendo Modo Local:', err);
+        isCloudSynced = false;
+        setSyncBadge(false);
+      }
+    }
+
+    function setSyncBadge(online) {
+      const pill = document.getElementById('syncStatusPill');
+      const txt = document.getElementById('syncStatusText');
+      if (online) {
+        pill.classList.add('cloud');
+        txt.textContent = 'Sincronizado (Firebase)';
+      } else {
+        pill.classList.remove('cloud');
+        txt.textContent = 'Modo Local';
+      }
+    }
+
+    function updateServicesCountBadge() {
+      document.getElementById('servicesCountBadge').textContent = servicesData.length;
+    }
+
+    /* =====================================================================
+       5. TAB SWITCHING
+    ===================================================================== */
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+      document.querySelectorAll('.tab-section').forEach((s) => s.classList.remove('active'));
+
+      document.getElementById(tabId).classList.add('active');
+      if (tabId === 'tab-new') {
+        document.getElementById('tabBtnNew').classList.add('active');
+      } else if (tabId === 'tab-services') {
+        document.getElementById('tabBtnServices').classList.add('active');
+        renderServicesTab();
+      } else if (tabId === 'tab-payment') {
+        document.getElementById('tabBtnPayment').classList.add('active');
+        renderPaymentTab();
+      }
+    }
+
+    /* =====================================================================
+       6. STATES & IBGE MUNICIPALITIES AUTOCOMPLETE
+    ===================================================================== */
+    function initStateSelect() {
+      const sel = document.getElementById('clientState');
+      sel.innerHTML = '';
+      BRAZIL_STATES.forEach((st) => {
+        const opt = document.createElement('option');
+        opt.value = st.uf;
+        opt.textContent = `${st.uf} — ${st.name}`;
+        sel.appendChild(opt);
+      });
+      sel.value = 'BA';
+      sel.addEventListener('change', async () => {
+        await fetchCitiesForUF(sel.value);
+        document.getElementById('clientCity').value = sel.value === 'BA' ? 'Irecê' : '';
+      });
+    }
+
+    async function fetchCitiesForUF(uf) {
+      if (ibgeCitiesCache[uf]) return ibgeCitiesCache[uf];
+      let list = uf === 'BA' ? [...BAHIA_CITIES_FALLBACK] : [];
+      try {
+        const resp = await fetch(`https://servicodados.ibge.gov.br/api/v1/localidades/estados/${uf}/municipios?orderBy=nome`);
+        if (resp.ok) {
+          const json = await resp.json();
+          if (Array.isArray(json) && json.length > 0) {
+            list = json.map((m) => m.nome);
+          }
+        }
+      } catch {}
+      ibgeCitiesCache[uf] = list;
+      return list;
+    }
+
+    async function openCityDropdown() {
+      const uf = document.getElementById('clientState').value || 'BA';
+      const query = document.getElementById('clientCity').value.trim().toLowerCase();
+      const allCities = await fetchCitiesForUF(uf);
+      const matches = allCities
+        .filter((c) => !query || c.toLowerCase().includes(query))
+        .slice(0, 25);
+
+      const dd = document.getElementById('cityDropdown');
+      dd.innerHTML = '';
+      if (matches.length === 0) {
+        dd.classList.remove('open');
+        return;
+      }
+
+      matches.forEach((cityName) => {
+        const row = document.createElement('div');
+        row.className = 'autocomplete-option';
+        row.innerHTML = `<span class="autocomplete-opt-main">${escapeHtml(cityName)}</span><span class="autocomplete-opt-sub">${escapeHtml(uf)}</span>`;
+        row.onclick = () => {
+          document.getElementById('clientCity').value = cityName;
+          dd.classList.remove('open');
+        };
+        dd.appendChild(row);
+      });
+      dd.classList.add('open');
+    }
+
+    /* =====================================================================
+       7. CLIENT AUTOCOMPLETE (FORM & SERVICES FILTER)
+    ===================================================================== */
+    function getAllKnownClients() {
+      const map = new Map();
+      clientsData.forEach((c) => {
+        if (c && c.name) {
+          map.set(c.name.trim().toLowerCase(), { ...c });
+        }
+      });
+      servicesData.forEach((s) => {
+        const key = (s.clientName || '').trim().toLowerCase();
+        if (!key) return;
+        if (!map.has(key)) {
+          map.set(key, {
+            id: 'srv_cli_' + key,
+            name: s.clientName.trim(),
+            phone: s.clientPhone || '',
+            cpf: s.clientCpf || '',
+            address: s.clientAddress || '',
+            state: s.clientState || 'BA',
+            city: s.clientCity || 'Irecê'
+          });
+        } else {
+          const existing = map.get(key);
+          if (!existing.phone && s.clientPhone) existing.phone = s.clientPhone;
+          if (!existing.cpf && s.clientCpf) existing.cpf = s.clientCpf;
+          if (!existing.address && s.clientAddress) existing.address = s.clientAddress;
+        }
+      });
+      return Array.from(map.values()).sort((a, b) => a.name.localeCompare(b.name));
+    }
+
+    function openFormClientDropdown() {
+      const q = document.getElementById('clientName').value.trim().toLowerCase();
+      const clients = getAllKnownClients().filter((c) => !q || c.name.toLowerCase().includes(q) || (c.phone || '').includes(q));
+      const dd = document.getElementById('clientDropdown');
+      dd.innerHTML = '';
+
+      if (clients.length === 0) {
+        dd.classList.remove('open');
+        return;
+      }
+
+      clients.slice(0, 12).forEach((c) => {
+        const row = document.createElement('div');
+        row.className = 'autocomplete-option';
+        row.innerHTML = `
+          <div>
+            <div class="autocomplete-opt-main">${escapeHtml(c.name)}</div>
+            <div class="autocomplete-opt-sub">${escapeHtml(c.phone || 'Sem telefone')}${c.city ? ' &bull; ' + escapeHtml(c.city) : ''}</div>
+          </div>
+          <span class="autocomplete-opt-pill">Preencher</span>
+        `;
+        row.onclick = async () => {
+          document.getElementById('clientName').value = c.name;
+          if (c.phone) document.getElementById('clientPhone').value = c.phone;
+          if (c.cpf) document.getElementById('clientCpf').value = c.cpf;
+          if (c.address) document.getElementById('clientAddress').value = c.address;
+          if (c.state) {
+            document.getElementById('clientState').value = c.state;
+            await fetchCitiesForUF(c.state);
+          }
+          if (c.city) document.getElementById('clientCity').value = c.city;
+          dd.classList.remove('open');
+        };
+        dd.appendChild(row);
+      });
+      dd.classList.add('open');
+    }
+
+    function upsertClientFromService(record) {
+      const cleanName = (record.clientName || '').trim();
+      if (!cleanName) return;
+      const idx = clientsData.findIndex((c) => (c.name || '').trim().toLowerCase() === cleanName.toLowerCase());
+      const payload = {
+        id: idx >= 0 ? clientsData[idx].id : ('cli_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6)),
+        name: cleanName,
+        phone: record.clientPhone || (idx >= 0 ? clientsData[idx].phone : '') || '',
+        cpf: record.clientCpf || (idx >= 0 ? clientsData[idx].cpf : '') || '',
+        address: record.clientAddress || (idx >= 0 ? clientsData[idx].address : '') || '',
+        state: record.clientState || (idx >= 0 ? clientsData[idx].state : 'BA') || 'BA',
+        city: record.clientCity || (idx >= 0 ? clientsData[idx].city : 'Irecê') || 'Irecê',
+        updatedAt: Date.now()
+      };
+      if (idx >= 0) {
+        clientsData[idx] = payload;
+      } else {
+        clientsData.push(payload);
+      }
+    }
+
+    /* =====================================================================
+       8. BRAND & MODEL AUTOCOMPLETE + QUICK ADD MODAL
+    ===================================================================== */
+    function openBrandDropdown() {
+      const q = document.getElementById('deviceBrand').value.trim().toLowerCase();
+      const brands = Object.keys(catalogData).filter((b) => !q || b.toLowerCase().includes(q));
+      const dd = document.getElementById('brandDropdown');
+      dd.innerHTML = '';
+
+      if (brands.length === 0) {
+        dd.classList.remove('open');
+        return;
+      }
+
+      brands.forEach((brand) => {
+        const count = (catalogData[brand] || []).length;
+        const row = document.createElement('div');
+        row.className = 'autocomplete-option';
+        row.innerHTML = `
+          <span class="autocomplete-opt-main">${escapeHtml(brand)}</span>
+          <span class="autocomplete-opt-pill">${count} modelo(s)</span>
+        `;
+        row.onclick = () => {
+          document.getElementById('deviceBrand').value = brand;
+          dd.classList.remove('open');
+          openModelDropdown();
+        };
+        dd.appendChild(row);
+      });
+      dd.classList.add('open');
+    }
+
+    function openModelDropdown() {
+      const typedBrand = document.getElementById('deviceBrand').value.trim();
+      const q = document.getElementById('deviceModel').value.trim().toLowerCase();
+
+      let candidateModels = [];
+      if (typedBrand && catalogData[typedBrand]) {
+        candidateModels = [...catalogData[typedBrand]];
+      } else {
+        const matchedBrandKey = Object.keys(catalogData).find((k) => k.toLowerCase() === typedBrand.toLowerCase());
+        if (matchedBrandKey) {
+          candidateModels = [...catalogData[matchedBrandKey]];
+        } else {
+          Object.values(catalogData).forEach((arr) => {
+            if (Array.isArray(arr)) candidateModels.push(...arr);
+          });
+          candidateModels = Array.from(new Set(candidateModels));
+        }
+      }
+
+      const filtered = candidateModels.filter((m) => !q || m.toLowerCase().includes(q)).slice(0, 20);
+      const dd = document.getElementById('modelDropdown');
+      dd.innerHTML = '';
+
+      if (filtered.length === 0) {
+        dd.classList.remove('open');
+        return;
+      }
+
+      filtered.forEach((model) => {
+        const row = document.createElement('div');
+        row.className = 'autocomplete-option';
+        row.innerHTML = `<span class="autocomplete-opt-main">${escapeHtml(model)}</span>`;
+        row.onclick = () => {
+          document.getElementById('deviceModel').value = model;
+          dd.classList.remove('open');
+        };
+        dd.appendChild(row);
+      });
+      dd.classList.add('open');
+    }
+
+    function openCatalogModal(mode) {
+      catalogModalMode = mode;
+      const modal = document.getElementById('catalogModal');
+      const title = document.getElementById('catalogModalTitle');
+      const label = document.getElementById('catalogNameLabel');
+      const pickerWrap = document.getElementById('catalogBrandPickerGroup');
+      const picker = document.getElementById('catalogBrandPicker');
+      const input = document.getElementById('catalogNameInput');
+
+      input.value = '';
+      if (mode === 'brand') {
+        title.textContent = 'Cadastrar Nova Marca';
+        label.textContent = 'Nome da Marca';
+        pickerWrap.style.display = 'none';
+      } else {
+        title.textContent = 'Cadastrar Novo Modelo';
+        label.textContent = 'Nome do Modelo';
+        pickerWrap.style.display = 'flex';
+        picker.innerHTML = '';
+        const currentBrand = document.getElementById('deviceBrand').value.trim();
+        Object.keys(catalogData).forEach((b) => {
+          const opt = document.createElement('option');
+          opt.value = b;
+          opt.textContent = b;
+          picker.appendChild(opt);
+        });
+        if (currentBrand && catalogData[currentBrand]) {
+          picker.value = currentBrand;
+        }
+      }
+
+      modal.classList.add('open');
+      setTimeout(() => input.focus(), 40);
+    }
+
+    function closeCatalogModal() {
+      document.getElementById('catalogModal').classList.remove('open');
+    }
+
+    function saveCatalogEntry() {
+      const name = document.getElementById('catalogNameInput').value.trim();
+      if (!name) {
+        showToast('Digite um nome válido.');
+        return;
+      }
+
+      if (catalogModalMode === 'brand') {
+        if (!catalogData[name]) {
+          catalogData[name] = [];
+        }
+        document.getElementById('deviceBrand').value = name;
+        persistAllLocal();
+        showToast(`Marca "${name}" salva!`);
+      } else {
+        const brand = document.getElementById('catalogBrandPicker').value || 'Samsung';
+        if (!catalogData[brand]) catalogData[brand] = [];
+        if (!catalogData[brand].includes(name)) {
+          catalogData[brand].unshift(name);
+        }
+        document.getElementById('deviceBrand').value = brand;
+        document.getElementById('deviceModel').value = name;
+        persistAllLocal();
+        showToast(`Modelo "${name}" adicionado em ${brand}!`);
+      }
+
+      closeCatalogModal();
+    }
+
+    /* =====================================================================
+       9. PHOTOS (UP TO 4 PER SERVICE) & LIGHTBOX
+    ===================================================================== */
+    function handlePhotoFiles(fileList) {
+      if (!fileList || fileList.length === 0) return;
+
+      const availableSlots = 4 - formPhotos.length;
+      if (availableSlots <= 0) {
+        showToast('Limite máximo de 4 fotos por serviço atingido.');
+        return;
+      }
+
+      const filesToProcess = Array.from(fileList).slice(0, availableSlots);
+      filesToProcess.forEach((file) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            const maxDim = 800;
+            let w = img.width;
+            let h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w > h) {
+                h = Math.round((h * maxDim) / w);
+                w = maxDim;
+              } else {
+                w = Math.round((w * maxDim) / h);
+                h = maxDim;
+              }
+            }
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.75);
+
+            if (formPhotos.length < 4) {
+              formPhotos.push(compressedDataUrl);
+              renderFormPhotos();
+            }
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById('photoInput').value = '';
+    }
+
+    function removeFormPhoto(index) {
+      formPhotos.splice(index, 1);
+      renderFormPhotos();
+    }
+
+    function renderFormPhotos() {
+      document.getElementById('photoCounterLabel').textContent = `(${formPhotos.length}/4 fotos)`;
+      const grid = document.getElementById('formPhotoGrid');
+      grid.innerHTML = '';
+
+      formPhotos.forEach((src, idx) => {
+        const card = document.createElement('div');
+        card.className = 'photo-card';
+        card.innerHTML = `
+          <img src="${src}" alt="Foto ${idx + 1} do serviço" onclick="openPhotoLightbox('${src}')" />
+          <button type="button" class="photo-delete-btn" title="Remover foto" onclick="removeFormPhoto(${idx})">&times;</button>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function openPhotoLightbox(src) {
+      document.getElementById('photoLightboxImg').src = src;
+      document.getElementById('photoLightboxModal').classList.add('open');
+    }
+
+    function closePhotoLightbox() {
+      document.getElementById('photoLightboxModal').classList.remove('open');
+    }
+
+    /* =====================================================================
+       10. SERVICE FORM: SAVE, CLEAR, EDIT & INDIVIDUAL WHATSAPP
+    ===================================================================== */
+    function setDefaultDateAndTime() {
       const now = new Date();
       const yyyy = now.getFullYear();
       const mm = String(now.getMonth() + 1).padStart(2, '0');
@@ -1678,1150 +2006,653 @@
       document.getElementById('serviceTime').value = `${hh}:${min}`;
     }
 
-    /* =====================================================================
-       MASKS (PHONE & CPF)
-    ===================================================================== */
-    function maskPhone(val) {
-      const digits = val.replace(/\D/g, '').slice(0, 11);
-      if (digits.length <= 2) return digits;
-      if (digits.length <= 6) return `(${digits.slice(0, 2)}) ${digits.slice(2)}`;
-      if (digits.length <= 10) return `(${digits.slice(0, 2)}) ${digits.slice(2, 6)}-${digits.slice(6)}`;
-      return `(${digits.slice(0, 2)}) ${digits.slice(2, 7)}-${digits.slice(7)}`;
-    }
-
-    function maskCpf(val) {
-      const digits = val.replace(/\D/g, '').slice(0, 11);
-      if (digits.length <= 3) return digits;
-      if (digits.length <= 6) return `${digits.slice(0, 3)}.${digits.slice(3)}`;
-      if (digits.length <= 9) return `${digits.slice(0, 3)}.${digits.slice(3, 6)}.${digits.slice(6)}`;
-      return `${digits.slice(0, 3)}.${digits.slice(3, 6)}.${digits.slice(6, 9)}-${digits.slice(9)}`;
-    }
-
-    /* =====================================================================
-       CLIENT AUTOCOMPLETE & CRUD
-    ===================================================================== */
-    function updateClientActionState() {
-      const indicator = document.getElementById('clientEditIndicator');
-      const deleteBtn = document.getElementById('deleteClientBtn');
-      const saveBtn = document.getElementById('saveClientBtn');
-
-      if (selectedClientId) {
-        indicator.style.display = 'inline-block';
-        deleteBtn.style.display = 'inline-flex';
-        saveBtn.innerHTML = '&#128190; Atualizar Cliente';
-      } else {
-        indicator.style.display = 'none';
-        deleteBtn.style.display = 'none';
-        saveBtn.innerHTML = '&#128190; Salvar Cliente';
-      }
-    }
-
-    async function selectClientRecord(client) {
-      selectedClientId = client.id;
-      document.getElementById('clientName').value = client.name || '';
-      document.getElementById('clientPhone').value = client.phone || '';
-      document.getElementById('clientCpf').value = client.cpf || '';
-      document.getElementById('clientAddress').value = client.address || '';
-
-      const uf = client.state || 'BA';
-      document.getElementById('clientState').value = uf;
-      await loadCitiesForState(uf, client.city || (uf === 'BA' ? 'Irecê' : ''));
-      updateClientActionState();
-      document.getElementById('formClientDropdown').classList.remove('open');
-      showToast(`Cliente "${client.name}" selecionado.`);
-    }
-
-    function renderFormClientDropdown() {
-      const input = document.getElementById('clientName');
-      const dropdown = document.getElementById('formClientDropdown');
-      const q = input.value.trim().toLowerCase();
-      const clients = getClients().sort((a, b) => a.name.localeCompare(b.name));
-
-      const matches = q
-        ? clients.filter(c =>
-            (c.name || '').toLowerCase().includes(q) ||
-            (c.phone || '').toLowerCase().includes(q)
-          )
-        : clients;
-
-      if (matches.length === 0) {
-        dropdown.classList.remove('open');
-        return;
-      }
-
-      dropdown.innerHTML = '';
-      matches.slice(0, 12).forEach(c => {
-        const div = document.createElement('div');
-        div.className = 'autocomplete-item';
-        div.innerHTML = `
-          <span><strong>${escapeHtml(c.name)}</strong></span>
-          <span class="autocomplete-item-sub">${escapeHtml(c.phone || '')}</span>
-        `;
-        div.addEventListener('mousedown', (e) => {
-          e.preventDefault();
-          selectClientRecord(c);
-        });
-        dropdown.appendChild(div);
-      });
-      dropdown.classList.add('open');
-    }
-
-    function saveOrUpdateClient(silent = false) {
-      const name = document.getElementById('clientName').value.trim();
-      const phone = document.getElementById('clientPhone').value.trim();
-      const cpf = document.getElementById('clientCpf').value.trim();
-      const address = document.getElementById('clientAddress').value.trim();
-      const state = document.getElementById('clientState').value || 'BA';
-      const city = document.getElementById('clientCity').value.trim() || 'Irecê';
-
-      if (!name) {
-        if (!silent) {
-          showToast('Digite o nome do cliente antes de salvar.');
-          document.getElementById('clientName').focus();
-        }
-        return null;
-      }
-
-      const clients = getClients();
-      let targetIdx = -1;
-
-      if (selectedClientId) {
-        targetIdx = clients.findIndex(c => c.id === selectedClientId);
-      }
-      if (targetIdx === -1) {
-        targetIdx = clients.findIndex(c =>
-          c.name.trim().toLowerCase() === name.toLowerCase() ||
-          (phone && c.phone && c.phone.replace(/\D/g, '') === phone.replace(/\D/g, ''))
-        );
-      }
-
-      let savedClient;
-      if (targetIdx >= 0) {
-        savedClient = {
-          ...clients[targetIdx],
-          name,
-          phone,
-          cpf,
-          address,
-          state,
-          city,
-          updatedAt: new Date().toISOString()
-        };
-        clients[targetIdx] = savedClient;
-        if (!silent) showToast('Cadastro do cliente atualizado!');
-      } else {
-        savedClient = {
-          id: 'cli_' + Date.now(),
-          name,
-          phone,
-          cpf,
-          address,
-          state,
-          city,
-          createdAt: new Date().toISOString()
-        };
-        clients.push(savedClient);
-        if (!silent) showToast('Novo cliente salvo com sucesso!');
-      }
-
-      saveClients(clients);
-      if (window.__firebaseBridge) window.__firebaseBridge.saveClientDoc(savedClient);
-      selectedClientId = savedClient.id;
-      updateClientActionState();
-      return savedClient.id;
-    }
-
-    async function clearClientFields(silent = false) {
-      selectedClientId = null;
-      document.getElementById('clientName').value = '';
-      document.getElementById('clientPhone').value = '';
-      document.getElementById('clientCpf').value = '';
-      document.getElementById('clientAddress').value = '';
-      document.getElementById('clientState').value = 'BA';
-      await loadCitiesForState('BA', 'Irecê');
-      updateClientActionState();
-      if (!silent) {
-        document.getElementById('clientName').focus();
-        showToast('Campos do cliente limpos.');
-      }
-    }
-
-    async function deleteSelectedClient() {
-      if (!selectedClientId) return;
-      const clients = getClients();
-      const target = clients.find(c => c.id === selectedClientId);
-      if (!target) return;
-
-      const filtered = clients.filter(c => c.id !== selectedClientId);
-      saveClients(filtered);
-      if (window.__firebaseBridge) window.__firebaseBridge.deleteClientDoc(selectedClientId);
-      await clearClientFields(true);
-      showToast(`Cliente "${target.name}" excluído.`);
-    }
-
-    /* =====================================================================
-       IBGE STATES & CITIES (INTERACTIVE AUTOCOMPLETE)
-    ===================================================================== */
-    async function initStatesAndCities() {
-      const stateSelect = document.getElementById('clientState');
-      let states = FALLBACK_STATES;
-
-      try {
-        const res = await fetch('https://servicodados.ibge.gov.br/api/v1/localidades/estados?orderBy=nome');
-        if (res.ok) {
-          const data = await res.json();
-          if (Array.isArray(data) && data.length > 0) {
-            states = data.map(s => ({ sigla: s.sigla, nome: s.nome }));
-          }
-        }
-      } catch {}
-
-      stateSelect.innerHTML = '';
-      states.forEach(st => {
-        const opt = document.createElement('option');
-        opt.value = st.sigla;
-        opt.textContent = `${st.sigla} - ${st.nome}`;
-        stateSelect.appendChild(opt);
-      });
-
-      stateSelect.value = 'BA';
-      await loadCitiesForState('BA', 'Irecê');
-
-      stateSelect.addEventListener('change', () => {
-        const uf = stateSelect.value;
-        loadCitiesForState(uf, uf === 'BA' ? 'Irecê' : '');
-      });
-    }
-
-    async function loadCitiesForState(uf, defaultCity = '') {
-      const cityInput = document.getElementById('clientCity');
-      let cities = uf === 'BA' ? [...FALLBACK_BA_CITIES] : [];
-
-      try {
-        const res = await fetch(`https://servicodados.ibge.gov.br/api/v1/localidades/estados/${uf}/municipios?orderBy=nome`);
-        if (res.ok) {
-          const data = await res.json();
-          if (Array.isArray(data) && data.length > 0) {
-            cities = data.map(c => c.nome);
-          }
-        }
-      } catch {}
-
-      currentCitiesList = cities;
-      cityInput.value = defaultCity || '';
-    }
-
-    function renderCityDropdown() {
-      const input = document.getElementById('clientCity');
-      const dropdown = document.getElementById('cityDropdown');
-      const q = input.value.trim().toLowerCase();
-
-      const matches = q
-        ? currentCitiesList.filter(c => c.toLowerCase().includes(q))
-        : currentCitiesList;
-
-      if (matches.length === 0) {
-        dropdown.classList.remove('open');
-        return;
-      }
-
-      dropdown.innerHTML = '';
-      matches.slice(0, 15).forEach(cityName => {
-        const div = document.createElement('div');
-        div.className = 'autocomplete-item';
-        div.textContent = cityName;
-        div.addEventListener('mousedown', (e) => {
-          e.preventDefault();
-          input.value = cityName;
-          dropdown.classList.remove('open');
-        });
-        dropdown.appendChild(div);
-      });
-      dropdown.classList.add('open');
-    }
-
-    /* =====================================================================
-       DEVICE BRAND & MODEL INTERACTIVE AUTOCOMPLETE + QUICK ADD
-    ===================================================================== */
-    function renderBrandDropdown() {
-      const input = document.getElementById('deviceBrand');
-      const dropdown = document.getElementById('brandDropdown');
-      const catalog = getCatalog();
-      const brands = Object.keys(catalog);
-      const q = input.value.trim().toLowerCase();
-
-      const matches = q ? brands.filter(b => b.toLowerCase().includes(q)) : brands;
-      if (matches.length === 0) {
-        dropdown.classList.remove('open');
-        return;
-      }
-
-      dropdown.innerHTML = '';
-      matches.forEach(brandName => {
-        const div = document.createElement('div');
-        div.className = 'autocomplete-item';
-        div.innerHTML = `<strong>${escapeHtml(brandName)}</strong><span class="autocomplete-item-sub">${(catalog[brandName] || []).length} modelos</span>`;
-        div.addEventListener('mousedown', (e) => {
-          e.preventDefault();
-          input.value = brandName;
-          dropdown.classList.remove('open');
-          document.getElementById('deviceModel').value = '';
-          renderModelDropdown();
-        });
-        dropdown.appendChild(div);
-      });
-      dropdown.classList.add('open');
-    }
-
-    function renderModelDropdown() {
-      const brandVal = document.getElementById('deviceBrand').value.trim();
-      const input = document.getElementById('deviceModel');
-      const dropdown = document.getElementById('modelDropdown');
-      const catalog = getCatalog();
-
-      const matchedBrandKey = Object.keys(catalog).find(b => b.toLowerCase() === brandVal.toLowerCase());
-      let models = matchedBrandKey
-        ? catalog[matchedBrandKey]
-        : Object.values(catalog).flat();
-
-      models = [...new Set(models)];
-      const q = input.value.trim().toLowerCase();
-      const matches = q ? models.filter(m => m.toLowerCase().includes(q)) : models;
-
-      if (matches.length === 0) {
-        dropdown.classList.remove('open');
-        return;
-      }
-
-      dropdown.innerHTML = '';
-      matches.slice(0, 18).forEach(modelName => {
-        const div = document.createElement('div');
-        div.className = 'autocomplete-item';
-        div.textContent = modelName;
-        div.addEventListener('mousedown', (e) => {
-          e.preventDefault();
-          input.value = modelName;
-          dropdown.classList.remove('open');
-        });
-        dropdown.appendChild(div);
-      });
-      dropdown.classList.add('open');
-    }
-
-    function openCatalogModal(type) {
-      currentCatalogModalType = type;
-      const modal = document.getElementById('catalogModal');
-      const title = document.getElementById('catalogModalTitle');
-      const label = document.getElementById('modalInputLabel');
-      const brandWrap = document.getElementById('modalBrandSelectWrap');
-      const brandSelect = document.getElementById('modalBrandSelect');
-      const input = document.getElementById('modalInputName');
-
-      input.value = '';
-      if (type === 'brand') {
-        title.textContent = 'Cadastrar Nova Marca';
-        label.textContent = 'Nome da Marca';
-        brandWrap.style.display = 'none';
-      } else {
-        title.textContent = 'Cadastrar Novo Modelo';
-        label.textContent = 'Nome do Modelo';
-        brandWrap.style.display = 'flex';
-        const catalog = getCatalog();
-        brandSelect.innerHTML = '';
-        Object.keys(catalog).forEach(b => {
-          const opt = document.createElement('option');
-          opt.value = b;
-          opt.textContent = b;
-          brandSelect.appendChild(opt);
-        });
-        const currentBrand = document.getElementById('deviceBrand').value.trim();
-        const foundBrand = Object.keys(catalog).find(b => b.toLowerCase() === currentBrand.toLowerCase());
-        if (foundBrand) brandSelect.value = foundBrand;
-      }
-
-      modal.classList.add('open');
-      setTimeout(() => input.focus(), 50);
-    }
-
-    function closeCatalogModal() {
-      document.getElementById('catalogModal').classList.remove('open');
-    }
-
-    function saveCatalogItem() {
-      const name = document.getElementById('modalInputName').value.trim();
-      if (!name) {
-        showToast('Digite um nome válido.');
-        return;
-      }
-      const catalog = getCatalog();
-
-      if (currentCatalogModalType === 'brand') {
-        if (!catalog[name]) {
-          catalog[name] = ['Outro Modelo'];
-          saveCatalog(catalog);
-        }
-        document.getElementById('deviceBrand').value = name;
-        showToast(`Marca "${name}" cadastrada!`);
-      } else {
-        const brand = document.getElementById('modalBrandSelect').value;
-        if (!catalog[brand]) catalog[brand] = [];
-        if (!catalog[brand].includes(name)) {
-          catalog[brand].unshift(name);
-          saveCatalog(catalog);
-        }
-        document.getElementById('deviceBrand').value = brand;
-        document.getElementById('deviceModel').value = name;
-        showToast(`Modelo "${name}" adicionado em ${brand}!`);
-      }
-      closeCatalogModal();
-    }
-
-    /* =====================================================================
-       CAMERA & GALLERY PHOTOS (MAX 4)
-    ===================================================================== */
-    async function startCamera() {
-      if (capturedPhotos.length >= 4) {
-        showToast('Limite máximo de 4 fotos atingido.');
-        return;
-      }
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        showToast('Câmera ao vivo indisponível. Use "Escolher da Galeria".');
-        return;
-      }
-
-      try {
-        stopCamera();
-        cameraStream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 960 } },
-          audio: false
-        });
-        const video = document.getElementById('cameraVideo');
-        video.srcObject = cameraStream;
-        document.getElementById('cameraLiveArea').classList.add('active');
-      } catch {
-        showToast('Não foi possível abrir a câmera. Verifique as permissões.');
-      }
-    }
-
-    function stopCamera() {
-      if (cameraStream) {
-        cameraStream.getTracks().forEach(t => t.stop());
-        cameraStream = null;
-      }
-      const video = document.getElementById('cameraVideo');
-      if (video) video.srcObject = null;
-      const area = document.getElementById('cameraLiveArea');
-      if (area) area.classList.remove('active');
-    }
-
-    function capturePhoto() {
-      if (capturedPhotos.length >= 4) {
-        showToast('Limite de 4 fotos atingido.');
-        stopCamera();
-        return;
-      }
-      const video = document.getElementById('cameraVideo');
-      if (!video || !video.videoWidth) {
-        showToast('Aguarde a imagem da câmera carregar.');
-        return;
-      }
-
-      const canvas = document.getElementById('photoCaptureCanvas');
-      const maxW = 640;
-      const ratio = video.videoHeight / video.videoWidth;
-      canvas.width = maxW;
-      canvas.height = Math.round(maxW * ratio);
-      canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
-
-      capturedPhotos.push(canvas.toDataURL('image/jpeg', 0.72));
-      renderPhotoGallery();
-      showToast(`Foto ${capturedPhotos.length}/4 capturada!`);
-      if (capturedPhotos.length >= 4) stopCamera();
-    }
-
-    function handleGalleryFiles(event) {
-      const files = Array.from(event.target.files || []);
-      if (!files.length) return;
-
-      const remaining = 4 - capturedPhotos.length;
-      if (remaining <= 0) {
-        showToast('Limite máximo de 4 fotos atingido.');
-        event.target.value = '';
-        return;
-      }
-
-      files.slice(0, remaining).forEach(file => {
-        const reader = new FileReader();
-        reader.onload = (e) => {
-          const img = new Image();
-          img.onload = () => {
-            const canvas = document.getElementById('photoCaptureCanvas');
-            const maxW = 640;
-            const scale = img.width > maxW ? maxW / img.width : 1;
-            canvas.width = Math.round(img.width * scale);
-            canvas.height = Math.round(img.height * scale);
-            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-            if (capturedPhotos.length < 4) {
-              capturedPhotos.push(canvas.toDataURL('image/jpeg', 0.72));
-              renderPhotoGallery();
-            }
-          };
-          img.src = e.target.result;
-        };
-        reader.readAsDataURL(file);
-      });
-
-      event.target.value = '';
-    }
-
-    function removePhoto(idx) {
-      capturedPhotos.splice(idx, 1);
-      renderPhotoGallery();
-    }
-
-    function renderPhotoGallery() {
-      const gallery = document.getElementById('photoGallery');
-      const counterLabel = document.getElementById('photoCounterLabel');
-      counterLabel.textContent = `${capturedPhotos.length}/4 fotos anexadas`;
-      gallery.innerHTML = '';
-
-      capturedPhotos.forEach((src, idx) => {
-        const div = document.createElement('div');
-        div.className = 'photo-thumb';
-        div.innerHTML = `
-          <img src="${src}" alt="Foto ${idx + 1}" onclick="openPhotoPreviewModal('${src}')" style="cursor:pointer;" />
-          <button type="button" class="photo-remove-btn" title="Remover foto" onclick="removePhoto(${idx})">&times;</button>
-        `;
-        gallery.appendChild(div);
-      });
-    }
-
-    function openPhotoPreviewModal(src) {
-      document.getElementById('photoPreviewModalImg').src = src;
-      document.getElementById('photoPreviewModal').classList.add('open');
-    }
-
-    function closePhotoPreviewModal() {
-      document.getElementById('photoPreviewModal').classList.remove('open');
-    }
-
-    /* =====================================================================
-       FORM COLLECTION, VALIDATION & SAVE
-    ===================================================================== */
-    function collectServiceFormData() {
-      const existingList = getServices();
-      const existingItem = editingServiceId ? existingList.find(s => s.id === editingServiceId) : null;
-
-      return {
-        id: editingServiceId || ('srv_' + Date.now()),
-        date: document.getElementById('serviceDate').value,
-        time: document.getElementById('serviceTime').value,
-        client: {
-          name: document.getElementById('clientName').value.trim(),
-          phone: document.getElementById('clientPhone').value.trim(),
-          cpf: document.getElementById('clientCpf').value.trim(),
-          address: document.getElementById('clientAddress').value.trim(),
-          state: document.getElementById('clientState').value || 'BA',
-          city: document.getElementById('clientCity').value.trim() || 'Irecê'
-        },
-        device: {
-          brand: document.getElementById('deviceBrand').value.trim(),
-          model: document.getElementById('deviceModel').value.trim()
-        },
-        serviceValue: parseCurrencyToNumber(document.getElementById('serviceValue').value),
-        partValue: parseCurrencyToNumber(document.getElementById('partValue').value),
-        paymentStatus: document.getElementById('paymentStatus').value || 'Não Pago',
-        repair: document.getElementById('repairExecuted').value.trim(),
-        photos: [...capturedPhotos],
-        createdAt: existingItem?.createdAt || new Date().toISOString(),
-        updatedAt: new Date().toISOString()
-      };
-    }
-
-    function validateServiceForm(data) {
-      if (!data.client.name) {
-        showToast('Informe o Nome Completo do cliente.');
-        document.getElementById('clientName').focus();
-        return false;
-      }
-      if (!data.repair) {
-        showToast('Descreva o Reparo Executado no aparelho.');
-        document.getElementById('repairExecuted').focus();
-        return false;
-      }
-      return true;
-    }
-
-    function persistServiceRecord() {
-      const data = collectServiceFormData();
-      if (!validateServiceForm(data)) return null;
-
-      saveOrUpdateClient(true);
-
-      const list = getServices();
-      const idx = list.findIndex(item => item.id === data.id);
-      if (idx >= 0) {
-        list[idx] = data;
-      } else {
-        list.unshift(data);
-      }
-
-      try {
-        saveServices(list);
-      } catch {
-        data.photos = data.photos.slice(0, 1);
-        if (idx >= 0) list[idx] = data;
-        else list[0] = data;
-        saveServices(list);
-      }
-
-      if (window.__firebaseBridge) window.__firebaseBridge.saveServiceDoc(data);
-
-      editingServiceId = data.id;
-      document.getElementById('editingBanner').style.display = 'inline-block';
-      return data;
-    }
-
-    async function startNewService(silent = false) {
-      stopCamera();
+    async function clearServiceForm(silent = false) {
       editingServiceId = null;
-      selectedClientId = null;
-      document.getElementById('editingBanner').style.display = 'none';
+      document.getElementById('editingServiceBadge').style.display = 'none';
       document.getElementById('serviceForm').reset();
-      setCurrentDateTime();
+      setDefaultDateAndTime();
       document.getElementById('clientState').value = 'BA';
-      await loadCitiesForState('BA', 'Irecê');
+      await fetchCitiesForUF('BA');
+      document.getElementById('clientCity').value = 'Irecê';
       document.getElementById('serviceValue').value = '0,00';
       document.getElementById('partValue').value = '0,00';
       document.getElementById('paymentStatus').value = 'Não Pago';
-      capturedPhotos = [];
-      renderPhotoGallery();
-      updateClientActionState();
-      if (!silent) showToast('Formulário limpo.');
+      formPhotos = [];
+      renderFormPhotos();
+      if (!silent) {
+        showToast('Campos limpos.');
+      }
     }
 
-    function handleSaveService() {
-      const saved = persistServiceRecord();
-      if (!saved) return;
-      showToast('Serviço salvo com sucesso!');
-      startNewService(true);
-    }
-
-    /* =====================================================================
-       WHATSAPP RECEIPT & OPEN SERVICES REPORT (PHONEFIX BRANDED)
-    ===================================================================== */
-    function buildServiceWhatsAppText(srv) {
-      const dateStr = srv.date ? srv.date.split('-').reverse().join('/') : '';
-      const deviceStr = [srv.device.brand, srv.device.model].filter(Boolean).join(' ') || 'Aparelho não informado';
-      const valStr = formatNumberToBRL(srv.serviceValue);
-      const statusStr = srv.paymentStatus === 'Pago' ? '✅ Pago' : '⏳ Em Aberto (Não Pago)';
+    function buildSingleServiceWhatsAppMessage(srv) {
+      const dateBr = srv.date ? srv.date.split('-').reverse().join('/') : '';
+      const deviceFull = [srv.deviceBrand, srv.deviceModel].filter(Boolean).join(' ') || 'Aparelho não informado';
+      const valFormatted = formatCentsAsCurrency(srv.serviceValueCents || 0);
 
       return [
-        `📱 *Phonefix — Unlock • Reparo • Soluções Mobile*`,
+        `*PHONEFIX — Unlock • Reparo • Soluções Mobile*`,
         `_Seu aparelho sempre funcionando!_`,
         `━━━━━━━━━━━━━━━━━━━━━━`,
-        `*Data/Hora:* ${dateStr} às ${srv.time}`,
-        `*Cliente:* ${srv.client.name}`,
-        `*Aparelho:* ${deviceStr}`,
-        `*Reparo Executado:* ${srv.repair}`,
-        `*Valor do Serviço:* ${valStr}`,
-        `*Situação:* ${statusStr}`,
-        `━━━━━━━━━━━━━━━━━━━━━━`,
-        `Obrigado pela preferência!`
-      ].join('\n');
+        `*Cliente:* ${srv.clientName}`,
+        `*Data/Hora:* ${dateBr}${srv.time ? ' às ' + srv.time : ''}`,
+        `*Aparelho:* ${deviceFull}`,
+        srv.notes ? `*Reparo Executado:* ${srv.notes}` : null,
+        `*Valor do Serviço:* ${valFormatted}`,
+        `*Pagamento:* ${srv.paymentStatus}`,
+        `━━━━━━━━━━━━━━━━━━━━━━`
+      ].filter(Boolean).join('\n');
     }
 
-    function generatePhonefixBrandedCard(srv) {
-      const canvas = document.createElement('canvas');
-      canvas.width = 760;
-      canvas.height = 510;
-      const ctx = canvas.getContext('2d');
-
-      // Fundo tecnológico escuro Phonefix
-      const bgGrad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-      bgGrad.addColorStop(0, '#030610');
-      bgGrad.addColorStop(0.55, '#071128');
-      bgGrad.addColorStop(1, '#040918');
-      ctx.fillStyle = bgGrad;
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      ctx.strokeStyle = '#1D8BFF';
-      ctx.lineWidth = 3;
-      ctx.strokeRect(14, 14, canvas.width - 28, canvas.height - 28);
-
-      // Emblema smartphone + cadeado + órbita azul
-      ctx.save();
-      ctx.translate(42, 28);
-      ctx.strokeStyle = 'rgba(29, 139, 255, 0.55)';
-      ctx.lineWidth = 5;
-      ctx.lineCap = 'round';
-      ctx.beginPath();
-      ctx.moveTo(16, 44);
-      ctx.bezierCurveTo(6, 54, 18, 66, 46, 65);
-      ctx.bezierCurveTo(70, 64, 82, 48, 74, 38);
-      ctx.stroke();
-
-      ctx.save();
-      ctx.translate(45, 44);
-      ctx.rotate((16 * Math.PI) / 180);
-      ctx.fillStyle = '#061026';
-      ctx.strokeStyle = '#F8FAFC';
-      ctx.lineWidth = 3.8;
-      ctx.beginPath();
-      ctx.roundRect(-17, -30, 34, 60, 6);
-      ctx.fill();
-      ctx.stroke();
-
-      // Cadeado branco
-      ctx.strokeStyle = '#FFFFFF';
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.arc(0, -4, 6.5, Math.PI, 0, false);
-      ctx.lineTo(6.5, 2);
-      ctx.moveTo(-6.5, -4);
-      ctx.lineTo(-6.5, 2);
-      ctx.stroke();
-
-      ctx.fillStyle = '#FFFFFF';
-      ctx.beginPath();
-      ctx.roundRect(-9.5, 1, 19, 14, 3);
-      ctx.fill();
-      ctx.restore();
-
-      // Arco frontal da órbita
-      ctx.strokeStyle = '#1D8BFF';
-      ctx.lineWidth = 5.5;
-      ctx.beginPath();
-      ctx.moveTo(12, 50);
-      ctx.bezierCurveTo(10, 62, 32, 68, 56, 62);
-      ctx.bezierCurveTo(74, 57, 82, 46, 76, 39);
-      ctx.stroke();
-      ctx.restore();
-
-      // Logotipo Phonefix
-      ctx.font = 'italic 900 34px Inter, Arial, sans-serif';
-      ctx.fillStyle = '#FFFFFF';
-      ctx.fillText('Phone', 142, 66);
-      const phoneWidth = ctx.measureText('Phone').width;
-      ctx.fillStyle = '#1D8BFF';
-      ctx.fillText('fix', 142 + phoneWidth, 66);
-
-      ctx.fillStyle = '#E2E8F0';
-      ctx.font = '700 11px Inter, Arial, sans-serif';
-      ctx.fillText('UNLOCK  •  REPARO  •  SOLUÇÕES MOBILE', 142, 86);
-
-      ctx.fillStyle = '#38BDF8';
-      ctx.font = 'italic 600 13px Georgia, serif';
-      ctx.fillText('Seu aparelho sempre funcionando!', 142, 105);
-
-      // Data / Hora à direita
-      const dateStr = srv.date ? srv.date.split('-').reverse().join('/') : '';
-      ctx.fillStyle = 'rgba(29, 139, 255, 0.16)';
-      ctx.fillRect(556, 36, 166, 58);
-      ctx.strokeStyle = '#38BDF8';
-      ctx.lineWidth = 1.5;
-      ctx.strokeRect(556, 36, 166, 58);
-
-      ctx.fillStyle = '#38BDF8';
-      ctx.font = '800 14px Inter, Arial, sans-serif';
-      ctx.fillText('REGISTRO DE SERVIÇO', 568, 60);
-      ctx.fillStyle = '#CBD5E1';
-      ctx.font = '600 13px Inter, Arial, sans-serif';
-      ctx.fillText(`${dateStr} • ${srv.time}`, 568, 81);
-
-      ctx.strokeStyle = 'rgba(56, 189, 248, 0.35)';
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      ctx.moveTo(36, 124);
-      ctx.lineTo(724, 124);
-      ctx.stroke();
-
-      const deviceStr = [srv.device.brand, srv.device.model].filter(Boolean).join(' ') || 'Não especificado';
-      const valStr = formatNumberToBRL(srv.serviceValue);
-      const statusStr = srv.paymentStatus === 'Pago' ? 'PAGO' : 'EM ABERTO (NÃO PAGO)';
-
-      const rows = [
-        ['Cliente:', srv.client.name],
-        ['Aparelho:', deviceStr],
-        ['Reparo:', srv.repair.slice(0, 62)],
-        ['Valor:', valStr],
-        ['Pagamento:', statusStr]
-      ];
-
-      let y = 166;
-      rows.forEach(([lbl, val]) => {
-        ctx.fillStyle = '#38BDF8';
-        ctx.font = '700 15px Inter, Arial, sans-serif';
-        ctx.fillText(lbl, 38, y);
-
-        ctx.fillStyle = lbl === 'Pagamento:'
-          ? (srv.paymentStatus === 'Pago' ? '#34D399' : '#FBBF24')
-          : '#F8FAFC';
-        ctx.font = '600 15px Inter, Arial, sans-serif';
-        ctx.fillText(val, 165, y);
-
-        ctx.strokeStyle = 'rgba(255,255,255,0.08)';
-        ctx.beginPath();
-        ctx.moveTo(38, y + 14);
-        ctx.lineTo(722, y + 14);
-        ctx.stroke();
-        y += 54;
-      });
-
-      ctx.fillStyle = '#94A3B8';
-      ctx.font = '600 12px Inter, Arial, sans-serif';
-      ctx.fillText('QUALIDADE  •  AGILIDADE  •  CONFIANÇA', 38, 464);
-
-      return canvas.toDataURL('image/png');
-    }
-
-    function openWhatsAppForService(srv) {
-      const digits = (srv.client.phone || '').replace(/\D/g, '');
-      const rawMessage = buildServiceWhatsAppText(srv);
-      const encoded = encodeURIComponent(rawMessage);
-      const waUrl = digits
+    function openWhatsAppWithText(phone, messageText) {
+      const digits = String(phone || '').replace(/\D/g, '');
+      const encoded = encodeURIComponent(messageText);
+      const url = digits
         ? `https://wa.me/${digits.startsWith('55') ? digits : '55' + digits}?text=${encoded}`
         : `https://wa.me/?text=${encoded}`;
-
-      const cardDataUrl = generatePhonefixBrandedCard(srv);
-      document.getElementById('whatsappCardPreviewImg').src = cardDataUrl;
-
-      document.getElementById('btnDownloadWaCard').onclick = () => {
-        const a = document.createElement('a');
-        a.href = cardDataUrl;
-        a.download = `Phonefix_Servico_${srv.client.name.replace(/\s+/g, '_')}.png`;
-        a.click();
-        showToast('Comprovante baixado!');
-      };
-
-      document.getElementById('btnOpenWaChat').onclick = async () => {
-        try {
-          if (navigator.share && navigator.canShare) {
-            const resp = await fetch(cardDataUrl);
-            const blob = await resp.blob();
-            const file = new File([blob], `Phonefix_Comprovante.png`, { type: 'image/png' });
-            if (navigator.canShare({ files: [file] })) {
-              await navigator.share({
-                files: [file],
-                title: 'Comprovante de Serviço — Phonefix',
-                text: rawMessage
-              });
-              closeWhatsAppCardModal();
-              return;
-            }
-          }
-        } catch (err) {
-          if (err && err.name === 'AbortError') return;
-        }
-        window.open(waUrl, '_blank', 'noopener,noreferrer');
-      };
-
-      document.getElementById('whatsappCardModal').classList.add('open');
+      window.open(url, '_blank', 'noopener,noreferrer');
     }
 
-    function closeWhatsAppCardModal() {
-      document.getElementById('whatsappCardModal').classList.remove('open');
-    }
+    async function saveServiceRecord(sendWhatsAppAfter) {
+      const date = document.getElementById('serviceDate').value;
+      const time = document.getElementById('serviceTime').value;
+      const clientName = document.getElementById('clientName').value.trim();
+      const clientPhone = document.getElementById('clientPhone').value.trim();
+      const clientCpf = document.getElementById('clientCpf').value.trim();
+      const clientAddress = document.getElementById('clientAddress').value.trim();
+      const clientState = document.getElementById('clientState').value || 'BA';
+      const clientCity = document.getElementById('clientCity').value.trim() || 'Irecê';
+      const deviceBrand = document.getElementById('deviceBrand').value.trim();
+      const deviceModel = document.getElementById('deviceModel').value.trim();
+      const serviceValueCents = parseBRLInputToCents(document.getElementById('serviceValue').value);
+      const partValueCents = parseBRLInputToCents(document.getElementById('partValue').value);
+      const paymentStatus = document.getElementById('paymentStatus').value || 'Não Pago';
+      const notes = document.getElementById('serviceNotes').value.trim();
 
-    function handleSaveAndWhatsApp() {
-      const saved = persistServiceRecord();
-      if (!saved) return;
-      showToast('Serviço salvo!');
-      openWhatsAppForService(saved);
-    }
-
-    /* =====================================================================
-       ABA 2: SERVIÇOS (AUTOCOMPLETE CLIENTE + FILTROS + ENVIO EM ABERTO)
-    ===================================================================== */
-    function getFilteredServices() {
-      let list = getServices();
-      const q = serviceClientQuery.trim().toLowerCase();
-
-      if (q) {
-        list = list.filter(s =>
-          (s.client?.name || '').toLowerCase().includes(q) ||
-          (s.client?.phone || '').toLowerCase().includes(q)
-        );
-      }
-
-      if (servicePaymentFilter !== 'ALL') {
-        list = list.filter(s => s.paymentStatus === servicePaymentFilter);
-      }
-
-      return list;
-    }
-
-    function setPaymentFilter(status) {
-      servicePaymentFilter = status;
-      document.querySelectorAll('.filter-pill-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.payfilter === status);
-      });
-      renderServicesTab();
-    }
-
-    function clearServiceClientFilter() {
-      serviceClientQuery = '';
-      const input = document.getElementById('serviceClientFilterInput');
-      input.value = '';
-      document.getElementById('clearServiceClientFilterBtn').classList.remove('visible');
-      document.getElementById('serviceClientFilterDropdown').classList.remove('open');
-      renderServicesTab();
-    }
-
-    function renderServiceClientFilterDropdown() {
-      const input = document.getElementById('serviceClientFilterInput');
-      const dropdown = document.getElementById('serviceClientFilterDropdown');
-      const clearBtn = document.getElementById('clearServiceClientFilterBtn');
-      const q = input.value.trim().toLowerCase();
-      serviceClientQuery = input.value;
-
-      clearBtn.classList.toggle('visible', input.value.length > 0);
-      renderServicesTab();
-
-      // Construir lista única de clientes a partir dos serviços e cadastros
-      const map = new Map();
-      getClients().forEach(c => {
-        if (c.name) map.set(c.name.toLowerCase(), { name: c.name, phone: c.phone || '', count: 0 });
-      });
-      getServices().forEach(s => {
-        const cname = s.client?.name;
-        if (!cname) return;
-        const key = cname.toLowerCase();
-        const existing = map.get(key) || { name: cname, phone: s.client?.phone || '', count: 0 };
-        existing.count += 1;
-        if (!existing.phone && s.client?.phone) existing.phone = s.client.phone;
-        map.set(key, existing);
-      });
-
-      const allClients = Array.from(map.values()).sort((a, b) => a.name.localeCompare(b.name));
-      const matches = q
-        ? allClients.filter(c => c.name.toLowerCase().includes(q) || c.phone.toLowerCase().includes(q))
-        : allClients;
-
-      if (matches.length === 0) {
-        dropdown.classList.remove('open');
+      if (!clientName) {
+        showToast('Informe o Nome do Cliente.');
+        document.getElementById('clientName').focus();
         return;
       }
 
-      dropdown.innerHTML = '';
-      matches.slice(0, 12).forEach(item => {
-        const div = document.createElement('div');
-        div.className = 'autocomplete-item';
-        div.innerHTML = `
-          <div>
-            <strong>${escapeHtml(item.name)}</strong>
-            ${item.phone ? `<div class="autocomplete-item-sub">${escapeHtml(item.phone)}</div>` : ''}
-          </div>
-          <span class="autocomplete-item-sub">${item.count} serviço(s)</span>
-        `;
-        div.addEventListener('mousedown', (e) => {
-          e.preventDefault();
-          input.value = item.name;
-          serviceClientQuery = item.name;
-          clearBtn.classList.add('visible');
-          dropdown.classList.remove('open');
-          renderServicesTab();
-        });
-        dropdown.appendChild(div);
+      if (serviceValueCents <= 0) {
+        showToast('Informe o Valor do Serviço.');
+        document.getElementById('serviceValue').focus();
+        return;
+      }
+
+      const isEdit = Boolean(editingServiceId);
+      const existingObj = isEdit ? servicesData.find((s) => s.id === editingServiceId) : null;
+
+      const record = {
+        id: isEdit ? editingServiceId : ('srv_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6)),
+        date,
+        time,
+        clientName,
+        clientPhone,
+        clientCpf,
+        clientAddress,
+        clientState,
+        clientCity,
+        deviceBrand,
+        deviceModel,
+        serviceValueCents,
+        partValueCents,
+        paymentStatus,
+        notes,
+        photos: [...formPhotos],
+        createdAt: existingObj ? existingObj.createdAt : Date.now(),
+        updatedAt: Date.now()
+      };
+
+      if (isEdit) {
+        const idx = servicesData.findIndex((s) => s.id === editingServiceId);
+        if (idx >= 0) servicesData[idx] = record;
+      } else {
+        servicesData.unshift(record);
+      }
+
+      upsertClientFromService(record);
+      persistAllLocal();
+      await syncCollectionToCloud('services', [record]);
+      await syncCollectionToCloud('clients', clientsData);
+
+      showToast(isEdit ? 'Serviço atualizado com sucesso!' : 'Serviço salvo com sucesso!');
+
+      if (sendWhatsAppAfter) {
+        const msg = buildSingleServiceWhatsAppMessage(record);
+        openWhatsAppWithText(record.clientPhone, msg);
+      }
+
+      await clearServiceForm(true);
+    }
+
+    async function editService(serviceId) {
+      const srv = servicesData.find((s) => s.id === serviceId);
+      if (!srv) return;
+
+      editingServiceId = srv.id;
+      document.getElementById('editingServiceBadge').style.display = 'inline-block';
+      document.getElementById('serviceDate').value = srv.date || '';
+      document.getElementById('serviceTime').value = srv.time || '';
+      document.getElementById('clientName').value = srv.clientName || '';
+      document.getElementById('clientPhone').value = srv.clientPhone || '';
+      document.getElementById('clientCpf').value = srv.clientCpf || '';
+      document.getElementById('clientAddress').value = srv.clientAddress || '';
+      const uf = srv.clientState || 'BA';
+      document.getElementById('clientState').value = uf;
+      await fetchCitiesForUF(uf);
+      document.getElementById('clientCity').value = srv.clientCity || '';
+      document.getElementById('deviceBrand').value = srv.deviceBrand || '';
+      document.getElementById('deviceModel').value = srv.deviceModel || '';
+      document.getElementById('serviceValue').value = formatCentsToBRL(srv.serviceValueCents || 0);
+      document.getElementById('partValue').value = formatCentsToBRL(srv.partValueCents || 0);
+      document.getElementById('paymentStatus').value = srv.paymentStatus || 'Não Pago';
+      document.getElementById('serviceNotes').value = srv.notes || '';
+      formPhotos = Array.isArray(srv.photos) ? srv.photos.slice(0, 4) : [];
+      renderFormPhotos();
+
+      switchTab('tab-new');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    async function deleteService(serviceId) {
+      servicesData = servicesData.filter((s) => s.id !== serviceId);
+      if (editingServiceId === serviceId) {
+        await clearServiceForm(true);
+      }
+      persistAllLocal();
+      await deleteDocFromCloud('services', serviceId);
+      renderServicesTab();
+      renderPaymentTab();
+      showToast('Serviço removido.');
+    }
+
+    async function toggleServicePaymentStatus(serviceId) {
+      const srv = servicesData.find((s) => s.id === serviceId);
+      if (!srv) return;
+      srv.paymentStatus = srv.paymentStatus === 'Pago' ? 'Não Pago' : 'Pago';
+      srv.updatedAt = Date.now();
+      persistAllLocal();
+      await syncCollectionToCloud('services', [srv]);
+      renderServicesTab();
+      renderPaymentTab();
+      showToast(`Marcado como ${srv.paymentStatus}.`);
+    }
+
+    /* =====================================================================
+       11. SERVICES TAB: CLIENT AUTOCOMPLETE, OPEN WHATSAPP REPORT & LIST
+    ===================================================================== */
+    function openServiceClientFilterDropdown() {
+      const input = document.getElementById('clientFilterInput');
+      const query = input.value.trim().toLowerCase();
+      updateClearClientFilterBtn();
+
+      const clientTotals = new Map();
+      servicesData.forEach((s) => {
+        const name = (s.clientName || '').trim();
+        if (!name) return;
+        const key = name.toLowerCase();
+        if (!clientTotals.has(key)) {
+          clientTotals.set(key, { name, totalCount: 0, openCount: 0, phone: s.clientPhone || '' });
+        }
+        const entry = clientTotals.get(key);
+        entry.totalCount += 1;
+        if (s.paymentStatus !== 'Pago') entry.openCount += 1;
+        if (!entry.phone && s.clientPhone) entry.phone = s.clientPhone;
       });
-      dropdown.classList.add('open');
+
+      const matches = Array.from(clientTotals.values())
+        .filter((c) => !query || c.name.toLowerCase().includes(query) || (c.phone || '').includes(query))
+        .sort((a, b) => a.name.localeCompare(b.name));
+
+      const dd = document.getElementById('serviceClientDropdown');
+      dd.innerHTML = '';
+
+      if (matches.length === 0) {
+        dd.classList.remove('open');
+        return;
+      }
+
+      matches.forEach((c) => {
+        const row = document.createElement('div');
+        row.className = 'autocomplete-option';
+        row.innerHTML = `
+          <div>
+            <div class="autocomplete-opt-main">${escapeHtml(c.name)}</div>
+            <div class="autocomplete-opt-sub">${c.openCount} em aberto &bull; ${c.totalCount} total</div>
+          </div>
+          <span class="autocomplete-opt-pill">${c.openCount > 0 ? c.openCount + ' pendente(s)' : 'Em dia'}</span>
+        `;
+        row.onclick = () => {
+          selectedClientFilterName = c.name;
+          input.value = c.name;
+          updateClearClientFilterBtn();
+          dd.classList.remove('open');
+          renderServicesTab();
+        };
+        dd.appendChild(row);
+      });
+      dd.classList.add('open');
+    }
+
+    function updateClearClientFilterBtn() {
+      const val = document.getElementById('clientFilterInput').value.trim();
+      const btn = document.getElementById('clearClientFilterBtn');
+      btn.classList.toggle('visible', Boolean(val || selectedClientFilterName));
+    }
+
+    function clearClientFilter() {
+      selectedClientFilterName = '';
+      document.getElementById('clientFilterInput').value = '';
+      document.getElementById('serviceClientDropdown').classList.remove('open');
+      updateClearClientFilterBtn();
+      renderServicesTab();
+    }
+
+    function setPaymentFilter(filterVal) {
+      activePaymentFilter = filterVal;
+      document.getElementById('pillAll').classList.toggle('active', filterVal === 'ALL');
+      document.getElementById('pillUnpaid').classList.toggle('active', filterVal === 'Não Pago');
+      document.getElementById('pillPaid').classList.toggle('active', filterVal === 'Pago');
+      renderServicesTab();
+    }
+
+    function getQueriedClientName() {
+      const typed = document.getElementById('clientFilterInput').value.trim();
+      return typed || selectedClientFilterName || '';
+    }
+
+    function getOpenServicesForQuery() {
+      const queriedClient = getQueriedClientName().toLowerCase();
+      return servicesData.filter((s) => {
+        if (s.paymentStatus === 'Pago') return false;
+        if (queriedClient) {
+          return (s.clientName || '').toLowerCase().includes(queriedClient);
+        }
+        return true;
+      });
+    }
+
+    function updateOpenWhatsAppReportBar() {
+      const queriedClient = getQueriedClientName();
+      const openList = getOpenServicesForQuery();
+      const openCents = openList.reduce((acc, s) => acc + (Number(s.serviceValueCents) || 0), 0);
+
+      const titleEl = document.getElementById('openReportTitle');
+      const summaryEl = document.getElementById('openReportSummary');
+
+      if (queriedClient) {
+        titleEl.textContent = `Em Aberto — ${queriedClient}`;
+      } else {
+        titleEl.textContent = 'Em Aberto — Todos os Clientes';
+      }
+      summaryEl.textContent = `${openList.length} serviço(s) não pago(s) • Total: ${formatCentsAsCurrency(openCents)}`;
+    }
+
+    function sendOpenServicesWhatsApp() {
+      const queriedClient = getQueriedClientName();
+      const openList = getOpenServicesForQuery();
+
+      if (openList.length === 0) {
+        showToast(
+          queriedClient
+            ? `Nenhum serviço em aberto para "${queriedClient}".`
+            : 'Nenhum serviço em aberto no momento.'
+        );
+        return;
+      }
+
+      const totalCents = openList.reduce((sum, s) => sum + (Number(s.serviceValueCents) || 0), 0);
+      const headerTarget = queriedClient ? `*Cliente:* ${queriedClient}` : `*Relação Geral de Serviços em Aberto*`;
+
+      const itemLines = openList.map((s, index) => {
+        const modelLabel = [s.deviceBrand, s.deviceModel].filter(Boolean).join(' ') || 'Modelo não informado';
+        const dateLabel = s.date ? s.date.split('-').reverse().join('/') : '';
+        const valLabel = formatCentsAsCurrency(s.serviceValueCents || 0);
+        const detailPart = s.notes ? ` (${s.notes})` : '';
+        return `${index + 1}. *${modelLabel}*${detailPart}${dateLabel ? ' — ' + dateLabel : ''} — *${valLabel}*`;
+      });
+
+      const reportMessage = [
+        `*PHONEFIX — Relação de Serviços em Aberto*`,
+        headerTarget,
+        `━━━━━━━━━━━━━━━━━━━━━━`,
+        ...itemLines,
+        `━━━━━━━━━━━━━━━━━━━━━━`,
+        `*Total em Aberto:* ${formatCentsAsCurrency(totalCents)}`
+      ].join('\n');
+
+      // Find client phone when sending for a specific customer
+      let targetPhone = '';
+      if (queriedClient) {
+        const known = getAllKnownClients().find((c) => c.name.toLowerCase().includes(queriedClient.toLowerCase()));
+        if (known && known.phone) {
+          targetPhone = known.phone;
+        } else if (openList[0] && openList[0].clientPhone) {
+          targetPhone = openList[0].clientPhone;
+        }
+      }
+
+      openWhatsAppWithText(targetPhone, reportMessage);
     }
 
     function renderServicesTab() {
-      const q = serviceClientQuery.trim().toLowerCase();
-      const allByClient = getServices().filter(s => {
-        if (!q) return true;
-        return (s.client?.name || '').toLowerCase().includes(q) || (s.client?.phone || '').toLowerCase().includes(q);
-      });
+      updateOpenWhatsAppReportBar();
 
-      const unpaidForFilter = allByClient.filter(s => s.paymentStatus !== 'Pago');
-      const unpaidTotal = unpaidForFilter.reduce((acc, s) => acc + (Number(s.serviceValue) || 0), 0);
-
-      document.getElementById('countAllServices').textContent = allByClient.length;
-      document.getElementById('countUnpaidServices').textContent = unpaidForFilter.length;
-      document.getElementById('countPaidServices').textContent = allByClient.filter(s => s.paymentStatus === 'Pago').length;
-
-      // Atualiza a barra do relatório em aberto logo abaixo do campo de consulta do cliente
-      const reportBar = document.getElementById('clientPendingReportBar');
-      const summaryText = document.getElementById('clientPendingSummaryText');
-      const sendBtn = document.getElementById('btnSendClientPendingWa');
-      const rawFilterLabel = serviceClientQuery.trim();
-
-      if (unpaidForFilter.length > 0) {
-        reportBar.style.display = 'flex';
-        const targetLabel = rawFilterLabel
-          ? `Cliente "${rawFilterLabel}"`
-          : 'Todos os clientes';
-        summaryText.innerHTML = `${escapeHtml(targetLabel)}: <strong>${unpaidForFilter.length}</strong> serviço(s) em aberto &bull; Total: <strong>${formatNumberToBRL(unpaidTotal)}</strong>`;
-        sendBtn.innerHTML = rawFilterLabel
-          ? `&#128172; Enviar Em Aberto de ${escapeHtml(rawFilterLabel)}`
-          : `&#128172; Enviar Em Aberto (WhatsApp)`;
-      } else {
-        reportBar.style.display = rawFilterLabel ? 'flex' : 'none';
-        summaryText.textContent = rawFilterLabel
-          ? `Nenhum serviço em aberto para "${rawFilterLabel}".`
-          : 'Nenhum serviço em aberto.';
-        sendBtn.innerHTML = `&#128172; Enviar Em Aberto (WhatsApp)`;
-      }
-
-      const list = getFilteredServices();
+      const queriedClient = getQueriedClientName().toLowerCase();
+      const textQuery = document.getElementById('servicesTextSearch').value.trim().toLowerCase();
       const container = document.getElementById('servicesListContainer');
 
-      if (list.length === 0) {
+      const filtered = servicesData.filter((s) => {
+        if (activePaymentFilter !== 'ALL' && s.paymentStatus !== activePaymentFilter) {
+          return false;
+        }
+        if (queriedClient && !(s.clientName || '').toLowerCase().includes(queriedClient)) {
+          return false;
+        }
+        if (textQuery) {
+          const hay = [
+            s.clientName,
+            s.deviceBrand,
+            s.deviceModel,
+            s.notes
+          ].filter(Boolean).join(' ').toLowerCase();
+          if (!hay.includes(textQuery)) return false;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
         container.innerHTML = `
-          <div class="empty-state">
-            <strong>Nenhum serviço encontrado.</strong>
-            <p style="font-size:0.84rem; margin-top:4px;">Registre um novo serviço ou limpe o filtro de cliente acima.</p>
+          <div class="empty-box">
+            <strong>Nenhum serviço encontrado com os filtros atuais.</strong>
+            <p style="font-size:0.82rem; margin-top:4px;">Cadastre um novo serviço ou altere os filtros acima.</p>
           </div>
         `;
         return;
       }
 
       container.innerHTML = '';
-      list.forEach(srv => {
-        const dateStr = srv.date ? srv.date.split('-').reverse().join('/') : '';
-        const deviceStr = [srv.device?.brand, srv.device?.model].filter(Boolean).join(' ') || 'Aparelho não especificado';
-        const isPaid = srv.paymentStatus === 'Pago';
-        const photosHtml = (srv.photos && srv.photos.length > 0)
-          ? `<div class="service-item-photos">${srv.photos.map(src => `<img src="${src}" alt="Foto" onclick="openPhotoPreviewModal('${src}')" />`).join('')}</div>`
+      filtered.forEach((s) => {
+        const isPaid = s.paymentStatus === 'Pago';
+        const dateBr = s.date ? s.date.split('-').reverse().join('/') : '';
+        const deviceLabel = [s.deviceBrand, s.deviceModel].filter(Boolean).join(' ') || 'Não informado';
+        const valStr = formatCentsAsCurrency(s.serviceValueCents || 0);
+        const partStr = s.partValueCents > 0 ? ` • Peça: ${formatCentsAsCurrency(s.partValueCents)}` : '';
+
+        const thumbsHtml = (Array.isArray(s.photos) && s.photos.length > 0)
+          ? `<div class="service-thumbs-row">${s.photos.map((p) => `<img src="${p}" alt="Foto" onclick="openPhotoLightbox('${p}')" />`).join('')}</div>`
           : '';
 
         const card = document.createElement('div');
-        card.className = 'service-item-card';
+        card.className = 'service-card';
         card.innerHTML = `
-          <div class="service-item-main">
-            <div class="service-item-top">
-              <span class="pay-badge ${isPaid ? 'paid' : 'unpaid'}">${isPaid ? 'Pago' : 'Não Pago'}</span>
-              <span class="service-value-tag">${formatNumberToBRL(srv.serviceValue)}</span>
-              <span style="font-size:0.78rem; color:#64748B;">${escapeHtml(dateStr)} ${escapeHtml(srv.time || '')}</span>
+          <div class="service-card-top">
+            <div>
+              <span class="service-client-name">${escapeHtml(s.clientName)}</span>
+              ${s.clientPhone ? `<span style="font-size:0.82rem; color:var(--text-muted); margin-left:8px;">${escapeHtml(s.clientPhone)}</span>` : ''}
             </div>
-            <div class="service-item-client">
-              ${escapeHtml(srv.client?.name || '')}
-              ${srv.client?.phone ? `&bull; <span style="font-weight:500; color:#475569;">${escapeHtml(srv.client.phone)}</span>` : ''}
-            </div>
-            <div class="service-item-meta">
-              <strong>Aparelho:</strong> ${escapeHtml(deviceStr)}<br/>
-              <strong>Reparo:</strong> ${escapeHtml(srv.repair)}
-              ${srv.partValue > 0 ? `<br/><strong>Peça:</strong> ${formatNumberToBRL(srv.partValue)}` : ''}
-            </div>
-            ${photosHtml}
+            <span class="payment-badge ${isPaid ? 'badge-paid' : 'badge-unpaid'}">${escapeHtml(s.paymentStatus)}</span>
           </div>
 
-          <div class="service-item-actions">
-            <button type="button" class="btn btn-sm ${isPaid ? 'btn-outline' : 'btn-emerald'}" onclick="toggleServicePayment('${srv.id}')">
-              ${isPaid ? 'Marcar Não Pago' : '✓ Marcar Pago'}
+          <div class="service-details-grid">
+            <div><strong>Data / Hora:</strong> ${escapeHtml(dateBr)}${s.time ? ' às ' + escapeHtml(s.time) : ''}</div>
+            <div><strong>Aparelho:</strong> ${escapeHtml(deviceLabel)}</div>
+            ${s.notes ? `<div><strong>Reparo / Obs.:</strong> ${escapeHtml(s.notes)}</div>` : ''}
+            <div class="service-value-highlight">Valor: ${valStr}<span style="font-size:0.78rem; font-weight:600; color:var(--text-muted);">${partStr}</span></div>
+          </div>
+
+          ${thumbsHtml}
+
+          <div class="service-card-actions">
+            <button type="button" class="btn btn-sm ${isPaid ? 'btn-outline' : 'btn-success'}" onclick="toggleServicePaymentStatus('${s.id}')">
+              ${isPaid ? 'Marcar como Não Pago' : 'Marcar como Pago'}
             </button>
-            <button type="button" class="btn btn-outline btn-sm" onclick="editServiceRecord('${srv.id}')">&#9998;&#65039; Editar</button>
-            <button type="button" class="btn btn-whatsapp btn-sm" onclick="resendServiceWhatsApp('${srv.id}')">&#128172;</button>
-            <button type="button" class="btn btn-danger-outline btn-sm" onclick="deleteServiceRecord('${srv.id}')">&#128465;&#65039;</button>
+            <button type="button" class="btn btn-whatsapp btn-sm" onclick="sendSingleServiceWhatsApp('${s.id}')">
+              &#128172; WhatsApp
+            </button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="editService('${s.id}')">
+              &#9998;&#65039; Editar
+            </button>
+            <button type="button" class="btn btn-danger-outline btn-sm" onclick="deleteService('${s.id}')">
+              &#128465;&#65039; Excluir
+            </button>
           </div>
         `;
         container.appendChild(card);
       });
     }
 
-    function sendPendingServicesWhatsApp() {
-      // Pega os serviços em aberto (Não Pagos) respeitando o cliente filtrado na tela
-      const q = serviceClientQuery.trim().toLowerCase();
-      const unpaidList = getServices().filter(s => {
-        const matchPay = s.paymentStatus !== 'Pago';
-        if (!matchPay) return false;
-        if (!q) return true;
-        return (s.client?.name || '').toLowerCase().includes(q) || (s.client?.phone || '').toLowerCase().includes(q);
-      });
+    function sendSingleServiceWhatsApp(serviceId) {
+      const srv = servicesData.find((s) => s.id === serviceId);
+      if (!srv) return;
+      openWhatsAppWithText(srv.clientPhone, buildSingleServiceWhatsAppMessage(srv));
+    }
 
-      if (unpaidList.length === 0) {
-        showToast('Não há serviços em aberto para enviar.');
+    /* =====================================================================
+       12. PAYMENT TAB: FINANCIAL REPORT, EXPENSES & LEDGER
+    ===================================================================== */
+    async function addExpenseRecord() {
+      const desc = document.getElementById('expenseDescription').value.trim();
+      const cents = parseBRLInputToCents(document.getElementById('expenseValue').value);
+
+      if (!desc && cents <= 0) {
+        showToast('Informe a descrição ou o valor da saída.');
         return;
       }
 
-      const uniqueClients = [...new Set(unpaidList.map(s => (s.client?.name || '').trim()))];
-      const singleClient = uniqueClients.length === 1;
-      const clientPhoneDigits = singleClient
-        ? (unpaidList.find(s => s.client?.phone)?.client?.phone || '').replace(/\D/g, '')
-        : '';
+      const exp = {
+        id: 'exp_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        description: desc || 'Saída / Despesa',
+        amountCents: cents,
+        createdAt: Date.now()
+      };
 
-      let totalPending = 0;
-      const lines = [
-        `📱 *Phonefix — Unlock • Reparo • Soluções Mobile*`,
-        singleClient
-          ? `*Relação de Serviços em Aberto — ${uniqueClients[0]}*`
-          : `*Relação Geral de Serviços em Aberto*`,
-        `━━━━━━━━━━━━━━━━━━━━━━`
-      ];
+      expensesData.unshift(exp);
+      persistAllLocal();
+      await syncCollectionToCloud('expenses', [exp]);
 
-      unpaidList.forEach((srv, idx) => {
-        const modelName = [srv.device?.brand, srv.device?.model].filter(Boolean).join(' ') || 'Aparelho';
-        const val = Number(srv.serviceValue) || 0;
-        totalPending += val;
-        const dateStr = srv.date ? srv.date.split('-').reverse().join('/') : '';
+      document.getElementById('expenseDescription').value = '';
+      document.getElementById('expenseValue').value = '0,00';
+      renderPaymentTab();
+      showToast('Saída registrada!');
+    }
 
-        if (singleClient) {
-          lines.push(`${idx + 1}. *${modelName}* — ${formatNumberToBRL(val)}${dateStr ? ` (${dateStr})` : ''}`);
+    async function deleteExpenseRecord(expenseId) {
+      expensesData = expensesData.filter((e) => e.id !== expenseId);
+      persistAllLocal();
+      await deleteDocFromCloud('expenses', expenseId);
+      renderPaymentTab();
+      showToast('Saída removida.');
+    }
+
+    function renderPaymentTab() {
+      let paidCents = 0;
+      let pendingCents = 0;
+      let partsOutflowCents = 0;
+
+      servicesData.forEach((s) => {
+        const val = Number(s.serviceValueCents) || 0;
+        const part = Number(s.partValueCents) || 0;
+        partsOutflowCents += part;
+        if (s.paymentStatus === 'Pago') {
+          paidCents += val;
         } else {
-          lines.push(`${idx + 1}. *${srv.client?.name || 'Cliente'}* | *${modelName}* — ${formatNumberToBRL(val)}`);
+          pendingCents += val;
         }
       });
 
-      lines.push(`━━━━━━━━━━━━━━━━━━━━━━`);
-      lines.push(`*Total em Aberto:* ${formatNumberToBRL(totalPending)}`);
+      const manualExpensesCents = expensesData.reduce((sum, e) => sum + (Number(e.amountCents) || 0), 0);
+      const totalOutflowsCents = manualExpensesCents + partsOutflowCents;
+      const netBalanceCents = paidCents - totalOutflowsCents;
 
-      const message = encodeURIComponent(lines.join('\n'));
-      const waUrl = clientPhoneDigits
-        ? `https://wa.me/${clientPhoneDigits.startsWith('55') ? clientPhoneDigits : '55' + clientPhoneDigits}?text=${message}`
-        : `https://wa.me/?text=${message}`;
+      document.getElementById('finTotalPaid').textContent = formatCentsAsCurrency(paidCents);
+      document.getElementById('finTotalPending').textContent = formatCentsAsCurrency(pendingCents);
+      document.getElementById('finTotalOutflows').textContent = formatCentsAsCurrency(totalOutflowsCents);
+      document.getElementById('finNetBalance').textContent = formatCentsAsCurrency(netBalanceCents);
 
-      window.open(waUrl, '_blank', 'noopener,noreferrer');
+      const ledgerEntries = [];
+
+      servicesData.forEach((s) => {
+        const modelStr = [s.deviceBrand, s.deviceModel].filter(Boolean).join(' ');
+        const dateBr = s.date ? s.date.split('-').reverse().join('/') : '';
+        if (s.paymentStatus === 'Pago') {
+          ledgerEntries.push({
+            kind: 'in',
+            title: `${s.clientName}${modelStr ? ' — ' + modelStr : ''}`,
+            sub: `Entrada (Pago)${dateBr ? ' • ' + dateBr : ''}`,
+            amountCents: Number(s.serviceValueCents) || 0,
+            ts: s.updatedAt || s.createdAt || 0,
+            deletableExpenseId: null
+          });
+        } else {
+          ledgerEntries.push({
+            kind: 'pending',
+            title: `${s.clientName}${modelStr ? ' — ' + modelStr : ''}`,
+            sub: `A Receber (Não Pago)${dateBr ? ' • ' + dateBr : ''}`,
+            amountCents: Number(s.serviceValueCents) || 0,
+            ts: s.updatedAt || s.createdAt || 0,
+            deletableExpenseId: null
+          });
+        }
+
+        if ((Number(s.partValueCents) || 0) > 0) {
+          ledgerEntries.push({
+            kind: 'out',
+            title: `Peça — ${s.clientName}${modelStr ? ' (' + modelStr + ')' : ''}`,
+            sub: `Saída de Peça${dateBr ? ' • ' + dateBr : ''}`,
+            amountCents: Number(s.partValueCents) || 0,
+            ts: s.createdAt || 0,
+            deletableExpenseId: null
+          });
+        }
+      });
+
+      expensesData.forEach((e) => {
+        ledgerEntries.push({
+          kind: 'out',
+          title: e.description || 'Saída / Despesa',
+          sub: 'Saída / Despesa',
+          amountCents: Number(e.amountCents) || 0,
+          ts: e.createdAt || 0,
+          deletableExpenseId: e.id
+        });
+      });
+
+      ledgerEntries.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+
+      const ledgerContainer = document.getElementById('financialLedgerContainer');
+      if (ledgerEntries.length === 0) {
+        ledgerContainer.innerHTML = `
+          <div class="empty-box">
+            <strong>Nenhuma movimentação financeira registrada ainda.</strong>
+          </div>
+        `;
+        return;
+      }
+
+      ledgerContainer.innerHTML = '';
+      ledgerEntries.forEach((item) => {
+        const row = document.createElement('div');
+        row.className = 'ledger-row';
+
+        let sign = '';
+        let colorClass = 'val-pending';
+        if (item.kind === 'in') {
+          sign = '+ ';
+          colorClass = 'val-in';
+        } else if (item.kind === 'out') {
+          sign = '- ';
+          colorClass = 'val-out';
+        }
+
+        const delBtn = item.deletableExpenseId
+          ? `<button type="button" class="btn btn-danger-outline btn-sm" onclick="deleteExpenseRecord('${item.deletableExpenseId}')">&times;</button>`
+          : '';
+
+        row.innerHTML = `
+          <div class="ledger-left">
+            <span class="ledger-title">${escapeHtml(item.title)}</span>
+            <span class="ledger-sub">${escapeHtml(item.sub)}</span>
+          </div>
+          <div class="ledger-right ${colorClass}">
+            <span>${sign}${formatCentsAsCurrency(item.amountCents)}</span>
+            ${delBtn}
+          </div>
+        `;
+        ledgerContainer.appendChild(row);
+      });
     }
 
-    function toggleServicePayment(id) {
-      const list = getServices();
-      const idx = list.findIndex(s => s.id === id);
-      if (idx < 0) return;
+    /* =====================================================================
+       13. INITIALIZATION & GLOBAL LISTENERS
+    ===================================================================== */
+    document.addEventListener('DOMContentLoaded', async () => {
+      loadFromLocalStorage();
+      setDefaultDateAndTime();
+      initStateSelect();
+      await fetchCitiesForUF('BA');
+      document.getElementById('clientCity').value = 'Irecê';
 
-      list[idx].paymentStatus = list[idx].paymentStatus === 'Pago' ? 'Não Pago' : 'Pago';
-      list[idx].updatedAt = new Date().toISOString();
-      saveServices(list);
-      if (window.__firebaseBridge) window.__firebaseBridge.saveServiceDoc(list[idx]);
+      attachCentavoMask(document.getElementById('serviceValue'));
+      attachCentavoMask(document.getElementById('partValue'));
+      attachCentavoMask(document.getElementById('expenseValue'));
+
+      document.getElementById('clientPhone').addEventListener('input', (e) => {
+        e.target.value = maskPhoneInput(e.target.value);
+      });
+
+      document.getElementById('clientCpf').addEventListener('input', (e) => {
+        e.target.value = maskCpfInput(e.target.value);
+      });
+
+      // Autocomplete listeners: Form Client
+      const clientInput = document.getElementById('clientName');
+      clientInput.addEventListener('focus', openFormClientDropdown);
+      clientInput.addEventListener('input', openFormClientDropdown);
+
+      // Autocomplete listeners: City
+      const cityInput = document.getElementById('clientCity');
+      cityInput.addEventListener('focus', openCityDropdown);
+      cityInput.addEventListener('input', openCityDropdown);
+
+      // Autocomplete listeners: Brand & Model
+      const brandInput = document.getElementById('deviceBrand');
+      brandInput.addEventListener('focus', openBrandDropdown);
+      brandInput.addEventListener('input', openBrandDropdown);
+
+      const modelInput = document.getElementById('deviceModel');
+      modelInput.addEventListener('focus', openModelDropdown);
+      modelInput.addEventListener('input', openModelDropdown);
+
+      // Autocomplete listeners: Services Tab Client Filter
+      const filterClientInput = document.getElementById('clientFilterInput');
+      filterClientInput.addEventListener('focus', openServiceClientFilterDropdown);
+      filterClientInput.addEventListener('input', () => {
+        selectedClientFilterName = filterClientInput.value.trim();
+        openServiceClientFilterDropdown();
+        renderServicesTab();
+      });
+
+      // Close dropdowns when clicking outside
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.autocomplete-box')) {
+          document.querySelectorAll('.autocomplete-dropdown').forEach((dd) => dd.classList.remove('open'));
+        }
+      });
+
+      document.getElementById('catalogNameInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          saveCatalogEntry();
+        }
+      });
+
+      updateServicesCountBadge();
       renderServicesTab();
-      showToast(`Situação alterada para "${list[idx].paymentStatus}".`);
-    }
-
-    async function editServiceRecord(id) {
-      const srv = getServices().find(s => s.id === id);
-      if (!srv) return;
-
-      stopCamera();
-      editingServiceId = srv.id;
-      document.getElementById('editingBanner').style.display = 'inline-block';
-
-      document.getElementById('serviceDate').value = srv.date || '';
-      document.getElementById('serviceTime').value = srv.time || '';
-
-      document.getElementById('clientName').value = srv.client?.name || '';
-      document.getElementById('clientPhone').value = srv.client?.phone || '';
-      document.getElementById('clientCpf').value = srv.client?.cpf || '';
-      document.getElementById('clientAddress').value = srv.client?.address || '';
-
-      const matchedClient = getClients().find(c => c.name.trim().toLowerCase() === (srv.client?.name || '').trim().toLowerCase());
-      selectedClientId = matchedClient ? matchedClient.id : null;
-      updateClientActionState();
-
-      const uf = srv.client?.state || 'BA';
-      document.getElementById('clientState').value = uf;
-      await loadCitiesForState(uf, srv.client?.city || 'Irecê');
-
-      document.getElementById('deviceBrand').value = srv.device?.brand || '';
-      document.getElementById('deviceModel').value = srv.device?.model || '';
-
-      document.getElementById('serviceValue').value = formatCurrencyDigits(Math.round((Number(srv.serviceValue) || 0) * 100));
-      document.getElementById('partValue').value = formatCurrencyDigits(Math.round((Number(srv.partValue) || 0) * 100));
-      document.getElementById('paymentStatus').value = srv.paymentStatus || 'Não Pago';
-      document.getElementById('repairExecuted').value = srv.repair || '';
-
-      capturedPhotos = Array.isArray(srv.photos) ? [...srv.photos] : [];
-      renderPhotoGallery();
-
-      switchTab('tab-new');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      showToast('Editando serviço selecionado.')
+      renderPaymentTab();
+      await initFirebaseIfConfigured();
+    });
+  </script>
+</body>
+</html>
