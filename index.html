@@ -668,6 +668,13 @@
       color: #E2E8F0;
     }
 
+    .open-report-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: 100%;
+    }
+
     .status-pills-row {
       display: flex;
       flex-wrap: wrap;
@@ -1208,9 +1215,17 @@
                 <span class="open-report-title" id="openReportTitle">Relatório em Aberto — Todos os Clientes</span>
                 <span class="open-report-summary" id="openReportSummary">0 serviço(s) não pago(s) &bull; Total: R$ 0,00</span>
               </div>
-              <button type="button" class="btn btn-whatsapp btn-sm" onclick="sendOpenServicesWhatsApp()">
-                &#128172; Enviar Em Aberto (WhatsApp)
-              </button>
+              <div class="open-report-actions">
+                <button type="button" class="btn btn-whatsapp btn-sm" onclick="sendOpenServicesWhatsApp()">
+                  &#128172; Enviar Em Aberto (WhatsApp)
+                </button>
+                <button type="button" class="btn btn-success btn-sm" id="payAllOpenBtn" onclick="payAllOpenServices()">
+                  &#9989; Pagar Tudo (Marcar em Aberto como Pago)
+                </button>
+                <button type="button" class="btn btn-cyan btn-sm" id="partialPayOpenBtn" onclick="openPartialPaymentModal()">
+                  &#128181; Pagamento Parcial (Abater e Gerar Restante)
+                </button>
+              </div>
             </div>
           </div>
 
@@ -1318,6 +1333,32 @@
         <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:6px;">
           <button type="button" class="btn btn-outline btn-sm" onclick="closeCatalogModal()">Cancelar</button>
           <button type="button" class="btn btn-cyan btn-sm" onclick="saveCatalogEntry()">Salvar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL PAGAMENTO PARCIAL ==================== -->
+  <div class="modal-backdrop" id="partialPaymentModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>Pagamento Parcial</h3>
+        <button type="button" class="modal-x" onclick="closePartialPaymentModal()">&times;</button>
+      </div>
+      <div class="vertical-field-list">
+        <div id="partialPaymentSummaryText" style="font-size:0.84rem; color:var(--text-secondary); background:var(--surface-soft); padding:10px 12px; border-radius:var(--radius-sm); border:1px solid var(--border);"></div>
+        <div class="field-item">
+          <label class="field-label" for="partialPaidAmountInput">
+            Valor Pago Agora <span class="req-star">*</span>
+          </label>
+          <div class="currency-field-wrap">
+            <span class="currency-prefix">R$</span>
+            <input type="text" id="partialPaidAmountInput" inputmode="numeric" value="0,00" />
+          </div>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:6px;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="closePartialPaymentModal()">Cancelar</button>
+          <button type="button" class="btn btn-success btn-sm" onclick="confirmPartialPayment()">Confirmar Abatimento</button>
         </div>
       </div>
     </div>
@@ -2280,6 +2321,8 @@
 
       const titleEl = document.getElementById('openReportTitle');
       const summaryEl = document.getElementById('openReportSummary');
+      const payAllBtn = document.getElementById('payAllOpenBtn');
+      const partialBtn = document.getElementById('partialPayOpenBtn');
 
       if (queriedClient) {
         titleEl.textContent = `Em Aberto — ${queriedClient}`;
@@ -2287,6 +2330,154 @@
         titleEl.textContent = 'Em Aberto — Todos os Clientes';
       }
       summaryEl.textContent = `${openList.length} serviço(s) não pago(s) • Total: ${formatCentsAsCurrency(openCents)}`;
+      if (payAllBtn) {
+        payAllBtn.disabled = openList.length === 0;
+        payAllBtn.style.opacity = openList.length === 0 ? '0.5' : '1';
+      }
+      if (partialBtn) {
+        partialBtn.disabled = openList.length === 0;
+        partialBtn.style.opacity = openList.length === 0 ? '0.5' : '1';
+      }
+    }
+
+    function openPartialPaymentModal() {
+      const queriedClient = getQueriedClientName();
+      const openList = getOpenServicesForQuery();
+      if (openList.length === 0) {
+        showToast('Não há serviços em aberto para pagamento parcial.');
+        return;
+      }
+
+      const totalCents = openList.reduce((sum, s) => sum + (Number(s.serviceValueCents) || 0), 0);
+      document.getElementById('partialPaymentSummaryText').innerHTML =
+        `<strong>${escapeHtml(queriedClient || 'Serviços em Aberto')}</strong><br>` +
+        `${openList.length} serviço(s) • Total em aberto: <strong>${formatCentsAsCurrency(totalCents)}</strong>`;
+      document.getElementById('partialPaidAmountInput').value = '0,00';
+      document.getElementById('partialPaymentModal').classList.add('open');
+      setTimeout(() => document.getElementById('partialPaidAmountInput').focus(), 50);
+    }
+
+    function closePartialPaymentModal() {
+      document.getElementById('partialPaymentModal').classList.remove('open');
+    }
+
+    async function confirmPartialPayment() {
+      const queriedClient = getQueriedClientName();
+      const openList = getOpenServicesForQuery();
+      if (openList.length === 0) {
+        closePartialPaymentModal();
+        return;
+      }
+
+      const totalOpenCents = openList.reduce((sum, s) => sum + (Number(s.serviceValueCents) || 0), 0);
+      const paidNowCents = parseBRLInputToCents(document.getElementById('partialPaidAmountInput').value);
+
+      if (paidNowCents <= 0) {
+        showToast('Informe um valor pago maior que R$ 0,00.');
+        return;
+      }
+
+      if (paidNowCents >= totalOpenCents) {
+        closePartialPaymentModal();
+        await payAllOpenServices();
+        return;
+      }
+
+      const remainingCents = totalOpenCents - paidNowCents;
+      const now = new Date();
+      const yyyy = now.getFullYear();
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const dd = String(now.getDate()).padStart(2, '0');
+      const hh = String(now.getHours()).padStart(2, '0');
+      const min = String(now.getMinutes()).padStart(2, '0');
+      const todayIso = `${yyyy}-${mm}-${dd}`;
+      const nowTime = `${hh}:${min}`;
+      const nowTs = Date.now();
+
+      const oldSummaryList = openList.map((s) => {
+        const modelStr = [s.deviceBrand, s.deviceModel].filter(Boolean).join(' ') || 'Aparelho';
+        const valStr = formatCentsAsCurrency(s.serviceValueCents || 0);
+        return `${modelStr}${s.notes ? ' (' + s.notes + ')' : ''} - ${valStr}`;
+      }).join('; ');
+
+      const openIds = new Set(openList.map((s) => s.id));
+      const updatedOld = [];
+      servicesData.forEach((s) => {
+        if (openIds.has(s.id)) {
+          s.paymentStatus = 'Pago';
+          s.updatedAt = nowTs;
+          updatedOld.push(s);
+        }
+      });
+
+      const baseClient = openList[0];
+      const remainderRecord = {
+        id: 'srv_' + nowTs + '_' + Math.random().toString(36).slice(2, 6),
+        date: todayIso,
+        time: nowTime,
+        clientName: baseClient.clientName || queriedClient || 'Cliente',
+        clientPhone: baseClient.clientPhone || '',
+        clientCpf: baseClient.clientCpf || '',
+        clientAddress: baseClient.clientAddress || '',
+        clientState: baseClient.clientState || 'BA',
+        clientCity: baseClient.clientCity || 'Irecê',
+        deviceBrand: openList.length === 1 ? (baseClient.deviceBrand || '') : '',
+        deviceModel: openList.length === 1 ? (baseClient.deviceModel || '') : 'Saldo Restante',
+        serviceValueCents: remainingCents,
+        partValueCents: 0,
+        paymentStatus: 'Não Pago',
+        notes: `Saldo restante. Relação anterior: ${oldSummaryList} | Total anterior: ${formatCentsAsCurrency(totalOpenCents)} | Valor abatido: ${formatCentsAsCurrency(paidNowCents)} | Restante: ${formatCentsAsCurrency(remainingCents)}`,
+        photos: [],
+        createdAt: nowTs,
+        updatedAt: nowTs
+      };
+
+      servicesData.unshift(remainderRecord);
+      upsertClientFromService(remainderRecord);
+      persistAllLocal();
+      await syncCollectionToCloud('services', [...updatedOld, remainderRecord]);
+      await syncCollectionToCloud('clients', clientsData);
+
+      closePartialPaymentModal();
+      renderServicesTab();
+      renderPaymentTab();
+      showToast(`Abatido ${formatCentsAsCurrency(paidNowCents)}. Restante: ${formatCentsAsCurrency(remainingCents)}.`);
+    }
+
+    async function payAllOpenServices() {
+      const queriedClient = getQueriedClientName();
+      const openList = getOpenServicesForQuery();
+
+      if (openList.length === 0) {
+        showToast('Não há serviços em aberto para marcar como pago.');
+        return;
+      }
+
+      const openIds = new Set(openList.map((s) => s.id));
+      const updatedRecords = [];
+      const nowTs = Date.now();
+
+      servicesData.forEach((s) => {
+        if (openIds.has(s.id)) {
+          s.paymentStatus = 'Pago';
+          s.updatedAt = nowTs;
+          updatedRecords.push(s);
+        }
+      });
+
+      persistAllLocal();
+      await syncCollectionToCloud('services', updatedRecords);
+      renderServicesTab();
+      renderPaymentTab();
+
+      const totalPaidStr = formatCentsAsCurrency(
+        openList.reduce((sum, s) => sum + (Number(s.serviceValueCents) || 0), 0)
+      );
+      showToast(
+        queriedClient
+          ? `${updatedRecords.length} serviço(s) de ${queriedClient} marcados como Pago (${totalPaidStr})!`
+          : `${updatedRecords.length} serviço(s) marcados como Pago (${totalPaidStr})!`
+      );
     }
 
     function sendOpenServicesWhatsApp() {
@@ -2597,6 +2788,7 @@
       attachCentavoMask(document.getElementById('serviceValue'));
       attachCentavoMask(document.getElementById('partValue'));
       attachCentavoMask(document.getElementById('expenseValue'));
+      attachCentavoMask(document.getElementById('partialPaidAmountInput'));
 
       document.getElementById('clientPhone').addEventListener('input', (e) => {
         e.target.value = maskPhoneInput(e.target.value);
