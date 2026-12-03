@@ -3,22 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Sistema de Ordem de Serviço | Irecê Celular - Multi Mais</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050818'/%3E%3Cpath d='M42 15V12C42 9.8 40.2 8 38 8H24C21.8 8 20 9.8 20 12V52C20 54.2 21.8 56 24 56H38C40.2 56 42 54.2 42 52V49' stroke='%2338BDF8' stroke-width='3' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='30' cy='18' r='3' fill='%23BAE6FD'/%3E%3Cpath d='M30 24V37C30 43.5 35.5 47 42.5 45.5L41 40.5C37.2 41.2 35 39.2 35 36V31.5C36.8 29.8 39.2 29.5 41.5 30.8L44 26.2C40.2 24 35.5 24.5 32.5 27.5V24H30Z' fill='%23E0F2FE'/%3E%3C/svg%3E" />
+  <title>Phonefix — Unlock • Reparo • Soluções Mobile</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23040814'/%3E%3Cg transform='rotate(16 32 32)'%3E%3Crect x='19' y='9' width='26' height='46' rx='5' stroke='%23F8FAFC' stroke-width='3' fill='%23061026'/%3E%3Crect x='26' y='30' width='12' height='10' rx='2' fill='%23F8FAFC'/%3E%3Cpath d='M28 30V26C28 23.8 29.8 22 32 22C34.2 22 36 23.8 36 26V30' stroke='%23F8FAFC' stroke-width='2.5' fill='none'/%3E%3C/g%3E%3Cellipse cx='32' cy='38' rx='22' ry='8' transform='rotate(-18 32 38)' stroke='%231D8BFF' stroke-width='3.5' fill='none'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --navy-950: #050818;
-      --navy-900: #070B1E;
-      --navy-800: #0D1433;
-      --navy-700: #15214D;
+      --navy-950: #040814;
+      --navy-900: #071026;
+      --navy-800: #0C1A3E;
+      --navy-700: #14295C;
+      --blue-400: #38BDF8;
+      --blue-500: #1D8BFF;
+      --blue-600: #0066FF;
       --cyan-300: #7DD3FC;
       --cyan-400: #38BDF8;
       --cyan-500: #0EA5E9;
       --cyan-600: #0284C7;
-      --cyan-glow: rgba(56, 189, 248, 0.25);
       --slate-50: #F8FAFC;
       --slate-100: #F1F5F9;
       --slate-200: #E2E8F0;
@@ -31,6 +33,8 @@
       --slate-900: #0F172A;
       --emerald-500: #10B981;
       --emerald-600: #059669;
+      --amber-500: #F59E0B;
+      --amber-600: #D97706;
       --rose-500: #F43F5E;
       --rose-600: #E11D48;
       --whatsapp: #25D366;
@@ -40,7 +44,7 @@
       --radius-lg: 16px;
       --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
       --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
-      --shadow-lg: 0 10px 25px rgba(7, 11, 30, 0.16);
+      --shadow-lg: 0 10px 25px rgba(4, 8, 20, 0.22);
     }
 
     * {
@@ -58,153 +62,23 @@
       min-height: 100vh;
     }
 
-    /* ================= LOGIN SCREEN ================= */
-    .login-overlay {
-      position: fixed;
-      inset: 0;
-      background: radial-gradient(circle at top, #0D1638 0%, #050818 75%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 999;
-    }
-
-    .login-overlay.hidden {
-      display: none !important;
-    }
-
-    .login-card {
-      width: 100%;
-      max-width: 400px;
-      background: #0B122E;
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      border-radius: 20px;
-      padding: 28px 24px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
-      color: #fff;
-    }
-
-    .login-brand {
-      text-align: center;
-      margin-bottom: 22px;
-    }
-
-    .login-logo-box {
-      width: 64px;
-      height: 64px;
-      margin: 0 auto 12px;
-      border-radius: 16px;
-      background: #050818;
-      border: 1.5px solid rgba(125, 211, 252, 0.55);
-      box-shadow: 0 0 24px rgba(56, 189, 248, 0.28);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .login-brand h2 {
-      font-size: 1.3rem;
-      font-weight: 800;
-      letter-spacing: 0.7px;
-      background: linear-gradient(180deg, #F0F9FF 15%, #7DD3FC 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .login-brand .sub {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-style: italic;
-      color: #BAE6FD;
-      font-size: 1rem;
-      margin-top: -2px;
-    }
-
-    .login-brand p {
-      font-size: 0.78rem;
-      color: var(--slate-400);
-      margin-top: 6px;
-    }
-
-    .login-field {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin-bottom: 14px;
-    }
-
-    .login-field label {
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--slate-300);
-    }
-
-    .login-field input {
-      width: 100%;
-      padding: 11px 13px;
-      border-radius: 10px;
-      border: 1.5px solid rgba(148, 163, 184, 0.25);
-      background: #050818;
-      color: #fff;
-      font-size: 0.94rem;
-      font-family: inherit;
-    }
-
-    .login-field input:focus {
-      outline: none;
-      border-color: var(--cyan-400);
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
-    }
-
-    .login-error {
-      display: none;
-      background: rgba(244, 63, 94, 0.16);
-      border: 1px solid rgba(244, 63, 94, 0.45);
-      color: #FDA4AF;
-      font-size: 0.8rem;
-      padding: 9px 12px;
-      border-radius: 8px;
-      margin-bottom: 14px;
-      text-align: center;
-    }
-
-    .login-btn {
-      width: 100%;
-      padding: 12px;
-      border-radius: 10px;
-      border: none;
-      background: linear-gradient(135deg, var(--cyan-500), var(--cyan-600));
-      color: #fff;
-      font-size: 0.94rem;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 4px 16px rgba(14, 165, 233, 0.38);
-      transition: filter 0.18s ease;
-    }
-
-    .login-btn:hover {
-      filter: brightness(1.08);
-    }
-
-    .login-btn:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
-
-    /* ================= HEADER & NAV ================= */
+    /* ================= HEADER & PHONEFIX BRANDING ================= */
     .app-header {
-      background: linear-gradient(135deg, #050818 0%, #0B122E 100%);
+      background:
+        radial-gradient(circle at 18% 20%, rgba(29, 139, 255, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(0, 102, 255, 0.18) 0%, transparent 45%),
+        linear-gradient(135deg, #030610 0%, #071128 55%, #040918 100%);
       color: #fff;
       padding: 14px 20px;
       position: sticky;
       top: 0;
       z-index: 50;
-      border-bottom: 1px solid rgba(56, 189, 248, 0.28);
-      box-shadow: 0 4px 20px rgba(5, 8, 24, 0.5);
+      border-bottom: 1.5px solid rgba(29, 139, 255, 0.38);
+      box-shadow: 0 6px 24px rgba(3, 6, 16, 0.6);
     }
 
     .header-inner {
-      max-width: 1120px;
+      max-width: 980px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
@@ -220,100 +94,96 @@
     }
 
     .brand-logo-wrap {
-      width: 56px;
-      height: 56px;
-      border-radius: 14px;
-      background: #050818;
-      border: 1.5px solid rgba(125, 211, 252, 0.5);
-      box-shadow: 0 0 18px rgba(56, 189, 248, 0.25);
+      width: 62px;
+      height: 62px;
+      border-radius: 15px;
+      background: radial-gradient(circle at 50% 45%, #0B1D42 0%, #040814 85%);
+      border: 1.5px solid rgba(56, 189, 248, 0.45);
+      box-shadow: 0 0 22px rgba(29, 139, 255, 0.34), inset 0 0 12px rgba(29, 139, 255, 0.18);
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
     }
 
-    .brand-text h1 {
-      font-size: 1.18rem;
-      font-weight: 800;
-      letter-spacing: 0.7px;
-      background: linear-gradient(180deg, #F0F9FF 15%, #7DD3FC 100%);
+    .brand-text .phonefix-wordmark {
+      font-size: 1.55rem;
+      font-weight: 900;
+      font-style: italic;
+      letter-spacing: -0.5px;
+      line-height: 1.05;
+      display: flex;
+      align-items: baseline;
+    }
+
+    .brand-text .phonefix-wordmark .word-phone {
+      background: linear-gradient(180deg, #FFFFFF 20%, #CBD5E1 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      line-height: 1.15;
     }
 
-    .brand-text .brand-sub-script {
+    .brand-text .phonefix-wordmark .word-fix {
+      background: linear-gradient(180deg, #38BDF8 10%, #0066FF 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-text .phonefix-services-bar {
+      font-size: 0.67rem;
+      font-weight: 700;
+      letter-spacing: 1.45px;
+      color: #E2E8F0;
+      text-transform: uppercase;
+      margin-top: 3px;
+    }
+
+    .brand-text .phonefix-slogan {
+      font-size: 0.76rem;
+      color: #94A3B8;
+      margin-top: 2px;
+    }
+
+    .brand-text .phonefix-slogan span {
       font-family: 'Playfair Display', Georgia, serif;
       font-style: italic;
-      font-size: 0.95rem;
       font-weight: 600;
-      color: #BAE6FD;
-      letter-spacing: 0.3px;
-      margin-top: -1px;
-    }
-
-    .brand-text p {
-      font-size: 0.72rem;
-      color: var(--slate-300);
-      margin-top: 2px;
+      color: #38BDF8;
     }
 
     .header-status-box {
       display: flex;
       align-items: center;
-      flex-wrap: wrap;
       gap: 8px;
     }
 
     .sync-pill {
-      font-size: 0.74rem;
-      font-weight: 600;
-      padding: 5px 10px;
-      border-radius: 999px;
-      background: rgba(16, 185, 129, 0.14);
-      color: #6EE7B7;
-      border: 1px solid rgba(16, 185, 129, 0.35);
-    }
-
-    .sync-pill.offline {
-      background: rgba(244, 63, 94, 0.15);
-      color: #FDA4AF;
-      border-color: rgba(244, 63, 94, 0.35);
-    }
-
-    .os-counter-badge {
-      background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      color: var(--cyan-400);
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      letter-spacing: 0.3px;
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 6px;
-    }
-
-    .logout-btn {
-      background: rgba(244, 63, 94, 0.15);
-      border: 1px solid rgba(244, 63, 94, 0.4);
-      color: #FDA4AF;
-      padding: 6px 12px;
+      padding: 5px 11px;
       border-radius: 999px;
-      font-size: 0.76rem;
+      font-size: 0.72rem;
       font-weight: 700;
-      cursor: pointer;
-      transition: background 0.18s ease;
+      background: rgba(29, 139, 255, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #BAE6FD;
     }
 
-    .logout-btn:hover {
-      background: rgba(244, 63, 94, 0.28);
-      color: #fff;
+    .sync-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10B981;
+      box-shadow: 0 0 8px #10B981;
+    }
+
+    .sync-dot.local {
+      background: #38BDF8;
+      box-shadow: 0 0 8px #38BDF8;
     }
 
     .nav-tabs {
-      max-width: 1120px;
+      max-width: 980px;
       margin: 14px auto 0;
       display: flex;
       gap: 8px;
@@ -321,36 +191,35 @@
 
     .nav-tab {
       flex: 1;
-      max-width: 260px;
       background: rgba(255, 255, 255, 0.06);
       color: var(--slate-300);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      padding: 10px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 10px 14px;
       border-radius: 10px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 7px;
       transition: all 0.2s ease;
     }
 
     .nav-tab:hover {
-      background: rgba(56, 189, 248, 0.12);
+      background: rgba(29, 139, 255, 0.16);
       color: #fff;
     }
 
     .nav-tab.active {
-      background: linear-gradient(135deg, var(--cyan-500), var(--cyan-600));
+      background: linear-gradient(135deg, var(--blue-500), var(--blue-600));
       color: #fff;
-      border-color: var(--cyan-400);
-      box-shadow: 0 4px 14px rgba(14, 165, 233, 0.35);
+      border-color: var(--blue-400);
+      box-shadow: 0 4px 14px rgba(0, 102, 255, 0.42);
     }
 
     .tab-badge {
-      background: rgba(7, 11, 30, 0.45);
+      background: rgba(4, 8, 20, 0.5);
       color: #fff;
       padding: 1px 7px;
       border-radius: 999px;
@@ -360,7 +229,7 @@
 
     /* ================= MAIN CONTAINER ================= */
     .main-container {
-      max-width: 1120px;
+      max-width: 980px;
       margin: 20px auto 48px;
       padding: 0 16px;
     }
@@ -379,7 +248,7 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* ================= CARDS & FORM ================= */
+    /* ================= CARDS & VERTICAL LIST FORM ================= */
     .card {
       background: #FFFFFF;
       border-radius: var(--radius-lg);
@@ -413,8 +282,8 @@
       width: 26px;
       height: 26px;
       border-radius: 8px;
-      background: var(--navy-950);
-      color: var(--cyan-400);
+      background: linear-gradient(135deg, var(--navy-800), var(--navy-950));
+      color: var(--blue-400);
       font-size: 0.8rem;
       font-weight: 800;
       display: inline-flex;
@@ -423,23 +292,10 @@
       flex-shrink: 0;
     }
 
-    .grid {
-      display: grid;
+    .vertical-list {
+      display: flex;
+      flex-direction: column;
       gap: 14px;
-    }
-
-    .grid-2 { grid-template-columns: repeat(2, 1fr); }
-    .grid-3 { grid-template-columns: repeat(3, 1fr); }
-
-    @media (max-width: 768px) {
-      .grid-2, .grid-3 {
-        grid-template-columns: 1fr;
-      }
-      .nav-tab {
-        max-width: none;
-        font-size: 0.82rem;
-        padding: 10px 10px;
-      }
     }
 
     .form-group {
@@ -449,14 +305,10 @@
       position: relative;
     }
 
-    .form-group.full {
-      grid-column: 1 / -1;
-    }
-
     label {
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 600;
-      color: var(--slate-600);
+      color: var(--slate-700);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -476,11 +328,11 @@
     select,
     textarea {
       width: 100%;
-      padding: 10px 12px;
+      padding: 11px 13px;
       border: 1.5px solid var(--slate-200);
       border-radius: var(--radius-sm);
       font-family: inherit;
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       color: var(--slate-900);
       background-color: #fff;
       transition: border-color 0.18s ease, box-shadow 0.18s ease;
@@ -490,75 +342,36 @@
     select:focus,
     textarea:focus {
       outline: none;
-      border-color: var(--cyan-500);
-      box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.14);
-    }
-
-    input[readonly] {
-      background-color: var(--slate-50);
-      color: var(--slate-700);
-      font-weight: 600;
+      border-color: var(--blue-500);
+      box-shadow: 0 0 0 3px rgba(29, 139, 255, 0.15);
     }
 
     textarea {
       resize: vertical;
-      min-height: 76px;
+      min-height: 82px;
     }
 
-    /* ================= AUTOCOMPLETE SUGGESTIONS DROPDOWN ================= */
-    .suggestions-dropdown {
-      display: none;
-      position: absolute;
-      top: 100%;
-      left: 0;
-      right: 0;
-      margin-top: 4px;
-      background: #FFFFFF;
-      border: 1.5px solid var(--cyan-500);
-      border-radius: var(--radius-sm);
-      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18);
-      max-height: 230px;
-      overflow-y: auto;
-      z-index: 45;
-    }
-
-    .suggestions-dropdown.open {
-      display: block;
-    }
-
-    .suggestion-item {
-      width: 100%;
-      text-align: left;
-      background: #fff;
-      border: none;
-      border-bottom: 1px solid var(--slate-100);
-      padding: 9px 12px;
-      cursor: pointer;
+    /* Currency Input with Fixed R$ */
+    .currency-input-wrap {
+      position: relative;
       display: flex;
-      flex-direction: column;
-      gap: 2px;
-      transition: background 0.14s ease;
+      align-items: center;
     }
 
-    .suggestion-item:last-child {
-      border-bottom: none;
+    .currency-prefix {
+      position: absolute;
+      left: 13px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--slate-600);
+      pointer-events: none;
+      user-select: none;
     }
 
-    .suggestion-item:hover,
-    .suggestion-item:focus {
-      background: #F0F9FF;
-      outline: none;
-    }
-
-    .suggestion-title {
-      font-size: 0.88rem;
+    .currency-input-wrap input {
+      padding-left: 42px;
       font-weight: 700;
       color: var(--navy-900);
-    }
-
-    .suggestion-sub {
-      font-size: 0.74rem;
-      color: var(--slate-500);
     }
 
     .inline-action-row {
@@ -567,9 +380,83 @@
       align-items: stretch;
     }
 
-    .inline-action-row select,
-    .inline-action-row input {
+    .inline-action-row .autocomplete-wrap {
       flex: 1;
+    }
+
+    /* Interactive Autocomplete Dropdown */
+    .autocomplete-wrap {
+      position: relative;
+      width: 100%;
+    }
+
+    .autocomplete-clear-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: var(--slate-200);
+      color: var(--slate-700);
+      border: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .autocomplete-clear-btn.visible {
+      display: flex;
+    }
+
+    .autocomplete-dropdown {
+      display: none;
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      right: 0;
+      background: #fff;
+      border: 1.5px solid var(--blue-500);
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-lg);
+      max-height: 230px;
+      overflow-y: auto;
+      z-index: 60;
+    }
+
+    .autocomplete-dropdown.open {
+      display: block;
+    }
+
+    .autocomplete-item {
+      padding: 10px 12px;
+      cursor: pointer;
+      border-bottom: 1px solid var(--slate-100);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: var(--slate-800);
+    }
+
+    .autocomplete-item:last-child {
+      border-bottom: none;
+    }
+
+    .autocomplete-item:hover,
+    .autocomplete-item.active {
+      background: #EFF6FF;
+      color: var(--navy-900);
+    }
+
+    .autocomplete-item-sub {
+      font-size: 0.75rem;
+      color: var(--slate-500);
     }
 
     .client-footer-actions {
@@ -621,9 +508,9 @@
     }
 
     .btn-cyan {
-      background: linear-gradient(135deg, var(--cyan-500), var(--cyan-600));
+      background: linear-gradient(135deg, var(--blue-500), var(--blue-600));
       color: #fff;
-      box-shadow: 0 2px 8px rgba(14, 165, 233, 0.3);
+      box-shadow: 0 2px 8px rgba(0, 102, 255, 0.32);
     }
 
     .btn-cyan:hover {
@@ -666,82 +553,12 @@
       color: #fff;
     }
 
-    /* ================= PATTERN 3x3 ================= */
-    .pattern-section-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 20px;
-      align-items: center;
-      background: var(--slate-50);
-      border: 1px solid var(--slate-200);
-      border-radius: var(--radius-md);
-      padding: 14px;
-    }
-
-    .pattern-canvas-box {
-      position: relative;
-      width: 170px;
-      height: 170px;
-      background: var(--navy-950);
-      border-radius: 14px;
-      border: 2px solid var(--navy-700);
-      box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.5);
-      touch-action: none;
-      user-select: none;
-      flex-shrink: 0;
-    }
-
-    .pattern-canvas-box canvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-      cursor: crosshair;
-    }
-
-    .pattern-info {
-      flex: 1;
-      min-width: 210px;
-    }
-
-    .pattern-info h4 {
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--navy-900);
-      margin-bottom: 4px;
-    }
-
-    .pattern-info p {
-      font-size: 0.78rem;
-      color: var(--slate-500);
-      margin-bottom: 10px;
-    }
-
-    .pattern-status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 600;
-      background: var(--slate-200);
-      color: var(--slate-700);
-      margin-bottom: 10px;
-    }
-
-    .pattern-status-pill.recorded {
-      background: rgba(16, 185, 129, 0.14);
-      color: var(--emerald-600);
-      border: 1px solid rgba(16, 185, 129, 0.35);
-    }
-
-    /* ================= CAMERA & PHOTOS ================= */
+    /* ================= CAMERA & PHOTOS (UP TO 4) ================= */
     .camera-box {
       background: var(--slate-50);
       border: 1.5px dashed var(--slate-300);
       border-radius: var(--radius-md);
       padding: 14px;
-      margin-top: 14px;
     }
 
     .camera-controls {
@@ -758,7 +575,7 @@
       background: var(--navy-950);
       border-radius: 12px;
       overflow: hidden;
-      border: 2px solid var(--cyan-500);
+      border: 2px solid var(--blue-500);
       max-width: 480px;
     }
 
@@ -785,7 +602,7 @@
 
     .photo-gallery {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
       gap: 12px;
       margin-top: 12px;
     }
@@ -823,25 +640,10 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
     }
 
-    /* ================= TERMS & ACTION BAR ================= */
-    .terms-box {
-      background: var(--slate-50);
-      border-left: 4px solid var(--navy-950);
-      border-radius: 8px;
-      padding: 12px 14px;
-      font-size: 0.78rem;
-      color: var(--slate-600);
-      line-height: 1.5;
-      margin-top: 12px;
-    }
-
-    .terms-box strong {
-      color: var(--navy-900);
-    }
-
+    /* ================= ACTION BAR ================= */
     .action-bar {
       display: flex;
       flex-wrap: wrap;
@@ -866,26 +668,57 @@
         width: 100%;
         padding: 12px;
       }
+      .nav-tab {
+        font-size: 0.8rem;
+        padding: 10px 8px;
+      }
     }
 
-    /* ================= HISTORY TAB ================= */
-    .history-toolbar {
+    /* ================= TAB 2: SERVIÇOS ================= */
+    .filter-pills {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 16px;
+      gap: 8px;
+      margin-top: 12px;
     }
 
-    .history-toolbar input {
-      width: 100%;
+    .filter-pill-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--slate-200);
+      background: #fff;
+      color: var(--slate-600);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
     }
 
-    .os-list {
+    .filter-pill-btn.active {
+      background: var(--navy-900);
+      color: #fff;
+      border-color: var(--navy-900);
+    }
+
+    .filter-pill-btn.unpaid.active {
+      background: var(--amber-600);
+      border-color: var(--amber-600);
+      color: #fff;
+    }
+
+    .filter-pill-btn.paid.active {
+      background: var(--emerald-600);
+      border-color: var(--emerald-600);
+      color: #fff;
+    }
+
+    .services-list {
       display: grid;
       gap: 12px;
+      margin-top: 16px;
     }
 
-    .os-item-card {
+    .service-item-card {
       background: #fff;
       border: 1px solid var(--slate-200);
       border-radius: var(--radius-md);
@@ -893,22 +726,22 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-start;
       gap: 14px;
       box-shadow: var(--shadow-sm);
       transition: border-color 0.2s ease;
     }
 
-    .os-item-card:hover {
-      border-color: var(--cyan-500);
+    .service-item-card:hover {
+      border-color: var(--blue-500);
     }
 
-    .os-item-main {
+    .service-item-main {
       flex: 1;
       min-width: 240px;
     }
 
-    .os-item-top {
+    .service-item-top {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -916,37 +749,139 @@
       margin-bottom: 6px;
     }
 
-    .os-num-tag {
-      background: var(--navy-950);
-      color: var(--cyan-400);
+    .pay-badge {
+      font-size: 0.74rem;
       font-weight: 800;
-      font-size: 0.82rem;
       padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .pay-badge.paid {
+      background: #DCFCE7;
+      color: #15803D;
+    }
+
+    .pay-badge.unpaid {
+      background: #FEF3C7;
+      color: #B45309;
+    }
+
+    .service-value-tag {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--navy-900);
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      padding: 2px 9px;
       border-radius: 6px;
     }
 
-    .os-item-client {
+    .service-item-client {
       font-weight: 700;
-      font-size: 0.96rem;
+      font-size: 0.98rem;
       color: var(--slate-900);
     }
 
-    .os-item-meta {
-      font-size: 0.8rem;
-      color: var(--slate-500);
-      margin-top: 2px;
+    .service-item-meta {
+      font-size: 0.82rem;
+      color: var(--slate-600);
+      margin-top: 4px;
+      line-height: 1.45;
     }
 
-    .os-item-actions {
+    .service-item-photos {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    .service-item-photos img {
+      width: 54px;
+      height: 42px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid var(--slate-300);
+      cursor: pointer;
+    }
+
+    .service-item-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
       align-items: center;
     }
 
+    /* ================= TAB 3: PAGAMENTO (FINANCEIRO) ================= */
+    .finance-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .finance-stat-card {
+      background: #fff;
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .finance-stat-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--slate-500);
+      margin-bottom: 4px;
+    }
+
+    .finance-stat-value {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--navy-900);
+    }
+
+    .finance-stat-card.income .finance-stat-value { color: var(--emerald-600); }
+    .finance-stat-card.pending .finance-stat-value { color: var(--amber-600); }
+    .finance-stat-card.expense .finance-stat-value { color: var(--rose-600); }
+    .finance-stat-card.net {
+      background: linear-gradient(135deg, var(--navy-900), var(--navy-950));
+      border-color: var(--blue-500);
+    }
+    .finance-stat-card.net .finance-stat-label { color: #93C5FD; }
+    .finance-stat-card.net .finance-stat-value { color: #fff; }
+
+    .ledger-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .ledger-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--slate-200);
+      background: #fff;
+    }
+
+    .ledger-amount {
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .ledger-amount.in { color: var(--emerald-600); }
+    .ledger-amount.pend { color: var(--amber-600); }
+    .ledger-amount.out { color: var(--rose-600); }
+
     .empty-state {
       text-align: center;
-      padding: 44px 20px;
+      padding: 40px 20px;
       background: #fff;
       border-radius: var(--radius-lg);
       border: 1px dashed var(--slate-300);
@@ -958,7 +893,7 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(5, 8, 22, 0.68);
+      background: rgba(4, 8, 20, 0.72);
       z-index: 100;
       align-items: center;
       justify-content: center;
@@ -978,23 +913,6 @@
       box-shadow: var(--shadow-lg);
     }
 
-    .modal-card.modal-preview-lg {
-      max-width: 860px;
-      max-height: 92vh;
-      display: flex;
-      flex-direction: column;
-      padding: 16px;
-    }
-
-    .modal-preview-body {
-      overflow-y: auto;
-      background: #E2E8F0;
-      padding: 12px;
-      border-radius: 10px;
-      margin: 10px 0;
-      flex: 1;
-    }
-
     .modal-header {
       display: flex;
       justify-content: space-between;
@@ -1011,9 +929,23 @@
     .modal-close {
       background: none;
       border: none;
-      font-size: 1.3rem;
+      font-size: 1.4rem;
       color: var(--slate-400);
       cursor: pointer;
+    }
+
+    /* ================= FOOTER ================= */
+    .app-footer {
+      max-width: 980px;
+      margin: 0 auto 32px;
+      padding: 14px 16px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--slate-500);
+    }
+
+    .app-footer strong {
+      color: var(--navy-900);
     }
 
     /* ================= TOAST ================= */
@@ -1032,449 +964,79 @@
     .toast {
       background: var(--navy-950);
       color: #fff;
-      border: 1px solid var(--cyan-400);
+      border: 1px solid var(--blue-500);
       padding: 10px 18px;
       border-radius: 999px;
       font-size: 0.84rem;
       font-weight: 600;
-      box-shadow: 0 8px 24px rgba(5, 8, 22, 0.35);
+      box-shadow: 0 8px 24px rgba(4, 8, 20, 0.4);
       animation: fadeIn 0.2s ease;
-    }
-
-    /* ================= PRINT SHEET (SINGLE A4 PAGE - 2 VIAS) ================= */
-    #printSheet {
-      display: none;
-    }
-
-    .print-page {
-      width: 100%;
-      background: #fff;
-      color: #000;
-      font-family: 'Inter', Arial, sans-serif;
-    }
-
-    .via-box {
-      border: 1.5px solid #050818;
-      border-radius: 6px;
-      padding: 5px 9px;
-      background: #fff;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      overflow: hidden;
-    }
-
-    .via-cut-line {
-      border-top: 1.5px dashed #475569;
-      margin: 4px 0;
-      position: relative;
-      text-align: center;
-      height: 8px;
-    }
-
-    .via-cut-line span {
-      background: #fff;
-      padding: 0 8px;
-      font-size: 6.8pt;
-      font-weight: 700;
-      color: #334155;
-      position: relative;
-      top: -6px;
-      letter-spacing: 0.6px;
-    }
-
-    .via-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1.5px solid #050818;
-      padding-bottom: 3px;
-      margin-bottom: 3px;
-    }
-
-    .via-brand {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .via-logo-badge {
-      width: 28px;
-      height: 28px;
-      border-radius: 6px;
-      background: #050818;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .via-brand-title {
-      font-size: 9.8pt;
-      font-weight: 800;
-      color: #050818;
-      line-height: 1.08;
-      letter-spacing: 0.3px;
-    }
-
-    .via-brand-script {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-style: italic;
-      font-size: 8pt;
-      font-weight: 600;
-      color: #0284C7;
-      line-height: 1.05;
-    }
-
-    .via-brand-sub {
-      font-size: 6.4pt;
-      color: #334155;
-      line-height: 1.12;
-    }
-
-    .via-os-meta {
-      text-align: right;
-    }
-
-    .via-badge {
-      display: inline-block;
-      background: #050818;
-      color: #7DD3FC;
-      font-weight: 800;
-      font-size: 6.5pt;
-      padding: 1px 5px;
-      border-radius: 3px;
-      text-transform: uppercase;
-      margin-bottom: 1px;
-    }
-
-    .via-os-number {
-      font-size: 9.8pt;
-      font-weight: 800;
-      color: #050818;
-      line-height: 1.08;
-    }
-
-    .via-os-date {
-      font-size: 6.4pt;
-      color: #334155;
-    }
-
-    .via-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.5px 8px;
-      font-size: 7pt;
-      line-height: 1.18;
-    }
-
-    .via-full {
-      grid-column: 1 / -1;
-    }
-
-    .via-field {
-      border-bottom: 1px solid #E2E8F0;
-      padding-bottom: 1px;
-    }
-
-    .via-field strong {
-      color: #050818;
-      font-weight: 700;
-    }
-
-    .via-store-extras {
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-      margin-top: 2.5px;
-      padding-top: 2.5px;
-      border-top: 1px solid #CBD5E1;
-      min-height: 0;
-      overflow: hidden;
-    }
-
-    .via-pattern-top-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 2.5px;
-      flex-shrink: 0;
-    }
-
-    .via-pattern-wrap {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      background: #F8FAFC;
-      border: 1px solid #94A3B8;
-      border-radius: 5px;
-      padding: 2px 6px;
-    }
-
-    .via-pattern-wrap span {
-      font-size: 6.3pt;
-      font-weight: 700;
-      color: #050818;
-    }
-
-    .via-pattern-svg {
-      width: 52px;
-      height: 52px;
-      display: block;
-      flex-shrink: 0;
-    }
-
-    .via-photos-wrap {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      min-height: 0;
-    }
-
-    .via-photos-wrap > span {
-      display: block;
-      font-size: 6.3pt;
-      font-weight: 700;
-      color: #050818;
-      margin-bottom: 2px;
-      flex-shrink: 0;
-    }
-
-    .via-photos-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      width: 100%;
-      flex: 1;
-      min-height: 0;
-    }
-
-    .via-photos-grid img {
-      width: 100%;
-      height: 112px;
-      max-height: 100%;
-      object-fit: cover;
-      border: 1.2px solid #475569;
-      border-radius: 5px;
-      display: block;
-    }
-
-    .via-care-box {
-      flex: 1;
-      margin-top: 4px;
-      background: #F0F9FF;
-      border: 1px solid #BAE6FD;
-      border-left: 3.5px solid #0284C7;
-      border-radius: 5px;
-      padding: 6px 9px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      overflow: hidden;
-    }
-
-    .via-care-title {
-      font-size: 7.2pt;
-      font-weight: 800;
-      color: #0369A1;
-      text-transform: uppercase;
-      letter-spacing: 0.35px;
-      margin-bottom: 3px;
-      border-bottom: 1px solid #BAE6FD;
-      padding-bottom: 2px;
-    }
-
-    .via-care-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      flex: 1;
-      gap: 2.5px;
-      font-size: 6.65pt;
-      line-height: 1.24;
-      color: #0F172A;
-    }
-
-    .via-care-list li {
-      display: block;
-    }
-
-    .via-care-list li strong {
-      color: #0369A1;
-      font-weight: 700;
-    }
-
-    .via-terms {
-      font-size: 5.85pt;
-      line-height: 1.15;
-      color: #1E293B;
-      background: #F8FAFC;
-      border: 1px solid #CBD5E1;
-      border-radius: 4px;
-      padding: 2px 5px;
-      margin-top: 2.5px;
-    }
-
-    .via-signatures {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 24px;
-      margin-top: 5px;
-      flex-shrink: 0;
-    }
-
-    .sig-line {
-      border-top: 1px solid #0F172A;
-      text-align: center;
-      font-size: 6.4pt;
-      font-weight: 600;
-      color: #0F172A;
-      padding-top: 1px;
-    }
-
-    @media print {
-      @page {
-        size: A4 portrait;
-        margin: 5mm;
-      }
-
-      html, body {
-        background: #fff !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        width: 100% !important;
-        height: auto !important;
-        min-height: 0 !important;
-      }
-
-      .login-overlay,
-      .app-header,
-      .main-container,
-      .modal-backdrop,
-      .toast-container {
-        display: none !important;
-      }
-
-      #printSheet {
-        display: block !important;
-        position: static !important;
-        width: 100% !important;
-        height: auto !important;
-        margin: 0 !important;
-        padding: 0 !important;
-      }
-
-      .print-page {
-        width: 100% !important;
-        height: auto !important;
-        display: block !important;
-        page-break-inside: avoid !important;
-        break-inside: avoid !important;
-        page-break-after: avoid !important;
-        break-after: avoid !important;
-      }
-
-      .via-box {
-        height: 132mm !important;
-        max-height: 132mm !important;
-        page-break-inside: avoid !important;
-        break-inside: avoid !important;
-        overflow: hidden !important;
-      }
-
-      .via-photos-grid img {
-        height: 106px !important;
-      }
-
-      .via-cut-line {
-        margin: 4mm 0 !important;
-      }
     }
   </style>
 </head>
 <body>
-
-  <!-- ================= TELA DE LOGIN ================= -->
-  <div class="login-overlay" id="loginOverlay">
-    <div class="login-card">
-      <div class="login-brand">
-        <div class="login-logo-box" aria-hidden="true">
-          <svg width="44" height="44" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M52 21V15C52 11.6863 49.3137 9 46 9H42.5L41 12.2H33L31.5 9H28C24.6863 9 22 11.6863 22 15V65C22 68.3137 24.6863 71 28 71H46C49.3137 71 52 68.3137 52 65V59" stroke="#7DD3FC" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="35.5" cy="22.5" r="4.6" fill="#E0F2FE"/>
-            <path d="M31.2 31.5H39.8V47.5C39.8 52.8 43.8 56 49.5 54.6C51.6 54.1 53.4 53 54.8 51.5L60.5 56.8C57.4 60.4 52.6 62.6 47.2 62.6C37.8 62.6 31.2 56.2 31.2 46.8V31.5Z" fill="#BAE6FD"/>
-            <path d="M54.6 38.2C53.2 36.7 51.4 35.6 49.3 35.1C44.8 34 40.6 36.2 39.8 40.5V31.8C42.5 29.2 46.5 27.8 50.8 28.4C54.8 29 58.3 31.1 60.6 34.2L54.6 38.2Z" fill="#38BDF8"/>
-          </svg>
-        </div>
-        <h2>IRECÊ CELULAR</h2>
-        <div class="sub">Multi Mais</div>
-        <p>Acesso Restrito &bull; Sistema de Ordem de Serviço</p>
-      </div>
-
-      <form id="loginForm">
-        <div class="login-field">
-          <label for="loginEmail">E-mail de Acesso</label>
-          <input type="email" id="loginEmail" placeholder="seuemail@exemplo.com" required autocomplete="email" />
-        </div>
-        <div class="login-field">
-          <label for="loginPassword">Senha</label>
-          <input type="password" id="loginPassword" placeholder="Digite sua senha" required autocomplete="current-password" />
-        </div>
-        <div class="login-error" id="loginErrorBox"></div>
-        <button type="submit" class="login-btn" id="loginSubmitBtn">Entrar no Sistema</button>
-      </form>
-    </div>
-  </div>
 
   <!-- ================= HEADER ================= -->
   <header class="app-header">
     <div class="header-inner">
       <div class="brand-group">
         <div class="brand-logo-wrap" aria-hidden="true">
-          <svg width="42" height="42" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Emblema Phonefix: Smartphone branco inclinado + cadeado + órbita azul gradiente -->
+          <svg width="48" height="48" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <linearGradient id="icPhoneGrad" x1="20" y1="8" x2="54" y2="72" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#E0F2FE"/>
-                <stop offset="50%" stop-color="#7DD3FC"/>
-                <stop offset="100%" stop-color="#0EA5E9"/>
-              </linearGradient>
-              <linearGradient id="icMonoGrad" x1="28" y1="18" x2="62" y2="62" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#F0F9FF"/>
-                <stop offset="55%" stop-color="#BAE6FD"/>
+              <linearGradient id="pfOrbitGrad" x1="12" y1="68" x2="84" y2="34" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#0052D4"/>
+                <stop offset="50%" stop-color="#1D8BFF"/>
                 <stop offset="100%" stop-color="#38BDF8"/>
               </linearGradient>
+              <linearGradient id="pfPhoneBody" x1="30" y1="14" x2="66" y2="78" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFFFFF"/>
+                <stop offset="100%" stop-color="#CBD5E1"/>
+              </linearGradient>
             </defs>
-            <path d="M52 21V15C52 11.6863 49.3137 9 46 9H42.5L41 12.2H33L31.5 9H28C24.6863 9 22 11.6863 22 15V65C22 68.3137 24.6863 71 28 71H46C49.3137 71 52 68.3137 52 65V59" stroke="url(#icPhoneGrad)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="35.5" cy="22.5" r="4.6" fill="url(#icMonoGrad)"/>
-            <path d="M31.2 31.5H39.8V47.5C39.8 52.8 43.8 56 49.5 54.6C51.6 54.1 53.4 53 54.8 51.5L60.5 56.8C57.4 60.4 52.6 62.6 47.2 62.6C37.8 62.6 31.2 56.2 31.2 46.8V31.5Z" fill="url(#icMonoGrad)"/>
-            <path d="M54.6 38.2C53.2 36.7 51.4 35.6 49.3 35.1C44.8 34 40.6 36.2 39.8 40.5V31.8C42.5 29.2 46.5 27.8 50.8 28.4C54.8 29 58.3 31.1 60.6 34.2L54.6 38.2Z" fill="url(#icMonoGrad)"/>
+            <!-- Arco traseiro da órbita -->
+            <path d="M22 46C14 52 13 61 23 66C36 72 64 66 78 54C84 48 84 41 76 38" stroke="url(#pfOrbitGrad)" stroke-width="5.5" stroke-linecap="round" opacity="0.55"/>
+            <!-- Smartphone inclinado -->
+            <g transform="rotate(16 48 46)">
+              <rect x="30" y="14" width="36" height="64" rx="7" fill="#061026" stroke="url(#pfPhoneBody)" stroke-width="4.2"/>
+              <rect x="43" y="19" width="10" height="2.4" rx="1.2" fill="#E2E8F0"/>
+              <!-- Cadeado central -->
+              <path d="M41 43V37.5C41 33.6 44.1 30.5 48 30.5C51.9 30.5 55 33.6 55 37.5V43" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round"/>
+              <rect x="38" y="42" width="20" height="15" rx="3.2" fill="#FFFFFF"/>
+              <circle cx="48" cy="48.5" r="2" fill="#061026"/>
+              <path d="M48 50V53" stroke="#061026" stroke-width="2" stroke-linecap="round"/>
+            </g>
+            <!-- Arco frontal da órbita azul -->
+            <path d="M16 53C13 60 21 67 36 68C54 69 75 60 82 48C85 43 83 39 78 37" stroke="url(#pfOrbitGrad)" stroke-width="6.2" stroke-linecap="round"/>
           </svg>
         </div>
         <div class="brand-text">
-          <h1>IRECÊ CELULAR</h1>
-          <div class="brand-sub-script">Multi Mais</div>
-          <p>Av Caraíbas, 475, Centro - Irecê - BA &bull; CEP: 44860-089</p>
+          <div class="phonefix-wordmark">
+            <span class="word-phone">Phone</span><span class="word-fix">fix</span>
+          </div>
+          <div class="phonefix-services-bar">UNLOCK &bull; REPARO &bull; SOLUÇÕES MOBILE</div>
+          <div class="phonefix-slogan">Seu aparelho sempre <span>funcionando!</span></div>
         </div>
       </div>
 
       <div class="header-status-box">
-        <span class="sync-pill" id="cloudSyncStatus">Nuvem: Conectando...</span>
-        <div class="os-counter-badge" id="headerOsBadge">
-          <span>OS</span>
-          <strong id="headerOsNumber">#0001</strong>
+        <div class="sync-pill" id="syncStatusPill" title="Status de armazenamento">
+          <span class="sync-dot local" id="syncStatusDot"></span>
+          <span id="syncStatusText">Salvo no Dispositivo</span>
         </div>
-        <button type="button" class="logout-btn" onclick="handleLogout()">Sair</button>
       </div>
     </div>
 
     <nav class="nav-tabs" aria-label="Navegação Principal">
       <button type="button" class="nav-tab active" data-tab="tab-new" onclick="switchTab('tab-new')">
-        <span>&#128221;</span> Nova Ordem de Serviço
+        <span>&#128221;</span> Novo Registro
       </button>
-      <button type="button" class="nav-tab" data-tab="tab-history" onclick="switchTab('tab-history')">
-        <span>&#128193;</span> Conferir Ordens de Serviço
-        <span class="tab-badge" id="historyCountBadge">0</span>
+      <button type="button" class="nav-tab" data-tab="tab-services" onclick="switchTab('tab-services')">
+        <span>&#128295;</span> Serviços
+        <span class="tab-badge" id="servicesCountBadge">0</span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="tab-payment" onclick="switchTab('tab-payment')">
+        <span>&#128176;</span> Pagamento
       </button>
     </nav>
   </header>
@@ -1482,39 +1044,35 @@
   <!-- ================= MAIN CONTENT ================= -->
   <main class="main-container">
 
-    <!-- TAB 1: NOVA ORDEM DE SERVIÇO -->
+    <!-- ==================== ABA 1: NOVO REGISTRO ==================== -->
     <section id="tab-new" class="tab-panel active">
-      <form id="osForm" onsubmit="return false;">
+      <form id="serviceForm" onsubmit="return false;">
 
-        <!-- SEÇÃO 1: IDENTIFICAÇÃO DA OS -->
+        <!-- SEÇÃO 1: DATA E HORA -->
         <div class="card">
           <div class="card-header">
             <div class="card-title">
               <span class="section-num">1</span>
-              Identificação da Ordem de Serviço
+              Data e Hora do Atendimento
             </div>
-            <span id="editingBanner" style="display:none; font-size:0.78rem; font-weight:700; color:#0284C7; background:#E0F2FE; padding:4px 10px; border-radius:999px;">
-              Editando OS Existente
+            <span id="editingBanner" style="display:none; font-size:0.78rem; font-weight:700; color:#0066FF; background:#DBEAFE; padding:4px 10px; border-radius:999px;">
+              Editando Serviço
             </span>
           </div>
 
-          <div class="grid grid-3">
+          <div class="vertical-list">
             <div class="form-group">
-              <label for="osNumberDisplay">Número da OS</label>
-              <input type="text" id="osNumberDisplay" readonly />
+              <label for="serviceDate">Data</label>
+              <input type="date" id="serviceDate" />
             </div>
             <div class="form-group">
-              <label for="osDate">Data de Entrada</label>
-              <input type="date" id="osDate" />
-            </div>
-            <div class="form-group">
-              <label for="osTime">Hora de Entrada</label>
-              <input type="time" id="osTime" />
+              <label for="serviceTime">Hora</label>
+              <input type="time" id="serviceTime" />
             </div>
           </div>
         </div>
 
-        <!-- SEÇÃO 2: DADOS DO CLIENTE -->
+        <!-- SEÇÃO 2: DADOS DO CLIENTE (EM LISTA VERTICAL) -->
         <div class="card">
           <div class="card-header">
             <div class="card-title">
@@ -1522,21 +1080,24 @@
               Dados do Cliente
             </div>
             <span id="clientEditIndicator" style="display:none; font-size:0.75rem; font-weight:700; color:#059669; background:#DCFCE7; padding:3px 10px; border-radius:999px;">
-              Cadastro carregado
+              Cliente carregado
             </span>
           </div>
 
-          <div class="grid grid-3">
-            <div class="form-group" id="clientNameGroup">
+          <div class="vertical-list">
+            <div class="form-group">
               <label for="clientName">Nome Completo <span class="required-star">*</span></label>
-              <input type="text" id="clientName" list="savedClientsList" placeholder="Digite o primeiro nome ou nome completo..." autocomplete="off" required />
-              <datalist id="savedClientsList"></datalist>
-              <div class="suggestions-dropdown" id="clientSuggestionsDropdown" role="listbox" aria-label="Clientes cadastrados"></div>
+              <div class="autocomplete-wrap">
+                <input type="text" id="clientName" placeholder="Digite o nome para buscar ou cadastrar..." autocomplete="off" required />
+                <div class="autocomplete-dropdown" id="formClientDropdown"></div>
+              </div>
             </div>
+
             <div class="form-group">
               <label for="clientPhone">Telefone / WhatsApp</label>
               <input type="tel" id="clientPhone" placeholder="(74) 99999-9999" maxlength="16" />
             </div>
+
             <div class="form-group">
               <label for="clientCpf">CPF (Opcional)</label>
               <input type="text" id="clientCpf" placeholder="000.000.000-00" maxlength="14" />
@@ -1544,17 +1105,20 @@
 
             <div class="form-group">
               <label for="clientAddress">Endereço (Rua, Nº, Bairro)</label>
-              <input type="text" id="clientAddress" placeholder="Ex: Rua Principal, 120, Centro" />
+              <input type="text" id="clientAddress" placeholder="Ex: Av. Principal, 120, Centro" />
             </div>
+
             <div class="form-group">
               <label for="clientState">Estado (UF)</label>
               <select id="clientState"></select>
             </div>
-            <div class="form-group" id="clientCityGroup">
+
+            <div class="form-group">
               <label for="clientCity">Município</label>
-              <input type="text" id="clientCity" list="ibgeCitiesList" placeholder="Digite para buscar o município..." autocomplete="off" />
-              <datalist id="ibgeCitiesList"></datalist>
-              <div class="suggestions-dropdown" id="citySuggestionsDropdown" role="listbox" aria-label="Municípios"></div>
+              <div class="autocomplete-wrap">
+                <input type="text" id="clientCity" placeholder="Digite para buscar o município..." autocomplete="off" />
+                <div class="autocomplete-dropdown" id="cityDropdown"></div>
+              </div>
             </div>
           </div>
 
@@ -1571,20 +1135,23 @@
           </div>
         </div>
 
-        <!-- SEÇÃO 3: DADOS DO APARELHO & SENHA -->
+        <!-- SEÇÃO 3: DADOS DO SERVIÇO REALIZADO & FOTOS (EM LISTA VERTICAL) -->
         <div class="card">
           <div class="card-header">
             <div class="card-title">
               <span class="section-num">3</span>
-              Dados do Aparelho &amp; Desbloqueio
+              Dados do Aparelho, Serviço &amp; Fotos
             </div>
           </div>
 
-          <div class="grid grid-3">
+          <div class="vertical-list">
             <div class="form-group">
               <label for="deviceBrand">Marca do Aparelho</label>
               <div class="inline-action-row">
-                <select id="deviceBrand"></select>
+                <div class="autocomplete-wrap">
+                  <input type="text" id="deviceBrand" placeholder="Digite para escolher a marca..." autocomplete="off" />
+                  <div class="autocomplete-dropdown" id="brandDropdown"></div>
+                </div>
                 <button type="button" class="btn btn-outline btn-sm" title="Cadastrar nova marca" onclick="openCatalogModal('brand')">+ Marca</button>
               </div>
             </div>
@@ -1592,156 +1159,186 @@
             <div class="form-group">
               <label for="deviceModel">Modelo do Aparelho</label>
               <div class="inline-action-row">
-                <select id="deviceModel"></select>
+                <div class="autocomplete-wrap">
+                  <input type="text" id="deviceModel" placeholder="Digite para escolher o modelo..." autocomplete="off" />
+                  <div class="autocomplete-dropdown" id="modelDropdown"></div>
+                </div>
                 <button type="button" class="btn btn-outline btn-sm" title="Cadastrar novo modelo" onclick="openCatalogModal('model')">+ Modelo</button>
               </div>
             </div>
 
             <div class="form-group">
-              <label for="deviceImei">IMEI / Nº de Série</label>
-              <input type="text" id="deviceImei" placeholder="Opcional ou *#06#" />
-            </div>
-
-            <div class="form-group">
-              <label for="deviceAccessories">Acessórios Deixados</label>
-              <input type="text" id="deviceAccessories" placeholder="Ex: Sem chip, sem cartão, com capa" />
-            </div>
-
-            <div class="form-group">
-              <label for="devicePassword">Senha Escrita / PIN</label>
-              <input type="text" id="devicePassword" placeholder="Ex: 123456 ou Sem senha" />
-            </div>
-          </div>
-
-          <!-- PADRÃO 3x3 -->
-          <div class="form-group" style="margin-top: 16px;">
-            <label>Senha Padrão de Desenho (Grade 3x3 — Exclusivo Via da Loja)</label>
-            <div class="pattern-section-wrap">
-              <div class="pattern-canvas-box">
-                <canvas id="patternCanvas" width="170" height="170"></canvas>
+              <label for="serviceValue">Valor do Serviço</label>
+              <div class="currency-input-wrap">
+                <span class="currency-prefix">R$</span>
+                <input type="text" id="serviceValue" inputmode="numeric" value="0,00" placeholder="0,00" />
               </div>
-              <div class="pattern-info">
-                <h4>Desenhe o padrão na grade ao lado</h4>
-                <p>Arraste o dedo ou o mouse ligando os pontos exatamente como o cliente desbloqueia o aparelho.</p>
-                <div>
-                  <span class="pattern-status-pill" id="patternStatusPill">Nenhum padrão desenhado</span>
+            </div>
+
+            <div class="form-group">
+              <label for="partValue">Valor da Peça (Opcional)</label>
+              <div class="currency-input-wrap">
+                <span class="currency-prefix">R$</span>
+                <input type="text" id="partValue" inputmode="numeric" value="0,00" placeholder="0,00" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="paymentStatus">Situação do Pagamento</label>
+              <select id="paymentStatus">
+                <option value="Não Pago">Não Pago (Em Aberto)</option>
+                <option value="Pago">Pago</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="repairExecuted">Reparo Executado <span class="required-star">*</span></label>
+              <textarea id="repairExecuted" placeholder="Descreva o serviço ou reparo executado no aparelho (ex: Troca de tela, desbloqueio, conector de carga, software)..." required></textarea>
+            </div>
+
+            <!-- ANEXO DE ATÉ 4 FOTOS -->
+            <div class="form-group">
+              <label>Fotos do Aparelho / Serviço (Até 4 fotos)</label>
+              <div class="camera-box">
+                <div class="camera-controls">
+                  <button type="button" class="btn btn-primary btn-sm" onclick="startCamera()">
+                    &#128247; Câmera ao Vivo
+                  </button>
+                  <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('galleryFileInput').click()">
+                    &#128444;&#65039; Escolher da Galeria
+                  </button>
+                  <input type="file" id="galleryFileInput" accept="image/*" multiple style="display:none;" onchange="handleGalleryFiles(event)" />
+                  <span id="photoCounterLabel" style="font-size: 0.78rem; color: var(--slate-500); font-weight:600;">
+                    0/4 fotos anexadas
+                  </span>
                 </div>
-                <button type="button" class="btn btn-outline btn-sm" onclick="clearPattern()">
-                  &#128260; Limpar Desenho
-                </button>
+
+                <div class="camera-live-area" id="cameraLiveArea">
+                  <video id="cameraVideo" autoplay playsinline muted></video>
+                  <div class="camera-live-bar">
+                    <button type="button" class="btn btn-cyan btn-sm" onclick="capturePhoto()">
+                      &#128248; Capturar Foto
+                    </button>
+                    <button type="button" class="btn btn-danger-outline btn-sm" onclick="stopCamera()">
+                      Fechar Câmera
+                    </button>
+                  </div>
+                </div>
+
+                <canvas id="photoCaptureCanvas" style="display:none;"></canvas>
+                <div class="photo-gallery" id="photoGallery"></div>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- SEÇÃO 4: DEFEITO RELATADO PELO CLIENTE & FOTOS -->
-        <div class="card">
-          <div class="card-header">
-            <div class="card-title">
-              <span class="section-num">4</span>
-              Defeito Relatado pelo Cliente &amp; Fotos do Aparelho
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label for="reportedDefect">Defeito Relatado pelo Cliente <span class="required-star">*</span></label>
-            <textarea id="reportedDefect" placeholder="Descreva o problema relatado pelo cliente e o estado visual do aparelho na entrada..." required></textarea>
-          </div>
-
-          <!-- CÂMERA AO VIVO -->
-          <div class="camera-box">
-            <div class="camera-controls">
-              <button type="button" class="btn btn-primary btn-sm" id="btnOpenCamera" onclick="startCamera()">
-                &#128247; Abrir Câmera ao Vivo
-              </button>
-              <span style="font-size: 0.78rem; color: var(--slate-500);">
-                Registre o estado do aparelho na entrada (até 3 fotos)
-              </span>
-            </div>
-
-            <div class="camera-live-area" id="cameraLiveArea">
-              <video id="cameraVideo" autoplay playsinline muted></video>
-              <div class="camera-live-bar">
-                <button type="button" class="btn btn-cyan btn-sm" onclick="capturePhoto()">
-                  &#128248; Capturar Foto
-                </button>
-                <button type="button" class="btn btn-danger-outline btn-sm" onclick="stopCamera()">
-                  Fechar Câmera
-                </button>
-              </div>
-            </div>
-
-            <canvas id="photoCaptureCanvas" style="display:none;"></canvas>
-            <div class="photo-gallery" id="photoGallery"></div>
-          </div>
-        </div>
-
-        <!-- SEÇÃO 5: REPARO A SER FEITO, VALOR PREVISTO E TERMOS -->
-        <div class="card">
-          <div class="card-header">
-            <div class="card-title">
-              <span class="section-num">5</span>
-              Reparo a Ser Feito, Valor Previsto &amp; Termos de Garantia
-            </div>
-          </div>
-
-          <div class="grid grid-2">
-            <div class="form-group full">
-              <label for="repairDescription">Reparo a Ser Feito / Serviço Técnico</label>
-              <textarea id="repairDescription" placeholder="Descreva o serviço ou reparo técnico a ser executado no aparelho..."></textarea>
-            </div>
-
-            <div class="form-group">
-              <label for="estimatedValue">Valor Previsto (R$)</label>
-              <input type="text" id="estimatedValue" placeholder="Ex: 180,00 ou A combinar" />
-            </div>
-            <div class="form-group">
-              <label for="estimatedDeadline">Previsão de Entrega</label>
-              <input type="text" id="estimatedDeadline" placeholder="Ex: Hoje às 17:00 ou Sob análise" />
-            </div>
-          </div>
-
-          <div class="terms-box">
-            <strong>TERMOS DE GARANTIA E RETIRADA:</strong> Garantia de <strong>30 (trinta) dias</strong> válida exclusivamente para o serviço executado e peças substituídas, não cobrindo mau uso, quedas, contato com líquidos, violação do selo de garantia ou defeitos não relacionados ao reparo. Aparelhos não retirados no prazo de <strong>90 dias</strong> após a conclusão estarão sujeitos a taxa de armazenamento de <strong>5% ao mês</strong> sobre o valor do serviço, e após <strong>180 dias</strong> serão descartados.
-          </div>
-        </div>
-
-        <!-- BARRA DE AÇÕES PRINCIPAIS -->
+        <!-- BARRA DE AÇÕES PRINCIPAIS (SEM IMPRIMIR/PDF) -->
         <div class="action-bar">
-          <button type="button" class="btn btn-outline" onclick="startNewOS()">
-            &#129529; Limpar Campos
+          <button type="button" class="btn btn-outline" onclick="startNewService()">
+            &#129529; Limpar
           </button>
-          <button type="button" class="btn btn-primary" onclick="handleSaveOnly()">
-            &#128190; Salvar OS
+          <button type="button" class="btn btn-cyan" onclick="handleSaveService()">
+            &#128190; Salvar Serviço
           </button>
           <button type="button" class="btn btn-whatsapp" onclick="handleSaveAndWhatsApp()">
-            &#128172; Enviar WhatsApp
-          </button>
-          <button type="button" class="btn btn-cyan" onclick="handleSaveAndPrint()">
-            &#128424;&#65039; Imprimir / PDF
+            &#128172; WhatsApp
           </button>
         </div>
       </form>
     </section>
 
-    <!-- TAB 2: CONFERIR ORDENS DE SERVIÇO -->
-    <section id="tab-history" class="tab-panel">
+    <!-- ==================== ABA 2: SERVIÇOS ==================== -->
+    <section id="tab-services" class="tab-panel">
       <div class="card">
         <div class="card-header">
           <div class="card-title">
-            <span class="section-num">&#128269;</span>
-            Histórico e Gerenciamento de Ordens de Serviço
+            <span class="section-num">&#128295;</span>
+            Consulta de Serviços por Cliente
           </div>
         </div>
 
-        <div class="history-toolbar">
-          <input type="text" id="historySearch" placeholder="Buscar por nº da OS, nome do cliente, telefone ou modelo..." oninput="renderHistory()" />
+        <!-- Filtro Interativo por Cliente à medida que digita -->
+        <div class="form-group">
+          <label for="serviceClientFilterInput">Filtrar Cliente (digite o nome ou telefone)</label>
+          <div class="autocomplete-wrap">
+            <input type="text" id="serviceClientFilterInput" placeholder="Digite o nome do cliente para filtrar..." autocomplete="off" />
+            <button type="button" class="autocomplete-clear-btn" id="clearServiceClientFilterBtn" title="Limpar filtro" onclick="clearServiceClientFilter()">&times;</button>
+            <div class="autocomplete-dropdown" id="serviceClientFilterDropdown"></div>
+          </div>
+
+          <!-- Botão abaixo do nome consultado para enviar relatório de serviços em aberto do cliente -->
+          <div id="clientPendingReportBar" style="margin-top: 10px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; background: #F0FDF4; border: 1px solid #BBF7D0; border-radius: 10px;">
+            <span id="clientPendingSummaryText" style="font-size: 0.82rem; font-weight: 600; color: #166534;">
+              Relatório de serviços em aberto
+            </span>
+            <button type="button" class="btn btn-whatsapp btn-sm" id="btnSendClientPendingWa" onclick="sendPendingServicesWhatsApp()">
+              &#128172; Enviar Em Aberto (WhatsApp)
+            </button>
+          </div>
         </div>
 
-        <div id="osHistoryList" class="os-list"></div>
+        <!-- Filtros por Situação de Pagamento -->
+        <div class="filter-pills">
+          <button type="button" class="filter-pill-btn active" data-payfilter="ALL" onclick="setPaymentFilter('ALL')">
+            Todos (<span id="countAllServices">0</span>)
+          </button>
+          <button type="button" class="filter-pill-btn unpaid" data-payfilter="Não Pago" onclick="setPaymentFilter('Não Pago')">
+            Não Pagos (<span id="countUnpaidServices">0</span>)
+          </button>
+          <button type="button" class="filter-pill-btn paid" data-payfilter="Pago" onclick="setPaymentFilter('Pago')">
+            Já Pagos (<span id="countPaidServices">0</span>)
+          </button>
+        </div>
+
+        <div id="servicesListContainer" class="services-list"></div>
       </div>
     </section>
+
+    <!-- ==================== ABA 3: PAGAMENTO ==================== -->
+    <section id="tab-payment" class="tab-panel">
+      <div class="finance-summary-grid">
+        <div class="finance-stat-card income">
+          <div class="finance-stat-label">Entradas (Serviços Pagos)</div>
+          <div class="finance-stat-value" id="statTotalPaid">R$ 0,00</div>
+        </div>
+        <div class="finance-stat-card pending">
+          <div class="finance-stat-label">A Receber (Não Pagos)</div>
+          <div class="finance-stat-value" id="statTotalUnpaid">R$ 0,00</div>
+        </div>
+        <div class="finance-stat-card expense">
+          <div class="finance-stat-label">Saídas / Peças</div>
+          <div class="finance-stat-value" id="statTotalParts">R$ 0,00</div>
+        </div>
+        <div class="finance-stat-card net">
+          <div class="finance-stat-label">Saldo Líquido (Pagos - Peças)</div>
+          <div class="finance-stat-value" id="statNetBalance">R$ 0,00</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">
+            <span class="section-num">&#128202;</span>
+            Relatório Geral de Receitas e Movimentações
+          </div>
+          <select id="financeFilterSelect" style="width:auto; padding:7px 12px; font-size:0.82rem;" onchange="renderFinanceReport()">
+            <option value="ALL">Todas as Movimentações</option>
+            <option value="Pago">Somente Entradas Pagas</option>
+            <option value="Não Pago">Somente Valores a Receber</option>
+            <option value="PECAS">Somente Saídas (Peças)</option>
+          </select>
+        </div>
+
+        <div id="financeLedgerContainer" class="ledger-list"></div>
+      </div>
+    </section>
+
   </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="app-footer">
+    <strong>Phonefix</strong> — Unlock &bull; Reparo &bull; Soluções Mobile &bull; <em>Seu aparelho sempre funcionando!</em>
+  </footer>
 
   <!-- ================= MODAL CADASTRO RÁPIDO MARCA / MODELO ================= -->
   <div class="modal-backdrop" id="catalogModal">
@@ -1765,75 +1362,154 @@
     </div>
   </div>
 
-  <!-- ================= MODAL PRÉ-VISUALIZAÇÃO DE IMPRESSÃO A4 ================= -->
-  <div class="modal-backdrop" id="printPreviewModal">
-    <div class="modal-card modal-preview-lg">
-      <div class="modal-header" style="margin-bottom: 4px;">
-        <h3>&#128424;&#65039; Visualização da Ordem de Serviço (Folha Única A4 — 2 Vias)</h3>
-        <button type="button" class="modal-close" onclick="closePrintPreviewModal()">&times;</button>
+  <!-- ================= MODAL VISUALIZAÇÃO DE FOTO ================= -->
+  <div class="modal-backdrop" id="photoPreviewModal" onclick="closePhotoPreviewModal()">
+    <div class="modal-card" style="max-width: 560px; padding: 14px;" onclick="event.stopPropagation()">
+      <div class="modal-header" style="margin-bottom: 8px;">
+        <h3>&#128247; Foto do Aparelho / Serviço</h3>
+        <button type="button" class="modal-close" onclick="closePhotoPreviewModal()">&times;</button>
       </div>
-      <p style="font-size: 0.78rem; color: var(--slate-500);">
-        Se a janela de impressão do navegador não abrir automaticamente, clique no botão abaixo para abrir a folha única A4 e imprimir ou salvar em PDF.
+      <img id="photoPreviewModalImg" src="" alt="Foto ampliada" style="width:100%; max-height:70vh; object-fit:contain; border-radius:10px; background:#040814;" />
+    </div>
+  </div>
+
+  <!-- ================= MODAL CARTÃO VISUAL WHATSAPP ================= -->
+  <div class="modal-backdrop" id="whatsappCardModal">
+    <div class="modal-card" style="max-width: 460px;">
+      <div class="modal-header" style="margin-bottom: 6px;">
+        <h3>&#128172; Comprovante — Phonefix</h3>
+        <button type="button" class="modal-close" onclick="closeWhatsAppCardModal()">&times;</button>
+      </div>
+      <p style="font-size: 0.78rem; color: var(--slate-500); margin-bottom: 10px;">
+        Confira o comprovante abaixo e envie diretamente pelo WhatsApp ou baixe a imagem.
       </p>
-      <div class="modal-preview-body" id="printPreviewContainer"></div>
-      <div style="display:flex; justify-content:flex-end; gap:8px; flex-wrap:wrap;">
-        <button type="button" class="btn btn-outline btn-sm" onclick="closePrintPreviewModal()">Fechar</button>
-        <button type="button" class="btn btn-cyan btn-sm" onclick="openDedicatedPrintWindow()">
-          &#128424;&#65039; Abrir Janela de Impressão
+      <div style="text-align:center; background:#040814; padding:10px; border-radius:12px; margin-bottom:12px;">
+        <img id="whatsappCardPreviewImg" alt="Comprovante Phonefix" style="max-width:100%; border-radius:8px; display:block; margin:0 auto;" />
+      </div>
+      <div style="display:flex; flex-wrap:wrap; justify-content:flex-end; gap:8px;">
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeWhatsAppCardModal()">Fechar</button>
+        <button type="button" class="btn btn-primary btn-sm" id="btnDownloadWaCard">
+          &#11015;&#65039; Baixar Imagem
+        </button>
+        <button type="button" class="btn btn-whatsapp btn-sm" id="btnOpenWaChat">
+          &#128172; Enviar no WhatsApp
         </button>
       </div>
     </div>
   </div>
 
-  <!-- ================= ÁREA DE IMPRESSÃO A4 (2 VIAS EM FOLHA ÚNICA) ================= -->
-  <div id="printSheet"></div>
-
   <!-- ================= TOASTS ================= -->
   <div class="toast-container" id="toastContainer"></div>
 
+  <!-- Firebase SDK (compatível com ambientes com ou sem configuração de nuvem) -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import {
-      getAuth,
-      signInWithEmailAndPassword,
-      signOut,
-      onAuthStateChanged
-    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import {
-      getFirestore,
-      collection,
-      doc,
-      setDoc,
-      deleteDoc,
-      getDoc,
-      onSnapshot
-    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-    const firebaseConfig = {
-      apiKey: "AIzaSyB7MCpcuICA2GcehzpoUn43lyNFnT-F9Ao",
-      authDomain: "banco-dados-irece-celular.firebaseapp.com",
-      projectId: "banco-dados-irece-celular",
-      storageBucket: "banco-dados-irece-celular.firebasestorage.app",
-      messagingSenderId: "1040544334151",
-      appId: "1:1040544334151:web:329c80b6155a1557ec4c62"
+    window.__firebaseBridge = {
+      enabled: false,
+      db: null,
+      uid: null,
+      appId: typeof __app_id !== 'undefined' ? __app_id : 'phonefix-mobile-app',
+      async saveServiceDoc(record) {
+        if (!this.enabled || !this.db || !this.uid) return;
+        try {
+          const ref = doc(this.db, 'artifacts', this.appId, 'users', this.uid, 'services', record.id);
+          await setDoc(ref, record);
+        } catch (err) {
+          console.warn('Firestore saveServiceDoc fallback local:', err);
+        }
+      },
+      async deleteServiceDoc(id) {
+        if (!this.enabled || !this.db || !this.uid) return;
+        try {
+          const ref = doc(this.db, 'artifacts', this.appId, 'users', this.uid, 'services', id);
+          await deleteDoc(ref);
+        } catch (err) {
+          console.warn('Firestore deleteServiceDoc fallback local:', err);
+        }
+      },
+      async saveClientDoc(client) {
+        if (!this.enabled || !this.db || !this.uid) return;
+        try {
+          const ref = doc(this.db, 'artifacts', this.appId, 'users', this.uid, 'clients', client.id);
+          await setDoc(ref, client);
+        } catch (err) {
+          console.warn('Firestore saveClientDoc fallback local:', err);
+        }
+      },
+      async deleteClientDoc(id) {
+        if (!this.enabled || !this.db || !this.uid) return;
+        try {
+          const ref = doc(this.db, 'artifacts', this.appId, 'users', this.uid, 'clients', id);
+          await deleteDoc(ref);
+        } catch (err) {
+          console.warn('Firestore deleteClientDoc fallback local:', err);
+        }
+      }
     };
 
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const db = getFirestore(app);
+    (async function initCloudSync() {
+      try {
+        if (typeof __firebase_config === 'undefined' || !__firebase_config) return;
+        const config = typeof __firebase_config === 'string' ? JSON.parse(__firebase_config) : __firebase_config;
+        if (!config || !config.apiKey) return;
 
-    const STORE_DOC_ID = "irece_celular_multi_mais";
-    const metaDocRef = doc(db, "sistema_os", STORE_DOC_ID);
-    const ordersColRef = collection(db, "sistema_os", STORE_DOC_ID, "ordens");
-    const clientsColRef = collection(db, "sistema_os", STORE_DOC_ID, "clientes");
+        const app = initializeApp(config);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        window.__firebaseBridge.db = db;
 
-    const MAX_PHOTOS = 3;
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
 
+        onAuthStateChanged(auth, (user) => {
+          if (!user) return;
+          window.__firebaseBridge.uid = user.uid;
+          window.__firebaseBridge.enabled = true;
+
+          const dot = document.getElementById('syncStatusDot');
+          const txt = document.getElementById('syncStatusText');
+          if (dot) dot.classList.remove('local');
+          if (txt) txt.textContent = 'Nuvem Conectada';
+
+          const appId = window.__firebaseBridge.appId;
+          const servicesCol = collection(db, 'artifacts', appId, 'users', user.uid, 'services');
+          onSnapshot(servicesCol, (snap) => {
+            if (snap.empty) return;
+            const cloudList = [];
+            snap.forEach(d => cloudList.push(d.data()));
+            cloudList.sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
+            localStorage.setItem('phonefix_services_v1', JSON.stringify(cloudList));
+            if (typeof window.refreshAllViews === 'function') window.refreshAllViews();
+          }, (err) => console.warn('Snapshot services:', err));
+
+          const clientsCol = collection(db, 'artifacts', appId, 'users', user.uid, 'clients');
+          onSnapshot(clientsCol, (snap) => {
+            if (snap.empty) return;
+            const cloudClients = [];
+            snap.forEach(d => cloudClients.push(d.data()));
+            localStorage.setItem('phonefix_clients_v1', JSON.stringify(cloudClients));
+          }, (err) => console.warn('Snapshot clients:', err));
+        });
+      } catch (e) {
+        console.info('Operando em modo armazenamento local.');
+      }
+    })();
+  </script>
+
+  <script>
+    /* =====================================================================
+       STORAGE KEYS & DEFAULT CATALOG
+    ===================================================================== */
     const STORAGE_KEYS = {
-      COUNTER: 'irece_os_counter_v1',
-      ORDERS: 'irece_os_records_v1',
-      CLIENTS: 'irece_os_clients_v1',
-      CATALOG: 'irece_os_catalog_v1'
+      SERVICES: 'phonefix_services_v1',
+      CLIENTS: 'phonefix_clients_v1',
+      CATALOG: 'phonefix_catalog_v1'
     };
 
     const DEFAULT_CATALOG = {
@@ -1866,108 +1542,31 @@
       'Xique-Xique', 'Gentio do Ouro', 'Itaguaçu da Bahia', 'Ibititá', 'Salvador', 'Feira de Santana'
     ];
 
-    let currentEditingOsNumber = null;
+    let editingServiceId = null;
     let selectedClientId = null;
     let capturedPhotos = [];
     let cameraStream = null;
-    let patternSequence = [];
-    let isDrawingPattern = false;
-    let lastPatternPos = null;
     let currentCatalogModalType = 'brand';
-    let currentStateCities = [...FALLBACK_BA_CITIES];
-    let unsubMeta = null;
-    let unsubOrders = null;
-    let unsubClients = null;
+    let currentCitiesList = [...FALLBACK_BA_CITIES];
 
-    function normalizeText(str) {
-      return (str || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
-    }
+    // Filtros da aba Serviços
+    let serviceClientQuery = '';
+    let servicePaymentFilter = 'ALL';
 
     /* =====================================================================
-       AUTHENTICATION LOGIC
+       STORAGE & CURRENCY HELPERS
     ===================================================================== */
-    document.getElementById('loginForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const email = document.getElementById('loginEmail').value.trim();
-      const password = document.getElementById('loginPassword').value;
-      const errBox = document.getElementById('loginErrorBox');
-      const btn = document.getElementById('loginSubmitBtn');
-
-      errBox.style.display = 'none';
-      btn.disabled = true;
-      btn.textContent = 'Entrando...';
-
+    function getServices() {
       try {
-        await signInWithEmailAndPassword(auth, email, password);
-        document.getElementById('loginPassword').value = '';
-      } catch (err) {
-        let msg = 'E-mail ou senha inválidos. Verifique os dados e tente novamente.';
-        if (err.code === 'auth/too-many-requests') {
-          msg = 'Muitas tentativas. Aguarde alguns instantes antes de tentar novamente.';
-        } else if (err.code === 'auth/network-request-failed') {
-          msg = 'Sem conexão com a internet para validar o login.';
-        }
-        errBox.textContent = msg;
-        errBox.style.display = 'block';
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'Entrar no Sistema';
-      }
-    });
-
-    window.handleLogout = async function() {
-      if (!confirm('Deseja sair do sistema?')) return;
-      stopRealtimeListeners();
-      await signOut(auth);
-    };
-
-    onAuthStateChanged(auth, async (user) => {
-      const overlay = document.getElementById('loginOverlay');
-      if (user) {
-        overlay.classList.add('hidden');
-        startRealtimeListeners();
-        try {
-          const metaSnap = await getDoc(metaDocRef);
-          if (!metaSnap.exists()) {
-            await setDoc(metaDocRef, {
-              counter: Number(localStorage.getItem(STORAGE_KEYS.COUNTER)) || 0,
-              catalog: getCatalog()
-            });
-          }
-        } catch {}
-      } else {
-        stopRealtimeListeners();
-        overlay.classList.remove('hidden');
-      }
-    });
-
-    /* =====================================================================
-       CACHE & CLOUD SYNC HELPERS
-    ===================================================================== */
-    function setSyncBadge(text, isOffline = false) {
-      const el = document.getElementById('cloudSyncStatus');
-      if (!el) return;
-      el.textContent = text;
-      el.classList.toggle('offline', isOffline);
-    }
-
-    function getOrders() {
-      try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEYS.ORDERS)) || [];
+        return JSON.parse(localStorage.getItem(STORAGE_KEYS.SERVICES)) || [];
       } catch {
         return [];
       }
     }
 
-    function writeOrdersCache(list) {
-      const sorted = [...list].sort((a, b) => Number(b.number) - Number(a.number));
-      try {
-        localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(sorted));
-      } catch {}
-      updateHistoryBadge();
-      if (document.getElementById('tab-history')?.classList.contains('active')) {
-        renderHistory();
-      }
+    function saveServices(list) {
+      localStorage.setItem(STORAGE_KEYS.SERVICES, JSON.stringify(list));
+      updateServicesBadge();
     }
 
     function getClients() {
@@ -1978,12 +1577,8 @@
       }
     }
 
-    function writeClientsCache(list) {
-      try {
-        localStorage.setItem(STORAGE_KEYS.CLIENTS, JSON.stringify(list));
-      } catch {}
-      renderClientAutocomplete();
-      renderClientSuggestions(document.getElementById('clientName')?.value || '', false);
+    function saveClients(list) {
+      localStorage.setItem(STORAGE_KEYS.CLIENTS, JSON.stringify(list));
     }
 
     function getCatalog() {
@@ -1999,101 +1594,41 @@
 
     function saveCatalog(cat) {
       localStorage.setItem(STORAGE_KEYS.CATALOG, JSON.stringify(cat));
-      setDoc(metaDocRef, { catalog: cat }, { merge: true }).catch(() => {});
     }
 
-    function getNextOsNumber() {
-      const orders = getOrders();
-      const maxInOrders = orders.reduce((max, o) => Math.max(max, Number(o.number) || 0), 0);
-      const storedCounter = Number(localStorage.getItem(STORAGE_KEYS.COUNTER)) || 0;
-      return Math.max(storedCounter, maxInOrders) + 1;
+    function formatCurrencyDigits(rawValue) {
+      const digits = String(rawValue || '').replace(/\D/g, '');
+      const cents = parseInt(digits || '0', 10);
+      const amount = (cents / 100).toFixed(2);
+      const [intPart, decPart] = amount.split('.');
+      const formattedInt = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      return `${formattedInt},${decPart}`;
     }
 
-    async function commitCounterIfNeeded(osNum) {
-      const storedCounter = Number(localStorage.getItem(STORAGE_KEYS.COUNTER)) || 0;
-      const nextCounter = Math.max(storedCounter, Number(osNum) || 0);
-      localStorage.setItem(STORAGE_KEYS.COUNTER, String(nextCounter));
-      try {
-        await setDoc(metaDocRef, { counter: nextCounter }, { merge: true });
-      } catch {}
+    function parseCurrencyToNumber(formattedStr) {
+      if (typeof formattedStr === 'number') return formattedStr;
+      if (!formattedStr) return 0;
+      const cleaned = String(formattedStr).replace(/[^\d,-]/g, '').replace(/\./g, '').replace(',', '.');
+      const num = parseFloat(cleaned);
+      return isNaN(num) ? 0 : num;
     }
 
-    function formatOsNum(num) {
-      return '#' + String(num).padStart(4, '0');
+    function formatNumberToBRL(num) {
+      const val = Number(num) || 0;
+      return val.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
     }
 
-    function stopRealtimeListeners() {
-      if (unsubMeta) { unsubMeta(); unsubMeta = null; }
-      if (unsubOrders) { unsubOrders(); unsubOrders = null; }
-      if (unsubClients) { unsubClients(); unsubClients = null; }
-    }
-
-    function startRealtimeListeners() {
-      stopRealtimeListeners();
-
-      unsubMeta = onSnapshot(
-        metaDocRef,
-        (snap) => {
-          setSyncBadge('Nuvem: Sincronizado', false);
-          if (snap.exists()) {
-            const data = snap.data();
-            const cloudCounter = Number(data.counter) || 0;
-            const localCounter = Number(localStorage.getItem(STORAGE_KEYS.COUNTER)) || 0;
-            const mergedCounter = Math.max(cloudCounter, localCounter);
-            localStorage.setItem(STORAGE_KEYS.COUNTER, String(mergedCounter));
-
-            if (data.catalog && typeof data.catalog === 'object') {
-              const mergedCat = { ...DEFAULT_CATALOG, ...data.catalog };
-              localStorage.setItem(STORAGE_KEYS.CATALOG, JSON.stringify(mergedCat));
-              const currentBrand = document.getElementById('deviceBrand')?.value;
-              const currentModel = document.getElementById('deviceModel')?.value;
-              renderBrandOptions(currentBrand);
-              if (currentModel) renderModelOptions(document.getElementById('deviceBrand').value, currentModel);
-            }
-            updateOsHeaderDisplay();
-          }
-        },
-        () => {
-          setSyncBadge('Nuvem: Offline / Sem Permissão', true);
-        }
-      );
-
-      unsubOrders = onSnapshot(
-        ordersColRef,
-        (snapshot) => {
-          setSyncBadge('Nuvem: Sincronizado', false);
-          const list = [];
-          snapshot.forEach((docSnap) => {
-            list.push(docSnap.data());
-          });
-          writeOrdersCache(list);
-          const maxNum = list.reduce((m, o) => Math.max(m, Number(o.number) || 0), 0);
-          const curCounter = Number(localStorage.getItem(STORAGE_KEYS.COUNTER)) || 0;
-          if (maxNum > curCounter) {
-            localStorage.setItem(STORAGE_KEYS.COUNTER, String(maxNum));
-          }
-          updateOsHeaderDisplay();
-        },
-        () => {
-          setSyncBadge('Nuvem: Offline / Sem Permissão', true);
-        }
-      );
-
-      unsubClients = onSnapshot(
-        clientsColRef,
-        (snapshot) => {
-          const list = [];
-          snapshot.forEach((docSnap) => {
-            list.push({ id: docSnap.id, ...docSnap.data() });
-          });
-          writeClientsCache(list);
-        },
-        () => {}
-      );
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
     }
 
     /* =====================================================================
-       UI & NAVIGATION
+       UI, TOAST & TAB NAVIGATION
     ===================================================================== */
     function showToast(message) {
       const container = document.getElementById('toastContainer');
@@ -2108,37 +1643,29 @@
       }, 2800);
     }
 
-    function hasUnsavedFormContent() {
-      if (currentEditingOsNumber !== null) return true;
-      const name = (document.getElementById('clientName')?.value || '').trim();
-      const phone = (document.getElementById('clientPhone')?.value || '').trim();
-      const defect = (document.getElementById('reportedDefect')?.value || '').trim();
-      const repair = (document.getElementById('repairDescription')?.value || '').trim();
-      const val = (document.getElementById('estimatedValue')?.value || '').trim();
-      return Boolean(name || phone || defect || repair || val || patternSequence.length > 0 || capturedPhotos.length > 0);
-    }
-
-    window.switchTab = async function(tabId) {
-      if (tabId === 'tab-new' && hasUnsavedFormContent()) {
-        await startNewOS(true);
-      }
-
+    function switchTab(tabId) {
       document.querySelectorAll('.nav-tab').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.tab === tabId);
       });
       document.querySelectorAll('.tab-panel').forEach(panel => {
         panel.classList.toggle('active', panel.id === tabId);
       });
-      if (tabId === 'tab-history') {
-        renderHistory();
-      } else if (tabId === 'tab-new') {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (tabId === 'tab-services') {
+        renderServicesTab();
+      } else if (tabId === 'tab-payment') {
+        renderFinanceReport();
       }
-    };
-
-    function updateHistoryBadge() {
-      document.getElementById('historyCountBadge').textContent = getOrders().length;
     }
+
+    function updateServicesBadge() {
+      document.getElementById('servicesCountBadge').textContent = getServices().length;
+    }
+
+    window.refreshAllViews = function () {
+      updateServicesBadge();
+      renderServicesTab();
+      renderFinanceReport();
+    };
 
     function setCurrentDateTime() {
       const now = new Date();
@@ -2147,117 +1674,32 @@
       const dd = String(now.getDate()).padStart(2, '0');
       const hh = String(now.getHours()).padStart(2, '0');
       const min = String(now.getMinutes()).padStart(2, '0');
-      document.getElementById('osDate').value = `${yyyy}-${mm}-${dd}`;
-      document.getElementById('osTime').value = `${hh}:${min}`;
+      document.getElementById('serviceDate').value = `${yyyy}-${mm}-${dd}`;
+      document.getElementById('serviceTime').value = `${hh}:${min}`;
     }
 
     /* =====================================================================
-       CLIENT AUTOCOMPLETE, LIVE SEARCH DROPDOWN & CRUD IN SECTION 2
+       MASKS (PHONE & CPF)
     ===================================================================== */
-    function renderClientAutocomplete() {
-      const datalist = document.getElementById('savedClientsList');
-      if (!datalist) return;
-      const clients = getClients().sort((a, b) => (a.name || '').localeCompare(b.name || ''));
-      datalist.innerHTML = '';
-
-      clients.forEach(c => {
-        const opt = document.createElement('option');
-        opt.value = c.name;
-        if (c.phone) {
-          opt.label = `${c.name} — ${c.phone}`;
-        }
-        datalist.appendChild(opt);
-      });
+    function maskPhone(val) {
+      const digits = val.replace(/\D/g, '').slice(0, 11);
+      if (digits.length <= 2) return digits;
+      if (digits.length <= 6) return `(${digits.slice(0, 2)}) ${digits.slice(2)}`;
+      if (digits.length <= 10) return `(${digits.slice(0, 2)}) ${digits.slice(2, 6)}-${digits.slice(6)}`;
+      return `(${digits.slice(0, 2)}) ${digits.slice(2, 7)}-${digits.slice(7)}`;
     }
 
-    function closeClientSuggestions() {
-      const dropdown = document.getElementById('clientSuggestionsDropdown');
-      if (dropdown) dropdown.classList.remove('open');
+    function maskCpf(val) {
+      const digits = val.replace(/\D/g, '').slice(0, 11);
+      if (digits.length <= 3) return digits;
+      if (digits.length <= 6) return `${digits.slice(0, 3)}.${digits.slice(3)}`;
+      if (digits.length <= 9) return `${digits.slice(0, 3)}.${digits.slice(3, 6)}.${digits.slice(6)}`;
+      return `${digits.slice(0, 3)}.${digits.slice(3, 6)}.${digits.slice(6, 9)}-${digits.slice(9)}`;
     }
 
-    function renderClientSuggestions(query = '', shouldOpen = true) {
-      const dropdown = document.getElementById('clientSuggestionsDropdown');
-      if (!dropdown) return;
-
-      const raw = (query || '').trim();
-      if (!raw) {
-        dropdown.innerHTML = '';
-        dropdown.classList.remove('open');
-        return;
-      }
-
-      const q = normalizeText(raw);
-      const qDigits = raw.replace(/\D/g, '');
-      const clients = getClients()
-        .filter(c => {
-          const nameMatch = normalizeText(c.name).includes(q);
-          const phoneDigits = (c.phone || '').replace(/\D/g, '');
-          const phoneMatch = qDigits.length > 0 && phoneDigits.includes(qDigits);
-          return nameMatch || phoneMatch;
-        })
-        .sort((a, b) => {
-          const aStarts = normalizeText(a.name).startsWith(q) ? 0 : 1;
-          const bStarts = normalizeText(b.name).startsWith(q) ? 0 : 1;
-          if (aStarts !== bStarts) return aStarts - bStarts;
-          return (a.name || '').localeCompare(b.name || '');
-        })
-        .slice(0, 8);
-
-      if (clients.length === 0) {
-        dropdown.innerHTML = '';
-        dropdown.classList.remove('open');
-        return;
-      }
-
-      dropdown.innerHTML = '';
-      clients.forEach(c => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'suggestion-item';
-        const locationParts = [c.city, c.state].filter(Boolean).join('/');
-        const metaLine = [c.phone, locationParts].filter(Boolean).join(' • ') || 'Sem telefone cadastrado';
-        btn.innerHTML = `
-          <span class="suggestion-title">${escapeHtml(c.name || '')}</span>
-          <span class="suggestion-sub">${escapeHtml(metaLine)}</span>
-        `;
-        btn.addEventListener('mousedown', (ev) => {
-          ev.preventDefault();
-          selectClientFromSuggestion(c.id);
-        });
-        dropdown.appendChild(btn);
-      });
-
-      if (shouldOpen) {
-        dropdown.classList.add('open');
-      }
-    }
-
-    async function applyClientRecord(clientObj, showFeedback = true) {
-      if (!clientObj) return;
-      selectedClientId = clientObj.id;
-      document.getElementById('clientName').value = clientObj.name || '';
-      document.getElementById('clientPhone').value = clientObj.phone || '';
-      document.getElementById('clientCpf').value = clientObj.cpf || '';
-      document.getElementById('clientAddress').value = clientObj.address || '';
-
-      const uf = clientObj.state || 'BA';
-      document.getElementById('clientState').value = uf;
-      await loadCitiesForState(uf, clientObj.city || (uf === 'BA' ? 'Irecê' : ''));
-      updateClientActionState();
-      closeClientSuggestions();
-      closeCitySuggestions();
-      if (showFeedback) {
-        showToast(`Cliente "${clientObj.name}" carregado.`);
-      }
-    }
-
-    window.selectClientFromSuggestion = async function(clientId) {
-      const clientObj = getClients().find(c => c.id === clientId);
-      if (clientObj) {
-        await applyClientRecord(clientObj, true);
-      }
-    };
-
+    /* =====================================================================
+       CLIENT AUTOCOMPLETE & CRUD
+    ===================================================================== */
     function updateClientActionState() {
       const indicator = document.getElementById('clientEditIndicator');
       const deleteBtn = document.getElementById('deleteClientBtn');
@@ -2274,35 +1716,57 @@
       }
     }
 
-    async function handleClientNameInput() {
-      const typedName = document.getElementById('clientName').value.trim();
-      if (!typedName) {
-        if (selectedClientId) {
-          selectedClientId = null;
-          updateClientActionState();
-        }
-        closeClientSuggestions();
+    async function selectClientRecord(client) {
+      selectedClientId = client.id;
+      document.getElementById('clientName').value = client.name || '';
+      document.getElementById('clientPhone').value = client.phone || '';
+      document.getElementById('clientCpf').value = client.cpf || '';
+      document.getElementById('clientAddress').value = client.address || '';
+
+      const uf = client.state || 'BA';
+      document.getElementById('clientState').value = uf;
+      await loadCitiesForState(uf, client.city || (uf === 'BA' ? 'Irecê' : ''));
+      updateClientActionState();
+      document.getElementById('formClientDropdown').classList.remove('open');
+      showToast(`Cliente "${client.name}" selecionado.`);
+    }
+
+    function renderFormClientDropdown() {
+      const input = document.getElementById('clientName');
+      const dropdown = document.getElementById('formClientDropdown');
+      const q = input.value.trim().toLowerCase();
+      const clients = getClients().sort((a, b) => a.name.localeCompare(b.name));
+
+      const matches = q
+        ? clients.filter(c =>
+            (c.name || '').toLowerCase().includes(q) ||
+            (c.phone || '').toLowerCase().includes(q)
+          )
+        : clients;
+
+      if (matches.length === 0) {
+        dropdown.classList.remove('open');
         return;
       }
 
-      renderClientSuggestions(typedName, true);
-
-      const clients = getClients();
-      const exactMatch = clients.find(c => normalizeText(c.name) === normalizeText(typedName));
-
-      if (exactMatch) {
-        if (selectedClientId !== exactMatch.id) {
-          await applyClientRecord(exactMatch, true);
-        } else {
-          closeClientSuggestions();
-        }
-      } else if (selectedClientId) {
-        selectedClientId = null;
-        updateClientActionState();
-      }
+      dropdown.innerHTML = '';
+      matches.slice(0, 12).forEach(c => {
+        const div = document.createElement('div');
+        div.className = 'autocomplete-item';
+        div.innerHTML = `
+          <span><strong>${escapeHtml(c.name)}</strong></span>
+          <span class="autocomplete-item-sub">${escapeHtml(c.phone || '')}</span>
+        `;
+        div.addEventListener('mousedown', (e) => {
+          e.preventDefault();
+          selectClientRecord(c);
+        });
+        dropdown.appendChild(div);
+      });
+      dropdown.classList.add('open');
     }
 
-    window.saveOrUpdateClient = async function(silent = false) {
+    function saveOrUpdateClient(silent = false) {
       const name = document.getElementById('clientName').value.trim();
       const phone = document.getElementById('clientPhone').value.trim();
       const cpf = document.getElementById('clientCpf').value.trim();
@@ -2326,16 +1790,14 @@
       }
       if (targetIdx === -1) {
         targetIdx = clients.findIndex(c =>
-          normalizeText(c.name) === normalizeText(name) ||
+          c.name.trim().toLowerCase() === name.toLowerCase() ||
           (phone && c.phone && c.phone.replace(/\D/g, '') === phone.replace(/\D/g, ''))
         );
       }
 
-      let savedId;
-      let payload;
+      let savedClient;
       if (targetIdx >= 0) {
-        savedId = clients[targetIdx].id;
-        payload = {
+        savedClient = {
           ...clients[targetIdx],
           name,
           phone,
@@ -2345,12 +1807,11 @@
           city,
           updatedAt: new Date().toISOString()
         };
-        clients[targetIdx] = payload;
-        if (!silent) showToast('Cadastro do cliente atualizado na nuvem!');
+        clients[targetIdx] = savedClient;
+        if (!silent) showToast('Cadastro do cliente atualizado!');
       } else {
-        savedId = 'cli_' + Date.now();
-        payload = {
-          id: savedId,
+        savedClient = {
+          id: 'cli_' + Date.now(),
           name,
           phone,
           cpf,
@@ -2359,27 +1820,19 @@
           city,
           createdAt: new Date().toISOString()
         };
-        clients.push(payload);
-        if (!silent) showToast('Novo cliente salvo na nuvem!');
+        clients.push(savedClient);
+        if (!silent) showToast('Novo cliente salvo com sucesso!');
       }
 
-      writeClientsCache(clients);
-      selectedClientId = savedId;
+      saveClients(clients);
+      if (window.__firebaseBridge) window.__firebaseBridge.saveClientDoc(savedClient);
+      selectedClientId = savedClient.id;
       updateClientActionState();
-      closeClientSuggestions();
+      return savedClient.id;
+    }
 
-      try {
-        await setDoc(doc(clientsColRef, savedId), payload);
-      } catch {
-        if (!silent) showToast('Salvo no cache; sincronizará com a nuvem.');
-      }
-      return savedId;
-    };
-
-    window.clearClientFields = async function(silent = false) {
+    async function clearClientFields(silent = false) {
       selectedClientId = null;
-      closeClientSuggestions();
-      closeCitySuggestions();
       document.getElementById('clientName').value = '';
       document.getElementById('clientPhone').value = '';
       document.getElementById('clientCpf').value = '';
@@ -2391,85 +1844,24 @@
         document.getElementById('clientName').focus();
         showToast('Campos do cliente limpos.');
       }
-    };
+    }
 
-    window.deleteSelectedClient = async function() {
+    async function deleteSelectedClient() {
       if (!selectedClientId) return;
       const clients = getClients();
       const target = clients.find(c => c.id === selectedClientId);
       if (!target) return;
 
-      if (!confirm(`Deseja realmente excluir o cadastro de "${target.name}"?`)) return;
-
-      const idToDelete = selectedClientId;
-      const filtered = clients.filter(c => c.id !== idToDelete);
-      writeClientsCache(filtered);
+      const filtered = clients.filter(c => c.id !== selectedClientId);
+      saveClients(filtered);
+      if (window.__firebaseBridge) window.__firebaseBridge.deleteClientDoc(selectedClientId);
       await clearClientFields(true);
-      try {
-        await deleteDoc(doc(clientsColRef, idToDelete));
-      } catch {}
-      showToast('Cadastro do cliente excluído.');
-    };
+      showToast(`Cliente "${target.name}" excluído.`);
+    }
 
     /* =====================================================================
-       IBGE STATES & CITIES (WITH LIVE SEARCH DROPDOWN)
+       IBGE STATES & CITIES (INTERACTIVE AUTOCOMPLETE)
     ===================================================================== */
-    function closeCitySuggestions() {
-      const dropdown = document.getElementById('citySuggestionsDropdown');
-      if (dropdown) dropdown.classList.remove('open');
-    }
-
-    function renderCitySuggestions(query = '', shouldOpen = true) {
-      const dropdown = document.getElementById('citySuggestionsDropdown');
-      if (!dropdown) return;
-
-      const raw = (query || '').trim();
-      if (!raw) {
-        dropdown.innerHTML = '';
-        dropdown.classList.remove('open');
-        return;
-      }
-
-      const q = normalizeText(raw);
-      const matches = currentStateCities
-        .filter(cityName => normalizeText(cityName).includes(q))
-        .sort((a, b) => {
-          const aStarts = normalizeText(a).startsWith(q) ? 0 : 1;
-          const bStarts = normalizeText(b).startsWith(q) ? 0 : 1;
-          if (aStarts !== bStarts) return aStarts - bStarts;
-          return a.localeCompare(b);
-        })
-        .slice(0, 8);
-
-      if (matches.length === 0) {
-        dropdown.innerHTML = '';
-        dropdown.classList.remove('open');
-        return;
-      }
-
-      dropdown.innerHTML = '';
-      matches.forEach(cityName => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'suggestion-item';
-        const uf = document.getElementById('clientState')?.value || 'BA';
-        btn.innerHTML = `
-          <span class="suggestion-title">${escapeHtml(cityName)}</span>
-          <span class="suggestion-sub">${escapeHtml(uf)}</span>
-        `;
-        btn.addEventListener('mousedown', (ev) => {
-          ev.preventDefault();
-          document.getElementById('clientCity').value = cityName;
-          closeCitySuggestions();
-        });
-        dropdown.appendChild(btn);
-      });
-
-      if (shouldOpen) {
-        dropdown.classList.add('open');
-      }
-    }
-
     async function initStatesAndCities() {
       const stateSelect = document.getElementById('clientState');
       let states = FALLBACK_STATES;
@@ -2497,14 +1889,12 @@
 
       stateSelect.addEventListener('change', () => {
         const uf = stateSelect.value;
-        closeCitySuggestions();
         loadCitiesForState(uf, uf === 'BA' ? 'Irecê' : '');
       });
     }
 
     async function loadCitiesForState(uf, defaultCity = '') {
       const cityInput = document.getElementById('clientCity');
-      const datalist = document.getElementById('ibgeCitiesList');
       let cities = uf === 'BA' ? [...FALLBACK_BA_CITIES] : [];
 
       try {
@@ -2517,66 +1907,108 @@
         }
       } catch {}
 
-      currentStateCities = cities;
-      datalist.innerHTML = '';
-      cities.forEach(cityName => {
-        const opt = document.createElement('option');
-        opt.value = cityName;
-        datalist.appendChild(opt);
-      });
-
+      currentCitiesList = cities;
       cityInput.value = defaultCity || '';
     }
 
+    function renderCityDropdown() {
+      const input = document.getElementById('clientCity');
+      const dropdown = document.getElementById('cityDropdown');
+      const q = input.value.trim().toLowerCase();
+
+      const matches = q
+        ? currentCitiesList.filter(c => c.toLowerCase().includes(q))
+        : currentCitiesList;
+
+      if (matches.length === 0) {
+        dropdown.classList.remove('open');
+        return;
+      }
+
+      dropdown.innerHTML = '';
+      matches.slice(0, 15).forEach(cityName => {
+        const div = document.createElement('div');
+        div.className = 'autocomplete-item';
+        div.textContent = cityName;
+        div.addEventListener('mousedown', (e) => {
+          e.preventDefault();
+          input.value = cityName;
+          dropdown.classList.remove('open');
+        });
+        dropdown.appendChild(div);
+      });
+      dropdown.classList.add('open');
+    }
+
     /* =====================================================================
-       DEVICE CATALOG (BRAND & MODEL)
+       DEVICE BRAND & MODEL INTERACTIVE AUTOCOMPLETE + QUICK ADD
     ===================================================================== */
-    function renderBrandOptions(selectedBrand = '') {
+    function renderBrandDropdown() {
+      const input = document.getElementById('deviceBrand');
+      const dropdown = document.getElementById('brandDropdown');
       const catalog = getCatalog();
-      const brandSelect = document.getElementById('deviceBrand');
-      if (!brandSelect) return;
       const brands = Object.keys(catalog);
-      brandSelect.innerHTML = '';
+      const q = input.value.trim().toLowerCase();
 
-      brands.forEach(b => {
-        const opt = document.createElement('option');
-        opt.value = b;
-        opt.textContent = b;
-        brandSelect.appendChild(opt);
-      });
-
-      if (selectedBrand && brands.includes(selectedBrand)) {
-        brandSelect.value = selectedBrand;
+      const matches = q ? brands.filter(b => b.toLowerCase().includes(q)) : brands;
+      if (matches.length === 0) {
+        dropdown.classList.remove('open');
+        return;
       }
-      renderModelOptions(brandSelect.value);
+
+      dropdown.innerHTML = '';
+      matches.forEach(brandName => {
+        const div = document.createElement('div');
+        div.className = 'autocomplete-item';
+        div.innerHTML = `<strong>${escapeHtml(brandName)}</strong><span class="autocomplete-item-sub">${(catalog[brandName] || []).length} modelos</span>`;
+        div.addEventListener('mousedown', (e) => {
+          e.preventDefault();
+          input.value = brandName;
+          dropdown.classList.remove('open');
+          document.getElementById('deviceModel').value = '';
+          renderModelDropdown();
+        });
+        dropdown.appendChild(div);
+      });
+      dropdown.classList.add('open');
     }
 
-    function renderModelOptions(brand, selectedModel = '') {
+    function renderModelDropdown() {
+      const brandVal = document.getElementById('deviceBrand').value.trim();
+      const input = document.getElementById('deviceModel');
+      const dropdown = document.getElementById('modelDropdown');
       const catalog = getCatalog();
-      const modelSelect = document.getElementById('deviceModel');
-      if (!modelSelect) return;
-      const models = catalog[brand] || ['Outro Modelo'];
-      modelSelect.innerHTML = '';
 
-      models.forEach(m => {
-        const opt = document.createElement('option');
-        opt.value = m;
-        opt.textContent = m;
-        modelSelect.appendChild(opt);
-      });
+      const matchedBrandKey = Object.keys(catalog).find(b => b.toLowerCase() === brandVal.toLowerCase());
+      let models = matchedBrandKey
+        ? catalog[matchedBrandKey]
+        : Object.values(catalog).flat();
 
-      if (selectedModel) {
-        if (!models.includes(selectedModel)) {
-          const customOpt = document.createElement('option');
-          customOpt.value = selectedModel;
-          customOpt.textContent = selectedModel;
-          modelSelect.appendChild(customOpt);
-        }
-        modelSelect.value = selectedModel;
+      models = [...new Set(models)];
+      const q = input.value.trim().toLowerCase();
+      const matches = q ? models.filter(m => m.toLowerCase().includes(q)) : models;
+
+      if (matches.length === 0) {
+        dropdown.classList.remove('open');
+        return;
       }
+
+      dropdown.innerHTML = '';
+      matches.slice(0, 18).forEach(modelName => {
+        const div = document.createElement('div');
+        div.className = 'autocomplete-item';
+        div.textContent = modelName;
+        div.addEventListener('mousedown', (e) => {
+          e.preventDefault();
+          input.value = modelName;
+          dropdown.classList.remove('open');
+        });
+        dropdown.appendChild(div);
+      });
+      dropdown.classList.add('open');
     }
 
-    window.openCatalogModal = function(type) {
+    function openCatalogModal(type) {
       currentCatalogModalType = type;
       const modal = document.getElementById('catalogModal');
       const title = document.getElementById('catalogModalTitle');
@@ -2602,18 +2034,20 @@
           opt.textContent = b;
           brandSelect.appendChild(opt);
         });
-        brandSelect.value = document.getElementById('deviceBrand').value;
+        const currentBrand = document.getElementById('deviceBrand').value.trim();
+        const foundBrand = Object.keys(catalog).find(b => b.toLowerCase() === currentBrand.toLowerCase());
+        if (foundBrand) brandSelect.value = foundBrand;
       }
 
       modal.classList.add('open');
       setTimeout(() => input.focus(), 50);
-    };
+    }
 
-    window.closeCatalogModal = function() {
+    function closeCatalogModal() {
       document.getElementById('catalogModal').classList.remove('open');
-    };
+    }
 
-    window.saveCatalogItem = function() {
+    function saveCatalogItem() {
       const name = document.getElementById('modalInputName').value.trim();
       if (!name) {
         showToast('Digite um nome válido.');
@@ -2626,7 +2060,7 @@
           catalog[name] = ['Outro Modelo'];
           saveCatalog(catalog);
         }
-        renderBrandOptions(name);
+        document.getElementById('deviceBrand').value = name;
         showToast(`Marca "${name}" cadastrada!`);
       } else {
         const brand = document.getElementById('modalBrandSelect').value;
@@ -2635,267 +2069,23 @@
           catalog[brand].unshift(name);
           saveCatalog(catalog);
         }
-        renderBrandOptions(brand);
-        renderModelOptions(brand, name);
+        document.getElementById('deviceBrand').value = brand;
+        document.getElementById('deviceModel').value = name;
         showToast(`Modelo "${name}" adicionado em ${brand}!`);
       }
       closeCatalogModal();
-    };
-
-    /* =====================================================================
-       INPUT MASKS
-    ===================================================================== */
-    function maskPhone(val) {
-      const digits = val.replace(/\D/g, '').slice(0, 11);
-      if (digits.length <= 2) return digits;
-      if (digits.length <= 6) return `(${digits.slice(0, 2)}) ${digits.slice(2)}`;
-      if (digits.length <= 10) return `(${digits.slice(0, 2)}) ${digits.slice(2, 6)}-${digits.slice(6)}`;
-      return `(${digits.slice(0, 2)}) ${digits.slice(2, 7)}-${digits.slice(7)}`;
-    }
-
-    function maskCpf(val) {
-      const digits = val.replace(/\D/g, '').slice(0, 11);
-      if (digits.length <= 3) return digits;
-      if (digits.length <= 6) return `${digits.slice(0, 3)}.${digits.slice(3)}`;
-      if (digits.length <= 9) return `${digits.slice(0, 3)}.${digits.slice(3, 6)}.${digits.slice(6)}`;
-      return `${digits.slice(0, 3)}.${digits.slice(3, 6)}.${digits.slice(6, 9)}-${digits.slice(9)}`;
     }
 
     /* =====================================================================
-       3x3 UNLOCK PATTERN (DIRECT HIT ONLY + SIDE-OFFSET ARROWS)
+       CAMERA & GALLERY PHOTOS (MAX 4)
     ===================================================================== */
-    const PATTERN_NODES = [];
-    (function buildPatternNodes() {
-      const coords = [34, 85, 136];
-      let idx = 1;
-      for (let r = 0; r < 3; r++) {
-        for (let c = 0; c < 3; c++) {
-          PATTERN_NODES.push({ id: idx++, x: coords[c], y: coords[r] });
-        }
-      }
-    })();
-
-    function getSideArrowPoints(x1, y1, x2, y2, headLen = 8, sideOffset = 8.5, flipSide = false) {
-      const dx = x2 - x1;
-      const dy = y2 - y1;
-      const dist = Math.hypot(dx, dy);
-      if (dist < 14) return null;
-
-      const angle = Math.atan2(dy, dx);
-      const ux = dx / dist;
-      const uy = dy / dist;
-      const sign = flipSide ? 1 : -1;
-      const nx = -uy * sign;
-      const ny = ux * sign;
-
-      const baseX = x1 + dx * 0.56 + nx * sideOffset;
-      const baseY = y1 + dy * 0.56 + ny * sideOffset;
-
-      const tipX = baseX + ux * (headLen * 0.55);
-      const tipY = baseY + uy * (headLen * 0.55);
-      const tailX = baseX - ux * (headLen * 0.45);
-      const tailY = baseY - uy * (headLen * 0.45);
-
-      const spread = Math.PI / 5.5;
-      const leftX = tipX - headLen * Math.cos(angle - spread);
-      const leftY = tipY - headLen * Math.sin(angle - spread);
-      const rightX = tipX - headLen * Math.cos(angle + spread);
-      const rightY = tipY - headLen * Math.sin(angle + spread);
-
-      return { tipX, tipY, tailX, tailY, leftX, leftY, rightX, rightY };
-    }
-
-    function drawArrowOnCanvas(ctx, x1, y1, x2, y2, color, scale, index = 0) {
-      const pts = getSideArrowPoints(x1, y1, x2, y2, 7.5 * scale, 8.5 * scale, index % 2 === 1);
-      if (!pts) return;
-
-      ctx.save();
-      ctx.beginPath();
-      ctx.moveTo(pts.tipX, pts.tipY);
-      ctx.lineTo(pts.leftX, pts.leftY);
-      ctx.lineTo(pts.rightX, pts.rightY);
-      ctx.closePath();
-      ctx.fillStyle = color;
-      ctx.fill();
-      ctx.restore();
-    }
-
-    function drawPatternOnCanvas(canvas, sequence, darkBg = true, pointerPos = null) {
-      const ctx = canvas.getContext('2d');
-      const size = canvas.width;
-      const scale = size / 170;
-
-      ctx.clearRect(0, 0, size, size);
-
-      if (!darkBg) {
-        ctx.fillStyle = '#F8FAFC';
-        ctx.fillRect(0, 0, size, size);
-        ctx.strokeStyle = '#94A3B8';
-        ctx.lineWidth = 1.5;
-        ctx.strokeRect(0.75, 0.75, size - 1.5, size - 1.5);
-      }
-
-      const strokeColor = darkBg ? '#38BDF8' : '#0284C7';
-      const points = sequence
-        .map(nodeId => PATTERN_NODES.find(n => n.id === nodeId))
-        .filter(Boolean)
-        .map(node => ({ x: node.x * scale, y: node.y * scale }));
-
-      if (points.length > 0) {
-        ctx.save();
-        ctx.beginPath();
-        points.forEach((pt, i) => {
-          if (i === 0) ctx.moveTo(pt.x, pt.y);
-          else ctx.lineTo(pt.x, pt.y);
-        });
-        if (pointerPos) {
-          ctx.lineTo(pointerPos.x, pointerPos.y);
-        }
-        ctx.strokeStyle = strokeColor;
-        ctx.lineWidth = 3.2 * scale;
-        ctx.lineCap = 'round';
-        ctx.lineJoin = 'round';
-        ctx.stroke();
-        ctx.restore();
-
-        for (let i = 1; i < points.length; i++) {
-          drawArrowOnCanvas(ctx, points[i - 1].x, points[i - 1].y, points[i].x, points[i].y, strokeColor, scale, i - 1);
-        }
-        if (pointerPos && points.length > 0) {
-          const lastPt = points[points.length - 1];
-          drawArrowOnCanvas(ctx, lastPt.x, lastPt.y, pointerPos.x, pointerPos.y, strokeColor, scale, points.length - 1);
-        }
-      }
-
-      PATTERN_NODES.forEach((node) => {
-        const x = node.x * scale;
-        const y = node.y * scale;
-        const active = sequence.includes(node.id);
-        const isStart = sequence[0] === node.id;
-
-        ctx.beginPath();
-        ctx.arc(x, y, (active ? 10.5 : 7) * scale, 0, Math.PI * 2);
-        if (active) {
-          ctx.fillStyle = isStart
-            ? (darkBg ? 'rgba(16, 185, 129, 0.28)' : 'rgba(16, 185, 129, 0.25)')
-            : (darkBg ? 'rgba(56, 189, 248, 0.25)' : 'rgba(2, 132, 199, 0.2)');
-          ctx.fill();
-        }
-
-        ctx.beginPath();
-        ctx.arc(x, y, (active ? 4.8 : 3.8) * scale, 0, Math.PI * 2);
-        ctx.fillStyle = active
-          ? (isStart ? '#10B981' : (darkBg ? '#38BDF8' : '#0284C7'))
-          : (darkBg ? '#64748B' : '#475569');
-        ctx.fill();
-      });
-    }
-
-    function initPatternPad() {
-      const canvas = document.getElementById('patternCanvas');
-      drawPatternOnCanvas(canvas, patternSequence, true);
-
-      function getCanvasPos(e) {
-        const rect = canvas.getBoundingClientRect();
-        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-        return {
-          x: (clientX - rect.left) * (canvas.width / rect.width),
-          y: (clientY - rect.top) * (canvas.height / rect.height)
-        };
-      }
-
-      function checkNodeHit(pos) {
-        let added = false;
-        for (const node of PATTERN_NODES) {
-          const dist = Math.hypot(pos.x - node.x, pos.y - node.y);
-          if (dist <= 20 && !patternSequence.includes(node.id)) {
-            patternSequence.push(node.id);
-            added = true;
-          }
-        }
-        if (added) {
-          updatePatternStatusUI();
-        }
-      }
-
-      function onStart(e) {
-        e.preventDefault();
-        isDrawingPattern = true;
-        patternSequence = [];
-        const pos = getCanvasPos(e);
-        lastPatternPos = pos;
-        checkNodeHit(pos);
-        drawPatternOnCanvas(canvas, patternSequence, true, pos);
-        updatePatternStatusUI();
-      }
-
-      function onMove(e) {
-        if (!isDrawingPattern) return;
-        e.preventDefault();
-        const pos = getCanvasPos(e);
-        lastPatternPos = pos;
-        checkNodeHit(pos);
-        drawPatternOnCanvas(canvas, patternSequence, true, pos);
-      }
-
-      function onEnd(e) {
-        if (!isDrawingPattern) return;
-        if (e && (e.changedTouches?.[0] || typeof e.clientX === 'number')) {
-          const rect = canvas.getBoundingClientRect();
-          const touch = e.changedTouches?.[0];
-          const clientX = touch ? touch.clientX : e.clientX;
-          const clientY = touch ? touch.clientY : e.clientY;
-          const endPos = {
-            x: (clientX - rect.left) * (canvas.width / rect.width),
-            y: (clientY - rect.top) * (canvas.height / rect.height)
-          };
-          checkNodeHit(endPos);
-        }
-        isDrawingPattern = false;
-        lastPatternPos = null;
-        drawPatternOnCanvas(canvas, patternSequence, true, null);
-        updatePatternStatusUI();
-      }
-
-      canvas.addEventListener('mousedown', onStart);
-      canvas.addEventListener('mousemove', onMove);
-      window.addEventListener('mouseup', onEnd);
-
-      canvas.addEventListener('touchstart', onStart, { passive: false });
-      canvas.addEventListener('touchmove', onMove, { passive: false });
-      window.addEventListener('touchend', onEnd);
-    }
-
-    function updatePatternStatusUI() {
-      const pill = document.getElementById('patternStatusPill');
-      if (patternSequence.length > 0) {
-        pill.textContent = `Padrão registrado (${patternSequence.length} pontos)`;
-        pill.classList.add('recorded');
-      } else {
-        pill.textContent = 'Nenhum padrão desenhado';
-        pill.classList.remove('recorded');
-      }
-    }
-
-    window.clearPattern = function() {
-      patternSequence = [];
-      lastPatternPos = null;
-      drawPatternOnCanvas(document.getElementById('patternCanvas'), [], true);
-      updatePatternStatusUI();
-    };
-
-    /* =====================================================================
-       LIVE CAMERA & PHOTO CAPTURE (MAX 3 PHOTOS)
-    ===================================================================== */
-    window.startCamera = async function() {
-      if (capturedPhotos.length >= MAX_PHOTOS) {
-        showToast(`Limite máximo de ${MAX_PHOTOS} fotos atingido.`);
+    async function startCamera() {
+      if (capturedPhotos.length >= 4) {
+        showToast('Limite máximo de 4 fotos atingido.');
         return;
       }
-
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        showToast('Câmera ao vivo não suportada neste navegador.');
+        showToast('Câmera ao vivo indisponível. Use "Escolher da Galeria".');
         return;
       }
 
@@ -2909,28 +2099,27 @@
         video.srcObject = cameraStream;
         document.getElementById('cameraLiveArea').classList.add('active');
       } catch {
-        showToast('Não foi possível acessar a câmera. Verifique as permissões.');
+        showToast('Não foi possível abrir a câmera. Verifique as permissões.');
       }
-    };
+    }
 
-    window.stopCamera = function() {
+    function stopCamera() {
       if (cameraStream) {
-        cameraStream.getTracks().forEach(track => track.stop());
+        cameraStream.getTracks().forEach(t => t.stop());
         cameraStream = null;
       }
       const video = document.getElementById('cameraVideo');
       if (video) video.srcObject = null;
       const area = document.getElementById('cameraLiveArea');
       if (area) area.classList.remove('active');
-    };
+    }
 
-    window.capturePhoto = function() {
-      if (capturedPhotos.length >= MAX_PHOTOS) {
-        showToast(`Limite de ${MAX_PHOTOS} fotos por OS atingido.`);
+    function capturePhoto() {
+      if (capturedPhotos.length >= 4) {
+        showToast('Limite de 4 fotos atingido.');
         stopCamera();
         return;
       }
-
       const video = document.getElementById('cameraVideo');
       if (!video || !video.videoWidth) {
         showToast('Aguarde a imagem da câmera carregar.');
@@ -2938,654 +2127,701 @@
       }
 
       const canvas = document.getElementById('photoCaptureCanvas');
-      const maxW = 560;
+      const maxW = 640;
       const ratio = video.videoHeight / video.videoWidth;
       canvas.width = maxW;
       canvas.height = Math.round(maxW * ratio);
+      canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
 
-      const ctx = canvas.getContext('2d');
-      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
-
-      const dataUrl = canvas.toDataURL('image/jpeg', 0.65);
-      capturedPhotos.push(dataUrl);
+      capturedPhotos.push(canvas.toDataURL('image/jpeg', 0.72));
       renderPhotoGallery();
-      showToast(`Foto ${capturedPhotos.length}/${MAX_PHOTOS} capturada!`);
+      showToast(`Foto ${capturedPhotos.length}/4 capturada!`);
+      if (capturedPhotos.length >= 4) stopCamera();
+    }
 
-      if (capturedPhotos.length >= MAX_PHOTOS) {
-        stopCamera();
+    function handleGalleryFiles(event) {
+      const files = Array.from(event.target.files || []);
+      if (!files.length) return;
+
+      const remaining = 4 - capturedPhotos.length;
+      if (remaining <= 0) {
+        showToast('Limite máximo de 4 fotos atingido.');
+        event.target.value = '';
+        return;
       }
-    };
 
-    window.removePhoto = function(index) {
-      capturedPhotos.splice(index, 1);
+      files.slice(0, remaining).forEach(file => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.getElementById('photoCaptureCanvas');
+            const maxW = 640;
+            const scale = img.width > maxW ? maxW / img.width : 1;
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+            if (capturedPhotos.length < 4) {
+              capturedPhotos.push(canvas.toDataURL('image/jpeg', 0.72));
+              renderPhotoGallery();
+            }
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      event.target.value = '';
+    }
+
+    function removePhoto(idx) {
+      capturedPhotos.splice(idx, 1);
       renderPhotoGallery();
-    };
+    }
 
     function renderPhotoGallery() {
       const gallery = document.getElementById('photoGallery');
+      const counterLabel = document.getElementById('photoCounterLabel');
+      counterLabel.textContent = `${capturedPhotos.length}/4 fotos anexadas`;
       gallery.innerHTML = '';
-      capturedPhotos.slice(0, MAX_PHOTOS).forEach((src, idx) => {
+
+      capturedPhotos.forEach((src, idx) => {
         const div = document.createElement('div');
         div.className = 'photo-thumb';
         div.innerHTML = `
-          <img src="${src}" alt="Foto do aparelho ${idx + 1}" />
+          <img src="${src}" alt="Foto ${idx + 1}" onclick="openPhotoPreviewModal('${src}')" style="cursor:pointer;" />
           <button type="button" class="photo-remove-btn" title="Remover foto" onclick="removePhoto(${idx})">&times;</button>
         `;
         gallery.appendChild(div);
       });
     }
 
+    function openPhotoPreviewModal(src) {
+      document.getElementById('photoPreviewModalImg').src = src;
+      document.getElementById('photoPreviewModal').classList.add('open');
+    }
+
+    function closePhotoPreviewModal() {
+      document.getElementById('photoPreviewModal').classList.remove('open');
+    }
+
     /* =====================================================================
-       FORM DATA COLLECTION, VALIDATION & CLOUD PERSISTENCE
+       FORM COLLECTION, VALIDATION & SAVE
     ===================================================================== */
-    function collectFormData() {
-      const osNum = currentEditingOsNumber || getNextOsNumber();
+    function collectServiceFormData() {
+      const existingList = getServices();
+      const existingItem = editingServiceId ? existingList.find(s => s.id === editingServiceId) : null;
 
       return {
-        number: osNum,
-        formattedNumber: formatOsNum(osNum),
-        date: document.getElementById('osDate').value,
-        time: document.getElementById('osTime').value,
+        id: editingServiceId || ('srv_' + Date.now()),
+        date: document.getElementById('serviceDate').value,
+        time: document.getElementById('serviceTime').value,
         client: {
           name: document.getElementById('clientName').value.trim(),
           phone: document.getElementById('clientPhone').value.trim(),
           cpf: document.getElementById('clientCpf').value.trim(),
           address: document.getElementById('clientAddress').value.trim(),
-          state: document.getElementById('clientState').value,
+          state: document.getElementById('clientState').value || 'BA',
           city: document.getElementById('clientCity').value.trim() || 'Irecê'
         },
         device: {
-          brand: document.getElementById('deviceBrand').value || '',
-          model: document.getElementById('deviceModel').value || '',
-          imei: document.getElementById('deviceImei').value.trim(),
-          accessories: document.getElementById('deviceAccessories').value.trim(),
-          password: document.getElementById('devicePassword').value.trim(),
-          pattern: [...patternSequence]
+          brand: document.getElementById('deviceBrand').value.trim(),
+          model: document.getElementById('deviceModel').value.trim()
         },
-        photos: capturedPhotos.slice(0, MAX_PHOTOS),
-        defect: document.getElementById('reportedDefect').value.trim(),
-        repair: document.getElementById('repairDescription').value.trim(),
-        estimatedValue: document.getElementById('estimatedValue').value.trim(),
-        estimatedDeadline: document.getElementById('estimatedDeadline').value.trim(),
+        serviceValue: parseCurrencyToNumber(document.getElementById('serviceValue').value),
+        partValue: parseCurrencyToNumber(document.getElementById('partValue').value),
+        paymentStatus: document.getElementById('paymentStatus').value || 'Não Pago',
+        repair: document.getElementById('repairExecuted').value.trim(),
+        photos: [...capturedPhotos],
+        createdAt: existingItem?.createdAt || new Date().toISOString(),
         updatedAt: new Date().toISOString()
       };
     }
 
-    function validateFormData(data) {
+    function validateServiceForm(data) {
       if (!data.client.name) {
-        showToast('Preencha o Nome Completo do cliente.');
+        showToast('Informe o Nome Completo do cliente.');
         document.getElementById('clientName').focus();
         return false;
       }
-      if (!data.defect) {
-        showToast('Descreva o Defeito Relatado pelo cliente.');
-        document.getElementById('reportedDefect').focus();
+      if (!data.repair) {
+        showToast('Descreva o Reparo Executado no aparelho.');
+        document.getElementById('repairExecuted').focus();
         return false;
       }
       return true;
     }
 
-    async function persistCurrentOS() {
-      const data = collectFormData();
-      if (!validateFormData(data)) return null;
+    function persistServiceRecord() {
+      const data = collectServiceFormData();
+      if (!validateServiceForm(data)) return null;
 
-      await saveOrUpdateClient(true);
+      saveOrUpdateClient(true);
 
-      const orders = getOrders();
-      const idx = orders.findIndex(o => Number(o.number) === Number(data.number));
+      const list = getServices();
+      const idx = list.findIndex(item => item.id === data.id);
       if (idx >= 0) {
-        orders[idx] = data;
+        list[idx] = data;
       } else {
-        orders.unshift(data);
+        list.unshift(data);
       }
-
-      writeOrdersCache(orders);
-      await commitCounterIfNeeded(data.number);
-      currentEditingOsNumber = data.number;
-      updateOsHeaderDisplay();
 
       try {
-        await setDoc(doc(ordersColRef, String(data.number)), data);
+        saveServices(list);
       } catch {
-        const lightweight = { ...data, photos: data.photos.slice(0, 1) };
-        try {
-          await setDoc(doc(ordersColRef, String(data.number)), lightweight);
-        } catch {
-          showToast('Salvo localmente; sincronizará com a nuvem.');
-        }
+        data.photos = data.photos.slice(0, 1);
+        if (idx >= 0) list[idx] = data;
+        else list[0] = data;
+        saveServices(list);
       }
 
+      if (window.__firebaseBridge) window.__firebaseBridge.saveServiceDoc(data);
+
+      editingServiceId = data.id;
+      document.getElementById('editingBanner').style.display = 'inline-block';
       return data;
     }
 
-    function updateOsHeaderDisplay() {
-      const activeNum = currentEditingOsNumber || getNextOsNumber();
-      const formatted = formatOsNum(activeNum);
-      document.getElementById('headerOsNumber').textContent = formatted;
-      document.getElementById('osNumberDisplay').value = formatted;
-      document.getElementById('editingBanner').style.display = currentEditingOsNumber ? 'inline-block' : 'none';
-    }
-
-    window.startNewOS = async function(silent = false) {
+    async function startNewService(silent = false) {
       stopCamera();
-      currentEditingOsNumber = null;
+      editingServiceId = null;
       selectedClientId = null;
-      closeClientSuggestions();
-      closeCitySuggestions();
-      document.getElementById('osForm').reset();
+      document.getElementById('editingBanner').style.display = 'none';
+      document.getElementById('serviceForm').reset();
       setCurrentDateTime();
       document.getElementById('clientState').value = 'BA';
       await loadCitiesForState('BA', 'Irecê');
-      renderBrandOptions('Samsung');
-      clearPattern();
+      document.getElementById('serviceValue').value = '0,00';
+      document.getElementById('partValue').value = '0,00';
+      document.getElementById('paymentStatus').value = 'Não Pago';
       capturedPhotos = [];
       renderPhotoGallery();
       updateClientActionState();
-      updateOsHeaderDisplay();
-      if (!silent) {
-        showToast('Campos limpos.');
-      }
-    };
+      if (!silent) showToast('Formulário limpo.');
+    }
+
+    function handleSaveService() {
+      const saved = persistServiceRecord();
+      if (!saved) return;
+      showToast('Serviço salvo com sucesso!');
+      startNewService(true);
+    }
 
     /* =====================================================================
-       PRIMARY ACTIONS: SAVE, WHATSAPP & PRINT
+       WHATSAPP RECEIPT & OPEN SERVICES REPORT (PHONEFIX BRANDED)
     ===================================================================== */
-    window.handleSaveOnly = async function() {
-      const saved = await persistCurrentOS();
-      if (!saved) return;
-      showToast(`Ordem de Serviço ${saved.formattedNumber} salva na nuvem!`);
-    };
-
-    function buildWhatsAppMessage(os) {
-      const dateParts = os.date ? os.date.split('-').reverse().join('/') : '';
-      const valText = os.estimatedValue ? `R$ ${os.estimatedValue}` : 'Sob análise / A combinar';
-      const deadlineText = os.estimatedDeadline || 'A confirmar';
-      const repairText = os.repair ? os.repair : 'Sob avaliação técnica';
-      const deviceName = [os.device.brand, os.device.model].filter(Boolean).join(' ') || 'Não especificado';
+    function buildServiceWhatsAppText(srv) {
+      const dateStr = srv.date ? srv.date.split('-').reverse().join('/') : '';
+      const deviceStr = [srv.device.brand, srv.device.model].filter(Boolean).join(' ') || 'Aparelho não informado';
+      const valStr = formatNumberToBRL(srv.serviceValue);
+      const statusStr = srv.paymentStatus === 'Pago' ? '✅ Pago' : '⏳ Em Aberto (Não Pago)';
 
       return [
-        `📱 *IRECÊ CELULAR - Multi Mais*`,
-        `*Comprovante de Ordem de Serviço ${os.formattedNumber}*`,
+        `📱 *Phonefix — Unlock • Reparo • Soluções Mobile*`,
+        `_Seu aparelho sempre funcionando!_`,
         `━━━━━━━━━━━━━━━━━━━━━━`,
-        `*Data/Hora:* ${dateParts} às ${os.time}`,
-        `*Cliente:* ${os.client.name}`,
-        `*Aparelho:* ${deviceName}`,
-        os.device.imei ? `*IMEI/Série:* ${os.device.imei}` : null,
-        `*Defeito Relatado:* ${os.defect}`,
-        `*Reparo a Ser Feito:* ${repairText}`,
-        `*Valor Previsto:* ${valText}`,
-        `*Previsão:* ${deadlineText}`,
+        `*Data/Hora:* ${dateStr} às ${srv.time}`,
+        `*Cliente:* ${srv.client.name}`,
+        `*Aparelho:* ${deviceStr}`,
+        `*Reparo Executado:* ${srv.repair}`,
+        `*Valor do Serviço:* ${valStr}`,
+        `*Situação:* ${statusStr}`,
         `━━━━━━━━━━━━━━━━━━━━━━`,
-        `_Garantia de 30 dias sobre o serviço executado e peças substituídas. Aparelhos não retirados em 90 dias terão taxa de armazenamento de 5%/mês e após 180 dias serão descartados._`,
-        `Av Caraíbas, 475, Centro - Irecê - BA`
-      ].filter(Boolean).join('\n');
+        `Obrigado pela preferência!`
+      ].join('\n');
     }
 
-    function openWhatsAppForOS(os) {
-      const digits = (os.client.phone || '').replace(/\D/g, '');
-      const rawMessage = buildWhatsAppMessage(os);
-      const text = encodeURIComponent(rawMessage);
+    function generatePhonefixBrandedCard(srv) {
+      const canvas = document.createElement('canvas');
+      canvas.width = 760;
+      canvas.height = 510;
+      const ctx = canvas.getContext('2d');
+
+      // Fundo tecnológico escuro Phonefix
+      const bgGrad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+      bgGrad.addColorStop(0, '#030610');
+      bgGrad.addColorStop(0.55, '#071128');
+      bgGrad.addColorStop(1, '#040918');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.strokeStyle = '#1D8BFF';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(14, 14, canvas.width - 28, canvas.height - 28);
+
+      // Emblema smartphone + cadeado + órbita azul
+      ctx.save();
+      ctx.translate(42, 28);
+      ctx.strokeStyle = 'rgba(29, 139, 255, 0.55)';
+      ctx.lineWidth = 5;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(16, 44);
+      ctx.bezierCurveTo(6, 54, 18, 66, 46, 65);
+      ctx.bezierCurveTo(70, 64, 82, 48, 74, 38);
+      ctx.stroke();
+
+      ctx.save();
+      ctx.translate(45, 44);
+      ctx.rotate((16 * Math.PI) / 180);
+      ctx.fillStyle = '#061026';
+      ctx.strokeStyle = '#F8FAFC';
+      ctx.lineWidth = 3.8;
+      ctx.beginPath();
+      ctx.roundRect(-17, -30, 34, 60, 6);
+      ctx.fill();
+      ctx.stroke();
+
+      // Cadeado branco
+      ctx.strokeStyle = '#FFFFFF';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(0, -4, 6.5, Math.PI, 0, false);
+      ctx.lineTo(6.5, 2);
+      ctx.moveTo(-6.5, -4);
+      ctx.lineTo(-6.5, 2);
+      ctx.stroke();
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath();
+      ctx.roundRect(-9.5, 1, 19, 14, 3);
+      ctx.fill();
+      ctx.restore();
+
+      // Arco frontal da órbita
+      ctx.strokeStyle = '#1D8BFF';
+      ctx.lineWidth = 5.5;
+      ctx.beginPath();
+      ctx.moveTo(12, 50);
+      ctx.bezierCurveTo(10, 62, 32, 68, 56, 62);
+      ctx.bezierCurveTo(74, 57, 82, 46, 76, 39);
+      ctx.stroke();
+      ctx.restore();
+
+      // Logotipo Phonefix
+      ctx.font = 'italic 900 34px Inter, Arial, sans-serif';
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillText('Phone', 142, 66);
+      const phoneWidth = ctx.measureText('Phone').width;
+      ctx.fillStyle = '#1D8BFF';
+      ctx.fillText('fix', 142 + phoneWidth, 66);
+
+      ctx.fillStyle = '#E2E8F0';
+      ctx.font = '700 11px Inter, Arial, sans-serif';
+      ctx.fillText('UNLOCK  •  REPARO  •  SOLUÇÕES MOBILE', 142, 86);
+
+      ctx.fillStyle = '#38BDF8';
+      ctx.font = 'italic 600 13px Georgia, serif';
+      ctx.fillText('Seu aparelho sempre funcionando!', 142, 105);
+
+      // Data / Hora à direita
+      const dateStr = srv.date ? srv.date.split('-').reverse().join('/') : '';
+      ctx.fillStyle = 'rgba(29, 139, 255, 0.16)';
+      ctx.fillRect(556, 36, 166, 58);
+      ctx.strokeStyle = '#38BDF8';
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(556, 36, 166, 58);
+
+      ctx.fillStyle = '#38BDF8';
+      ctx.font = '800 14px Inter, Arial, sans-serif';
+      ctx.fillText('REGISTRO DE SERVIÇO', 568, 60);
+      ctx.fillStyle = '#CBD5E1';
+      ctx.font = '600 13px Inter, Arial, sans-serif';
+      ctx.fillText(`${dateStr} • ${srv.time}`, 568, 81);
+
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.35)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(36, 124);
+      ctx.lineTo(724, 124);
+      ctx.stroke();
+
+      const deviceStr = [srv.device.brand, srv.device.model].filter(Boolean).join(' ') || 'Não especificado';
+      const valStr = formatNumberToBRL(srv.serviceValue);
+      const statusStr = srv.paymentStatus === 'Pago' ? 'PAGO' : 'EM ABERTO (NÃO PAGO)';
+
+      const rows = [
+        ['Cliente:', srv.client.name],
+        ['Aparelho:', deviceStr],
+        ['Reparo:', srv.repair.slice(0, 62)],
+        ['Valor:', valStr],
+        ['Pagamento:', statusStr]
+      ];
+
+      let y = 166;
+      rows.forEach(([lbl, val]) => {
+        ctx.fillStyle = '#38BDF8';
+        ctx.font = '700 15px Inter, Arial, sans-serif';
+        ctx.fillText(lbl, 38, y);
+
+        ctx.fillStyle = lbl === 'Pagamento:'
+          ? (srv.paymentStatus === 'Pago' ? '#34D399' : '#FBBF24')
+          : '#F8FAFC';
+        ctx.font = '600 15px Inter, Arial, sans-serif';
+        ctx.fillText(val, 165, y);
+
+        ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+        ctx.beginPath();
+        ctx.moveTo(38, y + 14);
+        ctx.lineTo(722, y + 14);
+        ctx.stroke();
+        y += 54;
+      });
+
+      ctx.fillStyle = '#94A3B8';
+      ctx.font = '600 12px Inter, Arial, sans-serif';
+      ctx.fillText('QUALIDADE  •  AGILIDADE  •  CONFIANÇA', 38, 464);
+
+      return canvas.toDataURL('image/png');
+    }
+
+    function openWhatsAppForService(srv) {
+      const digits = (srv.client.phone || '').replace(/\D/g, '');
+      const rawMessage = buildServiceWhatsAppText(srv);
+      const encoded = encodeURIComponent(rawMessage);
       const waUrl = digits
-        ? `https://wa.me/${digits.startsWith('55') ? digits : '55' + digits}?text=${text}`
-        : `https://wa.me/?text=${text}`;
+        ? `https://wa.me/${digits.startsWith('55') ? digits : '55' + digits}?text=${encoded}`
+        : `https://wa.me/?text=${encoded}`;
 
-      window.open(waUrl, '_blank', 'noopener,noreferrer');
-    }
+      const cardDataUrl = generatePhonefixBrandedCard(srv);
+      document.getElementById('whatsappCardPreviewImg').src = cardDataUrl;
 
-    window.handleSaveAndWhatsApp = async function() {
-      const saved = await persistCurrentOS();
-      if (!saved) return;
-      showToast(`OS ${saved.formattedNumber} salva na nuvem! Abrindo WhatsApp...`);
-      openWhatsAppForOS(saved);
-    };
-
-    window.handleSaveAndPrint = async function() {
-      const saved = await persistCurrentOS();
-      if (!saved) return;
-      printOS(saved);
-    };
-
-    /* =====================================================================
-       A4 SINGLE SHEET 2-UP PRINT ENGINE
-    ===================================================================== */
-    function escapeHtml(str) {
-      if (!str) return '';
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    function buildPatternSvg(seq) {
-      if (!Array.isArray(seq) || seq.length === 0) return '';
-
-      const points = seq
-        .map(nodeId => PATTERN_NODES.find(n => n.id === nodeId))
-        .filter(Boolean);
-
-      const polylineStr = points.map(p => `${p.x},${p.y}`).join(' ');
-
-      const arrowsMarkup = [];
-      for (let i = 1; i < points.length; i++) {
-        const p1 = points[i - 1];
-        const p2 = points[i];
-        const arrow = getSideArrowPoints(p1.x, p1.y, p2.x, p2.y, 9.5, 9.5, (i - 1) % 2 === 1);
-        if (arrow) {
-          arrowsMarkup.push(
-            `<polygon points="${arrow.tipX.toFixed(1)},${arrow.tipY.toFixed(1)} ${arrow.leftX.toFixed(1)},${arrow.leftY.toFixed(1)} ${arrow.rightX.toFixed(1)},${arrow.rightY.toFixed(1)}" fill="#0284C7" />`
-          );
-        }
-      }
-
-      const nodesMarkup = PATTERN_NODES.map(node => {
-        const active = seq.includes(node.id);
-        const isStart = seq[0] === node.id;
-        const fill = active ? (isStart ? '#059669' : '#0284C7') : '#475569';
-        const r = active ? 5.2 : 3.8;
-        const halo = active
-          ? `<circle cx="${node.x}" cy="${node.y}" r="10" fill="${isStart ? 'rgba(5,150,105,0.2)' : 'rgba(2,132,199,0.18)'}" />`
-          : '';
-        return `${halo}<circle cx="${node.x}" cy="${node.y}" r="${r}" fill="${fill}" />`;
-      }).join('');
-
-      return `
-        <svg class="via-pattern-svg" viewBox="0 0 170 170" xmlns="http://www.w3.org/2000/svg" aria-label="Padrão 3x3">
-          <rect x="2" y="2" width="166" height="166" rx="14" fill="#F8FAFC" stroke="#94A3B8" stroke-width="3" />
-          ${points.length > 1 ? `<polyline points="${polylineStr}" fill="none" stroke="#0284C7" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" />` : ''}
-          ${arrowsMarkup.join('')}
-          ${nodesMarkup}
-        </svg>
-      `;
-    }
-
-    function getOfficialLogoSvg(size = 24) {
-      return `
-        <svg width="${size}" height="${size}" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M52 21V15C52 11.6863 49.3137 9 46 9H42.5L41 12.2H33L31.5 9H28C24.6863 9 22 11.6863 22 15V65C22 68.3137 24.6863 71 28 71H46C49.3137 71 52 68.3137 52 65V59" stroke="#7DD3FC" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="35.5" cy="22.5" r="4.8" fill="#E0F2FE"/>
-          <path d="M31.2 31.5H39.8V47.5C39.8 52.8 43.8 56 49.5 54.6C51.6 54.1 53.4 53 54.8 51.5L60.5 56.8C57.4 60.4 52.6 62.6 47.2 62.6C37.8 62.6 31.2 56.2 31.2 46.8V31.5Z" fill="#E0F2FE"/>
-          <path d="M54.6 38.2C53.2 36.7 51.4 35.6 49.3 35.1C44.8 34 40.6 36.2 39.8 40.5V31.8C42.5 29.2 46.5 27.8 50.8 28.4C54.8 29 58.3 31.1 60.6 34.2L54.6 38.2Z" fill="#7DD3FC"/>
-        </svg>
-      `;
-    }
-
-    function buildViaHtml(os, isStoreCopy) {
-      const dateStr = os.date ? os.date.split('-').reverse().join('/') : '';
-      const deviceStr = [os.device.brand, os.device.model].filter(Boolean).join(' ') || 'Não especificado';
-      const repairStr = os.repair ? os.repair : 'Sob avaliação técnica';
-      const patternSvg = isStoreCopy ? buildPatternSvg(os.device.pattern) : '';
-      const photosToRender = (isStoreCopy && Array.isArray(os.photos)) ? os.photos.slice(0, MAX_PHOTOS) : [];
-      const photosHtml = photosToRender.length > 0
-        ? photosToRender.map(src => `<img src="${src}" alt="Foto" />`).join('')
-        : '<span style="font-size:6.4pt;color:#64748B;font-weight:400;grid-column:1/-1;">Nenhuma foto anexada</span>';
-
-      return `
-        <div class="via-box">
-          <div>
-            <div class="via-header">
-              <div class="via-brand">
-                <div class="via-logo-badge">${getOfficialLogoSvg(24)}</div>
-                <div>
-                  <div class="via-brand-title">IRECÊ CELULAR <span class="via-brand-script">Multi Mais</span></div>
-                  <div class="via-brand-sub">Av Caraíbas, 475, Centro - Irecê - BA &bull; CEP: 44860-089</div>
-                </div>
-              </div>
-              <div class="via-os-meta">
-                <div class="via-badge">${isStoreCopy ? '1ª VIA — LOJA' : '2ª VIA — CLIENTE'}</div>
-                <div class="via-os-number">OS ${escapeHtml(os.formattedNumber)}</div>
-                <div class="via-os-date">${escapeHtml(dateStr)} às ${escapeHtml(os.time)}</div>
-              </div>
-            </div>
-
-            <div class="via-grid">
-              <div class="via-field"><strong>Cliente:</strong> ${escapeHtml(os.client.name)}</div>
-              <div class="via-field"><strong>WhatsApp:</strong> ${escapeHtml(os.client.phone || 'Não informado')} ${os.client.cpf ? `&bull; <strong>CPF:</strong> ${escapeHtml(os.client.cpf)}` : ''}</div>
-              <div class="via-field via-full"><strong>Endereço:</strong> ${escapeHtml(os.client.address || 'Não informado')} — ${escapeHtml(os.client.city)}/${escapeHtml(os.client.state)}</div>
-              <div class="via-field"><strong>Aparelho:</strong> ${escapeHtml(deviceStr)}</div>
-              <div class="via-field"><strong>IMEI/Série:</strong> ${escapeHtml(os.device.imei || 'Não informado')}</div>
-              <div class="via-field"><strong>Acessórios:</strong> ${escapeHtml(os.device.accessories || 'Nenhum')}</div>
-              <div class="via-field"><strong>Previsão / Senha:</strong> ${escapeHtml(os.estimatedDeadline || 'A confirmar')}${isStoreCopy && os.device.password ? ` &bull; <strong>Senha:</strong> ${escapeHtml(os.device.password)}` : ''}</div>
-              <div class="via-field via-full"><strong>Defeito Relatado:</strong> ${escapeHtml(os.defect)}</div>
-              <div class="via-field"><strong>Reparo a Ser Feito:</strong> ${escapeHtml(repairStr)}</div>
-              <div class="via-field"><strong>Valor Previsto:</strong> ${os.estimatedValue ? 'R$ ' + escapeHtml(os.estimatedValue) : 'Sob análise'}</div>
-            </div>
-
-            <div class="via-terms">
-              <strong>TERMOS:</strong> Garantia de <strong>30 dias</strong> restrita ao serviço executado e peças substituídas (exclui mau uso, quedas, líquidos ou violação de selo). Aparelhos não retirados após <strong>90 dias</strong> terão taxa de armazenamento de <strong>5% ao mês</strong> e após <strong>180 dias</strong> serão descartados.
-            </div>
-          </div>
-
-          ${isStoreCopy ? `
-            <div class="via-store-extras">
-              ${patternSvg ? `
-                <div class="via-pattern-top-row">
-                  <div class="via-pattern-wrap">
-                    <span>Padrão 3×3:</span>
-                    ${patternSvg}
-                  </div>
-                </div>
-              ` : ''}
-              <div class="via-photos-wrap">
-                <span>Registro Fotográfico de Entrada (até 3 fotos):</span>
-                <div class="via-photos-grid">${photosHtml}</div>
-              </div>
-            </div>
-          ` : `
-            <div class="via-care-box">
-              <div class="via-care-title">Orientações de Cuidado e Preservação do Seu Aparelho</div>
-              <ul class="via-care-list">
-                <li><strong>Quedas e Impactos:</strong> Utilize capa protetora e película de qualidade; evite pressões ou sentar sobre o aparelho.</li>
-                <li><strong>Água e Umidade:</strong> Evite contato com líquidos, chuva, respingos, vapor de banheiro ou suor excessivo.</li>
-                <li><strong>Carregamento Seguro:</strong> Use carregadores e cabos de boa procedência; evite mexer no aparelho enquanto carrega.</li>
-                <li><strong>Temperatura:</strong> Não deixe o aparelho exposto ao sol direto, fontes de calor ou dentro de veículos fechados.</li>
-                <li><strong>Conector de Carga:</strong> Mantenha a entrada limpa e seca; nunca introduza objetos metálicos para limpar.</li>
-                <li><strong>Botões Físicos:</strong> Pressione os botões de volume e energia com suavidade, evitando força excessiva ou umidade.</li>
-                <li><strong>Limpeza da Tela:</strong> Utilize apenas pano seco ou levemente umedecido; evite álcool, solventes ou produtos abrasivos.</li>
-                <li><strong>Backup de Dados:</strong> Realize cópias de segurança periódicas de fotos, contatos e conversas em nuvem ou computador.</li>
-                <li><strong>Selo e Garantia:</strong> Conserve esta Ordem de Serviço e mantenha intacto o selo interno de garantia da assistência.</li>
-              </ul>
-            </div>
-          `}
-
-          <div class="via-signatures">
-            <div class="sig-line">Assinatura do Cliente</div>
-            <div class="sig-line">Irecê Celular - Multi Mais</div>
-          </div>
-        </div>
-      `;
-    }
-
-    function printOS(os) {
-      const sheet = document.getElementById('printSheet');
-      const sheetHtml = `
-        <div class="print-page">
-          ${buildViaHtml(os, true)}
-          <div class="via-cut-line"><span>&#9986; RECORTE AQUI</span></div>
-          ${buildViaHtml(os, false)}
-        </div>
-      `;
-      sheet.innerHTML = sheetHtml;
-
-      const isInIframe = window.self !== window.top;
-      if (isInIframe) {
-        document.getElementById('printPreviewContainer').innerHTML = sheetHtml;
-        document.getElementById('printPreviewModal').classList.add('open');
-      }
-
-      window.onafterprint = function () {
-        startNewOS(true);
-        window.onafterprint = null;
+      document.getElementById('btnDownloadWaCard').onclick = () => {
+        const a = document.createElement('a');
+        a.href = cardDataUrl;
+        a.download = `Phonefix_Servico_${srv.client.name.replace(/\s+/g, '_')}.png`;
+        a.click();
+        showToast('Comprovante baixado!');
       };
 
-      try {
-        window.focus();
-        window.print();
-      } catch {
-        document.getElementById('printPreviewContainer').innerHTML = sheetHtml;
-        document.getElementById('printPreviewModal').classList.add('open');
-      }
+      document.getElementById('btnOpenWaChat').onclick = async () => {
+        try {
+          if (navigator.share && navigator.canShare) {
+            const resp = await fetch(cardDataUrl);
+            const blob = await resp.blob();
+            const file = new File([blob], `Phonefix_Comprovante.png`, { type: 'image/png' });
+            if (navigator.canShare({ files: [file] })) {
+              await navigator.share({
+                files: [file],
+                title: 'Comprovante de Serviço — Phonefix',
+                text: rawMessage
+              });
+              closeWhatsAppCardModal();
+              return;
+            }
+          }
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+      };
+
+      document.getElementById('whatsappCardModal').classList.add('open');
     }
 
-    window.closePrintPreviewModal = function() {
-      document.getElementById('printPreviewModal').classList.remove('open');
-    };
+    function closeWhatsAppCardModal() {
+      document.getElementById('whatsappCardModal').classList.remove('open');
+    }
 
-    window.openDedicatedPrintWindow = function() {
-      const sheetContent = document.getElementById('printSheet').innerHTML;
-      const styles = document.querySelector('style').innerHTML;
-      const printWin = window.open('', '_blank', 'width=900,height=1100');
-      if (!printWin) {
-        showToast('Permita pop-ups no navegador para abrir a janela de impressão.');
-        return;
-      }
-      printWin.document.open();
-      printWin.document.write(`
-        <!DOCTYPE html>
-        <html lang="pt-BR">
-        <head>
-          <meta charset="UTF-8" />
-          <title>Imprimir Ordem de Serviço</title>
-          <style>
-            ${styles}
-            @page { size: A4 portrait; margin: 5mm; }
-            html, body { background: #fff; margin: 0; padding: 0; width: 100%; height: auto; }
-            #printSheet { display: block !important; position: static !important; width: 100%; height: auto; }
-            .print-page { width: 100%; height: auto; display: block; page-break-inside: avoid; break-inside: avoid; page-break-after: avoid; break-after: avoid; }
-            .via-box { height: 132mm; max-height: 132mm; overflow: hidden; page-break-inside: avoid; break-inside: avoid; }
-            .via-photos-grid img { height: 106px !important; }
-            .via-cut-line { margin: 4mm 0; }
-          </style>
-        </head>
-        <body>
-          <div id="printSheet">${sheetContent}</div>
-          <script>
-            window.onload = function() {
-              setTimeout(function() {
-                window.focus();
-                window.print();
-              }, 250);
-            };
-          <\/script>
-        </body>
-        </html>
-      `);
-      printWin.document.close();
-      closePrintPreviewModal();
-      startNewOS(true);
-    };
+    function handleSaveAndWhatsApp() {
+      const saved = persistServiceRecord();
+      if (!saved) return;
+      showToast('Serviço salvo!');
+      openWhatsAppForService(saved);
+    }
 
     /* =====================================================================
-       HISTORY MANAGEMENT
+       ABA 2: SERVIÇOS (AUTOCOMPLETE CLIENTE + FILTROS + ENVIO EM ABERTO)
     ===================================================================== */
-    window.renderHistory = function() {
-      const container = document.getElementById('osHistoryList');
-      const search = normalizeText(document.getElementById('historySearch').value || '');
+    function getFilteredServices() {
+      let list = getServices();
+      const q = serviceClientQuery.trim().toLowerCase();
 
-      let orders = getOrders();
-      if (search) {
-        orders = orders.filter(o =>
-          normalizeText(o.formattedNumber || '').includes(search) ||
-          normalizeText(o.client?.name || '').includes(search) ||
-          normalizeText(o.client?.phone || '').includes(search) ||
-          normalizeText(o.device?.brand || '').includes(search) ||
-          normalizeText(o.device?.model || '').includes(search)
+      if (q) {
+        list = list.filter(s =>
+          (s.client?.name || '').toLowerCase().includes(q) ||
+          (s.client?.phone || '').toLowerCase().includes(q)
         );
       }
 
-      if (orders.length === 0) {
+      if (servicePaymentFilter !== 'ALL') {
+        list = list.filter(s => s.paymentStatus === servicePaymentFilter);
+      }
+
+      return list;
+    }
+
+    function setPaymentFilter(status) {
+      servicePaymentFilter = status;
+      document.querySelectorAll('.filter-pill-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.payfilter === status);
+      });
+      renderServicesTab();
+    }
+
+    function clearServiceClientFilter() {
+      serviceClientQuery = '';
+      const input = document.getElementById('serviceClientFilterInput');
+      input.value = '';
+      document.getElementById('clearServiceClientFilterBtn').classList.remove('visible');
+      document.getElementById('serviceClientFilterDropdown').classList.remove('open');
+      renderServicesTab();
+    }
+
+    function renderServiceClientFilterDropdown() {
+      const input = document.getElementById('serviceClientFilterInput');
+      const dropdown = document.getElementById('serviceClientFilterDropdown');
+      const clearBtn = document.getElementById('clearServiceClientFilterBtn');
+      const q = input.value.trim().toLowerCase();
+      serviceClientQuery = input.value;
+
+      clearBtn.classList.toggle('visible', input.value.length > 0);
+      renderServicesTab();
+
+      // Construir lista única de clientes a partir dos serviços e cadastros
+      const map = new Map();
+      getClients().forEach(c => {
+        if (c.name) map.set(c.name.toLowerCase(), { name: c.name, phone: c.phone || '', count: 0 });
+      });
+      getServices().forEach(s => {
+        const cname = s.client?.name;
+        if (!cname) return;
+        const key = cname.toLowerCase();
+        const existing = map.get(key) || { name: cname, phone: s.client?.phone || '', count: 0 };
+        existing.count += 1;
+        if (!existing.phone && s.client?.phone) existing.phone = s.client.phone;
+        map.set(key, existing);
+      });
+
+      const allClients = Array.from(map.values()).sort((a, b) => a.name.localeCompare(b.name));
+      const matches = q
+        ? allClients.filter(c => c.name.toLowerCase().includes(q) || c.phone.toLowerCase().includes(q))
+        : allClients;
+
+      if (matches.length === 0) {
+        dropdown.classList.remove('open');
+        return;
+      }
+
+      dropdown.innerHTML = '';
+      matches.slice(0, 12).forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'autocomplete-item';
+        div.innerHTML = `
+          <div>
+            <strong>${escapeHtml(item.name)}</strong>
+            ${item.phone ? `<div class="autocomplete-item-sub">${escapeHtml(item.phone)}</div>` : ''}
+          </div>
+          <span class="autocomplete-item-sub">${item.count} serviço(s)</span>
+        `;
+        div.addEventListener('mousedown', (e) => {
+          e.preventDefault();
+          input.value = item.name;
+          serviceClientQuery = item.name;
+          clearBtn.classList.add('visible');
+          dropdown.classList.remove('open');
+          renderServicesTab();
+        });
+        dropdown.appendChild(div);
+      });
+      dropdown.classList.add('open');
+    }
+
+    function renderServicesTab() {
+      const q = serviceClientQuery.trim().toLowerCase();
+      const allByClient = getServices().filter(s => {
+        if (!q) return true;
+        return (s.client?.name || '').toLowerCase().includes(q) || (s.client?.phone || '').toLowerCase().includes(q);
+      });
+
+      const unpaidForFilter = allByClient.filter(s => s.paymentStatus !== 'Pago');
+      const unpaidTotal = unpaidForFilter.reduce((acc, s) => acc + (Number(s.serviceValue) || 0), 0);
+
+      document.getElementById('countAllServices').textContent = allByClient.length;
+      document.getElementById('countUnpaidServices').textContent = unpaidForFilter.length;
+      document.getElementById('countPaidServices').textContent = allByClient.filter(s => s.paymentStatus === 'Pago').length;
+
+      // Atualiza a barra do relatório em aberto logo abaixo do campo de consulta do cliente
+      const reportBar = document.getElementById('clientPendingReportBar');
+      const summaryText = document.getElementById('clientPendingSummaryText');
+      const sendBtn = document.getElementById('btnSendClientPendingWa');
+      const rawFilterLabel = serviceClientQuery.trim();
+
+      if (unpaidForFilter.length > 0) {
+        reportBar.style.display = 'flex';
+        const targetLabel = rawFilterLabel
+          ? `Cliente "${rawFilterLabel}"`
+          : 'Todos os clientes';
+        summaryText.innerHTML = `${escapeHtml(targetLabel)}: <strong>${unpaidForFilter.length}</strong> serviço(s) em aberto &bull; Total: <strong>${formatNumberToBRL(unpaidTotal)}</strong>`;
+        sendBtn.innerHTML = rawFilterLabel
+          ? `&#128172; Enviar Em Aberto de ${escapeHtml(rawFilterLabel)}`
+          : `&#128172; Enviar Em Aberto (WhatsApp)`;
+      } else {
+        reportBar.style.display = rawFilterLabel ? 'flex' : 'none';
+        summaryText.textContent = rawFilterLabel
+          ? `Nenhum serviço em aberto para "${rawFilterLabel}".`
+          : 'Nenhum serviço em aberto.';
+        sendBtn.innerHTML = `&#128172; Enviar Em Aberto (WhatsApp)`;
+      }
+
+      const list = getFilteredServices();
+      const container = document.getElementById('servicesListContainer');
+
+      if (list.length === 0) {
         container.innerHTML = `
           <div class="empty-state">
-            <strong>Nenhuma Ordem de Serviço encontrada.</strong>
-            <p style="font-size:0.84rem; margin-top:4px;">Crie uma nova OS ou ajuste o termo de busca acima.</p>
+            <strong>Nenhum serviço encontrado.</strong>
+            <p style="font-size:0.84rem; margin-top:4px;">Registre um novo serviço ou limpe o filtro de cliente acima.</p>
           </div>
         `;
         return;
       }
 
       container.innerHTML = '';
-      orders.forEach(os => {
-        const dateStr = os.date ? os.date.split('-').reverse().join('/') : '';
-        const deviceLabel = [os.device?.brand, os.device?.model].filter(Boolean).join(' ') || 'Não especificado';
+      list.forEach(srv => {
+        const dateStr = srv.date ? srv.date.split('-').reverse().join('/') : '';
+        const deviceStr = [srv.device?.brand, srv.device?.model].filter(Boolean).join(' ') || 'Aparelho não especificado';
+        const isPaid = srv.paymentStatus === 'Pago';
+        const photosHtml = (srv.photos && srv.photos.length > 0)
+          ? `<div class="service-item-photos">${srv.photos.map(src => `<img src="${src}" alt="Foto" onclick="openPhotoPreviewModal('${src}')" />`).join('')}</div>`
+          : '';
+
         const card = document.createElement('div');
-        card.className = 'os-item-card';
+        card.className = 'service-item-card';
         card.innerHTML = `
-          <div class="os-item-main">
-            <div class="os-item-top">
-              <span class="os-num-tag">OS ${escapeHtml(os.formattedNumber)}</span>
-              <span style="font-size:0.78rem; color:#64748B;">${escapeHtml(dateStr)} ${escapeHtml(os.time)}</span>
+          <div class="service-item-main">
+            <div class="service-item-top">
+              <span class="pay-badge ${isPaid ? 'paid' : 'unpaid'}">${isPaid ? 'Pago' : 'Não Pago'}</span>
+              <span class="service-value-tag">${formatNumberToBRL(srv.serviceValue)}</span>
+              <span style="font-size:0.78rem; color:#64748B;">${escapeHtml(dateStr)} ${escapeHtml(srv.time || '')}</span>
             </div>
-            <div class="os-item-client">${escapeHtml(os.client?.name || '')} ${os.client?.phone ? `&bull; <span style="font-weight:500; color:#475569;">${escapeHtml(os.client.phone)}</span>` : ''}</div>
-            <div class="os-item-meta">
-              <strong>Aparelho:</strong> ${escapeHtml(deviceLabel)} &bull;
-              <strong>Defeito:</strong> ${escapeHtml(os.defect || '')}
-              ${os.repair ? ` &bull; <strong>Reparo:</strong> ${escapeHtml(os.repair)}` : ''}
-              ${os.estimatedValue ? ` &bull; <strong>Valor:</strong> R$ ${escapeHtml(os.estimatedValue)}` : ''}
+            <div class="service-item-client">
+              ${escapeHtml(srv.client?.name || '')}
+              ${srv.client?.phone ? `&bull; <span style="font-weight:500; color:#475569;">${escapeHtml(srv.client.phone)}</span>` : ''}
             </div>
+            <div class="service-item-meta">
+              <strong>Aparelho:</strong> ${escapeHtml(deviceStr)}<br/>
+              <strong>Reparo:</strong> ${escapeHtml(srv.repair)}
+              ${srv.partValue > 0 ? `<br/><strong>Peça:</strong> ${formatNumberToBRL(srv.partValue)}` : ''}
+            </div>
+            ${photosHtml}
           </div>
 
-          <div class="os-item-actions">
-            <button type="button" class="btn btn-outline btn-sm" onclick="loadOrderForEdit(${os.number})">&#9998;&#65039; Editar</button>
-            <button type="button" class="btn btn-whatsapp btn-sm" onclick="reSendWhatsApp(${os.number})">&#128172; WhatsApp</button>
-            <button type="button" class="btn btn-cyan btn-sm" onclick="rePrintOrder(${os.number})">&#128424;&#65039; Imprimir</button>
-            <button type="button" class="btn btn-danger-outline btn-sm" onclick="deleteOrder(${os.number})">&#128465;&#65039;</button>
+          <div class="service-item-actions">
+            <button type="button" class="btn btn-sm ${isPaid ? 'btn-outline' : 'btn-emerald'}" onclick="toggleServicePayment('${srv.id}')">
+              ${isPaid ? 'Marcar Não Pago' : '✓ Marcar Pago'}
+            </button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="editServiceRecord('${srv.id}')">&#9998;&#65039; Editar</button>
+            <button type="button" class="btn btn-whatsapp btn-sm" onclick="resendServiceWhatsApp('${srv.id}')">&#128172;</button>
+            <button type="button" class="btn btn-danger-outline btn-sm" onclick="deleteServiceRecord('${srv.id}')">&#128465;&#65039;</button>
           </div>
         `;
         container.appendChild(card);
       });
-    };
+    }
 
-    window.loadOrderForEdit = async function(osNum) {
-      const os = getOrders().find(o => Number(o.number) === Number(osNum));
-      if (!os) return;
+    function sendPendingServicesWhatsApp() {
+      // Pega os serviços em aberto (Não Pagos) respeitando o cliente filtrado na tela
+      const q = serviceClientQuery.trim().toLowerCase();
+      const unpaidList = getServices().filter(s => {
+        const matchPay = s.paymentStatus !== 'Pago';
+        if (!matchPay) return false;
+        if (!q) return true;
+        return (s.client?.name || '').toLowerCase().includes(q) || (s.client?.phone || '').toLowerCase().includes(q);
+      });
+
+      if (unpaidList.length === 0) {
+        showToast('Não há serviços em aberto para enviar.');
+        return;
+      }
+
+      const uniqueClients = [...new Set(unpaidList.map(s => (s.client?.name || '').trim()))];
+      const singleClient = uniqueClients.length === 1;
+      const clientPhoneDigits = singleClient
+        ? (unpaidList.find(s => s.client?.phone)?.client?.phone || '').replace(/\D/g, '')
+        : '';
+
+      let totalPending = 0;
+      const lines = [
+        `📱 *Phonefix — Unlock • Reparo • Soluções Mobile*`,
+        singleClient
+          ? `*Relação de Serviços em Aberto — ${uniqueClients[0]}*`
+          : `*Relação Geral de Serviços em Aberto*`,
+        `━━━━━━━━━━━━━━━━━━━━━━`
+      ];
+
+      unpaidList.forEach((srv, idx) => {
+        const modelName = [srv.device?.brand, srv.device?.model].filter(Boolean).join(' ') || 'Aparelho';
+        const val = Number(srv.serviceValue) || 0;
+        totalPending += val;
+        const dateStr = srv.date ? srv.date.split('-').reverse().join('/') : '';
+
+        if (singleClient) {
+          lines.push(`${idx + 1}. *${modelName}* — ${formatNumberToBRL(val)}${dateStr ? ` (${dateStr})` : ''}`);
+        } else {
+          lines.push(`${idx + 1}. *${srv.client?.name || 'Cliente'}* | *${modelName}* — ${formatNumberToBRL(val)}`);
+        }
+      });
+
+      lines.push(`━━━━━━━━━━━━━━━━━━━━━━`);
+      lines.push(`*Total em Aberto:* ${formatNumberToBRL(totalPending)}`);
+
+      const message = encodeURIComponent(lines.join('\n'));
+      const waUrl = clientPhoneDigits
+        ? `https://wa.me/${clientPhoneDigits.startsWith('55') ? clientPhoneDigits : '55' + clientPhoneDigits}?text=${message}`
+        : `https://wa.me/?text=${message}`;
+
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    function toggleServicePayment(id) {
+      const list = getServices();
+      const idx = list.findIndex(s => s.id === id);
+      if (idx < 0) return;
+
+      list[idx].paymentStatus = list[idx].paymentStatus === 'Pago' ? 'Não Pago' : 'Pago';
+      list[idx].updatedAt = new Date().toISOString();
+      saveServices(list);
+      if (window.__firebaseBridge) window.__firebaseBridge.saveServiceDoc(list[idx]);
+      renderServicesTab();
+      showToast(`Situação alterada para "${list[idx].paymentStatus}".`);
+    }
+
+    async function editServiceRecord(id) {
+      const srv = getServices().find(s => s.id === id);
+      if (!srv) return;
 
       stopCamera();
-      currentEditingOsNumber = os.number;
-      updateOsHeaderDisplay();
+      editingServiceId = srv.id;
+      document.getElementById('editingBanner').style.display = 'inline-block';
 
-      document.getElementById('osDate').value = os.date || '';
-      document.getElementById('osTime').value = os.time || '';
+      document.getElementById('serviceDate').value = srv.date || '';
+      document.getElementById('serviceTime').value = srv.time || '';
 
-      document.getElementById('clientName').value = os.client?.name || '';
-      document.getElementById('clientPhone').value = os.client?.phone || '';
-      document.getElementById('clientCpf').value = os.client?.cpf || '';
-      document.getElementById('clientAddress').value = os.client?.address || '';
-      closeClientSuggestions();
-      closeCitySuggestions();
+      document.getElementById('clientName').value = srv.client?.name || '';
+      document.getElementById('clientPhone').value = srv.client?.phone || '';
+      document.getElementById('clientCpf').value = srv.client?.cpf || '';
+      document.getElementById('clientAddress').value = srv.client?.address || '';
 
-      const matchedClient = getClients().find(c => normalizeText(c.name) === normalizeText(os.client?.name));
+      const matchedClient = getClients().find(c => c.name.trim().toLowerCase() === (srv.client?.name || '').trim().toLowerCase());
       selectedClientId = matchedClient ? matchedClient.id : null;
       updateClientActionState();
 
-      const uf = os.client?.state || 'BA';
+      const uf = srv.client?.state || 'BA';
       document.getElementById('clientState').value = uf;
-      await loadCitiesForState(uf, os.client?.city || 'Irecê');
+      await loadCitiesForState(uf, srv.client?.city || 'Irecê');
 
-      renderBrandOptions(os.device?.brand || 'Samsung');
-      renderModelOptions(os.device?.brand || 'Samsung', os.device?.model || '');
-      document.getElementById('deviceImei').value = os.device?.imei || '';
-      document.getElementById('deviceAccessories').value = os.device?.accessories || '';
-      document.getElementById('devicePassword').value = os.device?.password || '';
+      document.getElementById('deviceBrand').value = srv.device?.brand || '';
+      document.getElementById('deviceModel').value = srv.device?.model || '';
 
-      patternSequence = Array.isArray(os.device?.pattern) ? [...os.device.pattern] : [];
-      drawPatternOnCanvas(document.getElementById('patternCanvas'), patternSequence, true);
-      updatePatternStatusUI();
+      document.getElementById('serviceValue').value = formatCurrencyDigits(Math.round((Number(srv.serviceValue) || 0) * 100));
+      document.getElementById('partValue').value = formatCurrencyDigits(Math.round((Number(srv.partValue) || 0) * 100));
+      document.getElementById('paymentStatus').value = srv.paymentStatus || 'Não Pago';
+      document.getElementById('repairExecuted').value = srv.repair || '';
 
-      document.getElementById('reportedDefect').value = os.defect || '';
-      document.getElementById('repairDescription').value = os.repair || '';
-
-      capturedPhotos = Array.isArray(os.photos) ? os.photos.slice(0, MAX_PHOTOS) : [];
+      capturedPhotos = Array.isArray(srv.photos) ? [...srv.photos] : [];
       renderPhotoGallery();
-
-      document.getElementById('estimatedValue').value = os.estimatedValue || '';
-      document.getElementById('estimatedDeadline').value = os.estimatedDeadline || '';
 
       switchTab('tab-new');
       window.scrollTo({ top: 0, behavior: 'smooth' });
-      showToast(`Editando OS ${os.formattedNumber}`);
-    };
-
-    window.reSendWhatsApp = function(osNum) {
-      const os = getOrders().find(o => Number(o.number) === Number(osNum));
-      if (os) openWhatsAppForOS(os);
-    };
-
-    window.rePrintOrder = function(osNum) {
-      const os = getOrders().find(o => Number(o.number) === Number(osNum));
-      if (os) printOS(os);
-    };
-
-    window.deleteOrder = async function(osNum) {
-      if (!confirm(`Deseja excluir a Ordem de Serviço ${formatOsNum(osNum)}? O contador sequencial não será reduzido.`)) {
-        return;
-      }
-      const currentCounter = Number(localStorage.getItem(STORAGE_KEYS.COUNTER)) || 0;
-      const maxExisting = getOrders().reduce((max, o) => Math.max(max, Number(o.number) || 0), 0);
-      const safeCounter = Math.max(currentCounter, maxExisting);
-      localStorage.setItem(STORAGE_KEYS.COUNTER, String(safeCounter));
-
-      const filtered = getOrders().filter(o => Number(o.number) !== Number(osNum));
-      writeOrdersCache(filtered);
-
-      try {
-        await setDoc(metaDocRef, { counter: safeCounter }, { merge: true });
-        await deleteDoc(doc(ordersColRef, String(osNum)));
-      } catch {}
-
-      if (currentEditingOsNumber === osNum) {
-        startNewOS(true);
-      } else {
-        updateOsHeaderDisplay();
-      }
-      renderHistory();
-      showToast(`OS ${formatOsNum(osNum)} excluída.`);
-    };
-
-    /* =====================================================================
-       BOOTSTRAP APP
-    ===================================================================== */
-    document.addEventListener('DOMContentLoaded', async () => {
-      setCurrentDateTime();
-      updateOsHeaderDisplay();
-      updateHistoryBadge();
-      renderClientAutocomplete();
-      renderBrandOptions('Samsung');
-      initPatternPad();
-      await initStatesAndCities();
-
-      const clientNameInput = document.getElementById('clientName');
-      clientNameInput.addEventListener('input', handleClientNameInput);
-      clientNameInput.addEventListener('change', handleClientNameInput);
-      clientNameInput.addEventListener('focus', () => {
-        if (clientNameInput.value.trim()) {
-          renderClientSuggestions(clientNameInput.value.trim(), true);
-        }
-      });
-      clientNameInput.addEventListener('blur', () => {
-        setTimeout(() => closeClientSuggestions(), 160);
-      });
-
-      const clientCityInput = document.getElementById('clientCity');
-      clientCityInput.addEventListener('input', () => {
-        renderCitySuggestions(clientCityInput.value, true);
-      });
-      clientCityInput.addEventListener('focus', () => {
-        if (clientCityInput.value.trim()) {
-          renderCitySuggestions(clientCityInput.value.trim(), true);
-        }
-      });
-      clientCityInput.addEventListener('blur', () => {
-        setTimeout(() => closeCitySuggestions(), 160);
-      });
-
-      document.addEventListener('click', (e) => {
-        if (!e.target.closest('#clientNameGroup')) {
-          closeClientSuggestions();
-        }
-        if (!e.target.closest('#clientCityGroup')) {
-          closeCitySuggestions();
-        }
-      });
-
-      document.getElementById('deviceBrand').addEventListener('change', (e) => {
-        renderModelOptions(e.target.value);
-      });
-
-      document.getElementById('clientPhone').addEventListener('input', (e) => {
-        e.target.value = maskPhone(e.target.value);
-      });
-
-      document.getElementById('clientCpf').addEventListener('input', (e) => {
-        e.target.value = maskCpf(e.target.value);
-      });
-
-      document.getElementById('modalInputName').addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') {
-          e.preventDefault();
-          saveCatalogItem();
-        }
-      });
-    });
-  </script>
-</body>
-</html>
+      showToast('Editando serviço selecionado.')
