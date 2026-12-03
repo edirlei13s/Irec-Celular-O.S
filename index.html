@@ -2411,6 +2411,14 @@
       });
 
       const baseClient = openList[0];
+      const remainderNotes = [
+        `Relação anterior:`,
+        oldSummaryList,
+        `Total anterior: ${formatCentsAsCurrency(totalOpenCents)}`,
+        `Valor abatido: ${formatCentsAsCurrency(paidNowCents)}`,
+        `Restante: ${formatCentsAsCurrency(remainingCents)}`
+      ].join('\n');
+
       const remainderRecord = {
         id: 'srv_' + nowTs + '_' + Math.random().toString(36).slice(2, 6),
         date: todayIso,
@@ -2426,7 +2434,7 @@
         serviceValueCents: remainingCents,
         partValueCents: 0,
         paymentStatus: 'Não Pago',
-        notes: `Relação anterior:\n${oldSummaryList}\nTotal anterior: ${formatCentsAsCurrency(totalOpenCents)}\nValor abatido: ${formatCentsAsCurrency(paidNowCents)}\nRestante em aberto: ${formatCentsAsCurrency(remainingCents)}`,
+        notes: remainderNotes,
         photos: [],
         createdAt: nowTs,
         updatedAt: nowTs
@@ -2577,6 +2585,7 @@
 
         const card = document.createElement('div');
         card.className = 'service-card';
+        const formattedNotesHtml = s.notes ? escapeHtml(s.notes).replace(/\n/g, '<br>') : '';
         card.innerHTML = `
           <div class="service-card-top">
             <div>
@@ -2589,7 +2598,7 @@
           <div class="service-details-grid">
             <div><strong>Data / Hora:</strong> ${escapeHtml(dateBr)}${s.time ? ' às ' + escapeHtml(s.time) : ''}</div>
             <div><strong>Aparelho:</strong> ${escapeHtml(deviceLabel)}</div>
-            ${s.notes ? `<div><strong>Reparo / Obs.:</strong> ${escapeHtml(s.notes)}</div>` : ''}
+            ${s.notes ? `<div><strong>Reparo / Obs.:</strong><br>${formattedNotesHtml}</div>` : ''}
             <div class="service-value-highlight">Valor: ${valStr}<span style="font-size:0.78rem; font-weight:600; color:var(--text-muted);">${partStr}</span></div>
           </div>
 
