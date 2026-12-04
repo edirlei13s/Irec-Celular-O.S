@@ -1,4 +1,5 @@
 {
+  "id": "/phonefix-app/",
   "name": "PHONEFIX - Unlock • Reparo • Soluções Mobile",
   "short_name": "PHONEFIX",
   "description": "Gestão de serviços, pagamentos, desbloqueio e soluções mobile.",
@@ -20,6 +21,15 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "./screenshots/mobile-home.png",
+      "sizes": "540x720",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Painel principal da PHONEFIX no telemóvel"
     }
   ]
 }
