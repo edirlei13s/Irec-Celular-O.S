@@ -1,8 +1,11 @@
 {
-  "name": "PHONEFIX",
+  "name": "PHONEFIX - Unlock • Reparo • Soluções Mobile",
   "short_name": "PHONEFIX",
+  "description": "Gestão de serviços, pagamentos, desbloqueio e soluções mobile.",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#050811",
   "theme_color": "#050811",
   "icons": [
@@ -10,7 +13,13 @@
       "src": "./icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
