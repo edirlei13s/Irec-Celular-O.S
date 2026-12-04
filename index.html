@@ -955,9 +955,33 @@
       color: var(--text-muted);
       background: var(--surface-soft);
     }
+    /* Login obrigatório: o conteúdo do sistema só aparece após validar o perfil */
+    body:not(.authenticated) > *:not(#loginScreen) { display: none !important; }
+    #loginScreen { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; background: radial-gradient(circle at top, #12315d, #040916 68%); }
+    .login-card { width: 100%; max-width: 420px; padding: 28px; border-radius: 20px; background: #fff; box-shadow: 0 20px 60px rgba(0,0,0,.35); }
+    .login-brand { text-align: center; color: #071229; font-size: 2rem; font-weight: 900; margin-bottom: 6px; }
+    .login-subtitle { text-align: center; color: #64748b; margin-bottom: 22px; }
+    .login-field { display: block; margin: 14px 0 6px; font-size: .85rem; font-weight: 700; color: #334155; }
+    .login-input { width: 100%; padding: 13px; border: 1px solid #cbd5e1; border-radius: 10px; font: inherit; }
+    .login-submit { width: 100%; margin-top: 20px; padding: 13px; border: 0; border-radius: 10px; background: #0284c7; color: white; font: inherit; font-weight: 800; cursor: pointer; }
+    .login-message { min-height: 22px; margin-top: 12px; color: #dc2626; font-size: .85rem; text-align: center; }
+    .logout-btn { border: 1px solid rgba(125,211,252,.5); background: rgba(255,255,255,.08); color: #e0f2fe; border-radius: 8px; padding: 7px 10px; font: inherit; font-size: .78rem; font-weight: 700; cursor: pointer; }
   </style>
 </head>
 <body>
+
+  <section id="loginScreen" aria-label="Acesso ao Phonefix">
+    <form class="login-card" id="phonefixLoginForm">
+      <div class="login-brand">Phone<span style="color:#0284c7">fix</span></div>
+      <p class="login-subtitle">Entre com seu usuário autorizado</p>
+      <label class="login-field" for="loginEmail">E-mail</label>
+      <input class="login-input" id="loginEmail" type="email" autocomplete="username" required placeholder="seu@email.com">
+      <label class="login-field" for="loginPassword">Senha</label>
+      <input class="login-input" id="loginPassword" type="password" autocomplete="current-password" required placeholder="Sua senha">
+      <button class="login-submit" id="loginSubmit" type="submit">Entrar no Phonefix</button>
+      <div class="login-message" id="loginMessage" role="alert"></div>
+    </form>
+  </section>
 
   <!-- ==================== HEADER ==================== -->
   <header class="phonefix-header">
@@ -994,9 +1018,12 @@
           </div>
         </div>
 
-        <div class="sync-status-pill" id="syncStatusPill">
-          <span class="sync-dot"></span>
-          <span id="syncStatusText">Modo Local</span>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <div class="sync-status-pill" id="syncStatusPill">
+            <span class="sync-dot"></span>
+            <span id="syncStatusText">Conectando...</span>
+          </div>
+          <button class="logout-btn" type="button" onclick="phonefixSignOut()">Sair</button>
         </div>
       </div>
 
@@ -1438,7 +1465,10 @@
     let selectedClientFilterName = '';
     let catalogModalMode = 'brand';
     let firestoreDb = null;
+    let firebaseAuth = null;
+    let currentUserProfile = null;
     let isCloudSynced = false;
+    let cloudListenersStarted = false;
 
     /* =====================================================================
        3. CURRENCY & INPUT MASK HELPERS (FIXED R$ + CENTAVO MASK 0,00)
@@ -1583,65 +1613,146 @@
       }
     }
 
+    function setLoginMessage(message, isError = true) {
+      const el = document.getElementById('loginMessage');
+      if (!el) return;
+      el.textContent = message || '';
+      el.style.color = isError ? '#dc2626' : '#059669';
+    }
+
+    function showLogin(message = '') {
+      document.body.classList.remove('authenticated');
+      setLoginMessage(message);
+      const submit = document.getElementById('loginSubmit');
+      if (submit) { submit.disabled = false; submit.textContent = 'Entrar no Phonefix'; }
+    }
+
+    function applyRoleVisibility(role) {
+      // A interface acompanha as permissões já definidas nas regras do Firestore.
+      const allowServices = ['admin', 'technician', 'attendant'].includes(role);
+      const allowFinance = ['admin', 'finance'].includes(role);
+      const newTab = document.getElementById('tabBtnNew');
+      const servicesTab = document.getElementById('tabBtnServices');
+      const paymentTab = document.getElementById('tabBtnPayment');
+      if (newTab) newTab.style.display = allowServices ? '' : 'none';
+      if (servicesTab) servicesTab.style.display = allowServices ? '' : 'none';
+      if (paymentTab) paymentTab.style.display = allowFinance ? '' : 'none';
+      if (!allowServices && allowFinance && paymentTab) switchTab('tab-payment');
+      else if (newTab) switchTab('tab-new');
+    }
+
+    async function startCloudListeners() {
+      if (cloudListenersStarted || !firestoreDb || !currentUserProfile) return;
+      cloudListenersStarted = true;
+      const role = currentUserProfile.role;
+      firestoreDb.collection('phonefix_services').onSnapshot((snap) => {
+        const rows = [];
+        snap.forEach((doc) => rows.push({ id: doc.id, ...doc.data() }));
+        servicesData = rows.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        localStorage.setItem(STORAGE_KEYS.SERVICES, JSON.stringify(servicesData));
+        updateServicesCountBadge(); renderServicesTab(); renderPaymentTab();
+      }, (err) => console.error('Erro ao acompanhar OS:', err));
+
+      if (['admin', 'technician', 'attendant'].includes(role)) {
+        firestoreDb.collection('phonefix_clients').onSnapshot((snap) => {
+          const rows = []; snap.forEach((doc) => rows.push({ id: doc.id, ...doc.data() }));
+          clientsData = rows; localStorage.setItem(STORAGE_KEYS.CLIENTS, JSON.stringify(clientsData));
+        }, (err) => console.error('Erro ao acompanhar clientes:', err));
+      }
+      if (['admin', 'finance'].includes(role)) {
+        firestoreDb.collection('phonefix_expenses').onSnapshot((snap) => {
+          const rows = []; snap.forEach((doc) => rows.push({ id: doc.id, ...doc.data() }));
+          expensesData = rows.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          localStorage.setItem(STORAGE_KEYS.EXPENSES, JSON.stringify(expensesData)); renderPaymentTab();
+        }, (err) => console.error('Erro ao acompanhar despesas:', err));
+      }
+      firestoreDb.collection('phonefix_catalog').doc('main').onSnapshot((doc) => {
+        if (doc.exists && doc.data() && doc.data().items && Object.keys(doc.data().items).length) {
+          catalogData = doc.data().items; localStorage.setItem(STORAGE_KEYS.CATALOG, JSON.stringify(catalogData));
+        } else if (['admin', 'technician'].includes(role) && Object.keys(catalogData).length) {
+          syncCatalogToCloud();
+        }
+      }, (err) => console.error('Erro ao acompanhar catálogo:', err));
+    }
+
+    async function validateSignedInUser(user) {
+      if (!user) {
+        currentUserProfile = null; isCloudSynced = false; cloudListenersStarted = false;
+        showLogin(); return;
+      }
+      try {
+        const profileDoc = await firestoreDb.collection('phonefix_users').doc(user.uid).get();
+        if (!profileDoc.exists) throw new Error('Seu usuário não possui perfil cadastrado em phonefix_users.');
+        const profile = profileDoc.data() || {};
+        const allowedRoles = ['admin', 'technician', 'attendant', 'finance'];
+        if (profile.active !== true) throw new Error('Usuário desativado. Procure o administrador.');
+        if (!allowedRoles.includes(profile.role)) throw new Error('Perfil de acesso inválido. Procure o administrador.');
+        currentUserProfile = { ...profile, uid: user.uid };
+        isCloudSynced = true;
+        document.body.classList.add('authenticated');
+        setLoginMessage(`Acesso liberado: ${profile.name || profile.email}`, false);
+        setSyncBadge(true);
+        applyRoleVisibility(profile.role);
+        await startCloudListeners();
+      } catch (err) {
+        console.error('Falha na validação do perfil Phonefix:', err);
+        currentUserProfile = null;
+        await firebaseAuth.signOut();
+        showLogin(err.message || 'Não foi possível validar seu perfil.');
+      }
+    }
+
+    async function phonefixSignOut() {
+      if (firebaseAuth) await firebaseAuth.signOut();
+      showLogin('Você saiu do Phonefix.');
+    }
+    window.phonefixSignOut = phonefixSignOut;
+
     async function initFirebaseIfConfigured() {
       if (!FIREBASE_CONFIG.apiKey || !FIREBASE_CONFIG.projectId || typeof firebase === 'undefined') {
-        setSyncBadge(false);
+        showLogin('Não foi possível carregar o Firebase. Verifique sua conexão e a configuração do projeto.');
         return;
       }
-
       try {
-        if (!firebase.apps.length) {
-          firebase.initializeApp(FIREBASE_CONFIG);
-        }
-        await firebase.auth().signInAnonymously();
+        if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
+        firebaseAuth = firebase.auth();
         firestoreDb = firebase.firestore();
-        isCloudSynced = true;
-        setSyncBadge(true);
-
-        firestoreDb.collection('phonefix_services').onSnapshot((snap) => {
-          const cloudServices = [];
-          snap.forEach((doc) => cloudServices.push({ id: doc.id, ...doc.data() }));
-          if (cloudServices.length > 0 || servicesData.length === 0) {
-            servicesData = cloudServices.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-            localStorage.setItem(STORAGE_KEYS.SERVICES, JSON.stringify(servicesData));
-            updateServicesCountBadge();
-            renderServicesTab();
-            renderPaymentTab();
-          }
-        });
-
-        firestoreDb.collection('phonefix_clients').onSnapshot((snap) => {
-          const cloudClients = [];
-          snap.forEach((doc) => cloudClients.push({ id: doc.id, ...doc.data() }));
-          if (cloudClients.length > 0) {
-            clientsData = cloudClients;
-            localStorage.setItem(STORAGE_KEYS.CLIENTS, JSON.stringify(clientsData));
-          }
-        });
-
-        firestoreDb.collection('phonefix_expenses').onSnapshot((snap) => {
-          const cloudExpenses = [];
-          snap.forEach((doc) => cloudExpenses.push({ id: doc.id, ...doc.data() }));
-          if (cloudExpenses.length > 0 || expensesData.length === 0) {
-            expensesData = cloudExpenses.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-            localStorage.setItem(STORAGE_KEYS.EXPENSES, JSON.stringify(expensesData));
-            renderPaymentTab();
-          }
-        });
-
-        firestoreDb.collection('phonefix_catalog').doc('main').onSnapshot((doc) => {
-          if (doc.exists && doc.data() && doc.data().items && Object.keys(doc.data().items).length) {
-            catalogData = doc.data().items;
-            localStorage.setItem(STORAGE_KEYS.CATALOG, JSON.stringify(catalogData));
-          } else if (Object.keys(catalogData).length) {
-            // Primeiro uso: envia o catálogo local para a nuvem sem apagar dados existentes.
-            syncCatalogToCloud();
-          }
+        await firebaseAuth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
+        await new Promise((resolve) => {
+          let firstState = true;
+          firebaseAuth.onAuthStateChanged(async (user) => {
+            await validateSignedInUser(user);
+            if (firstState) { firstState = false; resolve(); }
+          }, (err) => { showLogin('Erro de autenticação: ' + err.message); if (firstState) { firstState = false; resolve(); } });
         });
       } catch (err) {
-        console.warn('Firebase não conectado, mantendo Modo Local:', err);
-        isCloudSynced = false;
-        setSyncBadge(false);
+        console.error('Falha ao inicializar Firebase:', err);
+        showLogin('Não foi possível conectar ao Firebase. Confira a internet e tente novamente.');
+      }
+    }
+
+    async function handlePhonefixLogin(event) {
+      event.preventDefault();
+      const email = document.getElementById('loginEmail').value.trim();
+      const password = document.getElementById('loginPassword').value;
+      const submit = document.getElementById('loginSubmit');
+      submit.disabled = true; submit.textContent = 'Validando...';
+      setLoginMessage('');
+      try {
+        await firebaseAuth.signInWithEmailAndPassword(email, password);
+        document.getElementById('loginPassword').value = '';
+      } catch (err) {
+        const messages = {
+          'auth/invalid-email': 'E-mail inválido.',
+          'auth/user-not-found': 'Usuário não encontrado.',
+          'auth/wrong-password': 'Senha incorreta.',
+          'auth/invalid-credential': 'E-mail ou senha incorretos.',
+          'auth/too-many-requests': 'Muitas tentativas. Aguarde e tente novamente.',
+          'auth/network-request-failed': 'Falha de conexão. Verifique a internet.'
+        };
+        setLoginMessage(messages[err.code] || ('Não foi possível entrar: ' + err.message));
+      } finally {
+        submit.disabled = false; submit.textContent = 'Entrar no Phonefix';
       }
     }
 
@@ -2877,6 +2988,7 @@
       updateServicesCountBadge();
       renderServicesTab();
       renderPaymentTab();
+      document.getElementById('phonefixLoginForm').addEventListener('submit', handlePhonefixLogin);
       await initFirebaseIfConfigured();
     });
   </script>
