@@ -28,7 +28,7 @@
   ],
   "screenshots": [
     {
-      "src": "./mobile-home.jpg",
+      "src": "./screenshots/mobile-home.jpg",
       "sizes": "1080x1447",
       "type": "image/jpeg",
       "form_factor": "narrow",
