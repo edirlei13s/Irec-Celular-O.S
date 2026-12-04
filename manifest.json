@@ -1,16 +1,13 @@
 {
-  "name": "Phonefix — Unlock • Reparo • Soluções Mobile",
-  "short_name": "Phonefix",
-  "description": "Sistema de Gestão de Serviços, Desbloqueios e Financeiro Phonefix",
-  "start_url": "/Phonefix/",
-  "scope": "/Phonefix/",
+  "name": "PHONEFIX",
+  "short_name": "PHONEFIX",
+  "start_url": "./",
   "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#050b16",
-  "theme_color": "#0a1628",
+  "background_color": "#050811",
+  "theme_color": "#050811",
   "icons": [
     {
-      "src": "https://cdn-icons-png.flaticon.com/512/15/15874.png",
+      "src": "./icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
