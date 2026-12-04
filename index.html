@@ -1379,12 +1379,12 @@
     // Fill firebaseConfig to enable realtime cloud sync across devices;
     // when apiKey is empty, the app seamlessly uses localStorage persistence.
     const FIREBASE_CONFIG = {
-      apiKey: "",
-      authDomain: "",
-      projectId: "",
-      storageBucket: "",
-      messagingSenderId: "",
-      appId: ""
+      apiKey: "AIzaSyAXzNgZ59nk9uW9PFj6OsoBwP3ZyH9G-6o",
+      authDomain: "phonefix-base.firebaseapp.com",
+      projectId: "phonefix-base",
+      storageBucket: "phonefix-base.firebasestorage.app",
+      messagingSenderId: "169110758303",
+      appId: "1:169110758303:web:4c8680daf7f30b318193aa"
     };
 
     const STORAGE_KEYS = {
@@ -1561,6 +1561,19 @@
       }
     }
 
+    async function syncCatalogToCloud() {
+      if (!isCloudSynced || !firestoreDb) return;
+      try {
+        await firestoreDb.collection('phonefix_catalog').doc('main').set({
+          items: catalogData,
+          updatedAt: Date.now()
+        }, { merge: true });
+      } catch (err) {
+        console.warn('Falha ao sincronizar marcas e modelos no Firestore:', err);
+        showToast('Não foi possível sincronizar marcas e modelos. Os dados ficaram salvos neste aparelho.');
+      }
+    }
+
     async function deleteDocFromCloud(collectionName, docId) {
       if (!isCloudSynced || !firestoreDb || !docId) return;
       try {
@@ -1613,6 +1626,16 @@
             expensesData = cloudExpenses.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
             localStorage.setItem(STORAGE_KEYS.EXPENSES, JSON.stringify(expensesData));
             renderPaymentTab();
+          }
+        });
+
+        firestoreDb.collection('phonefix_catalog').doc('main').onSnapshot((doc) => {
+          if (doc.exists && doc.data() && doc.data().items && Object.keys(doc.data().items).length) {
+            catalogData = doc.data().items;
+            localStorage.setItem(STORAGE_KEYS.CATALOG, JSON.stringify(catalogData));
+          } else if (Object.keys(catalogData).length) {
+            // Primeiro uso: envia o catálogo local para a nuvem sem apagar dados existentes.
+            syncCatalogToCloud();
           }
         });
       } catch (err) {
@@ -1937,6 +1960,7 @@
         }
         document.getElementById('deviceBrand').value = name;
         persistAllLocal();
+        syncCatalogToCloud();
         showToast(`Marca "${name}" salva!`);
       } else {
         const brand = document.getElementById('catalogBrandPicker').value || 'Samsung';
@@ -1947,6 +1971,7 @@
         document.getElementById('deviceBrand').value = brand;
         document.getElementById('deviceModel').value = name;
         persistAllLocal();
+        syncCatalogToCloud();
         showToast(`Modelo "${name}" adicionado em ${brand}!`);
       }
 
