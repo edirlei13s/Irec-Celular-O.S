@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Phonefix — Serviços Realizados &amp; Controle de Pagamentos</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 88 88'%3E%3Crect width='88' height='88' rx='20' fill='%23040B1A'/%3E%3Cg transform='translate(44 41) rotate(16)'%3E%3Cpath d='M-22 -14 C-32 -8 -36 2 -28 11 C-22 18 -8 22 10 20' stroke='%230284C7' stroke-width='5' stroke-linecap='round' fill='none'/%3E%3Crect x='-15' y='-26' width='30' height='50' rx='6' fill='%23050D1F' stroke='%23F8FAFC' stroke-width='3.4'/%3E%3Crect x='-4.5' y='-21.5' width='9' height='2' rx='1' fill='%23F8FAFC'/%3E%3Crect x='-6.5' y='-4' width='13' height='10.5' rx='2.4' fill='%23F8FAFC'/%3E%3Cpath d='M-3.8 -4 V-8.5 A3.8 3.8 0 0 1 3.8 -8.5 V-4' stroke='%23F8FAFC' stroke-width='2.6' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='0' cy='0.3' r='1.5' fill='%23050D1F'/%3E%3Cpath d='M-28 11 C-18 22 14 21 31 5 C36 0 34 -7 24 -11' stroke='%2338BDF8' stroke-width='5.6' stroke-linecap='round' fill='none'/%3E%3C/g%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='10' y1='24' x2='70' y2='54' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%231D4ED8'/%3E%3Cstop offset='50%25' stop-color='%230EA5E9'/%3E%3Cstop offset='100%25' stop-color='%2338BDF8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='80' height='80' rx='18' fill='%23040B1A'/%3E%3Cg transform='translate(40 39) rotate(16)'%3E%3Crect x='-15' y='-24' width='30' height='48' rx='6' fill='%23061026' stroke='%23F8FAFC' stroke-width='2.6'/%3E%3Cline x1='-4' y1='-19.5' x2='4' y2='-19.5' stroke='%23F8FAFC' stroke-width='2' stroke-linecap='round'/%3E%3Crect x='-6.5' y='-2' width='13' height='10.5' rx='2.2' fill='%23F8FAFC'/%3E%3Cpath d='M-3.8 -2V-6A3.8 3.8 0 0 1 3.8 -6V-2' stroke='%23F8FAFC' stroke-width='2.3' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='0' cy='2.2' r='1.3' fill='%23061026'/%3E%3Cpath d='M0 2.5V5' stroke='%23061026' stroke-width='1.5' stroke-linecap='round'/%3E%3C/g%3E%3Cpath d='M16 33C8 38 9 47 21 51C34 55 56 49 66 39C72 33 69 27 60 25' stroke='url(%23g)' stroke-width='5' stroke-linecap='round' fill='none'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Pacifico&display=swap" rel="stylesheet" />
 
-  <!-- Firebase Compat SDKs (Realtime Cloud Sync + Local Cache) -->
+  <!-- Firebase Compat SDKs -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -61,7 +61,7 @@
       overflow-x: hidden;
     }
 
-    /* ==================== MANDATORY LOGIN GATE ==================== */
+    /* ==================== AUTH GATE ==================== */
     body:not(.authenticated) > *:not(#loginScreen) {
       display: none !important;
     }
@@ -73,8 +73,9 @@
       justify-content: center;
       padding: 24px;
       background:
-        radial-gradient(circle at 20% 20%, rgba(34, 167, 255, 0.2), transparent 45%),
-        radial-gradient(circle at top, #12315d, #040916 68%);
+        radial-gradient(circle at 20% 15%, rgba(34, 167, 255, 0.24), transparent 45%),
+        radial-gradient(circle at 80% 85%, rgba(14, 165, 233, 0.18), transparent 45%),
+        linear-gradient(145deg, #030712 0%, #091B3A 55%, #040916 100%);
     }
 
     body.authenticated #loginScreen {
@@ -87,14 +88,25 @@
       padding: 28px;
       border-radius: 20px;
       background: #FFFFFF;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
     }
 
-    .login-brand-wrap {
+    .login-emblem-wrap {
       display: flex;
-      flex-direction: column;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+
+    .login-emblem-box {
+      width: 68px;
+      height: 68px;
+      border-radius: 18px;
+      background: linear-gradient(155deg, #0B1E42, #040B1A);
+      border: 1.5px solid rgba(56, 189, 248, 0.45);
+      box-shadow: 0 8px 24px rgba(14, 165, 233, 0.28);
+      display: flex;
       align-items: center;
-      margin-bottom: 18px;
+      justify-content: center;
     }
 
     .login-brand {
@@ -110,20 +122,20 @@
       text-align: center;
       color: #64748B;
       font-size: 0.88rem;
-      margin-top: 4px;
+      margin: 4px 0 20px;
     }
 
     .login-field {
       display: block;
       margin: 14px 0 6px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 700;
       color: #334155;
     }
 
     .login-input {
       width: 100%;
-      padding: 13px;
+      padding: 12px 13px;
       border: 1.5px solid #CBD5E1;
       border-radius: 10px;
       font: inherit;
@@ -143,16 +155,11 @@
       box-shadow: 0 6px 18px rgba(2, 132, 199, 0.32);
     }
 
-    .login-submit:disabled {
-      opacity: 0.65;
-      cursor: not-allowed;
-    }
-
     .login-message {
       min-height: 22px;
       margin-top: 12px;
       color: #DC2626;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
       text-align: center;
     }
@@ -171,9 +178,7 @@
     }
 
     .logout-btn:hover {
-      background: rgba(239, 68, 68, 0.25);
-      border-color: rgba(248, 113, 113, 0.6);
-      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.16);
     }
 
     /* ==================== HEADER & PHONEFIX BRANDING ==================== */
@@ -214,7 +219,7 @@
       width: 64px;
       height: 64px;
       border-radius: 16px;
-      background: linear-gradient(160deg, rgba(15, 36, 78, 0.9), rgba(4, 10, 24, 0.96));
+      background: linear-gradient(160deg, rgba(15, 36, 78, 0.92), rgba(4, 10, 24, 0.98));
       border: 1.5px solid rgba(56, 189, 248, 0.45);
       box-shadow: 0 0 22px rgba(34, 167, 255, 0.28), inset 0 0 12px rgba(56, 189, 248, 0.14);
       display: flex;
@@ -261,13 +266,6 @@
       margin-top: 2px;
     }
 
-    .header-actions-group {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
     /* Dynamic Network & Sync Status Pill */
     .sync-status-pill {
       display: inline-flex;
@@ -294,7 +292,8 @@
     }
 
     .sync-status-pill.online {
-      border-color: rgba(16, 185, 129, 0.5);
+      border-color: rgba(16, 185, 129, 0.55);
+      background: rgba(6, 78, 59, 0.55);
       color: #D1FAE5;
     }
 
@@ -305,6 +304,7 @@
 
     .sync-status-pill.syncing {
       border-color: rgba(245, 158, 11, 0.6);
+      background: rgba(120, 53, 15, 0.55);
       color: #FEF3C7;
     }
 
@@ -315,8 +315,8 @@
     }
 
     .sync-status-pill.offline {
-      background: rgba(127, 29, 29, 0.75);
-      border-color: rgba(248, 113, 113, 0.6);
+      border-color: rgba(239, 68, 68, 0.65);
+      background: rgba(127, 29, 29, 0.62);
       color: #FEE2E2;
     }
 
@@ -327,7 +327,7 @@
 
     @keyframes pulseDot {
       0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.4); opacity: 0.55; }
+      50% { transform: scale(1.35); opacity: 0.65; }
     }
 
     /* ==================== NAVIGATION TABS ==================== */
@@ -426,7 +426,7 @@
       gap: 8px;
     }
 
-    /* Mandatory single-column vertical list for all form fields */
+    /* Single-column vertical list for all form fields */
     .vertical-field-list {
       display: grid;
       grid-template-columns: 1fr;
@@ -526,17 +526,6 @@
       font-weight: 700;
       font-variant-numeric: tabular-nums;
       background: transparent;
-    }
-
-    /* Inline action row (e.g., input + "+ Marca" / "+ Modelo") */
-    .input-with-action {
-      display: flex;
-      gap: 8px;
-      align-items: stretch;
-    }
-
-    .input-with-action .autocomplete-box {
-      flex: 1;
     }
 
     /* ==================== REAL-TIME AUTOCOMPLETE DROPDOWN ==================== */
@@ -1116,53 +1105,37 @@
 </head>
 <body>
 
-  <!-- ==================== MANDATORY LOGIN SCREEN ==================== -->
+  <!-- ==================== LOGIN SCREEN ==================== -->
   <section id="loginScreen" aria-label="Acesso ao Phonefix">
     <form class="login-card" id="phonefixLoginForm">
-      <div class="login-brand-wrap">
-        <div class="brand-emblem-box" style="margin-bottom:10px;" aria-hidden="true">
-          <svg width="52" height="52" viewBox="0 0 88 88" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <div class="login-emblem-wrap" aria-hidden="true">
+        <div class="login-emblem-box">
+          <svg width="46" height="46" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <linearGradient id="pfLoginSwooshBack" x1="10" y1="30" x2="48" y2="62" gradientUnits="userSpaceOnUse">
+              <linearGradient id="pfLoginOrbit" x1="8" y1="22" x2="72" y2="54" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stop-color="#1D4ED8"/>
-                <stop offset="100%" stop-color="#0284C7"/>
+                <stop offset="48%" stop-color="#0EA5E9"/>
+                <stop offset="100%" stop-color="#7DD3FC"/>
               </linearGradient>
-              <linearGradient id="pfLoginSwooshFront" x1="14" y1="54" x2="76" y2="36" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#1D4ED8"/>
-                <stop offset="45%" stop-color="#0EA5E9"/>
-                <stop offset="100%" stop-color="#38BDF8"/>
-              </linearGradient>
-              <filter id="pfLoginGlow" x="-20%" y="-20%" width="140%" height="140%">
-                <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0EA5E9" flood-opacity="0.55"/>
-              </filter>
             </defs>
-            <!-- Back orbital arc (passes behind phone) -->
-            <path d="M23 33 C11 41 11 52 24 58" stroke="url(#pfLoginSwooshBack)" stroke-width="5.2" stroke-linecap="round"/>
-            <path d="M62 27 C72 28 75 34 69 41" stroke="#0EA5E9" stroke-width="4.4" stroke-linecap="round"/>
-            <!-- Tilted sleek white-framed smartphone -->
-            <g transform="translate(44 42) rotate(16)">
-              <rect x="-15" y="-26" width="30" height="50" rx="6" fill="#061024" stroke="#F8FAFC" stroke-width="3.2"/>
-              <rect x="-4.5" y="-21.5" width="9" height="1.9" rx="0.95" fill="#F8FAFC"/>
-              <!-- White Padlock -->
-              <path d="M-4 -4.5 V-8.8 A4 4 0 0 1 4 -8.8 V-4.5" stroke="#F8FAFC" stroke-width="2.6" stroke-linecap="round"/>
-              <rect x="-6.8" y="-4.8" width="13.6" height="11" rx="2.4" fill="#F8FAFC"/>
-              <circle cx="0" cy="-0.4" r="1.45" fill="#061024"/>
-              <path d="M0 0.6 V2.8" stroke="#061024" stroke-width="1.5" stroke-linecap="round"/>
+            <g transform="translate(40 39) rotate(16)">
+              <rect x="-15.5" y="-24.5" width="31" height="49" rx="6" fill="#061026" stroke="#F8FAFC" stroke-width="2.6"/>
+              <line x1="-4.5" y1="-20" x2="4.5" y2="-20" stroke="#F8FAFC" stroke-width="2" stroke-linecap="round"/>
+              <rect x="-6.5" y="-2" width="13" height="10.5" rx="2.2" fill="#F8FAFC"/>
+              <path d="M-3.8 -2V-6A3.8 3.8 0 0 1 3.8 -6V-2" stroke="#F8FAFC" stroke-width="2.3" stroke-linecap="round" fill="none"/>
+              <circle cx="0" cy="2.2" r="1.3" fill="#061026"/>
+              <path d="M0 2.5V5" stroke="#061026" stroke-width="1.5" stroke-linecap="round"/>
             </g>
-            <!-- Front sweeping tapered blue orbital swoosh -->
-            <path d="M17 48 C15 62 46 65 71 42 C74 39 74 35 71 33 C72 38 66 43 58 47 C41 56 20 56 17 48 Z" fill="url(#pfLoginSwooshFront)" filter="url(#pfLoginGlow)"/>
+            <path d="M16 33C8 38 9 47 21 51C34 55 56 49 66 39C72 33 69 27 60 25" stroke="url(#pfLoginOrbit)" stroke-width="4.8" stroke-linecap="round" fill="none"/>
           </svg>
         </div>
-        <div class="login-brand">Phone<span style="color:#0284C7">fix</span></div>
-        <p class="login-subtitle">Entre com seu usuário autorizado</p>
       </div>
-
+      <div class="login-brand">Phone<span style="color:#0284c7">fix</span></div>
+      <p class="login-subtitle">Entre com seu usuário autorizado</p>
       <label class="login-field" for="loginEmail">E-mail</label>
-      <input class="login-input" id="loginEmail" type="email" autocomplete="username" required placeholder="seu@email.com" />
-
+      <input class="login-input" id="loginEmail" type="email" autocomplete="username" required placeholder="seu@email.com">
       <label class="login-field" for="loginPassword">Senha</label>
-      <input class="login-input" id="loginPassword" type="password" autocomplete="current-password" required placeholder="Sua senha" />
-
+      <input class="login-input" id="loginPassword" type="password" autocomplete="current-password" required placeholder="Sua senha">
       <button class="login-submit" id="loginSubmit" type="submit">Entrar no Phonefix</button>
       <div class="login-message" id="loginMessage" role="alert"></div>
     </form>
@@ -1174,37 +1147,35 @@
       <div class="header-top-row">
         <div class="brand-lockup">
           <div class="brand-emblem-box" aria-hidden="true">
-            <!-- Custom Phonefix SVG matching brand artwork: tilted white-framed phone, white padlock & tapered blue orbit -->
-            <svg width="54" height="54" viewBox="0 0 88 88" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Phonefix Official Emblem SVG: tilted white-outlined smartphone + central padlock + royal-to-cyan orbital swoosh -->
+            <svg width="48" height="48" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
               <defs>
-                <linearGradient id="pfHeaderSwooshBack" x1="10" y1="30" x2="48" y2="62" gradientUnits="userSpaceOnUse">
+                <linearGradient id="pfOrbitMain" x1="8" y1="22" x2="72" y2="54" gradientUnits="userSpaceOnUse">
                   <stop offset="0%" stop-color="#1D4ED8"/>
-                  <stop offset="100%" stop-color="#0284C7"/>
+                  <stop offset="48%" stop-color="#0EA5E9"/>
+                  <stop offset="100%" stop-color="#7DD3FC"/>
                 </linearGradient>
-                <linearGradient id="pfHeaderSwooshFront" x1="14" y1="54" x2="76" y2="36" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#1D4ED8"/>
-                  <stop offset="45%" stop-color="#0EA5E9"/>
-                  <stop offset="100%" stop-color="#38BDF8"/>
-                </linearGradient>
-                <filter id="pfHeaderGlow" x="-20%" y="-20%" width="140%" height="140%">
-                  <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0EA5E9" flood-opacity="0.55"/>
+                <filter id="pfGlow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feGaussianBlur stdDeviation="1.8" result="blur"/>
+                  <feMerge>
+                    <feMergeNode in="blur"/>
+                    <feMergeNode in="SourceGraphic"/>
+                  </feMerge>
                 </filter>
               </defs>
-              <!-- Back orbital arc (passes behind phone) -->
-              <path d="M23 33 C11 41 11 52 24 58" stroke="url(#pfHeaderSwooshBack)" stroke-width="5.2" stroke-linecap="round"/>
-              <path d="M62 27 C72 28 75 34 69 41" stroke="#0EA5E9" stroke-width="4.4" stroke-linecap="round"/>
-              <!-- Tilted sleek white-framed smartphone -->
-              <g transform="translate(44 42) rotate(16)">
-                <rect x="-15" y="-26" width="30" height="50" rx="6" fill="#061024" stroke="#F8FAFC" stroke-width="3.2"/>
-                <rect x="-4.5" y="-21.5" width="9" height="1.9" rx="0.95" fill="#F8FAFC"/>
-                <!-- White Padlock -->
-                <path d="M-4 -4.5 V-8.8 A4 4 0 0 1 4 -8.8 V-4.5" stroke="#F8FAFC" stroke-width="2.6" stroke-linecap="round"/>
-                <rect x="-6.8" y="-4.8" width="13.6" height="11" rx="2.4" fill="#F8FAFC"/>
-                <circle cx="0" cy="-0.4" r="1.45" fill="#061024"/>
-                <path d="M0 0.6 V2.8" stroke="#061024" stroke-width="1.5" stroke-linecap="round"/>
+              <!-- Back arc of orbital ring -->
+              <path d="M18 32C28 24 49 21 61 25" stroke="url(#pfOrbitMain)" stroke-width="3.6" stroke-linecap="round" opacity="0.45"/>
+              <!-- Tilted smartphone with white outline and central white padlock -->
+              <g transform="translate(40 39) rotate(16)">
+                <rect x="-15.5" y="-24.5" width="31" height="49" rx="6" fill="#061026" stroke="#F8FAFC" stroke-width="2.6"/>
+                <line x1="-4.5" y1="-20" x2="4.5" y2="-20" stroke="#F8FAFC" stroke-width="2" stroke-linecap="round"/>
+                <rect x="-6.5" y="-2" width="13" height="10.5" rx="2.2" fill="#F8FAFC"/>
+                <path d="M-3.8 -2V-6A3.8 3.8 0 0 1 3.8 -6V-2" stroke="#F8FAFC" stroke-width="2.3" stroke-linecap="round" fill="none"/>
+                <circle cx="0" cy="2.2" r="1.3" fill="#061026"/>
+                <path d="M0 2.5V5" stroke="#061026" stroke-width="1.5" stroke-linecap="round"/>
               </g>
-              <!-- Front sweeping tapered blue orbital swoosh -->
-              <path d="M17 48 C15 62 46 65 71 42 C74 39 74 35 71 33 C72 38 66 43 58 47 C41 56 20 56 17 48 Z" fill="url(#pfHeaderSwooshFront)" filter="url(#pfHeaderGlow)"/>
+              <!-- Front sweeping tapered orbital swoosh -->
+              <path d="M16 33C8 38 9 47 21 51C34 55 56 49 66 39C72 33 69 27 60 25" stroke="url(#pfOrbitMain)" stroke-width="4.8" stroke-linecap="round" fill="none" filter="url(#pfGlow)"/>
             </svg>
           </div>
 
@@ -1215,8 +1186,8 @@
           </div>
         </div>
 
-        <div class="header-actions-group">
-          <div class="sync-status-pill syncing" id="syncStatusPill">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <div class="sync-status-pill" id="syncStatusPill">
             <span class="sync-dot"></span>
             <span id="syncStatusText">Sincronizando...</span>
           </div>
@@ -1308,27 +1279,32 @@
               </div>
             </div>
 
-            <!-- 9. Marca do Aparelho (Autocomplete + "+ Marca") -->
+            <!-- 9. Marca do Aparelho (Autocomplete + Salvamento Automático) -->
             <div class="field-item">
-              <label class="field-label" for="deviceBrand">Marca do Aparelho</label>
-              <div class="input-with-action">
-                <div class="autocomplete-box" id="brandAutocompleteBox">
-                  <input type="text" id="deviceBrand" placeholder="Digite ou escolha a marca..." autocomplete="off" />
-                  <div class="autocomplete-dropdown" id="brandDropdown"></div>
-                </div>
-                <button type="button" class="btn btn-outline btn-sm" onclick="openCatalogModal('brand')">+ Marca</button>
+              <label class="field-label" for="deviceBrand">
+                Marca do Aparelho
+                <span class="optional-tag">Salva automaticamente ao digitar</span>
+              </label>
+              <div class="autocomplete-box" id="brandAutocompleteBox">
+                <input type="text" id="deviceBrand" placeholder="Digite ou escolha a marca..." autocomplete="off" />
+                <div class="autocomplete-dropdown" id="brandDropdown"></div>
               </div>
             </div>
 
-            <!-- 10. Modelo do Aparelho (Autocomplete + "+ Modelo") -->
+            <!-- 10. Modelo do Aparelho (Autocomplete + Salvamento Automático + Botão Único de Alteração) -->
             <div class="field-item">
-              <label class="field-label" for="deviceModel">Modelo do Aparelho</label>
-              <div class="input-with-action">
-                <div class="autocomplete-box" id="modelAutocompleteBox">
-                  <input type="text" id="deviceModel" placeholder="Digite ou escolha o modelo..." autocomplete="off" />
-                  <div class="autocomplete-dropdown" id="modelDropdown"></div>
-                </div>
-                <button type="button" class="btn btn-outline btn-sm" onclick="openCatalogModal('model')">+ Modelo</button>
+              <label class="field-label" for="deviceModel">
+                Modelo do Aparelho
+                <span class="optional-tag">Salva automaticamente ao digitar</span>
+              </label>
+              <div class="autocomplete-box" id="modelAutocompleteBox">
+                <input type="text" id="deviceModel" placeholder="Digite ou escolha o modelo..." autocomplete="off" />
+                <div class="autocomplete-dropdown" id="modelDropdown"></div>
+              </div>
+              <div style="display:flex; justify-content:flex-end; margin-top:2px;">
+                <button type="button" class="btn btn-outline btn-sm" onclick="openEditCatalogModal()">
+                  &#9998;&#65039; Alterar Marca/Modelo
+                </button>
               </div>
             </div>
 
@@ -1433,7 +1409,7 @@
               <div class="autocomplete-dropdown" id="serviceClientDropdown"></div>
             </div>
 
-            <!-- Barra Enviar Em Aberto (WhatsApp) posicionada logo abaixo do nome consultado -->
+            <!-- Barra Em Aberto com 3 ações -->
             <div class="client-open-report-bar" id="clientOpenReportBar">
               <div class="open-report-meta">
                 <span class="open-report-title" id="openReportTitle">Relatório em Aberto — Todos os Clientes</span>
@@ -1478,6 +1454,21 @@
 
     <!-- ==================== TAB 3: PAGAMENTO ==================== -->
     <section id="tab-payment" class="tab-section">
+      <!-- Filtro de Período do Relatório Financeiro (Semanal, Mensal, Total) -->
+      <div class="card" style="padding: 14px 16px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <span style="font-size:0.86rem; font-weight:800; color:var(--bg-tech);">Período do Relatório</span>
+          <span id="paymentPeriodLabel" style="font-size:0.78rem; font-weight:700; color:#0284C7; background:#E0F2FE; padding:3px 10px; border-radius:999px;">
+            Todo o período
+          </span>
+        </div>
+        <div class="status-pills-row" style="margin:0;">
+          <button type="button" class="filter-pill" id="finPeriodWeek" onclick="setFinancePeriodFilter('WEEK')">Semanal</button>
+          <button type="button" class="filter-pill" id="finPeriodMonth" onclick="setFinancePeriodFilter('MONTH')">Mensal</button>
+          <button type="button" class="filter-pill active" id="finPeriodTotal" onclick="setFinancePeriodFilter('TOTAL')">Total</button>
+        </div>
+      </div>
+
       <!-- Resumo Financeiro -->
       <div class="finance-summary-grid">
         <div class="finance-stat-card">
@@ -1538,25 +1529,45 @@
     </section>
   </main>
 
-  <!-- ==================== MODAL CADASTRO MARCA / MODELO ==================== -->
-  <div class="modal-backdrop" id="catalogModal">
+  <!-- ==================== MODAL ÚNICO ALTERAR MARCA / MODELO ==================== -->
+  <div class="modal-backdrop" id="editCatalogModal">
     <div class="modal-box">
       <div class="modal-head">
-        <h3 id="catalogModalTitle">Cadastrar</h3>
-        <button type="button" class="modal-x" onclick="closeCatalogModal()">&times;</button>
+        <h3>Alterar Marca ou Modelo</h3>
+        <button type="button" class="modal-x" onclick="closeEditCatalogModal()">&times;</button>
       </div>
       <div class="vertical-field-list">
-        <div class="field-item" id="catalogBrandPickerGroup" style="display:none;">
-          <label class="field-label" for="catalogBrandPicker">Marca Vinculada</label>
-          <select id="catalogBrandPicker"></select>
-        </div>
         <div class="field-item">
-          <label class="field-label" id="catalogNameLabel" for="catalogNameInput">Nome</label>
-          <input type="text" id="catalogNameInput" placeholder="Digite aqui..." />
+          <label class="field-label" for="editCatalogTargetType">O que deseja alterar?</label>
+          <select id="editCatalogTargetType" onchange="onEditCatalogTypeChange()">
+            <option value="brand">Marca do Aparelho</option>
+            <option value="model">Modelo do Aparelho</option>
+          </select>
         </div>
+
+        <div class="field-item">
+          <label class="field-label" for="editCatalogBrandSelect">Marca</label>
+          <select id="editCatalogBrandSelect" onchange="populateEditCatalogModels()"></select>
+        </div>
+
+        <div class="field-item" id="editCatalogModelSelectGroup" style="display:none;">
+          <label class="field-label" for="editCatalogModelSelect">Modelo Atual</label>
+          <select id="editCatalogModelSelect" onchange="syncEditCatalogNewNameInput()"></select>
+        </div>
+
+        <div class="field-item">
+          <label class="field-label" for="editCatalogNewNameInput">Novo Nome Corrigido <span class="req-star">*</span></label>
+          <input type="text" id="editCatalogNewNameInput" placeholder="Digite o nome corrigido..." />
+        </div>
+
+        <label style="display:flex; align-items:center; gap:8px; font-size:0.82rem; color:var(--text-secondary); cursor:pointer;">
+          <input type="checkbox" id="editCatalogUpdateHistory" checked style="width:auto;" />
+          Atualizar também nos serviços já salvos
+        </label>
+
         <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:6px;">
-          <button type="button" class="btn btn-outline btn-sm" onclick="closeCatalogModal()">Cancelar</button>
-          <button type="button" class="btn btn-cyan btn-sm" onclick="saveCatalogEntry()">Salvar</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="closeEditCatalogModal()">Cancelar</button>
+          <button type="button" class="btn btn-cyan btn-sm" onclick="confirmEditCatalogEntry()">Salvar Alteração</button>
         </div>
       </div>
     </div>
@@ -1657,1428 +1668,55 @@
     let editingServiceId = null;
     let formPhotos = [];
     let activePaymentFilter = 'ALL';
+    let activeFinancePeriod = 'TOTAL';
     let selectedClientFilterName = '';
-    let catalogModalMode = 'brand';
     let firestoreDb = null;
-    let firebaseAuth = null;
-    let currentUserProfile = null;
-    let isCloudSynced = false;
-    let cloudListenersStarted = false;
-    let activeSyncWrites = 0;
-
+// ... existing code ... -->
     /* =====================================================================
-       3. DYNAMIC NETWORK & SYNC STATUS INDICATOR
-       States: 'online' -> Online (Sincronizado)
-               'syncing' -> Sincronizando...
-               'offline' -> Offline (Sem Acesso)
+       13. PAYMENT TAB: FINANCIAL REPORT, EXPENSES & LEDGER
     ===================================================================== */
-    function updateNetworkSyncStatus(forcedState = null) {
-      const pill = document.getElementById('syncStatusPill');
-      const txt = document.getElementById('syncStatusText');
-      if (!pill || !txt) return;
-
-      pill.classList.remove('online', 'syncing', 'offline');
-
-      if (!navigator.onLine || forcedState === 'offline') {
-        pill.classList.add('offline');
-        txt.textContent = 'Offline (Sem Acesso)';
-        return;
-      }
-
-      if (forcedState === 'syncing' || activeSyncWrites > 0) {
-        pill.classList.add('syncing');
-        txt.textContent = 'Sincronizando...';
-        return;
-      }
-
-      if (isCloudSynced) {
-        pill.classList.add('online');
-        txt.textContent = 'Online (Sincronizado)';
-      } else {
-        pill.classList.add('syncing');
-        txt.textContent = 'Sincronizando...';
-      }
+    function setFinancePeriodFilter(period) {
+      activeFinancePeriod = period;
+      document.getElementById('finPeriodWeek').classList.toggle('active', period === 'WEEK');
+      document.getElementById('finPeriodMonth').classList.toggle('active', period === 'MONTH');
+      document.getElementById('finPeriodTotal').classList.toggle('active', period === 'TOTAL');
+      renderPaymentTab();
     }
 
-    function beginSyncWrite() {
-      activeSyncWrites += 1;
-      updateNetworkSyncStatus('syncing');
-    }
-
-    function endSyncWrite() {
-      activeSyncWrites = Math.max(0, activeSyncWrites - 1);
-      updateNetworkSyncStatus();
-    }
-
-    window.addEventListener('online', () => {
-      updateNetworkSyncStatus();
-      showToast('Conexão restabelecida: Online (Sincronizado).');
-    });
-
-    window.addEventListener('offline', () => {
-      updateNetworkSyncStatus('offline');
-      showToast('Sem conexão com a internet: Offline (Sem Acesso).');
-    });
-
-    /* =====================================================================
-       4. CURRENCY & INPUT MASK HELPERS (FIXED R$ + CENTAVO MASK 0,00)
-    ===================================================================== */
-    function formatCentsToBRL(cents) {
-      const safeCents = Math.max(0, Number(cents) || 0);
-      const reais = Math.floor(safeCents / 100);
-      const rem = String(safeCents % 100).padStart(2, '0');
-      const reaisFormatted = reais.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-      return `${reaisFormatted},${rem}`;
-    }
-
-    function parseBRLInputToCents(formattedStr) {
-      const digits = String(formattedStr || '').replace(/\D/g, '');
-      return digits ? parseInt(digits, 10) : 0;
-    }
-
-    function formatCentsAsCurrency(cents) {
-      return `R$ ${formatCentsToBRL(cents)}`;
-    }
-
-    function attachCentavoMask(inputEl) {
-      inputEl.addEventListener('input', (e) => {
-        const cents = parseBRLInputToCents(e.target.value);
-        e.target.value = formatCentsToBRL(cents);
-      });
-      inputEl.addEventListener('focus', (e) => {
-        setTimeout(() => {
-          const len = e.target.value.length;
-          e.target.setSelectionRange(len, len);
-        }, 0);
-      });
-    }
-
-    function maskPhoneInput(val) {
-      const d = String(val || '').replace(/\D/g, '').slice(0, 11);
-      if (d.length <= 2) return d;
-      if (d.length <= 6) return `(${d.slice(0, 2)}) ${d.slice(2)}`;
-      if (d.length <= 10) return `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}`;
-      return `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`;
-    }
-
-    function maskCpfInput(val) {
-      const d = String(val || '').replace(/\D/g, '').slice(0, 11);
-      if (d.length <= 3) return d;
-      if (d.length <= 6) return `${d.slice(0, 3)}.${d.slice(3)}`;
-      if (d.length <= 9) return `${d.slice(0, 3)}.${d.slice(3, 6)}.${d.slice(6)}`;
-      return `${d.slice(0, 3)}.${d.slice(3, 6)}.${d.slice(6, 9)}-${d.slice(9)}`;
-    }
-
-    function escapeHtml(str) {
-      if (!str) return '';
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    function showToast(msg) {
-      const stack = document.getElementById('toastStack');
-      const el = document.createElement('div');
-      el.className = 'toast-msg';
-      el.textContent = msg;
-      stack.appendChild(el);
-      setTimeout(() => {
-        el.style.opacity = '0';
-        el.style.transition = 'opacity 0.25s ease';
-        setTimeout(() => el.remove(), 260);
-      }, 2600);
-    }
-
-    /* =====================================================================
-       5. PERSISTENCE (FIRESTORE + LOCALSTORAGE CACHE)
-    ===================================================================== */
-    function loadFromLocalStorage() {
-      try {
-        servicesData = JSON.parse(localStorage.getItem(STORAGE_KEYS.SERVICES)) || [];
-      } catch { servicesData = []; }
-
-      try {
-        clientsData = JSON.parse(localStorage.getItem(STORAGE_KEYS.CLIENTS)) || [];
-      } catch { clientsData = []; }
-
-      try {
-        const storedCat = JSON.parse(localStorage.getItem(STORAGE_KEYS.CATALOG));
-        catalogData = (storedCat && Object.keys(storedCat).length > 0) ? storedCat : { ...DEFAULT_CATALOG };
-      } catch { catalogData = { ...DEFAULT_CATALOG }; }
-
-      try {
-        expensesData = JSON.parse(localStorage.getItem(STORAGE_KEYS.EXPENSES)) || [];
-      } catch { expensesData = []; }
-    }
-
-    function persistAllLocal() {
-      try {
-        localStorage.setItem(STORAGE_KEYS.SERVICES, JSON.stringify(servicesData));
-        localStorage.setItem(STORAGE_KEYS.CLIENTS, JSON.stringify(clientsData));
-        localStorage.setItem(STORAGE_KEYS.CATALOG, JSON.stringify(catalogData));
-        localStorage.setItem(STORAGE_KEYS.EXPENSES, JSON.stringify(expensesData));
-      } catch (err) {
-        console.warn('Erro ao salvar no localStorage:', err);
-      }
-      updateServicesCountBadge();
-    }
-
-    async function syncCollectionToCloud(collectionName, items) {
-      if (!isCloudSynced || !firestoreDb) return;
-      beginSyncWrite();
-      try {
-        const batch = firestoreDb.batch();
-        const colRef = firestoreDb.collection(`phonefix_${collectionName}`);
-        items.forEach((item) => {
-          if (item && item.id) {
-            batch.set(colRef.doc(String(item.id)), item, { merge: true });
-          }
-        });
-        await batch.commit();
-      } catch (err) {
-        console.warn(`Falha ao sincronizar ${collectionName} no Firestore:`, err);
-      } finally {
-        endSyncWrite();
-      }
-    }
-
-    async function syncCatalogToCloud() {
-      if (!isCloudSynced || !firestoreDb) return;
-      beginSyncWrite();
-      try {
-        await firestoreDb.collection('phonefix_catalog').doc('main').set({
-          items: catalogData,
-          updatedAt: Date.now()
-        }, { merge: true });
-      } catch (err) {
-        console.warn('Falha ao sincronizar marcas e modelos no Firestore:', err);
-        showToast('Não foi possível sincronizar marcas e modelos agora. Salvo localmente.');
-      } finally {
-        endSyncWrite();
-      }
-    }
-
-    async function deleteDocFromCloud(collectionName, docId) {
-      if (!isCloudSynced || !firestoreDb || !docId) return;
-      beginSyncWrite();
-      try {
-        await firestoreDb.collection(`phonefix_${collectionName}`).doc(String(docId)).delete();
-      } catch (err) {
-        console.warn(`Falha ao remover ${docId} de ${collectionName}:`, err);
-      } finally {
-        endSyncWrite();
-      }
-    }
-
-    /* =====================================================================
-       6. AUTHENTICATION & ROLE-BASED ACCESS CONTROL
-    ===================================================================== */
-    function setLoginMessage(message, isError = true) {
-      const el = document.getElementById('loginMessage');
-      if (!el) return;
-      el.textContent = message || '';
-      el.style.color = isError ? '#DC2626' : '#059669';
-    }
-
-    function showLogin(message = '') {
-      document.body.classList.remove('authenticated');
-      setLoginMessage(message);
-      const submit = document.getElementById('loginSubmit');
-      if (submit) {
-        submit.disabled = false;
-        submit.textContent = 'Entrar no Phonefix';
-      }
-    }
-
-    function applyRoleVisibility(role) {
-      const allowServices = ['admin', 'technician', 'attendant'].includes(role);
-      const allowFinance = ['admin', 'finance'].includes(role);
-      const newTab = document.getElementById('tabBtnNew');
-      const servicesTab = document.getElementById('tabBtnServices');
-      const paymentTab = document.getElementById('tabBtnPayment');
-
-      if (newTab) newTab.style.display = allowServices ? '' : 'none';
-      if (servicesTab) servicesTab.style.display = allowServices ? '' : 'none';
-      if (paymentTab) paymentTab.style.display = allowFinance ? '' : 'none';
-
-      if (!allowServices && allowFinance && paymentTab) {
-        switchTab('tab-payment');
-      } else if (newTab) {
-        switchTab('tab-new');
-      }
-    }
-
-    async function startCloudListeners() {
-      if (cloudListenersStarted || !firestoreDb || !currentUserProfile) return;
-      cloudListenersStarted = true;
-      const role = currentUserProfile.role;
-
-      updateNetworkSyncStatus('syncing');
-
-      firestoreDb.collection('phonefix_services').onSnapshot((snap) => {
-        const rows = [];
-        snap.forEach((doc) => rows.push({ id: doc.id, ...doc.data() }));
-        servicesData = rows.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-        localStorage.setItem(STORAGE_KEYS.SERVICES, JSON.stringify(servicesData));
-        updateServicesCountBadge();
-        renderServicesTab();
-        renderPaymentTab();
-        updateNetworkSyncStatus();
-      }, (err) => {
-        console.error('Erro ao acompanhar OS:', err);
-        if (!navigator.onLine) updateNetworkSyncStatus('offline');
-      });
-
-      if (['admin', 'technician', 'attendant'].includes(role)) {
-        firestoreDb.collection('phonefix_clients').onSnapshot((snap) => {
-          const rows = [];
-          snap.forEach((doc) => rows.push({ id: doc.id, ...doc.data() }));
-          clientsData = rows;
-          localStorage.setItem(STORAGE_KEYS.CLIENTS, JSON.stringify(clientsData));
-        }, (err) => console.error('Erro ao acompanhar clientes:', err));
-      }
-
-      if (['admin', 'finance'].includes(role)) {
-        firestoreDb.collection('phonefix_expenses').onSnapshot((snap) => {
-          const rows = [];
-          snap.forEach((doc) => rows.push({ id: doc.id, ...doc.data() }));
-          expensesData = rows.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-          localStorage.setItem(STORAGE_KEYS.EXPENSES, JSON.stringify(expensesData));
-          renderPaymentTab();
-        }, (err) => console.error('Erro ao acompanhar despesas:', err));
-      }
-
-      firestoreDb.collection('phonefix_catalog').doc('main').onSnapshot((doc) => {
-        if (doc.exists && doc.data() && doc.data().items && Object.keys(doc.data().items).length) {
-          catalogData = doc.data().items;
-          localStorage.setItem(STORAGE_KEYS.CATALOG, JSON.stringify(catalogData));
-        } else if (['admin', 'technician'].includes(role) && Object.keys(catalogData).length) {
-          syncCatalogToCloud();
-        }
-      }, (err) => console.error('Erro ao acompanhar catálogo:', err));
-    }
-
-    async function validateSignedInUser(user) {
-      if (!user) {
-        currentUserProfile = null;
-        isCloudSynced = false;
-        cloudListenersStarted = false;
-        showLogin();
-        return;
-      }
-
-      try {
-        updateNetworkSyncStatus('syncing');
-        const profileDoc = await firestoreDb.collection('phonefix_users').doc(user.uid).get();
-        if (!profileDoc.exists) {
-          throw new Error('Seu usuário não possui perfil cadastrado em phonefix_users.');
-        }
-
-        const profile = profileDoc.data() || {};
-        const allowedRoles = ['admin', 'technician', 'attendant', 'finance'];
-        if (profile.active !== true) {
-          throw new Error('Usuário desativado. Procure o administrador.');
-        }
-        if (!allowedRoles.includes(profile.role)) {
-          throw new Error('Perfil de acesso inválido. Procure o administrador.');
-        }
-
-        currentUserProfile = { ...profile, uid: user.uid };
-        isCloudSynced = true;
-        document.body.classList.add('authenticated');
-        setLoginMessage(`Acesso liberado: ${profile.name || profile.email}`, false);
-        updateNetworkSyncStatus();
-        applyRoleVisibility(profile.role);
-        await startCloudListeners();
-      } catch (err) {
-        console.error('Falha na validação do perfil Phonefix:', err);
-        currentUserProfile = null;
-        isCloudSynced = false;
-        await firebaseAuth.signOut();
-        showLogin(err.message || 'Não foi possível validar seu perfil.');
-      }
-    }
-
-    async function phonefixSignOut() {
-      if (firebaseAuth) await firebaseAuth.signOut();
-      showLogin('Você saiu do Phonefix.');
-    }
-    window.phonefixSignOut = phonefixSignOut;
-
-    async function initFirebaseIfConfigured() {
-      if (!FIREBASE_CONFIG.apiKey || !FIREBASE_CONFIG.projectId || typeof firebase === 'undefined') {
-        showLogin('Não foi possível carregar o Firebase. Verifique sua conexão e a configuração do projeto.');
-        return;
-      }
-
-      try {
-        if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
-        firebaseAuth = firebase.auth();
-        firestoreDb = firebase.firestore();
-        await firebaseAuth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
-
-        await new Promise((resolve) => {
-          let firstState = true;
-          firebaseAuth.onAuthStateChanged(async (user) => {
-            await validateSignedInUser(user);
-            if (firstState) {
-              firstState = false;
-              resolve();
-            }
-          }, (err) => {
-            showLogin('Erro de autenticação: ' + err.message);
-            if (firstState) {
-              firstState = false;
-              resolve();
-            }
-          });
-        });
-      } catch (err) {
-        console.error('Falha ao inicializar Firebase:', err);
-        showLogin('Não foi possível conectar ao Firebase. Confira a internet e tente novamente.');
-      }
-    }
-
-    async function handlePhonefixLogin(event) {
-      event.preventDefault();
-      const email = document.getElementById('loginEmail').value.trim();
-      const password = document.getElementById('loginPassword').value;
-      const submit = document.getElementById('loginSubmit');
-      submit.disabled = true;
-      submit.textContent = 'Validando...';
-      setLoginMessage('');
-
-      try {
-        await firebaseAuth.signInWithEmailAndPassword(email, password);
-        document.getElementById('loginPassword').value = '';
-      } catch (err) {
-        const messages = {
-          'auth/invalid-email': 'E-mail inválido.',
-          'auth/user-not-found': 'Usuário não encontrado.',
-          'auth/wrong-password': 'Senha incorreta.',
-          'auth/invalid-credential': 'E-mail ou senha incorretos.',
-          'auth/too-many-requests': 'Muitas tentativas. Aguarde e tente novamente.',
-          'auth/network-request-failed': 'Falha de conexão. Verifique a internet.'
-        };
-        setLoginMessage(messages[err.code] || ('Não foi possível entrar: ' + err.message));
-      } finally {
-        submit.disabled = false;
-        submit.textContent = 'Entrar no Phonefix';
-      }
-    }
-
-    function updateServicesCountBadge() {
-      document.getElementById('servicesCountBadge').textContent = servicesData.length;
-    }
-
-    /* =====================================================================
-       7. TAB SWITCHING
-    ===================================================================== */
-    function switchTab(tabId) {
-      document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
-      document.querySelectorAll('.tab-section').forEach((s) => s.classList.remove('active'));
-
-      document.getElementById(tabId).classList.add('active');
-      if (tabId === 'tab-new') {
-        document.getElementById('tabBtnNew').classList.add('active');
-      } else if (tabId === 'tab-services') {
-        document.getElementById('tabBtnServices').classList.add('active');
-        renderServicesTab();
-      } else if (tabId === 'tab-payment') {
-        document.getElementById('tabBtnPayment').classList.add('active');
-        renderPaymentTab();
-      }
-    }
-
-    /* =====================================================================
-       8. STATES & IBGE MUNICIPALITIES AUTOCOMPLETE
-    ===================================================================== */
-    function initStateSelect() {
-      const sel = document.getElementById('clientState');
-      sel.innerHTML = '';
-      BRAZIL_STATES.forEach((st) => {
-        const opt = document.createElement('option');
-        opt.value = st.uf;
-        opt.textContent = `${st.uf} — ${st.name}`;
-        sel.appendChild(opt);
-      });
-      sel.value = 'BA';
-      sel.addEventListener('change', async () => {
-        await fetchCitiesForUF(sel.value);
-        document.getElementById('clientCity').value = sel.value === 'BA' ? 'Irecê' : '';
-      });
-    }
-
-    async function fetchCitiesForUF(uf) {
-      if (ibgeCitiesCache[uf]) return ibgeCitiesCache[uf];
-      let list = uf === 'BA' ? [...BAHIA_CITIES_FALLBACK] : [];
-      try {
-        const resp = await fetch(`https://servicodados.ibge.gov.br/api/v1/localidades/estados/${uf}/municipios?orderBy=nome`);
-        if (resp.ok) {
-          const json = await resp.json();
-          if (Array.isArray(json) && json.length > 0) {
-            list = json.map((m) => m.nome);
-          }
-        }
-      } catch {}
-      ibgeCitiesCache[uf] = list;
-      return list;
-    }
-
-    async function openCityDropdown() {
-      const uf = document.getElementById('clientState').value || 'BA';
-      const query = document.getElementById('clientCity').value.trim().toLowerCase();
-      const allCities = await fetchCitiesForUF(uf);
-      const matches = allCities
-        .filter((c) => !query || c.toLowerCase().includes(query))
-        .slice(0, 25);
-
-      const dd = document.getElementById('cityDropdown');
-      dd.innerHTML = '';
-      if (matches.length === 0) {
-        dd.classList.remove('open');
-        return;
-      }
-
-      matches.forEach((cityName) => {
-        const row = document.createElement('div');
-        row.className = 'autocomplete-option';
-        row.innerHTML = `<span class="autocomplete-opt-main">${escapeHtml(cityName)}</span><span class="autocomplete-opt-sub">${escapeHtml(uf)}</span>`;
-        row.onclick = () => {
-          document.getElementById('clientCity').value = cityName;
-          dd.classList.remove('open');
-        };
-        dd.appendChild(row);
-      });
-      dd.classList.add('open');
-    }
-
-    /* =====================================================================
-       9. CLIENT AUTOCOMPLETE (FORM & SERVICES FILTER)
-    ===================================================================== */
-    function getAllKnownClients() {
-      const map = new Map();
-      clientsData.forEach((c) => {
-        if (c && c.name) {
-          map.set(c.name.trim().toLowerCase(), { ...c });
-        }
-      });
-      servicesData.forEach((s) => {
-        const key = (s.clientName || '').trim().toLowerCase();
-        if (!key) return;
-        if (!map.has(key)) {
-          map.set(key, {
-            id: 'srv_cli_' + key,
-            name: s.clientName.trim(),
-            phone: s.clientPhone || '',
-            cpf: s.clientCpf || '',
-            address: s.clientAddress || '',
-            state: s.clientState || 'BA',
-            city: s.clientCity || 'Irecê'
-          });
-        } else {
-          const existing = map.get(key);
-          if (!existing.phone && s.clientPhone) existing.phone = s.clientPhone;
-          if (!existing.cpf && s.clientCpf) existing.cpf = s.clientCpf;
-          if (!existing.address && s.clientAddress) existing.address = s.clientAddress;
-        }
-      });
-      return Array.from(map.values()).sort((a, b) => a.name.localeCompare(b.name));
-    }
-
-    function openFormClientDropdown() {
-      const q = document.getElementById('clientName').value.trim().toLowerCase();
-      const clients = getAllKnownClients().filter((c) => !q || c.name.toLowerCase().includes(q) || (c.phone || '').includes(q));
-      const dd = document.getElementById('clientDropdown');
-      dd.innerHTML = '';
-
-      if (clients.length === 0) {
-        dd.classList.remove('open');
-        return;
-      }
-
-      clients.slice(0, 12).forEach((c) => {
-        const row = document.createElement('div');
-        row.className = 'autocomplete-option';
-        row.innerHTML = `
-          <div>
-            <div class="autocomplete-opt-main">${escapeHtml(c.name)}</div>
-            <div class="autocomplete-opt-sub">${escapeHtml(c.phone || 'Sem telefone')}${c.city ? ' &bull; ' + escapeHtml(c.city) : ''}</div>
-          </div>
-          <span class="autocomplete-opt-pill">Preencher</span>
-        `;
-        row.onclick = async () => {
-          document.getElementById('clientName').value = c.name;
-          if (c.phone) document.getElementById('clientPhone').value = c.phone;
-          if (c.cpf) document.getElementById('clientCpf').value = c.cpf;
-          if (c.address) document.getElementById('clientAddress').value = c.address;
-          if (c.state) {
-            document.getElementById('clientState').value = c.state;
-            await fetchCitiesForUF(c.state);
-          }
-          if (c.city) document.getElementById('clientCity').value = c.city;
-          dd.classList.remove('open');
-        };
-        dd.appendChild(row);
-      });
-      dd.classList.add('open');
-    }
-
-    function upsertClientFromService(record) {
-      const cleanName = (record.clientName || '').trim();
-      if (!cleanName) return;
-      const idx = clientsData.findIndex((c) => (c.name || '').trim().toLowerCase() === cleanName.toLowerCase());
-      const payload = {
-        id: idx >= 0 ? clientsData[idx].id : ('cli_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6)),
-        name: cleanName,
-        phone: record.clientPhone || (idx >= 0 ? clientsData[idx].phone : '') || '',
-        cpf: record.clientCpf || (idx >= 0 ? clientsData[idx].cpf : '') || '',
-        address: record.clientAddress || (idx >= 0 ? clientsData[idx].address : '') || '',
-        state: record.clientState || (idx >= 0 ? clientsData[idx].state : 'BA') || 'BA',
-        city: record.clientCity || (idx >= 0 ? clientsData[idx].city : 'Irecê') || 'Irecê',
-        updatedAt: Date.now()
-      };
-      if (idx >= 0) {
-        clientsData[idx] = payload;
-      } else {
-        clientsData.push(payload);
-      }
-    }
-
-    /* =====================================================================
-       10. BRAND & MODEL AUTOCOMPLETE + QUICK ADD MODAL
-    ===================================================================== */
-    function openBrandDropdown() {
-      const q = document.getElementById('deviceBrand').value.trim().toLowerCase();
-      const brands = Object.keys(catalogData).filter((b) => !q || b.toLowerCase().includes(q));
-      const dd = document.getElementById('brandDropdown');
-      dd.innerHTML = '';
-
-      if (brands.length === 0) {
-        dd.classList.remove('open');
-        return;
-      }
-
-      brands.forEach((brand) => {
-        const count = (catalogData[brand] || []).length;
-        const row = document.createElement('div');
-        row.className = 'autocomplete-option';
-        row.innerHTML = `
-          <span class="autocomplete-opt-main">${escapeHtml(brand)}</span>
-          <span class="autocomplete-opt-pill">${count} modelo(s)</span>
-        `;
-        row.onclick = () => {
-          document.getElementById('deviceBrand').value = brand;
-          dd.classList.remove('open');
-          openModelDropdown();
-        };
-        dd.appendChild(row);
-      });
-      dd.classList.add('open');
-    }
-
-    function openModelDropdown() {
-      const typedBrand = document.getElementById('deviceBrand').value.trim();
-      const q = document.getElementById('deviceModel').value.trim().toLowerCase();
-
-      let candidateModels = [];
-      if (typedBrand && catalogData[typedBrand]) {
-        candidateModels = [...catalogData[typedBrand]];
-      } else {
-        const matchedBrandKey = Object.keys(catalogData).find((k) => k.toLowerCase() === typedBrand.toLowerCase());
-        if (matchedBrandKey) {
-          candidateModels = [...catalogData[matchedBrandKey]];
-        } else {
-          Object.values(catalogData).forEach((arr) => {
-            if (Array.isArray(arr)) candidateModels.push(...arr);
-          });
-          candidateModels = Array.from(new Set(candidateModels));
-        }
-      }
-
-      const filtered = candidateModels.filter((m) => !q || m.toLowerCase().includes(q)).slice(0, 20);
-      const dd = document.getElementById('modelDropdown');
-      dd.innerHTML = '';
-
-      if (filtered.length === 0) {
-        dd.classList.remove('open');
-        return;
-      }
-
-      filtered.forEach((model) => {
-        const row = document.createElement('div');
-        row.className = 'autocomplete-option';
-        row.innerHTML = `<span class="autocomplete-opt-main">${escapeHtml(model)}</span>`;
-        row.onclick = () => {
-          document.getElementById('deviceModel').value = model;
-          dd.classList.remove('open');
-        };
-        dd.appendChild(row);
-      });
-      dd.classList.add('open');
-    }
-
-    function openCatalogModal(mode) {
-      catalogModalMode = mode;
-      const modal = document.getElementById('catalogModal');
-      const title = document.getElementById('catalogModalTitle');
-      const label = document.getElementById('catalogNameLabel');
-      const pickerWrap = document.getElementById('catalogBrandPickerGroup');
-      const picker = document.getElementById('catalogBrandPicker');
-      const input = document.getElementById('catalogNameInput');
-
-      input.value = '';
-      if (mode === 'brand') {
-        title.textContent = 'Cadastrar Nova Marca';
-        label.textContent = 'Nome da Marca';
-        pickerWrap.style.display = 'none';
-      } else {
-        title.textContent = 'Cadastrar Novo Modelo';
-        label.textContent = 'Nome do Modelo';
-        pickerWrap.style.display = 'flex';
-        picker.innerHTML = '';
-        const currentBrand = document.getElementById('deviceBrand').value.trim();
-        Object.keys(catalogData).forEach((b) => {
-          const opt = document.createElement('option');
-          opt.value = b;
-          opt.textContent = b;
-          picker.appendChild(opt);
-        });
-        if (currentBrand && catalogData[currentBrand]) {
-          picker.value = currentBrand;
-        }
-      }
-
-      modal.classList.add('open');
-      setTimeout(() => input.focus(), 40);
-    }
-
-    function closeCatalogModal() {
-      document.getElementById('catalogModal').classList.remove('open');
-    }
-
-    function saveCatalogEntry() {
-      const name = document.getElementById('catalogNameInput').value.trim();
-      if (!name) {
-        showToast('Digite um nome válido.');
-        return;
-      }
-
-      if (catalogModalMode === 'brand') {
-        if (!catalogData[name]) {
-          catalogData[name] = [];
-        }
-        document.getElementById('deviceBrand').value = name;
-        persistAllLocal();
-        syncCatalogToCloud();
-        showToast(`Marca "${name}" salva!`);
-      } else {
-        const brand = document.getElementById('catalogBrandPicker').value || 'Samsung';
-        if (!catalogData[brand]) catalogData[brand] = [];
-        if (!catalogData[brand].includes(name)) {
-          catalogData[brand].unshift(name);
-        }
-        document.getElementById('deviceBrand').value = brand;
-        document.getElementById('deviceModel').value = name;
-        persistAllLocal();
-        syncCatalogToCloud();
-        showToast(`Modelo "${name}" adicionado em ${brand}!`);
-      }
-
-      closeCatalogModal();
-    }
-
-    /* =====================================================================
-       11. PHOTOS (UP TO 4 PER SERVICE) & LIGHTBOX
-    ===================================================================== */
-    function handlePhotoFiles(fileList) {
-      if (!fileList || fileList.length === 0) return;
-
-      const availableSlots = 4 - formPhotos.length;
-      if (availableSlots <= 0) {
-        showToast('Limite máximo de 4 fotos por serviço atingido.');
-        return;
-      }
-
-      const filesToProcess = Array.from(fileList).slice(0, availableSlots);
-      filesToProcess.forEach((file) => {
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          const img = new Image();
-          img.onload = () => {
-            const canvas = document.createElement('canvas');
-            const maxDim = 800;
-            let w = img.width;
-            let h = img.height;
-            if (w > maxDim || h > maxDim) {
-              if (w > h) {
-                h = Math.round((h * maxDim) / w);
-                w = maxDim;
-              } else {
-                w = Math.round((w * maxDim) / h);
-                h = maxDim;
-              }
-            }
-            canvas.width = w;
-            canvas.height = h;
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, w, h);
-            const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.75);
-
-            if (formPhotos.length < 4) {
-              formPhotos.push(compressedDataUrl);
-              renderFormPhotos();
-            }
-          };
-          img.src = ev.target.result;
-        };
-        reader.readAsDataURL(file);
-      });
-
-      document.getElementById('photoInput').value = '';
-    }
-
-    function removeFormPhoto(index) {
-      formPhotos.splice(index, 1);
-      renderFormPhotos();
-    }
-
-    function renderFormPhotos() {
-      document.getElementById('photoCounterLabel').textContent = `(${formPhotos.length}/4 fotos)`;
-      const grid = document.getElementById('formPhotoGrid');
-      grid.innerHTML = '';
-
-      formPhotos.forEach((src, idx) => {
-        const card = document.createElement('div');
-        card.className = 'photo-card';
-        card.innerHTML = `
-          <img src="${src}" alt="Foto ${idx + 1} do serviço" onclick="openPhotoLightbox('${src}')" />
-          <button type="button" class="photo-delete-btn" title="Remover foto" onclick="removeFormPhoto(${idx})">&times;</button>
-        `;
-        grid.appendChild(card);
-      });
-    }
-
-    function openPhotoLightbox(src) {
-      document.getElementById('photoLightboxImg').src = src;
-      document.getElementById('photoLightboxModal').classList.add('open');
-    }
-
-    function closePhotoLightbox() {
-      document.getElementById('photoLightboxModal').classList.remove('open');
-    }
-
-    /* =====================================================================
-       12. SERVICE FORM: SAVE, CLEAR, EDIT & INDIVIDUAL WHATSAPP
-    ===================================================================== */
-    function setDefaultDateAndTime() {
+    function getFinancePeriodRange(period) {
       const now = new Date();
-      const yyyy = now.getFullYear();
-      const mm = String(now.getMonth() + 1).padStart(2, '0');
-      const dd = String(now.getDate()).padStart(2, '0');
-      const hh = String(now.getHours()).padStart(2, '0');
-      const min = String(now.getMinutes()).padStart(2, '0');
-      document.getElementById('serviceDate').value = `${yyyy}-${mm}-${dd}`;
-      document.getElementById('serviceTime').value = `${hh}:${min}`;
-    }
+      if (period === 'WEEK') {
+        const start = new Date(now);
+        const dayOfWeek = start.getDay(); // 0 (Dom) .. 6 (Sáb)
+        start.setDate(start.getDate() - dayOfWeek);
+        start.setHours(0, 0, 0, 0);
 
-    async function clearServiceForm(silent = false) {
-      editingServiceId = null;
-      document.getElementById('editingServiceBadge').style.display = 'none';
-      document.getElementById('serviceForm').reset();
-      setDefaultDateAndTime();
-      document.getElementById('clientState').value = 'BA';
-      await fetchCitiesForUF('BA');
-      document.getElementById('clientCity').value = 'Irecê';
-      document.getElementById('serviceValue').value = '0,00';
-      document.getElementById('partValue').value = '0,00';
-      document.getElementById('paymentStatus').value = 'Não Pago';
-      formPhotos = [];
-      renderFormPhotos();
-      if (!silent) {
-        showToast('Campos limpos.');
+        const end = new Date(start);
+        end.setDate(start.getDate() + 6);
+        end.setHours(23, 59, 59, 999);
+        return { startTs: start.getTime(), endTs: end.getTime(), startDate: start, endDate: end };
       }
-    }
-
-    function buildSingleServiceWhatsAppMessage(srv) {
-      const dateBr = srv.date ? srv.date.split('-').reverse().join('/') : '';
-      const deviceFull = [srv.deviceBrand, srv.deviceModel].filter(Boolean).join(' ') || 'Aparelho não informado';
-      const valFormatted = formatCentsAsCurrency(srv.serviceValueCents || 0);
-
-      return [
-        `*PHONEFIX — Unlock • Reparo • Soluções Mobile*`,
-        `_Seu aparelho sempre funcionando!_`,
-        `━━━━━━━━━━━━━━━━━━━━━━`,
-        `*Cliente:* ${srv.clientName}`,
-        `*Data/Hora:* ${dateBr}${srv.time ? ' às ' + srv.time : ''}`,
-        `*Aparelho:* ${deviceFull}`,
-        srv.notes ? `*Reparo Executado:* ${srv.notes}` : null,
-        `*Valor do Serviço:* ${valFormatted}`,
-        `*Pagamento:* ${srv.paymentStatus}`,
-        `━━━━━━━━━━━━━━━━━━━━━━`
-      ].filter(Boolean).join('\n');
-    }
-
-    function openWhatsAppWithText(phone, messageText) {
-      const digits = String(phone || '').replace(/\D/g, '');
-      const encoded = encodeURIComponent(messageText);
-      const url = digits
-        ? `https://wa.me/${digits.startsWith('55') ? digits : '55' + digits}?text=${encoded}`
-        : `https://wa.me/?text=${encoded}`;
-      window.open(url, '_blank', 'noopener,noreferrer');
-    }
-
-    async function saveServiceRecord(sendWhatsAppAfter) {
-      const date = document.getElementById('serviceDate').value;
-      const time = document.getElementById('serviceTime').value;
-      const clientName = document.getElementById('clientName').value.trim();
-      const clientPhone = document.getElementById('clientPhone').value.trim();
-      const clientCpf = document.getElementById('clientCpf').value.trim();
-      const clientAddress = document.getElementById('clientAddress').value.trim();
-      const clientState = document.getElementById('clientState').value || 'BA';
-      const clientCity = document.getElementById('clientCity').value.trim() || 'Irecê';
-      const deviceBrand = document.getElementById('deviceBrand').value.trim();
-      const deviceModel = document.getElementById('deviceModel').value.trim();
-      const serviceValueCents = parseBRLInputToCents(document.getElementById('serviceValue').value);
-      const partValueCents = parseBRLInputToCents(document.getElementById('partValue').value);
-      const paymentStatus = document.getElementById('paymentStatus').value || 'Não Pago';
-      const notes = document.getElementById('serviceNotes').value.trim();
-
-      if (!clientName) {
-        showToast('Informe o Nome do Cliente.');
-        document.getElementById('clientName').focus();
-        return;
+      if (period === 'MONTH') {
+        const start = new Date(now.getFullYear(), now.getMonth(), 1, 0, 0, 0, 0);
+        const end = new Date(now.getFullYear(), now.getMonth() + 1, 0, 23, 59, 59, 999);
+        return { startTs: start.getTime(), endTs: end.getTime(), startDate: start, endDate: end };
       }
+      return null;
+    }
 
-      if (serviceValueCents <= 0) {
-        showToast('Informe o Valor do Serviço.');
-        document.getElementById('serviceValue').focus();
-        return;
+    function parseRecordTimestamp(dateStr, fallbackTs) {
+      if (dateStr && /^\d{4}-\d{2}-\d{2}$/.test(dateStr)) {
+        const [y, m, d] = dateStr.split('-').map(Number);
+        return new Date(y, m - 1, d, 12, 0, 0, 0).getTime();
       }
-
-      const isEdit = Boolean(editingServiceId);
-      const existingObj = isEdit ? servicesData.find((s) => s.id === editingServiceId) : null;
-
-      const record = {
-        id: isEdit ? editingServiceId : ('srv_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6)),
-        date,
-        time,
-        clientName,
-        clientPhone,
-        clientCpf,
-        clientAddress,
-        clientState,
-        clientCity,
-        deviceBrand,
-        deviceModel,
-        serviceValueCents,
-        partValueCents,
-        paymentStatus,
-        notes,
-        photos: [...formPhotos],
-        createdAt: existingObj ? existingObj.createdAt : Date.now(),
-        updatedAt: Date.now()
-      };
-
-      if (isEdit) {
-        const idx = servicesData.findIndex((s) => s.id === editingServiceId);
-        if (idx >= 0) servicesData[idx] = record;
-      } else {
-        servicesData.unshift(record);
-      }
-
-      upsertClientFromService(record);
-      persistAllLocal();
-      await syncCollectionToCloud('services', [record]);
-      await syncCollectionToCloud('clients', clientsData);
-
-      showToast(isEdit ? 'Serviço atualizado com sucesso!' : 'Serviço salvo com sucesso!');
-
-      if (sendWhatsAppAfter) {
-        const msg = buildSingleServiceWhatsAppMessage(record);
-        openWhatsAppWithText(record.clientPhone, msg);
-      }
-
-      await clearServiceForm(true);
+      return Number(fallbackTs) || 0;
     }
 
-    async function editService(serviceId) {
-      const srv = servicesData.find((s) => s.id === serviceId);
-      if (!srv) return;
-
-      editingServiceId = srv.id;
-      document.getElementById('editingServiceBadge').style.display = 'inline-block';
-      document.getElementById('serviceDate').value = srv.date || '';
-      document.getElementById('serviceTime').value = srv.time || '';
-      document.getElementById('clientName').value = srv.clientName || '';
-      document.getElementById('clientPhone').value = srv.clientPhone || '';
-      document.getElementById('clientCpf').value = srv.clientCpf || '';
-      document.getElementById('clientAddress').value = srv.clientAddress || '';
-      const uf = srv.clientState || 'BA';
-      document.getElementById('clientState').value = uf;
-      await fetchCitiesForUF(uf);
-      document.getElementById('clientCity').value = srv.clientCity || '';
-      document.getElementById('deviceBrand').value = srv.deviceBrand || '';
-      document.getElementById('deviceModel').value = srv.deviceModel || '';
-      document.getElementById('serviceValue').value = formatCentsToBRL(srv.serviceValueCents || 0);
-      document.getElementById('partValue').value = formatCentsToBRL(srv.partValueCents || 0);
-      document.getElementById('paymentStatus').value = srv.paymentStatus || 'Não Pago';
-      document.getElementById('serviceNotes').value = srv.notes || '';
-      formPhotos = Array.isArray(srv.photos) ? srv.photos.slice(0, 4) : [];
-      renderFormPhotos();
-
-      switchTab('tab-new');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+    function isWithinFinancePeriod(ts, range) {
+      if (!range) return true;
+      return ts >= range.startTs && ts <= range.endTs;
     }
 
-    async function deleteService(serviceId) {
-      servicesData = servicesData.filter((s) => s.id !== serviceId);
-      if (editingServiceId === serviceId) {
-        await clearServiceForm(true);
-      }
-      persistAllLocal();
-      await deleteDocFromCloud('services', serviceId);
-      renderServicesTab();
-      renderPaymentTab();
-      showToast('Serviço removido.');
-    }
-
-    async function toggleServicePaymentStatus(serviceId) {
-      const srv = servicesData.find((s) => s.id === serviceId);
-      if (!srv) return;
-      srv.paymentStatus = srv.paymentStatus === 'Pago' ? 'Não Pago' : 'Pago';
-      srv.updatedAt = Date.now();
-      persistAllLocal();
-      await syncCollectionToCloud('services', [srv]);
-      renderServicesTab();
-      renderPaymentTab();
-      showToast(`Marcado como ${srv.paymentStatus}.`);
-    }
-
-    /* =====================================================================
-       13. SERVICES TAB: CLIENT AUTOCOMPLETE, OPEN WHATSAPP REPORT & SETTLEMENT
-    ===================================================================== */
-    function openServiceClientFilterDropdown() {
-      const input = document.getElementById('clientFilterInput');
-      const query = input.value.trim().toLowerCase();
-      updateClearClientFilterBtn();
-
-      const clientTotals = new Map();
-      servicesData.forEach((s) => {
-        const name = (s.clientName || '').trim();
-        if (!name) return;
-        const key = name.toLowerCase();
-        if (!clientTotals.has(key)) {
-          clientTotals.set(key, { name, totalCount: 0, openCount: 0, phone: s.clientPhone || '' });
-        }
-        const entry = clientTotals.get(key);
-        entry.totalCount += 1;
-        if (s.paymentStatus !== 'Pago') entry.openCount += 1;
-        if (!entry.phone && s.clientPhone) entry.phone = s.clientPhone;
-      });
-
-      const matches = Array.from(clientTotals.values())
-        .filter((c) => !query || c.name.toLowerCase().includes(query) || (c.phone || '').includes(query))
-        .sort((a, b) => a.name.localeCompare(b.name));
-
-      const dd = document.getElementById('serviceClientDropdown');
-      dd.innerHTML = '';
-
-      if (matches.length === 0) {
-        dd.classList.remove('open');
-        return;
-      }
-
-      matches.forEach((c) => {
-        const row = document.createElement('div');
-        row.className = 'autocomplete-option';
-        row.innerHTML = `
-          <div>
-            <div class="autocomplete-opt-main">${escapeHtml(c.name)}</div>
-            <div class="autocomplete-opt-sub">${c.openCount} em aberto &bull; ${c.totalCount} total</div>
-          </div>
-          <span class="autocomplete-opt-pill">${c.openCount > 0 ? c.openCount + ' pendente(s)' : 'Em dia'}</span>
-        `;
-        row.onclick = () => {
-          selectedClientFilterName = c.name;
-          input.value = c.name;
-          updateClearClientFilterBtn();
-          dd.classList.remove('open');
-          renderServicesTab();
-        };
-        dd.appendChild(row);
-      });
-      dd.classList.add('open');
-    }
-
-    function updateClearClientFilterBtn() {
-      const val = document.getElementById('clientFilterInput').value.trim();
-      const btn = document.getElementById('clearClientFilterBtn');
-      btn.classList.toggle('visible', Boolean(val || selectedClientFilterName));
-    }
-
-    function clearClientFilter() {
-      selectedClientFilterName = '';
-      document.getElementById('clientFilterInput').value = '';
-      document.getElementById('serviceClientDropdown').classList.remove('open');
-      updateClearClientFilterBtn();
-      renderServicesTab();
-    }
-
-    function setPaymentFilter(filterVal) {
-      activePaymentFilter = filterVal;
-      document.getElementById('pillAll').classList.toggle('active', filterVal === 'ALL');
-      document.getElementById('pillUnpaid').classList.toggle('active', filterVal === 'Não Pago');
-      document.getElementById('pillPaid').classList.toggle('active', filterVal === 'Pago');
-      renderServicesTab();
-    }
-
-    function getQueriedClientName() {
-      const typed = document.getElementById('clientFilterInput').value.trim();
-      return typed || selectedClientFilterName || '';
-    }
-
-    function getOpenServicesForQuery() {
-      const queriedClient = getQueriedClientName().toLowerCase();
-      return servicesData.filter((s) => {
-        if (s.paymentStatus === 'Pago') return false;
-        if (queriedClient) {
-          return (s.clientName || '').toLowerCase().includes(queriedClient);
-        }
-        return true;
-      });
-    }
-
-    function updateOpenWhatsAppReportBar() {
-      const queriedClient = getQueriedClientName();
-      const openList = getOpenServicesForQuery();
-      const openCents = openList.reduce((acc, s) => acc + (Number(s.serviceValueCents) || 0), 0);
-
-      const titleEl = document.getElementById('openReportTitle');
-      const summaryEl = document.getElementById('openReportSummary');
-      const payAllBtn = document.getElementById('payAllOpenBtn');
-      const partialBtn = document.getElementById('partialPayOpenBtn');
-
-      if (queriedClient) {
-        titleEl.textContent = `Em Aberto — ${queriedClient}`;
-      } else {
-        titleEl.textContent = 'Em Aberto — Todos os Clientes';
-      }
-      summaryEl.textContent = `${openList.length} serviço(s) não pago(s) • Total: ${formatCentsAsCurrency(openCents)}`;
-      if (payAllBtn) {
-        payAllBtn.disabled = openList.length === 0;
-        payAllBtn.style.opacity = openList.length === 0 ? '0.5' : '1';
-      }
-      if (partialBtn) {
-        partialBtn.disabled = openList.length === 0;
-        partialBtn.style.opacity = openList.length === 0 ? '0.5' : '1';
-      }
-    }
-
-    function openPartialPaymentModal() {
-      const queriedClient = getQueriedClientName();
-      const openList = getOpenServicesForQuery();
-      if (openList.length === 0) {
-        showToast('Não há serviços em aberto para pagamento parcial.');
-        return;
-      }
-
-      const totalCents = openList.reduce((sum, s) => sum + (Number(s.serviceValueCents) || 0), 0);
-      document.getElementById('partialPaymentSummaryText').innerHTML =
-        `<strong>${escapeHtml(queriedClient || 'Serviços em Aberto')}</strong><br>` +
-        `${openList.length} serviço(s) • Total em aberto: <strong>${formatCentsAsCurrency(totalCents)}</strong>`;
-      document.getElementById('partialPaidAmountInput').value = '0,00';
-      document.getElementById('partialPaymentModal').classList.add('open');
-      setTimeout(() => document.getElementById('partialPaidAmountInput').focus(), 50);
-    }
-
-    function closePartialPaymentModal() {
-      document.getElementById('partialPaymentModal').classList.remove('open');
-    }
-
-    async function confirmPartialPayment() {
-      const queriedClient = getQueriedClientName();
-      const openList = getOpenServicesForQuery();
-      if (openList.length === 0) {
-        closePartialPaymentModal();
-        return;
-      }
-
-      const totalOpenCents = openList.reduce((sum, s) => sum + (Number(s.serviceValueCents) || 0), 0);
-      const paidNowCents = parseBRLInputToCents(document.getElementById('partialPaidAmountInput').value);
-
-      if (paidNowCents <= 0) {
-        showToast('Informe um valor pago maior que R$ 0,00.');
-        return;
-      }
-
-      if (paidNowCents >= totalOpenCents) {
-        closePartialPaymentModal();
-        await payAllOpenServices();
-        return;
-      }
-
-      const remainingCents = totalOpenCents - paidNowCents;
-      const now = new Date();
-      const yyyy = now.getFullYear();
-      const mm = String(now.getMonth() + 1).padStart(2, '0');
-      const dd = String(now.getDate()).padStart(2, '0');
-      const hh = String(now.getHours()).padStart(2, '0');
-      const min = String(now.getMinutes()).padStart(2, '0');
-      const todayIso = `${yyyy}-${mm}-${dd}`;
-      const nowTime = `${hh}:${min}`;
-      const nowTs = Date.now();
-
-      const oldSummaryList = openList.map((s) => {
-        const modelStr = [s.deviceBrand, s.deviceModel].filter(Boolean).join(' ') || 'Aparelho';
-        const valStr = formatCentsAsCurrency(s.serviceValueCents || 0);
-        return `${modelStr}${s.notes ? ' (' + s.notes + ')' : ''} - ${valStr}`;
-      }).join('\n');
-
-      const openIds = new Set(openList.map((s) => s.id));
-      const updatedOld = [];
-      let remainingAllocationCents = paidNowCents;
-      servicesData.forEach((s) => {
-        if (openIds.has(s.id)) {
-          const origVal = Number(s.serviceValueCents) || 0;
-          const allocatedCents = Math.min(origVal, remainingAllocationCents);
-          remainingAllocationCents = Math.max(0, remainingAllocationCents - allocatedCents);
-          s.originalServiceValueCents = origVal;
-          s.serviceValueCents = allocatedCents;
-          s.settledByPartialAbatement = true;
-          s.paymentStatus = 'Pago';
-          s.updatedAt = nowTs;
-          updatedOld.push(s);
-        }
-      });
-
-      const baseClient = openList[0];
-      const remainderNotes = [
-        `Relação anterior:`,
-        oldSummaryList,
-        `Total anterior: ${formatCentsAsCurrency(totalOpenCents)}`,
-        `Valor abatido: ${formatCentsAsCurrency(paidNowCents)}`,
-        `Restante em aberto: ${formatCentsAsCurrency(remainingCents)}`
-      ].join('\n');
-
-      const remainderRecord = {
-        id: 'srv_' + nowTs + '_' + Math.random().toString(36).slice(2, 6),
-        date: todayIso,
-        time: nowTime,
-        clientName: baseClient.clientName || queriedClient || 'Cliente',
-        clientPhone: baseClient.clientPhone || '',
-        clientCpf: baseClient.clientCpf || '',
-        clientAddress: baseClient.clientAddress || '',
-        clientState: baseClient.clientState || 'BA',
-        clientCity: baseClient.clientCity || 'Irecê',
-        deviceBrand: openList.length === 1 ? (baseClient.deviceBrand || '') : '',
-        deviceModel: openList.length === 1 ? (baseClient.deviceModel || '') : 'Saldo Restante',
-        serviceValueCents: remainingCents,
-        partValueCents: 0,
-        paymentStatus: 'Não Pago',
-        notes: remainderNotes,
-        isPartialRemainder: true,
-        photos: [],
-        createdAt: nowTs,
-        updatedAt: nowTs
-      };
-
-      servicesData.unshift(remainderRecord);
-      upsertClientFromService(remainderRecord);
-      persistAllLocal();
-      await syncCollectionToCloud('services', [...updatedOld, remainderRecord]);
-      await syncCollectionToCloud('clients', clientsData);
-
-      closePartialPaymentModal();
-      renderServicesTab();
-      renderPaymentTab();
-      showToast(`Abatido ${formatCentsAsCurrency(paidNowCents)}. Restante: ${formatCentsAsCurrency(remainingCents)}.`);
-    }
-
-    async function payAllOpenServices() {
-      const queriedClient = getQueriedClientName();
-      const openList = getOpenServicesForQuery();
-
-      if (openList.length === 0) {
-        showToast('Não há serviços em aberto para marcar como pago.');
-        return;
-      }
-
-      const openIds = new Set(openList.map((s) => s.id));
-      const updatedRecords = [];
-      const nowTs = Date.now();
-
-      servicesData.forEach((s) => {
-        if (openIds.has(s.id)) {
-          s.paymentStatus = 'Pago';
-          s.updatedAt = nowTs;
-          updatedRecords.push(s);
-        }
-      });
-
-      persistAllLocal();
-      await syncCollectionToCloud('services', updatedRecords);
-      renderServicesTab();
-      renderPaymentTab();
-
-      const totalPaidStr = formatCentsAsCurrency(
-        openList.reduce((sum, s) => sum + (Number(s.serviceValueCents) || 0), 0)
-      );
-      showToast(
-        queriedClient
-          ? `${updatedRecords.length} serviço(s) de ${queriedClient} marcados como Pago (${totalPaidStr})!`
-          : `${updatedRecords.length} serviço(s) marcados como Pago (${totalPaidStr})!`
-      );
-    }
-
-    function sendOpenServicesWhatsApp() {
-      const queriedClient = getQueriedClientName();
-      const openList = getOpenServicesForQuery();
-
-      if (openList.length === 0) {
-        showToast(
-          queriedClient
-            ? `Nenhum serviço em aberto para "${queriedClient}".`
-            : 'Nenhum serviço em aberto no momento.'
-        );
-        return;
-      }
-
-      const totalCents = openList.reduce((sum, s) => sum + (Number(s.serviceValueCents) || 0), 0);
-      const headerTarget = queriedClient ? `*Cliente:* ${queriedClient}` : `*Relação Geral de Serviços em Aberto*`;
-
-      const itemLines = openList.map((s, index) => {
-        const modelLabel = [s.deviceBrand, s.deviceModel].filter(Boolean).join(' ') || 'Modelo não informado';
-        const dateLabel = s.date ? s.date.split('-').reverse().join('/') : '';
-        const valLabel = formatCentsAsCurrency(s.serviceValueCents || 0);
-        const detailPart = s.notes ? ` (${s.notes})` : '';
-        return `${index + 1}. *${modelLabel}*${detailPart}${dateLabel ? ' — ' + dateLabel : ''} — *${valLabel}*`;
-      });
-
-      const reportMessage = [
-        `📱*PHONEFIX — Relação de Serviços em Aberto*`,
-        headerTarget,
-        `━━━━━━━━━━━━━━━━━━━━━━`,
-        ...itemLines,
-        `━━━━━━━━━━━━━━━━━━━━━━`,
-        `*Total em Aberto:* ${formatCentsAsCurrency(totalCents)}`
-      ].join('\n');
-
-      let targetPhone = '';
-      if (queriedClient) {
-        const known = getAllKnownClients().find((c) => c.name.toLowerCase().includes(queriedClient.toLowerCase()));
-        if (known && known.phone) {
-          targetPhone = known.phone;
-        } else if (openList[0] && openList[0].clientPhone) {
-          targetPhone = openList[0].clientPhone;
-        }
-      }
-
-      openWhatsAppWithText(targetPhone, reportMessage);
-    }
-
-    function renderServicesTab() {
-      updateOpenWhatsAppReportBar();
-
-      const queriedClient = getQueriedClientName().toLowerCase();
-      const textQuery = document.getElementById('servicesTextSearch').value.trim().toLowerCase();
-      const container = document.getElementById('servicesListContainer');
-
-      const filtered = servicesData.filter((s) => {
-        if (activePaymentFilter !== 'ALL' && s.paymentStatus !== activePaymentFilter) {
-          return false;
-        }
-        if (queriedClient && !(s.clientName || '').toLowerCase().includes(queriedClient)) {
-          return false;
-        }
-        if (textQuery) {
-          const hay = [
-            s.clientName,
-            s.deviceBrand,
-            s.deviceModel,
-            s.notes
-          ].filter(Boolean).join(' ').toLowerCase();
-          if (!hay.includes(textQuery)) return false;
-        }
-        return true;
-      });
-
-      if (filtered.length === 0) {
-        container.innerHTML = `
-          <div class="empty-box">
-            <strong>Nenhum serviço encontrado com os filtros atuais.</strong>
-            <p style="font-size:0.82rem; margin-top:4px;">Cadastre um novo serviço ou altere os filtros acima.</p>
-          </div>
-        `;
-        return;
-      }
-
-      container.innerHTML = '';
-      filtered.forEach((s) => {
-        const isPaid = s.paymentStatus === 'Pago';
-        const dateBr = s.date ? s.date.split('-').reverse().join('/') : '';
-        const deviceLabel = [s.deviceBrand, s.deviceModel].filter(Boolean).join(' ') || 'Não informado';
-        const valStr = formatCentsAsCurrency(s.serviceValueCents || 0);
-        const partStr = s.partValueCents > 0 ? ` • Peça: ${formatCentsAsCurrency(s.partValueCents)}` : '';
-
-        const thumbsHtml = (Array.isArray(s.photos) && s.photos.length > 0)
-          ? `<div class="service-thumbs-row">${s.photos.map((p) => `<img src="${p}" alt="Foto" onclick="openPhotoLightbox('${p}')" />`).join('')}</div>`
-          : '';
-
-        const card = document.createElement('div');
-        card.className = 'service-card';
-        const isPartialCard = Boolean(s.isPartialRemainder) || s.deviceModel === 'Saldo Restante' || (s.notes && s.notes.includes('Relação anterior:'));
-        const cleanNotes = (s.notes || '').replace(/^Informações de abatimento\n?/i, '').replace(/^Data \/ Hora:.*\n?/im, '');
-        const formattedNotesHtml = cleanNotes ? escapeHtml(cleanNotes).replace(/\n/g, '<br>') : '';
-        card.innerHTML = `
-          <div class="service-card-top">
-            <div>
-              <span class="service-client-name">${escapeHtml(s.clientName)}</span>
-              ${s.clientPhone ? `<span style="font-size:0.82rem; color:var(--text-muted); margin-left:8px;">${escapeHtml(s.clientPhone)}</span>` : ''}
-            </div>
-            <span class="payment-badge ${isPaid ? 'badge-paid' : 'badge-unpaid'}">${escapeHtml(s.paymentStatus)}</span>
-          </div>
-
-          <div class="service-details-grid">
-            ${isPartialCard ? `<div style="font-weight:800; color:var(--bg-tech); margin-bottom:2px;">Informações de abatimento</div>` : ''}
-            <div><strong>Data / Hora:</strong> ${escapeHtml(dateBr)}${s.time ? ' às ' + escapeHtml(s.time) : ''}</div>
-            ${!isPartialCard ? `<div><strong>Aparelho:</strong> ${escapeHtml(deviceLabel)}</div>` : ''}
-            ${cleanNotes ? `<div>${isPartialCard ? '' : '<strong>Reparo / Obs.:</strong><br>'}${formattedNotesHtml}</div>` : ''}
-            <div class="service-value-highlight">Valor: ${valStr}<span style="font-size:0.78rem; font-weight:600; color:var(--text-muted);">${partStr}</span></div>
-          </div>
-
-          ${thumbsHtml}
-
-          <div class="service-card-actions">
-            <button type="button" class="btn btn-sm ${isPaid ? 'btn-outline' : 'btn-success'}" onclick="toggleServicePaymentStatus('${s.id}')">
-              ${isPaid ? 'Marcar como Não Pago' : 'Marcar como Pago'}
-            </button>
-            <button type="button" class="btn btn-whatsapp btn-sm" onclick="sendSingleServiceWhatsApp('${s.id}')">
-              &#128172; WhatsApp
-            </button>
-            <button type="button" class="btn btn-outline btn-sm" onclick="editService('${s.id}')">
-              &#9998;&#65039; Editar
-            </button>
-            <button type="button" class="btn btn-danger-outline btn-sm" onclick="deleteService('${s.id}')">
-              &#128465;&#65039; Excluir
-            </button>
-          </div>
-        `;
-        container.appendChild(card);
-      });
-    }
-
-    function sendSingleServiceWhatsApp(serviceId) {
-      const srv = servicesData.find((s) => s.id === serviceId);
-      if (!srv) return;
-      openWhatsAppWithText(srv.clientPhone, buildSingleServiceWhatsAppMessage(srv));
-    }
-
-    /* =====================================================================
-       14. PAYMENT TAB: FINANCIAL REPORT, EXPENSES & LEDGER
-    ===================================================================== */
     async function addExpenseRecord() {
       const desc = document.getElementById('expenseDescription').value.trim();
       const cents = parseBRLInputToCents(document.getElementById('expenseValue').value);
@@ -3088,10 +1726,16 @@
         return;
       }
 
+      const now = new Date();
+      const yyyy = now.getFullYear();
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const dd = String(now.getDate()).padStart(2, '0');
+
       const exp = {
         id: 'exp_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
         description: desc || 'Saída / Despesa',
         amountCents: cents,
+        date: `${yyyy}-${mm}-${dd}`,
         createdAt: Date.now()
       };
 
@@ -3114,11 +1758,37 @@
     }
 
     function renderPaymentTab() {
+      const range = getFinancePeriodRange(activeFinancePeriod);
+      const periodLabelEl = document.getElementById('paymentPeriodLabel');
+
+      if (periodLabelEl) {
+        if (activeFinancePeriod === 'WEEK' && range) {
+          const sBr = range.startDate.toLocaleDateString('pt-BR');
+          const eBr = range.endDate.toLocaleDateString('pt-BR');
+          periodLabelEl.textContent = `Semana (${sBr} a ${eBr})`;
+        } else if (activeFinancePeriod === 'MONTH' && range) {
+          const monthName = range.startDate.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
+          periodLabelEl.textContent = monthName.charAt(0).toUpperCase() + monthName.slice(1);
+        } else {
+          periodLabelEl.textContent = 'Todo o período';
+        }
+      }
+
       let paidCents = 0;
       let pendingCents = 0;
       let partsOutflowCents = 0;
 
-      servicesData.forEach((s) => {
+      const filteredServices = servicesData.filter((s) => {
+        const ts = parseRecordTimestamp(s.date, s.updatedAt || s.createdAt);
+        return isWithinFinancePeriod(ts, range);
+      });
+
+      const filteredExpenses = expensesData.filter((e) => {
+        const ts = parseRecordTimestamp(e.date, e.createdAt);
+        return isWithinFinancePeriod(ts, range);
+      });
+
+      filteredServices.forEach((s) => {
         const val = Number(s.serviceValueCents) || 0;
         const part = Number(s.partValueCents) || 0;
         partsOutflowCents += part;
@@ -3129,7 +1799,7 @@
         }
       });
 
-      const manualExpensesCents = expensesData.reduce((sum, e) => sum + (Number(e.amountCents) || 0), 0);
+      const manualExpensesCents = filteredExpenses.reduce((sum, e) => sum + (Number(e.amountCents) || 0), 0);
       const totalOutflowsCents = manualExpensesCents + partsOutflowCents;
       const netBalanceCents = paidCents - totalOutflowsCents;
 
@@ -3140,7 +1810,7 @@
 
       const ledgerEntries = [];
 
-      servicesData.forEach((s) => {
+      filteredServices.forEach((s) => {
         const modelStr = [s.deviceBrand, s.deviceModel].filter(Boolean).join(' ');
         const dateBr = s.date ? s.date.split('-').reverse().join('/') : '';
         if (s.paymentStatus === 'Pago') {
@@ -3175,11 +1845,12 @@
         }
       });
 
-      expensesData.forEach((e) => {
+      filteredExpenses.forEach((e) => {
+        const expDateBr = e.date ? e.date.split('-').reverse().join('/') : '';
         ledgerEntries.push({
           kind: 'out',
           title: e.description || 'Saída / Despesa',
-          sub: 'Saída / Despesa',
+          sub: `Saída / Despesa${expDateBr ? ' • ' + expDateBr : ''}`,
           amountCents: Number(e.amountCents) || 0,
           ts: e.createdAt || 0,
           deletableExpenseId: e.id
@@ -3192,7 +1863,7 @@
       if (ledgerEntries.length === 0) {
         ledgerContainer.innerHTML = `
           <div class="empty-box">
-            <strong>Nenhuma movimentação financeira registrada ainda.</strong>
+            <strong>Nenhuma movimentação financeira registrada neste período.</strong>
           </div>
         `;
         return;
@@ -3232,7 +1903,7 @@
     }
 
     /* =====================================================================
-       15. INITIALIZATION & GLOBAL LISTENERS
+       14. INITIALIZATION & GLOBAL LISTENERS
     ===================================================================== */
     document.addEventListener('DOMContentLoaded', async () => {
       loadFromLocalStorage();
@@ -3264,14 +1935,24 @@
       cityInput.addEventListener('focus', openCityDropdown);
       cityInput.addEventListener('input', openCityDropdown);
 
-      // Autocomplete listeners: Brand & Model
+      // Autocomplete & Auto-save listeners: Brand & Model
       const brandInput = document.getElementById('deviceBrand');
       brandInput.addEventListener('focus', openBrandDropdown);
       brandInput.addEventListener('input', openBrandDropdown);
+      brandInput.addEventListener('blur', () => {
+        setTimeout(() => {
+          autoSaveBrandAndModel(brandInput.value, document.getElementById('deviceModel').value, true);
+        }, 160);
+      });
 
       const modelInput = document.getElementById('deviceModel');
       modelInput.addEventListener('focus', openModelDropdown);
       modelInput.addEventListener('input', openModelDropdown);
+      modelInput.addEventListener('blur', () => {
+        setTimeout(() => {
+          autoSaveBrandAndModel(document.getElementById('deviceBrand').value, modelInput.value, true);
+        }, 160);
+      });
 
       // Autocomplete listeners: Services Tab Client Filter
       const filterClientInput = document.getElementById('clientFilterInput');
@@ -3289,17 +1970,17 @@
         }
       });
 
-      document.getElementById('catalogNameInput').addEventListener('keydown', (e) => {
+      document.getElementById('editCatalogNewNameInput').addEventListener('keydown', (e) => {
         if (e.key === 'Enter') {
           e.preventDefault();
-          saveCatalogEntry();
+          confirmEditCatalogEntry();
         }
       });
 
-      updateNetworkSyncStatus();
       updateServicesCountBadge();
       renderServicesTab();
       renderPaymentTab();
+      refreshNetworkSyncStatus();
       document.getElementById('phonefixLoginForm').addEventListener('submit', handlePhonefixLogin);
       await initFirebaseIfConfigured();
     });
