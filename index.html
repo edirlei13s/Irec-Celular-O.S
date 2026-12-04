@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Phonefix — Serviços Realizados &amp; Controle de Pagamentos</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' rx='18' fill='%23040B1A'/%3E%3Cg transform='translate(40 34) rotate(-22)'%3E%3Crect x='-15' y='-23' width='30' height='46' rx='6' fill='%23F8FAFC'/%3E%3Crect x='-12' y='-17' width='24' height='34' rx='3' fill='%23061026'/%3E%3Crect x='-5.5' y='-2' width='11' height='9' rx='2' fill='%2338BDF8'/%3E%3Cpath d='M-3 -2V-5.5A3 3 0 0 1 3 -5.5V-2' stroke='%2338BDF8' stroke-width='2' fill='none'/%3E%3C/g%3E%3Cellipse cx='40' cy='38' rx='31' ry='11' transform='rotate(-16 40 38)' stroke='%2338BDF8' stroke-width='5' fill='none'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 88 88'%3E%3Crect width='88' height='88' rx='20' fill='%23040B1A'/%3E%3Cg transform='translate(44 41) rotate(16)'%3E%3Cpath d='M-22 -14 C-32 -8 -36 2 -28 11 C-22 18 -8 22 10 20' stroke='%230284C7' stroke-width='5' stroke-linecap='round' fill='none'/%3E%3Crect x='-15' y='-26' width='30' height='50' rx='6' fill='%23050D1F' stroke='%23F8FAFC' stroke-width='3.4'/%3E%3Crect x='-4.5' y='-21.5' width='9' height='2' rx='1' fill='%23F8FAFC'/%3E%3Crect x='-6.5' y='-4' width='13' height='10.5' rx='2.4' fill='%23F8FAFC'/%3E%3Cpath d='M-3.8 -4 V-8.5 A3.8 3.8 0 0 1 3.8 -8.5 V-4' stroke='%23F8FAFC' stroke-width='2.6' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='0' cy='0.3' r='1.5' fill='%23050D1F'/%3E%3Cpath d='M-28 11 C-18 22 14 21 31 5 C36 0 34 -7 24 -11' stroke='%2338BDF8' stroke-width='5.6' stroke-linecap='round' fill='none'/%3E%3C/g%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Pacifico&display=swap" rel="stylesheet" />
 
-  <!-- Firebase Compat SDKs (optional realtime cloud sync with automatic localStorage fallback) -->
+  <!-- Firebase Compat SDKs (Realtime Cloud Sync + Local Cache) -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -59,6 +59,121 @@
       line-height: 1.5;
       min-height: 100vh;
       overflow-x: hidden;
+    }
+
+    /* ==================== MANDATORY LOGIN GATE ==================== */
+    body:not(.authenticated) > *:not(#loginScreen) {
+      display: none !important;
+    }
+
+    #loginScreen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(34, 167, 255, 0.2), transparent 45%),
+        radial-gradient(circle at top, #12315d, #040916 68%);
+    }
+
+    body.authenticated #loginScreen {
+      display: none !important;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 420px;
+      padding: 28px;
+      border-radius: 20px;
+      background: #FFFFFF;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    .login-brand-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .login-brand {
+      text-align: center;
+      color: #071229;
+      font-size: 2rem;
+      font-weight: 900;
+      font-style: italic;
+      line-height: 1.1;
+    }
+
+    .login-subtitle {
+      text-align: center;
+      color: #64748B;
+      font-size: 0.88rem;
+      margin-top: 4px;
+    }
+
+    .login-field {
+      display: block;
+      margin: 14px 0 6px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    .login-input {
+      width: 100%;
+      padding: 13px;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 10px;
+      font: inherit;
+    }
+
+    .login-submit {
+      width: 100%;
+      margin-top: 20px;
+      padding: 13px;
+      border: 0;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0EA5E9, #0284C7);
+      color: #FFFFFF;
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(2, 132, 199, 0.32);
+    }
+
+    .login-submit:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .login-message {
+      min-height: 22px;
+      margin-top: 12px;
+      color: #DC2626;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .logout-btn {
+      border: 1px solid rgba(125, 211, 252, 0.45);
+      background: rgba(255, 255, 255, 0.08);
+      color: #E0F2FE;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.16s ease;
+    }
+
+    .logout-btn:hover {
+      background: rgba(239, 68, 68, 0.25);
+      border-color: rgba(248, 113, 113, 0.6);
+      color: #FFFFFF;
     }
 
     /* ==================== HEADER & PHONEFIX BRANDING ==================== */
@@ -146,6 +261,14 @@
       margin-top: 2px;
     }
 
+    .header-actions-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Dynamic Network & Sync Status Pill */
     .sync-status-pill {
       display: inline-flex;
       align-items: center;
@@ -158,6 +281,7 @@
       border: 1px solid rgba(56, 189, 248, 0.35);
       color: #E0F2FE;
       backdrop-filter: blur(6px);
+      transition: all 0.2s ease;
     }
 
     .sync-dot {
@@ -166,11 +290,44 @@
       border-radius: 50%;
       background: #F59E0B;
       box-shadow: 0 0 8px #F59E0B;
+      flex-shrink: 0;
     }
 
-    .sync-status-pill.cloud .sync-dot {
+    .sync-status-pill.online {
+      border-color: rgba(16, 185, 129, 0.5);
+      color: #D1FAE5;
+    }
+
+    .sync-status-pill.online .sync-dot {
       background: #10B981;
-      box-shadow: 0 0 8px #10B981;
+      box-shadow: 0 0 9px #10B981;
+    }
+
+    .sync-status-pill.syncing {
+      border-color: rgba(245, 158, 11, 0.6);
+      color: #FEF3C7;
+    }
+
+    .sync-status-pill.syncing .sync-dot {
+      background: #F59E0B;
+      box-shadow: 0 0 9px #F59E0B;
+      animation: pulseDot 1s infinite ease-in-out;
+    }
+
+    .sync-status-pill.offline {
+      background: rgba(127, 29, 29, 0.75);
+      border-color: rgba(248, 113, 113, 0.6);
+      color: #FEE2E2;
+    }
+
+    .sync-status-pill.offline .sync-dot {
+      background: #EF4444;
+      box-shadow: 0 0 9px #EF4444;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.4); opacity: 0.55; }
     }
 
     /* ==================== NAVIGATION TABS ==================== */
@@ -955,29 +1112,57 @@
       color: var(--text-muted);
       background: var(--surface-soft);
     }
-    /* Login obrigatório: o conteúdo do sistema só aparece após validar o perfil */
-    body:not(.authenticated) > *:not(#loginScreen) { display: none !important; }
-    #loginScreen { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; background: radial-gradient(circle at top, #12315d, #040916 68%); }
-    .login-card { width: 100%; max-width: 420px; padding: 28px; border-radius: 20px; background: #fff; box-shadow: 0 20px 60px rgba(0,0,0,.35); }
-    .login-brand { text-align: center; color: #071229; font-size: 2rem; font-weight: 900; margin-bottom: 6px; }
-    .login-subtitle { text-align: center; color: #64748b; margin-bottom: 22px; }
-    .login-field { display: block; margin: 14px 0 6px; font-size: .85rem; font-weight: 700; color: #334155; }
-    .login-input { width: 100%; padding: 13px; border: 1px solid #cbd5e1; border-radius: 10px; font: inherit; }
-    .login-submit { width: 100%; margin-top: 20px; padding: 13px; border: 0; border-radius: 10px; background: #0284c7; color: white; font: inherit; font-weight: 800; cursor: pointer; }
-    .login-message { min-height: 22px; margin-top: 12px; color: #dc2626; font-size: .85rem; text-align: center; }
-    .logout-btn { border: 1px solid rgba(125,211,252,.5); background: rgba(255,255,255,.08); color: #e0f2fe; border-radius: 8px; padding: 7px 10px; font: inherit; font-size: .78rem; font-weight: 700; cursor: pointer; }
   </style>
 </head>
 <body>
 
+  <!-- ==================== MANDATORY LOGIN SCREEN ==================== -->
   <section id="loginScreen" aria-label="Acesso ao Phonefix">
     <form class="login-card" id="phonefixLoginForm">
-      <div class="login-brand">Phone<span style="color:#0284c7">fix</span></div>
-      <p class="login-subtitle">Entre com seu usuário autorizado</p>
+      <div class="login-brand-wrap">
+        <div class="brand-emblem-box" style="margin-bottom:10px;" aria-hidden="true">
+          <svg width="52" height="52" viewBox="0 0 88 88" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="pfLoginSwooshBack" x1="10" y1="30" x2="48" y2="62" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#1D4ED8"/>
+                <stop offset="100%" stop-color="#0284C7"/>
+              </linearGradient>
+              <linearGradient id="pfLoginSwooshFront" x1="14" y1="54" x2="76" y2="36" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#1D4ED8"/>
+                <stop offset="45%" stop-color="#0EA5E9"/>
+                <stop offset="100%" stop-color="#38BDF8"/>
+              </linearGradient>
+              <filter id="pfLoginGlow" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0EA5E9" flood-opacity="0.55"/>
+              </filter>
+            </defs>
+            <!-- Back orbital arc (passes behind phone) -->
+            <path d="M23 33 C11 41 11 52 24 58" stroke="url(#pfLoginSwooshBack)" stroke-width="5.2" stroke-linecap="round"/>
+            <path d="M62 27 C72 28 75 34 69 41" stroke="#0EA5E9" stroke-width="4.4" stroke-linecap="round"/>
+            <!-- Tilted sleek white-framed smartphone -->
+            <g transform="translate(44 42) rotate(16)">
+              <rect x="-15" y="-26" width="30" height="50" rx="6" fill="#061024" stroke="#F8FAFC" stroke-width="3.2"/>
+              <rect x="-4.5" y="-21.5" width="9" height="1.9" rx="0.95" fill="#F8FAFC"/>
+              <!-- White Padlock -->
+              <path d="M-4 -4.5 V-8.8 A4 4 0 0 1 4 -8.8 V-4.5" stroke="#F8FAFC" stroke-width="2.6" stroke-linecap="round"/>
+              <rect x="-6.8" y="-4.8" width="13.6" height="11" rx="2.4" fill="#F8FAFC"/>
+              <circle cx="0" cy="-0.4" r="1.45" fill="#061024"/>
+              <path d="M0 0.6 V2.8" stroke="#061024" stroke-width="1.5" stroke-linecap="round"/>
+            </g>
+            <!-- Front sweeping tapered blue orbital swoosh -->
+            <path d="M17 48 C15 62 46 65 71 42 C74 39 74 35 71 33 C72 38 66 43 58 47 C41 56 20 56 17 48 Z" fill="url(#pfLoginSwooshFront)" filter="url(#pfLoginGlow)"/>
+          </svg>
+        </div>
+        <div class="login-brand">Phone<span style="color:#0284C7">fix</span></div>
+        <p class="login-subtitle">Entre com seu usuário autorizado</p>
+      </div>
+
       <label class="login-field" for="loginEmail">E-mail</label>
-      <input class="login-input" id="loginEmail" type="email" autocomplete="username" required placeholder="seu@email.com">
+      <input class="login-input" id="loginEmail" type="email" autocomplete="username" required placeholder="seu@email.com" />
+
       <label class="login-field" for="loginPassword">Senha</label>
-      <input class="login-input" id="loginPassword" type="password" autocomplete="current-password" required placeholder="Sua senha">
+      <input class="login-input" id="loginPassword" type="password" autocomplete="current-password" required placeholder="Sua senha" />
+
       <button class="login-submit" id="loginSubmit" type="submit">Entrar no Phonefix</button>
       <div class="login-message" id="loginMessage" role="alert"></div>
     </form>
@@ -989,25 +1174,37 @@
       <div class="header-top-row">
         <div class="brand-lockup">
           <div class="brand-emblem-box" aria-hidden="true">
-            <!-- Custom Phonefix SVG: tilted smartphone with padlock + blue orbital ring -->
-            <svg width="48" height="48" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Custom Phonefix SVG matching brand artwork: tilted white-framed phone, white padlock & tapered blue orbit -->
+            <svg width="54" height="54" viewBox="0 0 88 88" fill="none" xmlns="http://www.w3.org/2000/svg">
               <defs>
-                <linearGradient id="pfOrbitGrad" x1="8" y1="20" x2="72" y2="58" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#0284C7"/>
-                  <stop offset="50%" stop-color="#38BDF8"/>
-                  <stop offset="100%" stop-color="#7DD3FC"/>
+                <linearGradient id="pfHeaderSwooshBack" x1="10" y1="30" x2="48" y2="62" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#1D4ED8"/>
+                  <stop offset="100%" stop-color="#0284C7"/>
                 </linearGradient>
+                <linearGradient id="pfHeaderSwooshFront" x1="14" y1="54" x2="76" y2="36" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#1D4ED8"/>
+                  <stop offset="45%" stop-color="#0EA5E9"/>
+                  <stop offset="100%" stop-color="#38BDF8"/>
+                </linearGradient>
+                <filter id="pfHeaderGlow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0EA5E9" flood-opacity="0.55"/>
+                </filter>
               </defs>
-              <g transform="translate(40 34) rotate(-22)">
-                <rect x="-15" y="-23" width="30" height="46" rx="5.5" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2"/>
-                <rect x="-11.5" y="-17.5" width="23" height="34.5" rx="2.5" fill="#07132C"/>
-                <rect x="-2.5" y="-21" width="5" height="1.6" rx="0.8" fill="#64748B"/>
-                <!-- Central Padlock -->
-                <rect x="-5.5" y="-2.5" width="11" height="9" rx="2" fill="#38BDF8"/>
-                <path d="M-3 -2.5V-6A3 3 0 0 1 3 -6V-2.5" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" fill="none"/>
-                <circle cx="0" cy="2" r="1.3" fill="#07132C"/>
+              <!-- Back orbital arc (passes behind phone) -->
+              <path d="M23 33 C11 41 11 52 24 58" stroke="url(#pfHeaderSwooshBack)" stroke-width="5.2" stroke-linecap="round"/>
+              <path d="M62 27 C72 28 75 34 69 41" stroke="#0EA5E9" stroke-width="4.4" stroke-linecap="round"/>
+              <!-- Tilted sleek white-framed smartphone -->
+              <g transform="translate(44 42) rotate(16)">
+                <rect x="-15" y="-26" width="30" height="50" rx="6" fill="#061024" stroke="#F8FAFC" stroke-width="3.2"/>
+                <rect x="-4.5" y="-21.5" width="9" height="1.9" rx="0.95" fill="#F8FAFC"/>
+                <!-- White Padlock -->
+                <path d="M-4 -4.5 V-8.8 A4 4 0 0 1 4 -8.8 V-4.5" stroke="#F8FAFC" stroke-width="2.6" stroke-linecap="round"/>
+                <rect x="-6.8" y="-4.8" width="13.6" height="11" rx="2.4" fill="#F8FAFC"/>
+                <circle cx="0" cy="-0.4" r="1.45" fill="#061024"/>
+                <path d="M0 0.6 V2.8" stroke="#061024" stroke-width="1.5" stroke-linecap="round"/>
               </g>
-              <ellipse cx="40" cy="39" rx="32" ry="11.5" transform="rotate(-16 40 39)" stroke="url(#pfOrbitGrad)" stroke-width="4.6" fill="none"/>
+              <!-- Front sweeping tapered blue orbital swoosh -->
+              <path d="M17 48 C15 62 46 65 71 42 C74 39 74 35 71 33 C72 38 66 43 58 47 C41 56 20 56 17 48 Z" fill="url(#pfHeaderSwooshFront)" filter="url(#pfHeaderGlow)"/>
             </svg>
           </div>
 
@@ -1018,10 +1215,10 @@
           </div>
         </div>
 
-        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-          <div class="sync-status-pill" id="syncStatusPill">
+        <div class="header-actions-group">
+          <div class="sync-status-pill syncing" id="syncStatusPill">
             <span class="sync-dot"></span>
-            <span id="syncStatusText">Conectando...</span>
+            <span id="syncStatusText">Sincronizando...</span>
           </div>
           <button class="logout-btn" type="button" onclick="phonefixSignOut()">Sair</button>
         </div>
@@ -1401,10 +1598,8 @@
 
   <script>
     /* =====================================================================
-       1. FIREBASE CONFIG (OPTIONAL) & STORAGE KEYS
+       1. FIREBASE CONFIG & STORAGE KEYS
     ===================================================================== */
-    // Fill firebaseConfig to enable realtime cloud sync across devices;
-    // when apiKey is empty, the app seamlessly uses localStorage persistence.
     const FIREBASE_CONFIG = {
       apiKey: "AIzaSyAXzNgZ59nk9uW9PFj6OsoBwP3ZyH9G-6o",
       authDomain: "phonefix-base.firebaseapp.com",
@@ -1469,9 +1664,64 @@
     let currentUserProfile = null;
     let isCloudSynced = false;
     let cloudListenersStarted = false;
+    let activeSyncWrites = 0;
 
     /* =====================================================================
-       3. CURRENCY & INPUT MASK HELPERS (FIXED R$ + CENTAVO MASK 0,00)
+       3. DYNAMIC NETWORK & SYNC STATUS INDICATOR
+       States: 'online' -> Online (Sincronizado)
+               'syncing' -> Sincronizando...
+               'offline' -> Offline (Sem Acesso)
+    ===================================================================== */
+    function updateNetworkSyncStatus(forcedState = null) {
+      const pill = document.getElementById('syncStatusPill');
+      const txt = document.getElementById('syncStatusText');
+      if (!pill || !txt) return;
+
+      pill.classList.remove('online', 'syncing', 'offline');
+
+      if (!navigator.onLine || forcedState === 'offline') {
+        pill.classList.add('offline');
+        txt.textContent = 'Offline (Sem Acesso)';
+        return;
+      }
+
+      if (forcedState === 'syncing' || activeSyncWrites > 0) {
+        pill.classList.add('syncing');
+        txt.textContent = 'Sincronizando...';
+        return;
+      }
+
+      if (isCloudSynced) {
+        pill.classList.add('online');
+        txt.textContent = 'Online (Sincronizado)';
+      } else {
+        pill.classList.add('syncing');
+        txt.textContent = 'Sincronizando...';
+      }
+    }
+
+    function beginSyncWrite() {
+      activeSyncWrites += 1;
+      updateNetworkSyncStatus('syncing');
+    }
+
+    function endSyncWrite() {
+      activeSyncWrites = Math.max(0, activeSyncWrites - 1);
+      updateNetworkSyncStatus();
+    }
+
+    window.addEventListener('online', () => {
+      updateNetworkSyncStatus();
+      showToast('Conexão restabelecida: Online (Sincronizado).');
+    });
+
+    window.addEventListener('offline', () => {
+      updateNetworkSyncStatus('offline');
+      showToast('Sem conexão com a internet: Offline (Sem Acesso).');
+    });
+
+    /* =====================================================================
+       4. CURRENCY & INPUT MASK HELPERS (FIXED R$ + CENTAVO MASK 0,00)
     ===================================================================== */
     function formatCentsToBRL(cents) {
       const safeCents = Math.max(0, Number(cents) || 0);
@@ -1542,7 +1792,7 @@
     }
 
     /* =====================================================================
-       4. PERSISTENCE (FIRESTORE + LOCALSTORAGE FALLBACK)
+       5. PERSISTENCE (FIRESTORE + LOCALSTORAGE CACHE)
     ===================================================================== */
     function loadFromLocalStorage() {
       try {
@@ -1577,6 +1827,7 @@
 
     async function syncCollectionToCloud(collectionName, items) {
       if (!isCloudSynced || !firestoreDb) return;
+      beginSyncWrite();
       try {
         const batch = firestoreDb.batch();
         const colRef = firestoreDb.collection(`phonefix_${collectionName}`);
@@ -1588,11 +1839,14 @@
         await batch.commit();
       } catch (err) {
         console.warn(`Falha ao sincronizar ${collectionName} no Firestore:`, err);
+      } finally {
+        endSyncWrite();
       }
     }
 
     async function syncCatalogToCloud() {
       if (!isCloudSynced || !firestoreDb) return;
+      beginSyncWrite();
       try {
         await firestoreDb.collection('phonefix_catalog').doc('main').set({
           items: catalogData,
@@ -1600,75 +1854,106 @@
         }, { merge: true });
       } catch (err) {
         console.warn('Falha ao sincronizar marcas e modelos no Firestore:', err);
-        showToast('Não foi possível sincronizar marcas e modelos. Os dados ficaram salvos neste aparelho.');
+        showToast('Não foi possível sincronizar marcas e modelos agora. Salvo localmente.');
+      } finally {
+        endSyncWrite();
       }
     }
 
     async function deleteDocFromCloud(collectionName, docId) {
       if (!isCloudSynced || !firestoreDb || !docId) return;
+      beginSyncWrite();
       try {
         await firestoreDb.collection(`phonefix_${collectionName}`).doc(String(docId)).delete();
       } catch (err) {
         console.warn(`Falha ao remover ${docId} de ${collectionName}:`, err);
+      } finally {
+        endSyncWrite();
       }
     }
 
+    /* =====================================================================
+       6. AUTHENTICATION & ROLE-BASED ACCESS CONTROL
+    ===================================================================== */
     function setLoginMessage(message, isError = true) {
       const el = document.getElementById('loginMessage');
       if (!el) return;
       el.textContent = message || '';
-      el.style.color = isError ? '#dc2626' : '#059669';
+      el.style.color = isError ? '#DC2626' : '#059669';
     }
 
     function showLogin(message = '') {
       document.body.classList.remove('authenticated');
       setLoginMessage(message);
       const submit = document.getElementById('loginSubmit');
-      if (submit) { submit.disabled = false; submit.textContent = 'Entrar no Phonefix'; }
+      if (submit) {
+        submit.disabled = false;
+        submit.textContent = 'Entrar no Phonefix';
+      }
     }
 
     function applyRoleVisibility(role) {
-      // A interface acompanha as permissões já definidas nas regras do Firestore.
       const allowServices = ['admin', 'technician', 'attendant'].includes(role);
       const allowFinance = ['admin', 'finance'].includes(role);
       const newTab = document.getElementById('tabBtnNew');
       const servicesTab = document.getElementById('tabBtnServices');
       const paymentTab = document.getElementById('tabBtnPayment');
+
       if (newTab) newTab.style.display = allowServices ? '' : 'none';
       if (servicesTab) servicesTab.style.display = allowServices ? '' : 'none';
       if (paymentTab) paymentTab.style.display = allowFinance ? '' : 'none';
-      if (!allowServices && allowFinance && paymentTab) switchTab('tab-payment');
-      else if (newTab) switchTab('tab-new');
+
+      if (!allowServices && allowFinance && paymentTab) {
+        switchTab('tab-payment');
+      } else if (newTab) {
+        switchTab('tab-new');
+      }
     }
 
     async function startCloudListeners() {
       if (cloudListenersStarted || !firestoreDb || !currentUserProfile) return;
       cloudListenersStarted = true;
       const role = currentUserProfile.role;
+
+      updateNetworkSyncStatus('syncing');
+
       firestoreDb.collection('phonefix_services').onSnapshot((snap) => {
         const rows = [];
         snap.forEach((doc) => rows.push({ id: doc.id, ...doc.data() }));
         servicesData = rows.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
         localStorage.setItem(STORAGE_KEYS.SERVICES, JSON.stringify(servicesData));
-        updateServicesCountBadge(); renderServicesTab(); renderPaymentTab();
-      }, (err) => console.error('Erro ao acompanhar OS:', err));
+        updateServicesCountBadge();
+        renderServicesTab();
+        renderPaymentTab();
+        updateNetworkSyncStatus();
+      }, (err) => {
+        console.error('Erro ao acompanhar OS:', err);
+        if (!navigator.onLine) updateNetworkSyncStatus('offline');
+      });
 
       if (['admin', 'technician', 'attendant'].includes(role)) {
         firestoreDb.collection('phonefix_clients').onSnapshot((snap) => {
-          const rows = []; snap.forEach((doc) => rows.push({ id: doc.id, ...doc.data() }));
-          clientsData = rows; localStorage.setItem(STORAGE_KEYS.CLIENTS, JSON.stringify(clientsData));
+          const rows = [];
+          snap.forEach((doc) => rows.push({ id: doc.id, ...doc.data() }));
+          clientsData = rows;
+          localStorage.setItem(STORAGE_KEYS.CLIENTS, JSON.stringify(clientsData));
         }, (err) => console.error('Erro ao acompanhar clientes:', err));
       }
+
       if (['admin', 'finance'].includes(role)) {
         firestoreDb.collection('phonefix_expenses').onSnapshot((snap) => {
-          const rows = []; snap.forEach((doc) => rows.push({ id: doc.id, ...doc.data() }));
+          const rows = [];
+          snap.forEach((doc) => rows.push({ id: doc.id, ...doc.data() }));
           expensesData = rows.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-          localStorage.setItem(STORAGE_KEYS.EXPENSES, JSON.stringify(expensesData)); renderPaymentTab();
+          localStorage.setItem(STORAGE_KEYS.EXPENSES, JSON.stringify(expensesData));
+          renderPaymentTab();
         }, (err) => console.error('Erro ao acompanhar despesas:', err));
       }
+
       firestoreDb.collection('phonefix_catalog').doc('main').onSnapshot((doc) => {
         if (doc.exists && doc.data() && doc.data().items && Object.keys(doc.data().items).length) {
-          catalogData = doc.data().items; localStorage.setItem(STORAGE_KEYS.CATALOG, JSON.stringify(catalogData));
+          catalogData = doc.data().items;
+          localStorage.setItem(STORAGE_KEYS.CATALOG, JSON.stringify(catalogData));
         } else if (['admin', 'technician'].includes(role) && Object.keys(catalogData).length) {
           syncCatalogToCloud();
         }
@@ -1677,26 +1962,40 @@
 
     async function validateSignedInUser(user) {
       if (!user) {
-        currentUserProfile = null; isCloudSynced = false; cloudListenersStarted = false;
-        showLogin(); return;
+        currentUserProfile = null;
+        isCloudSynced = false;
+        cloudListenersStarted = false;
+        showLogin();
+        return;
       }
+
       try {
+        updateNetworkSyncStatus('syncing');
         const profileDoc = await firestoreDb.collection('phonefix_users').doc(user.uid).get();
-        if (!profileDoc.exists) throw new Error('Seu usuário não possui perfil cadastrado em phonefix_users.');
+        if (!profileDoc.exists) {
+          throw new Error('Seu usuário não possui perfil cadastrado em phonefix_users.');
+        }
+
         const profile = profileDoc.data() || {};
         const allowedRoles = ['admin', 'technician', 'attendant', 'finance'];
-        if (profile.active !== true) throw new Error('Usuário desativado. Procure o administrador.');
-        if (!allowedRoles.includes(profile.role)) throw new Error('Perfil de acesso inválido. Procure o administrador.');
+        if (profile.active !== true) {
+          throw new Error('Usuário desativado. Procure o administrador.');
+        }
+        if (!allowedRoles.includes(profile.role)) {
+          throw new Error('Perfil de acesso inválido. Procure o administrador.');
+        }
+
         currentUserProfile = { ...profile, uid: user.uid };
         isCloudSynced = true;
         document.body.classList.add('authenticated');
         setLoginMessage(`Acesso liberado: ${profile.name || profile.email}`, false);
-        setSyncBadge(true);
+        updateNetworkSyncStatus();
         applyRoleVisibility(profile.role);
         await startCloudListeners();
       } catch (err) {
         console.error('Falha na validação do perfil Phonefix:', err);
         currentUserProfile = null;
+        isCloudSynced = false;
         await firebaseAuth.signOut();
         showLogin(err.message || 'Não foi possível validar seu perfil.');
       }
@@ -1713,17 +2012,28 @@
         showLogin('Não foi possível carregar o Firebase. Verifique sua conexão e a configuração do projeto.');
         return;
       }
+
       try {
         if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
         firebaseAuth = firebase.auth();
         firestoreDb = firebase.firestore();
         await firebaseAuth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
+
         await new Promise((resolve) => {
           let firstState = true;
           firebaseAuth.onAuthStateChanged(async (user) => {
             await validateSignedInUser(user);
-            if (firstState) { firstState = false; resolve(); }
-          }, (err) => { showLogin('Erro de autenticação: ' + err.message); if (firstState) { firstState = false; resolve(); } });
+            if (firstState) {
+              firstState = false;
+              resolve();
+            }
+          }, (err) => {
+            showLogin('Erro de autenticação: ' + err.message);
+            if (firstState) {
+              firstState = false;
+              resolve();
+            }
+          });
         });
       } catch (err) {
         console.error('Falha ao inicializar Firebase:', err);
@@ -1736,8 +2046,10 @@
       const email = document.getElementById('loginEmail').value.trim();
       const password = document.getElementById('loginPassword').value;
       const submit = document.getElementById('loginSubmit');
-      submit.disabled = true; submit.textContent = 'Validando...';
+      submit.disabled = true;
+      submit.textContent = 'Validando...';
       setLoginMessage('');
+
       try {
         await firebaseAuth.signInWithEmailAndPassword(email, password);
         document.getElementById('loginPassword').value = '';
@@ -1752,19 +2064,8 @@
         };
         setLoginMessage(messages[err.code] || ('Não foi possível entrar: ' + err.message));
       } finally {
-        submit.disabled = false; submit.textContent = 'Entrar no Phonefix';
-      }
-    }
-
-    function setSyncBadge(online) {
-      const pill = document.getElementById('syncStatusPill');
-      const txt = document.getElementById('syncStatusText');
-      if (online) {
-        pill.classList.add('cloud');
-        txt.textContent = 'Sincronizado (Firebase)';
-      } else {
-        pill.classList.remove('cloud');
-        txt.textContent = 'Modo Local';
+        submit.disabled = false;
+        submit.textContent = 'Entrar no Phonefix';
       }
     }
 
@@ -1773,7 +2074,7 @@
     }
 
     /* =====================================================================
-       5. TAB SWITCHING
+       7. TAB SWITCHING
     ===================================================================== */
     function switchTab(tabId) {
       document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
@@ -1792,7 +2093,7 @@
     }
 
     /* =====================================================================
-       6. STATES & IBGE MUNICIPALITIES AUTOCOMPLETE
+       8. STATES & IBGE MUNICIPALITIES AUTOCOMPLETE
     ===================================================================== */
     function initStateSelect() {
       const sel = document.getElementById('clientState');
@@ -1855,7 +2156,7 @@
     }
 
     /* =====================================================================
-       7. CLIENT AUTOCOMPLETE (FORM & SERVICES FILTER)
+       9. CLIENT AUTOCOMPLETE (FORM & SERVICES FILTER)
     ===================================================================== */
     function getAllKnownClients() {
       const map = new Map();
@@ -1947,7 +2248,7 @@
     }
 
     /* =====================================================================
-       8. BRAND & MODEL AUTOCOMPLETE + QUICK ADD MODAL
+       10. BRAND & MODEL AUTOCOMPLETE + QUICK ADD MODAL
     ===================================================================== */
     function openBrandDropdown() {
       const q = document.getElementById('deviceBrand').value.trim().toLowerCase();
@@ -2090,7 +2391,7 @@
     }
 
     /* =====================================================================
-       9. PHOTOS (UP TO 4 PER SERVICE) & LIGHTBOX
+       11. PHOTOS (UP TO 4 PER SERVICE) & LIGHTBOX
     ===================================================================== */
     function handlePhotoFiles(fileList) {
       if (!fileList || fileList.length === 0) return;
@@ -2170,7 +2471,7 @@
     }
 
     /* =====================================================================
-       10. SERVICE FORM: SAVE, CLEAR, EDIT & INDIVIDUAL WHATSAPP
+       12. SERVICE FORM: SAVE, CLEAR, EDIT & INDIVIDUAL WHATSAPP
     ===================================================================== */
     function setDefaultDateAndTime() {
       const now = new Date();
@@ -2357,7 +2658,7 @@
     }
 
     /* =====================================================================
-       11. SERVICES TAB: CLIENT AUTOCOMPLETE, OPEN WHATSAPP REPORT & LIST
+       13. SERVICES TAB: CLIENT AUTOCOMPLETE, OPEN WHATSAPP REPORT & SETTLEMENT
     ===================================================================== */
     function openServiceClientFilterDropdown() {
       const input = document.getElementById('clientFilterInput');
@@ -2538,8 +2839,15 @@
 
       const openIds = new Set(openList.map((s) => s.id));
       const updatedOld = [];
+      let remainingAllocationCents = paidNowCents;
       servicesData.forEach((s) => {
         if (openIds.has(s.id)) {
+          const origVal = Number(s.serviceValueCents) || 0;
+          const allocatedCents = Math.min(origVal, remainingAllocationCents);
+          remainingAllocationCents = Math.max(0, remainingAllocationCents - allocatedCents);
+          s.originalServiceValueCents = origVal;
+          s.serviceValueCents = allocatedCents;
+          s.settledByPartialAbatement = true;
           s.paymentStatus = 'Pago';
           s.updatedAt = nowTs;
           updatedOld.push(s);
@@ -2552,7 +2860,7 @@
         oldSummaryList,
         `Total anterior: ${formatCentsAsCurrency(totalOpenCents)}`,
         `Valor abatido: ${formatCentsAsCurrency(paidNowCents)}`,
-        `Restante: ${formatCentsAsCurrency(remainingCents)}`
+        `Restante em aberto: ${formatCentsAsCurrency(remainingCents)}`
       ].join('\n');
 
       const remainderRecord = {
@@ -2571,6 +2879,7 @@
         partValueCents: 0,
         paymentStatus: 'Não Pago',
         notes: remainderNotes,
+        isPartialRemainder: true,
         photos: [],
         createdAt: nowTs,
         updatedAt: nowTs
@@ -2657,7 +2966,6 @@
         `*Total em Aberto:* ${formatCentsAsCurrency(totalCents)}`
       ].join('\n');
 
-      // Find client phone when sending for a specific customer
       let targetPhone = '';
       if (queriedClient) {
         const known = getAllKnownClients().find((c) => c.name.toLowerCase().includes(queriedClient.toLowerCase()));
@@ -2721,7 +3029,9 @@
 
         const card = document.createElement('div');
         card.className = 'service-card';
-        const formattedNotesHtml = s.notes ? escapeHtml(s.notes).replace(/\n/g, '<br>') : '';
+        const isPartialCard = Boolean(s.isPartialRemainder) || s.deviceModel === 'Saldo Restante' || (s.notes && s.notes.includes('Relação anterior:'));
+        const cleanNotes = (s.notes || '').replace(/^Informações de abatimento\n?/i, '').replace(/^Data \/ Hora:.*\n?/im, '');
+        const formattedNotesHtml = cleanNotes ? escapeHtml(cleanNotes).replace(/\n/g, '<br>') : '';
         card.innerHTML = `
           <div class="service-card-top">
             <div>
@@ -2732,9 +3042,10 @@
           </div>
 
           <div class="service-details-grid">
+            ${isPartialCard ? `<div style="font-weight:800; color:var(--bg-tech); margin-bottom:2px;">Informações de abatimento</div>` : ''}
             <div><strong>Data / Hora:</strong> ${escapeHtml(dateBr)}${s.time ? ' às ' + escapeHtml(s.time) : ''}</div>
-            <div><strong>Aparelho:</strong> ${escapeHtml(deviceLabel)}</div>
-            ${s.notes ? `<div><strong>Reparo / Obs.:</strong><br>${formattedNotesHtml}</div>` : ''}
+            ${!isPartialCard ? `<div><strong>Aparelho:</strong> ${escapeHtml(deviceLabel)}</div>` : ''}
+            ${cleanNotes ? `<div>${isPartialCard ? '' : '<strong>Reparo / Obs.:</strong><br>'}${formattedNotesHtml}</div>` : ''}
             <div class="service-value-highlight">Valor: ${valStr}<span style="font-size:0.78rem; font-weight:600; color:var(--text-muted);">${partStr}</span></div>
           </div>
 
@@ -2766,7 +3077,7 @@
     }
 
     /* =====================================================================
-       12. PAYMENT TAB: FINANCIAL REPORT, EXPENSES & LEDGER
+       14. PAYMENT TAB: FINANCIAL REPORT, EXPENSES & LEDGER
     ===================================================================== */
     async function addExpenseRecord() {
       const desc = document.getElementById('expenseDescription').value.trim();
@@ -2921,7 +3232,7 @@
     }
 
     /* =====================================================================
-       13. INITIALIZATION & GLOBAL LISTENERS
+       15. INITIALIZATION & GLOBAL LISTENERS
     ===================================================================== */
     document.addEventListener('DOMContentLoaded', async () => {
       loadFromLocalStorage();
@@ -2985,6 +3296,7 @@
         }
       });
 
+      updateNetworkSyncStatus();
       updateServicesCountBadge();
       renderServicesTab();
       renderPaymentTab();
