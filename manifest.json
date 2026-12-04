@@ -7,8 +7,8 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#050811",
-  "theme_color": "#050811",
+  "background_color": "#103090",
+  "theme_color": "#7ffffc",
   "icons": [
     {
       "src": "./icon-512.png",
@@ -23,13 +23,8 @@
       "purpose": "maskable"
     }
   ],
-  "screenshots": [
-    {
-      "src": "./screenshots/mobile-home.png",
-      "sizes": "540x720",
-      "type": "image/png",
-      "form_factor": "narrow",
-      "label": "Painel principal da PHONEFIX no telemóvel"
-    }
+  "lang": "pt",
+  "categories": [
+    "finance"
   ]
 }
