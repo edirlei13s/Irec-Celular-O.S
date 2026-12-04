@@ -7,7 +7,7 @@
 <link rel="manifest" href="manifest.json">
 <script>
   if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => navigator.serviceWorker.register('sw.js'));
+    window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
   }
 </script>
   <meta charset="UTF-8" />
@@ -275,7 +275,6 @@
       margin-top: 2px;
     }
 
-    /* Dynamic Network & Sync Status Pill */
     .sync-status-pill {
       display: inline-flex;
       align-items: center;
@@ -435,7 +434,6 @@
       gap: 8px;
     }
 
-    /* Single-column vertical list for all form fields */
     .vertical-field-list {
       display: grid;
       grid-template-columns: 1fr;
@@ -500,7 +498,6 @@
       resize: vertical;
     }
 
-    /* Fixed "R$" prefix input wrapper */
     .currency-field-wrap {
       display: flex;
       align-items: stretch;
@@ -1156,7 +1153,6 @@
       <div class="header-top-row">
         <div class="brand-lockup">
           <div class="brand-emblem-box" aria-hidden="true">
-            <!-- Phonefix Official Emblem SVG: tilted white-outlined smartphone + central padlock + royal-to-cyan orbital swoosh -->
             <svg width="48" height="48" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
               <defs>
                 <linearGradient id="pfOrbitMain" x1="8" y1="22" x2="72" y2="54" gradientUnits="userSpaceOnUse">
@@ -1172,9 +1168,7 @@
                   </feMerge>
                 </filter>
               </defs>
-              <!-- Back arc of orbital ring -->
               <path d="M18 32C28 24 49 21 61 25" stroke="url(#pfOrbitMain)" stroke-width="3.6" stroke-linecap="round" opacity="0.45"/>
-              <!-- Tilted smartphone with white outline and central white padlock -->
               <g transform="translate(40 39) rotate(16)">
                 <rect x="-15.5" y="-24.5" width="31" height="49" rx="6" fill="#061026" stroke="#F8FAFC" stroke-width="2.6"/>
                 <line x1="-4.5" y1="-20" x2="4.5" y2="-20" stroke="#F8FAFC" stroke-width="2" stroke-linecap="round"/>
@@ -1183,7 +1177,6 @@
                 <circle cx="0" cy="2.2" r="1.3" fill="#061026"/>
                 <path d="M0 2.5V5" stroke="#061026" stroke-width="1.5" stroke-linecap="round"/>
               </g>
-              <!-- Front sweeping tapered orbital swoosh -->
               <path d="M16 33C8 38 9 47 21 51C34 55 56 49 66 39C72 33 69 27 60 25" stroke="url(#pfOrbitMain)" stroke-width="4.8" stroke-linecap="round" fill="none" filter="url(#pfGlow)"/>
             </svg>
           </div>
@@ -1234,19 +1227,16 @@
           </div>
 
           <div class="vertical-field-list">
-            <!-- 1. Data -->
             <div class="field-item">
               <label class="field-label" for="serviceDate">Data <span class="req-star">*</span></label>
               <input type="date" id="serviceDate" required />
             </div>
 
-            <!-- 2. Hora -->
             <div class="field-item">
               <label class="field-label" for="serviceTime">Hora <span class="req-star">*</span></label>
               <input type="time" id="serviceTime" required />
             </div>
 
-            <!-- 3. Nome do Cliente (Autocomplete) -->
             <div class="field-item">
               <label class="field-label" for="clientName">Nome do Cliente <span class="req-star">*</span></label>
               <div class="autocomplete-box" id="clientAutocompleteBox">
@@ -1255,31 +1245,26 @@
               </div>
             </div>
 
-            <!-- 4. Telefone / WhatsApp -->
             <div class="field-item">
               <label class="field-label" for="clientPhone">Telefone / WhatsApp</label>
               <input type="tel" id="clientPhone" placeholder="(74) 99999-9999" maxlength="16" />
             </div>
 
-            <!-- 5. CPF -->
             <div class="field-item">
               <label class="field-label" for="clientCpf">CPF <span class="optional-tag">(Opcional)</span></label>
               <input type="text" id="clientCpf" placeholder="000.000.000-00" maxlength="14" />
             </div>
 
-            <!-- 6. Endereço -->
             <div class="field-item">
               <label class="field-label" for="clientAddress">Endereço</label>
               <input type="text" id="clientAddress" placeholder="Rua, número, bairro..." />
             </div>
 
-            <!-- 7. Estado (UF) -->
             <div class="field-item">
               <label class="field-label" for="clientState">Estado (UF)</label>
               <select id="clientState"></select>
             </div>
 
-            <!-- 8. Município (Autocomplete / IBGE) -->
             <div class="field-item">
               <label class="field-label" for="clientCity">Município</label>
               <div class="autocomplete-box" id="cityAutocompleteBox">
@@ -1288,7 +1273,6 @@
               </div>
             </div>
 
-            <!-- 9. Marca do Aparelho (Autocomplete + Salvamento Automático) -->
             <div class="field-item">
               <label class="field-label" for="deviceBrand">
                 Marca do Aparelho
@@ -1300,7 +1284,6 @@
               </div>
             </div>
 
-            <!-- 10. Modelo do Aparelho (Autocomplete + Salvamento Automático + Botão Único de Alteração) -->
             <div class="field-item">
               <label class="field-label" for="deviceModel">
                 Modelo do Aparelho
@@ -1317,7 +1300,6 @@
               </div>
             </div>
 
-            <!-- 11. Valor do Serviço (Fixed R$ + Centavo Mask 0,00) -->
             <div class="field-item">
               <label class="field-label" for="serviceValue">
                 Valor do Serviço <span class="req-star">*</span>
@@ -1329,7 +1311,6 @@
               </div>
             </div>
 
-            <!-- 12. Valor da Peça (Optional, Fixed R$ + Centavo Mask 0,00) -->
             <div class="field-item">
               <label class="field-label" for="partValue">
                 Valor da Peça <span class="optional-tag">(Opcional — entra nas saídas)</span>
@@ -1340,7 +1321,6 @@
               </div>
             </div>
 
-            <!-- 13. Situação do Pagamento -->
             <div class="field-item">
               <label class="field-label" for="paymentStatus">Situação do Pagamento</label>
               <select id="paymentStatus">
@@ -1349,13 +1329,11 @@
               </select>
             </div>
 
-            <!-- 14. Reparo Executado / Observações -->
             <div class="field-item">
               <label class="field-label" for="serviceNotes">Reparo Executado / Observações</label>
               <textarea id="serviceNotes" placeholder="Descreva o reparo realizado, desbloqueio, troca de peça ou observações..."></textarea>
             </div>
 
-            <!-- 15. Fotos do Serviço (Até 4 fotos) -->
             <div class="field-item">
               <label class="field-label">
                 Fotos do Serviço <span class="optional-tag" id="photoCounterLabel">(0/4 fotos)</span>
@@ -1398,7 +1376,6 @@
         </div>
 
         <div class="vertical-field-list">
-          <!-- Filtrar por Cliente com Autocomplete em Tempo Real -->
           <div class="field-item">
             <label class="field-label" for="clientFilterInput">Filtrar por Cliente</label>
             <div class="autocomplete-box" id="serviceClientFilterBox">
@@ -1418,7 +1395,6 @@
               <div class="autocomplete-dropdown" id="serviceClientDropdown"></div>
             </div>
 
-            <!-- Barra Em Aberto com 3 ações -->
             <div class="client-open-report-bar" id="clientOpenReportBar">
               <div class="open-report-meta">
                 <span class="open-report-title" id="openReportTitle">Relatório em Aberto — Todos os Clientes</span>
@@ -1438,7 +1414,6 @@
             </div>
           </div>
 
-          <!-- Busca Geral -->
           <div class="field-item">
             <label class="field-label" for="servicesTextSearch">Buscar por Aparelho, Modelo ou Serviço</label>
             <input
@@ -1450,7 +1425,6 @@
           </div>
         </div>
 
-        <!-- Filtros rápidos de pagamento -->
         <div class="status-pills-row">
           <button type="button" class="filter-pill active" id="pillAll" onclick="setPaymentFilter('ALL')">Todos</button>
           <button type="button" class="filter-pill" id="pillUnpaid" onclick="setPaymentFilter('Não Pago')">Não Pagos</button>
@@ -1463,7 +1437,6 @@
 
     <!-- ==================== TAB 3: PAGAMENTO ==================== -->
     <section id="tab-payment" class="tab-section">
-      <!-- Filtro de Período do Relatório Financeiro (Semanal, Mensal, Total) -->
       <div class="card" style="padding: 14px 16px;">
         <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
           <span style="font-size:0.86rem; font-weight:800; color:var(--bg-tech);">Período do Relatório</span>
@@ -1478,7 +1451,6 @@
         </div>
       </div>
 
-      <!-- Resumo Financeiro -->
       <div class="finance-summary-grid">
         <div class="finance-stat-card">
           <div class="finance-stat-label">Entradas (Serviços Pagos)</div>
@@ -1498,7 +1470,6 @@
         </div>
       </div>
 
-      <!-- Registrar Saída / Despesa -->
       <div class="card">
         <div class="card-title-row">
           <h2 class="card-heading">Registrar Saída / Despesa</h2>
@@ -1528,7 +1499,6 @@
         </div>
       </div>
 
-      <!-- Extrato Geral Unificado -->
       <div class="card">
         <div class="card-title-row">
           <h2 class="card-heading">Extrato Geral de Entradas e Saídas</h2>
@@ -1680,7 +1650,1342 @@
     let activeFinancePeriod = 'TOTAL';
     let selectedClientFilterName = '';
     let firestoreDb = null;
-// ... existing code ... -->
+    let firebaseAuth = null;
+
+    /* =====================================================================
+       3. UTILITIES, CURRENCY MASKS & TOASTS
+    ===================================================================== */
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function normalizeText(str) {
+      return String(str || '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .trim();
+    }
+
+    function showToast(message) {
+      const stack = document.getElementById('toastStack');
+      if (!stack) return;
+      const el = document.createElement('div');
+      el.className = 'toast-msg';
+      el.textContent = message;
+      stack.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => el.remove(), 260);
+      }, 2400);
+    }
+
+    function formatCentsAsInput(cents) {
+      const safe = Math.max(0, Math.round(Number(cents) || 0));
+      const reais = Math.floor(safe / 100);
+      const centavos = String(safe % 100).padStart(2, '0');
+      const reaisFormatted = reais.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      return `${reaisFormatted},${centavos}`;
+    }
+
+    function formatCentsAsCurrency(cents) {
+      const num = (Number(cents) || 0) / 100;
+      return num.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function parseBRLInputToCents(raw) {
+      const digits = String(raw || '').replace(/\D/g, '');
+      return digits ? parseInt(digits, 10) : 0;
+    }
+
+    function attachCentavoMask(inputEl) {
+      if (!inputEl) return;
+      inputEl.addEventListener('input', () => {
+        inputEl.value = formatCentsAsInput(parseBRLInputToCents(inputEl.value));
+      });
+      inputEl.addEventListener('focus', () => {
+        setTimeout(() => {
+          const len = inputEl.value.length;
+          inputEl.setSelectionRange(len, len);
+        }, 0);
+      });
+    }
+
+    function maskPhoneInput(value) {
+      const d = String(value || '').replace(/\D/g, '').slice(0, 11);
+      if (d.length === 0) return '';
+      if (d.length <= 2) return `(${d}`;
+      if (d.length <= 6) return `(${d.slice(0, 2)}) ${d.slice(2)}`;
+      if (d.length <= 10) return `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}`;
+      return `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`;
+    }
+
+    function maskCpfInput(value) {
+      const d = String(value || '').replace(/\D/g, '').slice(0, 11);
+      if (d.length <= 3) return d;
+      if (d.length <= 6) return `${d.slice(0, 3)}.${d.slice(3)}`;
+      if (d.length <= 9) return `${d.slice(0, 3)}.${d.slice(3, 6)}.${d.slice(6)}`;
+      return `${d.slice(0, 3)}.${d.slice(3, 6)}.${d.slice(6, 9)}-${d.slice(9)}`;
+    }
+
+    /* =====================================================================
+       4. LOCAL STORAGE & FIREBASE AUTH / FIRESTORE SYNC
+    ===================================================================== */
+    function setSyncStatus(state, label) {
+      const pill = document.getElementById('syncStatusPill');
+      const textEl = document.getElementById('syncStatusText');
+      if (!pill || !textEl) return;
+      pill.classList.remove('online', 'syncing', 'offline');
+      pill.classList.add(state);
+      textEl.textContent = label;
+    }
+
+    function refreshNetworkSyncStatus() {
+      if (!navigator.onLine) {
+        setSyncStatus('offline', 'Offline (Local)');
+      } else if (firestoreDb && firebaseAuth && firebaseAuth.currentUser) {
+        setSyncStatus('online', 'Sincronizado');
+      } else {
+        setSyncStatus('syncing', 'Local / Aguardando');
+      }
+    }
+
+    window.addEventListener('online', async () => {
+      refreshNetworkSyncStatus();
+      if (firestoreDb && firebaseAuth && firebaseAuth.currentUser) {
+        await pushAllLocalToCloud();
+      }
+    });
+
+    window.addEventListener('offline', () => {
+      refreshNetworkSyncStatus();
+    });
+
+    function loadFromLocalStorage() {
+      try {
+        const s = JSON.parse(localStorage.getItem(STORAGE_KEYS.SERVICES) || '[]');
+        servicesData = Array.isArray(s) ? s : [];
+      } catch (_) { servicesData = []; }
+
+      try {
+        const c = JSON.parse(localStorage.getItem(STORAGE_KEYS.CLIENTS) || '[]');
+        clientsData = Array.isArray(c) ? c : [];
+      } catch (_) { clientsData = []; }
+
+      try {
+        const cat = JSON.parse(localStorage.getItem(STORAGE_KEYS.CATALOG) || 'null');
+        catalogData = (cat && typeof cat === 'object') ? cat : JSON.parse(JSON.stringify(DEFAULT_CATALOG));
+      } catch (_) {
+        catalogData = JSON.parse(JSON.stringify(DEFAULT_CATALOG));
+      }
+
+      try {
+        const e = JSON.parse(localStorage.getItem(STORAGE_KEYS.EXPENSES) || '[]');
+        expensesData = Array.isArray(e) ? e : [];
+      } catch (_) { expensesData = []; }
+    }
+
+    function persistAllLocal() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.SERVICES, JSON.stringify(servicesData));
+        localStorage.setItem(STORAGE_KEYS.CLIENTS, JSON.stringify(clientsData));
+        localStorage.setItem(STORAGE_KEYS.CATALOG, JSON.stringify(catalogData));
+        localStorage.setItem(STORAGE_KEYS.EXPENSES, JSON.stringify(expensesData));
+      } catch (err) {
+        console.warn('Erro ao salvar no localStorage:', err);
+      }
+    }
+
+    async function syncCollectionToCloud(colName, docs) {
+      if (!firestoreDb || !firebaseAuth || !firebaseAuth.currentUser || !navigator.onLine) {
+        refreshNetworkSyncStatus();
+        return;
+      }
+      setSyncStatus('syncing', 'Sincronizando...');
+      try {
+        const list = Array.isArray(docs) ? docs : [docs];
+        for (const item of list) {
+          if (!item || !item.id) continue;
+          await firestoreDb.collection(colName).doc(String(item.id)).set(item, { merge: true });
+        }
+        setSyncStatus('online', 'Sincronizado');
+      } catch (err) {
+        console.warn(`Erro ao sincronizar ${colName}:`, err);
+        setSyncStatus('offline', 'Erro Sync (Local)');
+      }
+    }
+
+    async function syncCatalogToCloud() {
+      if (!firestoreDb || !firebaseAuth || !firebaseAuth.currentUser || !navigator.onLine) {
+        refreshNetworkSyncStatus();
+        return;
+      }
+      setSyncStatus('syncing', 'Sincronizando...');
+      try {
+        await firestoreDb.collection('catalog').doc('main').set({ brands: catalogData, updatedAt: Date.now() }, { merge: true });
+        setSyncStatus('online', 'Sincronizado');
+      } catch (err) {
+        console.warn('Erro ao sincronizar catálogo:', err);
+        setSyncStatus('offline', 'Erro Sync (Local)');
+      }
+    }
+
+    async function deleteDocFromCloud(colName, docId) {
+      if (!firestoreDb || !firebaseAuth || !firebaseAuth.currentUser || !navigator.onLine) return;
+      try {
+        await firestoreDb.collection(colName).doc(String(docId)).delete();
+      } catch (err) {
+        console.warn(`Erro ao excluir ${colName}/${docId}:`, err);
+      }
+    }
+
+    async function pushAllLocalToCloud() {
+      if (!firestoreDb || !firebaseAuth || !firebaseAuth.currentUser || !navigator.onLine) return;
+      setSyncStatus('syncing', 'Sincronizando...');
+      try {
+        for (const s of servicesData) {
+          if (s && s.id) await firestoreDb.collection('services').doc(String(s.id)).set(s, { merge: true });
+        }
+        for (const c of clientsData) {
+          if (c && c.id) await firestoreDb.collection('clients').doc(String(c.id)).set(c, { merge: true });
+        }
+        for (const e of expensesData) {
+          if (e && e.id) await firestoreDb.collection('expenses').doc(String(e.id)).set(e, { merge: true });
+        }
+        await firestoreDb.collection('catalog').doc('main').set({ brands: catalogData, updatedAt: Date.now() }, { merge: true });
+        setSyncStatus('online', 'Sincronizado');
+      } catch (err) {
+        console.warn('Erro no push inicial:', err);
+        setSyncStatus('offline', 'Erro Sync (Local)');
+      }
+    }
+
+    async function pullAllFromCloud() {
+      if (!firestoreDb || !firebaseAuth || !firebaseAuth.currentUser || !navigator.onLine) return;
+      setSyncStatus('syncing', 'Baixando dados...');
+      try {
+        const [sSnap, cSnap, eSnap, catDoc] = await Promise.all([
+          firestoreDb.collection('services').get(),
+          firestoreDb.collection('clients').get(),
+          firestoreDb.collection('expenses').get(),
+          firestoreDb.collection('catalog').doc('main').get()
+        ]);
+
+        if (!sSnap.empty) {
+          servicesData = sSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        }
+        if (!cSnap.empty) {
+          clientsData = cSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        }
+        if (!eSnap.empty) {
+          expensesData = eSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        }
+        if (catDoc.exists && catDoc.data() && catDoc.data().brands) {
+          catalogData = { ...DEFAULT_CATALOG, ...catDoc.data().brands };
+        }
+
+        persistAllLocal();
+        updateServicesCountBadge();
+        renderServicesTab();
+        renderPaymentTab();
+        setSyncStatus('online', 'Sincronizado');
+      } catch (err) {
+        console.warn('Erro ao baixar dados:', err);
+        setSyncStatus('offline', 'Modo Local');
+      }
+    }
+
+    async function handlePhonefixLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value.trim();
+      const pass = document.getElementById('loginPassword').value;
+      const msgEl = document.getElementById('loginMessage');
+      const btn = document.getElementById('loginSubmit');
+      msgEl.textContent = '';
+
+      if (!firebaseAuth) {
+        document.body.classList.add('authenticated');
+        refreshNetworkSyncStatus();
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Entrando...';
+      try {
+        await firebaseAuth.signInWithEmailAndPassword(email, pass);
+        document.body.classList.add('authenticated');
+        await pullAllFromCloud();
+        refreshNetworkSyncStatus();
+      } catch (err) {
+        msgEl.textContent = 'E-mail ou senha inválidos.';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Entrar no Phonefix';
+      }
+    }
+
+    async function phonefixSignOut() {
+      try {
+        if (firebaseAuth) await firebaseAuth.signOut();
+      } catch (_) {}
+      document.body.classList.remove('authenticated');
+      document.getElementById('loginPassword').value = '';
+    }
+
+    async function initFirebaseIfConfigured() {
+      if (!window.firebase || !FIREBASE_CONFIG.apiKey) {
+        document.body.classList.add('authenticated');
+        refreshNetworkSyncStatus();
+        return;
+      }
+      try {
+        if (!firebase.apps.length) {
+          firebase.initializeApp(FIREBASE_CONFIG);
+        }
+        firebaseAuth = firebase.auth();
+        firestoreDb = firebase.firestore();
+
+        firebaseAuth.onAuthStateChanged(async (user) => {
+          if (user) {
+            document.body.classList.add('authenticated');
+            await pullAllFromCloud();
+            refreshNetworkSyncStatus();
+          } else {
+            document.body.classList.remove('authenticated');
+            refreshNetworkSyncStatus();
+          }
+        });
+      } catch (err) {
+        console.warn('Firebase não inicializado:', err);
+        document.body.classList.add('authenticated');
+        refreshNetworkSyncStatus();
+      }
+    }
+
+    /* =====================================================================
+       5. TABS & FORM DEFAULTS
+    ===================================================================== */
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-section').forEach((sec) => {
+        sec.classList.toggle('active', sec.id === tabId);
+      });
+      document.getElementById('tabBtnNew').classList.toggle('active', tabId === 'tab-new');
+      document.getElementById('tabBtnServices').classList.toggle('active', tabId === 'tab-services');
+      document.getElementById('tabBtnPayment').classList.toggle('active', tabId === 'tab-payment');
+
+      if (tabId === 'tab-services') renderServicesTab();
+      if (tabId === 'tab-payment') renderPaymentTab();
+    }
+
+    function setDefaultDateAndTime() {
+      const now = new Date();
+      const yyyy = now.getFullYear();
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const dd = String(now.getDate()).padStart(2, '0');
+      const hh = String(now.getHours()).padStart(2, '0');
+      const min = String(now.getMinutes()).padStart(2, '0');
+      document.getElementById('serviceDate').value = `${yyyy}-${mm}-${dd}`;
+      document.getElementById('serviceTime').value = `${hh}:${min}`;
+    }
+
+    function updateServicesCountBadge() {
+      const el = document.getElementById('servicesCountBadge');
+      if (el) el.textContent = String(servicesData.length);
+    }
+
+    /* =====================================================================
+       6. STATES & CITIES (IBGE + AUTOCOMPLETE)
+    ===================================================================== */
+    function initStateSelect() {
+      const sel = document.getElementById('clientState');
+      sel.innerHTML = '';
+      BRAZIL_STATES.forEach((st) => {
+        const opt = document.createElement('option');
+        opt.value = st.uf;
+        opt.textContent = `${st.uf} — ${st.name}`;
+        sel.appendChild(opt);
+      });
+      sel.value = 'BA';
+      sel.addEventListener('change', async () => {
+        await fetchCitiesForUF(sel.value);
+      });
+    }
+
+    async function fetchCitiesForUF(uf) {
+      if (ibgeCitiesCache[uf]) return ibgeCitiesCache[uf];
+      try {
+        const res = await fetch(`https://servicodados.ibge.gov.br/api/v1/localidades/estados/${uf}/municipios`);
+        if (res.ok) {
+          const data = await res.json();
+          const names = data.map((m) => m.nome).sort((a, b) => a.localeCompare(b, 'pt-BR'));
+          ibgeCitiesCache[uf] = names;
+          return names;
+        }
+      } catch (_) {}
+      const fallback = uf === 'BA' ? BAHIA_CITIES_FALLBACK : [];
+      ibgeCitiesCache[uf] = fallback;
+      return fallback;
+    }
+
+    async function openCityDropdown() {
+      const uf = document.getElementById('clientState').value || 'BA';
+      const input = document.getElementById('clientCity');
+      const dd = document.getElementById('cityDropdown');
+      const cities = await fetchCitiesForUF(uf);
+      const q = normalizeText(input.value);
+
+      const matches = cities
+        .filter((c) => !q || normalizeText(c).includes(q))
+        .slice(0, 30);
+
+      if (matches.length === 0) {
+        dd.classList.remove('open');
+        return;
+      }
+
+      dd.innerHTML = '';
+      matches.forEach((city) => {
+        const item = document.createElement('div');
+        item.className = 'autocomplete-option';
+        item.innerHTML = `<span class="autocomplete-opt-main">${escapeHtml(city)}</span><span class="autocomplete-opt-sub">${escapeHtml(uf)}</span>`;
+        item.addEventListener('click', () => {
+          input.value = city;
+          dd.classList.remove('open');
+        });
+        dd.appendChild(item);
+      });
+      dd.classList.add('open');
+    }
+
+    /* =====================================================================
+       7. CLIENT AUTOCOMPLETE & REGISTRY
+    ===================================================================== */
+    function upsertClientRegistry({ name, phone, cpf, address, state, city }) {
+      const cleanName = String(name || '').trim();
+      if (!cleanName) return;
+      const norm = normalizeText(cleanName);
+      const existing = clientsData.find((c) => normalizeText(c.name) === norm);
+
+      if (existing) {
+        existing.name = cleanName;
+        if (phone) existing.phone = phone;
+        if (cpf) existing.cpf = cpf;
+        if (address) existing.address = address;
+        if (state) existing.state = state;
+        if (city) existing.city = city;
+        existing.updatedAt = Date.now();
+        return existing;
+      }
+
+      const newClient = {
+        id: 'cli_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        name: cleanName,
+        phone: phone || '',
+        cpf: cpf || '',
+        address: address || '',
+        state: state || 'BA',
+        city: city || '',
+        createdAt: Date.now()
+      };
+      clientsData.unshift(newClient);
+      return newClient;
+    }
+
+    function openFormClientDropdown() {
+      const input = document.getElementById('clientName');
+      const dd = document.getElementById('clientDropdown');
+      const q = normalizeText(input.value);
+
+      const matches = clientsData
+        .filter((c) => !q || normalizeText(c.name).includes(q) || normalizeText(c.phone).includes(q))
+        .slice(0, 15);
+
+      if (matches.length === 0) {
+        dd.classList.remove('open');
+        return;
+      }
+
+      dd.innerHTML = '';
+      matches.forEach((c) => {
+        const item = document.createElement('div');
+        item.className = 'autocomplete-option';
+        item.innerHTML = `
+          <div>
+            <div class="autocomplete-opt-main">${escapeHtml(c.name)}</div>
+            <div class="autocomplete-opt-sub">${escapeHtml(c.phone || c.city || '')}</div>
+          </div>
+          <span class="autocomplete-opt-pill">Cliente</span>
+        `;
+        item.addEventListener('click', () => {
+          input.value = c.name;
+          if (c.phone) document.getElementById('clientPhone').value = maskPhoneInput(c.phone);
+          if (c.cpf) document.getElementById('clientCpf').value = maskCpfInput(c.cpf);
+          if (c.address) document.getElementById('clientAddress').value = c.address;
+          if (c.state) document.getElementById('clientState').value = c.state;
+          if (c.city) document.getElementById('clientCity').value = c.city;
+          dd.classList.remove('open');
+        });
+        dd.appendChild(item);
+      });
+      dd.classList.add('open');
+    }
+
+    /* =====================================================================
+       8. DEVICE CATALOG (AUTOCOMPLETE, AUTO-SAVE & EDIT MODAL)
+    ===================================================================== */
+    function autoSaveBrandAndModel(rawBrand, rawModel, syncCloud = false) {
+      const brand = String(rawBrand || '').trim();
+      const model = String(rawModel || '').trim();
+      if (!brand && !model) return;
+
+      let changed = false;
+      if (brand) {
+        const existingKey = Object.keys(catalogData).find((k) => normalizeText(k) === normalizeText(brand));
+        const key = existingKey || brand;
+        if (!catalogData[key]) {
+          catalogData[key] = [];
+          changed = true;
+        }
+        if (model) {
+          const existsModel = catalogData[key].some((m) => normalizeText(m) === normalizeText(model));
+          if (!existsModel) {
+            catalogData[key].push(model);
+            catalogData[key].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+            changed = true;
+          }
+        }
+      }
+
+      if (changed) {
+        persistAllLocal();
+        if (syncCloud) syncCatalogToCloud();
+      }
+    }
+
+    function openBrandDropdown() {
+      const input = document.getElementById('deviceBrand');
+      const dd = document.getElementById('brandDropdown');
+      const q = normalizeText(input.value);
+      const brands = Object.keys(catalogData).sort((a, b) => a.localeCompare(b, 'pt-BR'));
+      const matches = brands.filter((b) => !q || normalizeText(b).includes(q));
+
+      if (matches.length === 0) {
+        dd.classList.remove('open');
+        return;
+      }
+
+      dd.innerHTML = '';
+      matches.forEach((brand) => {
+        const item = document.createElement('div');
+        item.className = 'autocomplete-option';
+        item.innerHTML = `<span class="autocomplete-opt-main">${escapeHtml(brand)}</span><span class="autocomplete-opt-sub">${(catalogData[brand] || []).length} modelos</span>`;
+        item.addEventListener('click', () => {
+          input.value = brand;
+          dd.classList.remove('open');
+        });
+        dd.appendChild(item);
+      });
+      dd.classList.add('open');
+    }
+
+    function openModelDropdown() {
+      const brandVal = document.getElementById('deviceBrand').value.trim();
+      const input = document.getElementById('deviceModel');
+      const dd = document.getElementById('modelDropdown');
+      const q = normalizeText(input.value);
+
+      let models = [];
+      if (brandVal) {
+        const key = Object.keys(catalogData).find((k) => normalizeText(k) === normalizeText(brandVal));
+        if (key && Array.isArray(catalogData[key])) {
+          models = catalogData[key];
+        }
+      }
+      if (models.length === 0) {
+        models = Object.values(catalogData).flat();
+      }
+
+      const uniqueModels = [...new Set(models)].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+      const matches = uniqueModels.filter((m) => !q || normalizeText(m).includes(q)).slice(0, 30);
+
+      if (matches.length === 0) {
+        dd.classList.remove('open');
+        return;
+      }
+
+      dd.innerHTML = '';
+      matches.forEach((model) => {
+        const item = document.createElement('div');
+        item.className = 'autocomplete-option';
+        item.innerHTML = `<span class="autocomplete-opt-main">${escapeHtml(model)}</span>`;
+        item.addEventListener('click', () => {
+          input.value = model;
+          dd.classList.remove('open');
+        });
+        dd.appendChild(item);
+      });
+      dd.classList.add('open');
+    }
+
+    function openEditCatalogModal() {
+      const typeSel = document.getElementById('editCatalogTargetType');
+      const currentBrand = document.getElementById('deviceBrand').value.trim();
+      const currentModel = document.getElementById('deviceModel').value.trim();
+
+      typeSel.value = currentModel ? 'model' : 'brand';
+      populateEditCatalogBrands(currentBrand);
+      onEditCatalogTypeChange(currentModel);
+      document.getElementById('editCatalogModal').classList.add('open');
+    }
+
+    function closeEditCatalogModal() {
+      document.getElementById('editCatalogModal').classList.remove('open');
+    }
+
+    function populateEditCatalogBrands(preferredBrand = '') {
+      const brandSel = document.getElementById('editCatalogBrandSelect');
+      const brands = Object.keys(catalogData).sort((a, b) => a.localeCompare(b, 'pt-BR'));
+      brandSel.innerHTML = '';
+      brands.forEach((b) => {
+        const opt = document.createElement('option');
+        opt.value = b;
+        opt.textContent = b;
+        brandSel.appendChild(opt);
+      });
+      if (preferredBrand && brands.includes(preferredBrand)) {
+        brandSel.value = preferredBrand;
+      }
+    }
+
+    function onEditCatalogTypeChange(preferredModel = '') {
+      const targetType = document.getElementById('editCatalogTargetType').value;
+      const modelGroup = document.getElementById('editCatalogModelSelectGroup');
+      if (targetType === 'model') {
+        modelGroup.style.display = 'flex';
+        populateEditCatalogModels(preferredModel);
+      } else {
+        modelGroup.style.display = 'none';
+        document.getElementById('editCatalogNewNameInput').value = document.getElementById('editCatalogBrandSelect').value || '';
+      }
+    }
+
+    function populateEditCatalogModels(preferredModel = '') {
+      const brand = document.getElementById('editCatalogBrandSelect').value;
+      const modelSel = document.getElementById('editCatalogModelSelect');
+      const models = (catalogData[brand] || []).slice().sort((a, b) => a.localeCompare(b, 'pt-BR'));
+      modelSel.innerHTML = '';
+      models.forEach((m) => {
+        const opt = document.createElement('option');
+        opt.value = m;
+        opt.textContent = m;
+        modelSel.appendChild(opt);
+      });
+      if (preferredModel && models.includes(preferredModel)) {
+        modelSel.value = preferredModel;
+      }
+      syncEditCatalogNewNameInput();
+    }
+
+    function syncEditCatalogNewNameInput() {
+      const targetType = document.getElementById('editCatalogTargetType').value;
+      if (targetType === 'model') {
+        document.getElementById('editCatalogNewNameInput').value = document.getElementById('editCatalogModelSelect').value || '';
+      } else {
+        document.getElementById('editCatalogNewNameInput').value = document.getElementById('editCatalogBrandSelect').value || '';
+      }
+    }
+
+    async function confirmEditCatalogEntry() {
+      const targetType = document.getElementById('editCatalogTargetType').value;
+      const brand = document.getElementById('editCatalogBrandSelect').value;
+      const newName = document.getElementById('editCatalogNewNameInput').value.trim();
+      const updateHistory = document.getElementById('editCatalogUpdateHistory').checked;
+
+      if (!newName) {
+        showToast('Digite o novo nome.');
+        return;
+      }
+
+      if (targetType === 'brand') {
+        if (!brand) return;
+        const oldModels = catalogData[brand] || [];
+        delete catalogData[brand];
+        catalogData[newName] = [...new Set([...(catalogData[newName] || []), ...oldModels])].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+
+        if (document.getElementById('deviceBrand').value.trim() === brand) {
+          document.getElementById('deviceBrand').value = newName;
+        }
+        if (updateHistory) {
+          servicesData.forEach((s) => {
+            if (normalizeText(s.deviceBrand) === normalizeText(brand)) s.deviceBrand = newName;
+          });
+        }
+      } else {
+        const oldModel = document.getElementById('editCatalogModelSelect').value;
+        if (!brand || !oldModel) return;
+        const list = (catalogData[brand] || []).filter((m) => m !== oldModel);
+        if (!list.includes(newName)) list.push(newName);
+        catalogData[brand] = list.sort((a, b) => a.localeCompare(b, 'pt-BR'));
+
+        if (document.getElementById('deviceModel').value.trim() === oldModel) {
+          document.getElementById('deviceModel').value = newName;
+        }
+        if (updateHistory) {
+          servicesData.forEach((s) => {
+            if (normalizeText(s.deviceBrand) === normalizeText(brand) && normalizeText(s.deviceModel) === normalizeText(oldModel)) {
+              s.deviceModel = newName;
+            }
+          });
+        }
+      }
+
+      persistAllLocal();
+      if (updateHistory) {
+        await syncCollectionToCloud('services', servicesData);
+        renderServicesTab();
+      }
+      await syncCatalogToCloud();
+      closeEditCatalogModal();
+      showToast('Catálogo atualizado!');
+    }
+
+    /* =====================================================================
+       9. PHOTOS (UP TO 4 PER SERVICE) & LIGHTBOX
+    ===================================================================== */
+    function compressImageFile(file, maxDim = 900, quality = 0.72) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > maxDim || height > maxDim) {
+              if (width > height) {
+                height = Math.round((height * maxDim) / width);
+                width = maxDim;
+              } else {
+                width = Math.round((width * maxDim) / height);
+                height = maxDim;
+              }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = () => resolve(ev.target.result);
+          img.src = ev.target.result;
+        };
+        reader.onerror = () => resolve(null);
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handlePhotoFiles(fileList) {
+      if (!fileList || fileList.length === 0) return;
+      const availableSlots = 4 - formPhotos.length;
+      if (availableSlots <= 0) {
+        showToast('Limite de 4 fotos por serviço atingido.');
+        return;
+      }
+
+      const files = Array.from(fileList).slice(0, availableSlots);
+      for (const file of files) {
+        const dataUrl = await compressImageFile(file);
+        if (dataUrl) formPhotos.push(dataUrl);
+      }
+
+      document.getElementById('photoInput').value = '';
+      renderFormPhotos();
+    }
+
+    function removeFormPhoto(index) {
+      formPhotos.splice(index, 1);
+      renderFormPhotos();
+    }
+
+    function renderFormPhotos() {
+      const grid = document.getElementById('formPhotoGrid');
+      const label = document.getElementById('photoCounterLabel');
+      if (label) label.textContent = `(${formPhotos.length}/4 fotos)`;
+      if (!grid) return;
+
+      grid.innerHTML = '';
+      formPhotos.forEach((src, idx) => {
+        const card = document.createElement('div');
+        card.className = 'photo-card';
+        card.innerHTML = `
+          <img src="${src}" alt="Foto ${idx + 1} do serviço" onclick="openPhotoLightbox('${src}')" />
+          <button type="button" class="photo-delete-btn" title="Remover foto" onclick="removeFormPhoto(${idx})">&times;</button>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function openPhotoLightbox(src) {
+      document.getElementById('photoLightboxImg').src = src;
+      document.getElementById('photoLightboxModal').classList.add('open');
+    }
+
+    function closePhotoLightbox() {
+      document.getElementById('photoLightboxModal').classList.remove('open');
+      document.getElementById('photoLightboxImg').src = '';
+    }
+
+    /* =====================================================================
+       10. SAVE, EDIT, DELETE & WHATSAPP FORM ACTIONS
+    ===================================================================== */
+    function clearServiceForm(keepDateTime = false) {
+      editingServiceId = null;
+      document.getElementById('editingServiceBadge').style.display = 'none';
+      if (!keepDateTime) setDefaultDateAndTime();
+      document.getElementById('clientName').value = '';
+      document.getElementById('clientPhone').value = '';
+      document.getElementById('clientCpf').value = '';
+      document.getElementById('clientAddress').value = '';
+      document.getElementById('clientState').value = 'BA';
+      document.getElementById('clientCity').value = 'Irecê';
+      document.getElementById('deviceBrand').value = '';
+      document.getElementById('deviceModel').value = '';
+      document.getElementById('serviceValue').value = '0,00';
+      document.getElementById('partValue').value = '0,00';
+      document.getElementById('paymentStatus').value = 'Não Pago';
+      document.getElementById('serviceNotes').value = '';
+      formPhotos = [];
+      renderFormPhotos();
+    }
+
+    function buildWhatsAppServiceMessage(record) {
+      const lines = ['*Phonefix — Resumo de Serviço*'];
+      if (record.clientName) lines.push(`*Cliente:* ${record.clientName}`);
+      const device = [record.deviceBrand, record.deviceModel].filter(Boolean).join(' ');
+      if (device) lines.push(`*Aparelho:* ${device}`);
+      if (record.date) {
+        const dtBr = record.date.split('-').reverse().join('/');
+        lines.push(`*Data:* ${dtBr}${record.time ? ' às ' + record.time : ''}`);
+      }
+      if (record.notes) lines.push(`*Serviço:* ${record.notes}`);
+      lines.push(`*Valor:* ${formatCentsAsCurrency(record.serviceValueCents)}`);
+      lines.push(`*Situação:* ${record.paymentStatus}`);
+      return encodeURIComponent(lines.join('\n'));
+    }
+
+    function openWhatsAppUrl(phone, encodedMsg) {
+      const digits = String(phone || '').replace(/\D/g, '');
+      const waNumber = digits.length >= 10 ? (digits.startsWith('55') ? digits : '55' + digits) : '';
+      const url = waNumber
+        ? `https://wa.me/${waNumber}?text=${encodedMsg}`
+        : `https://wa.me/?text=${encodedMsg}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    async function saveServiceRecord(openWhatsAppAfter = false) {
+      const date = document.getElementById('serviceDate').value;
+      const time = document.getElementById('serviceTime').value;
+      const clientName = document.getElementById('clientName').value.trim();
+      const clientPhone = document.getElementById('clientPhone').value.trim();
+      const clientCpf = document.getElementById('clientCpf').value.trim();
+      const clientAddress = document.getElementById('clientAddress').value.trim();
+      const clientState = document.getElementById('clientState').value || 'BA';
+      const clientCity = document.getElementById('clientCity').value.trim();
+      const deviceBrand = document.getElementById('deviceBrand').value.trim();
+      const deviceModel = document.getElementById('deviceModel').value.trim();
+      const serviceValueCents = parseBRLInputToCents(document.getElementById('serviceValue').value);
+      const partValueCents = parseBRLInputToCents(document.getElementById('partValue').value);
+      const paymentStatus = document.getElementById('paymentStatus').value || 'Não Pago';
+      const notes = document.getElementById('serviceNotes').value.trim();
+
+      if (!clientName) {
+        showToast('Informe o nome do cliente.');
+        document.getElementById('clientName').focus();
+        return;
+      }
+
+      if (serviceValueCents <= 0) {
+        showToast('Informe o valor do serviço.');
+        document.getElementById('serviceValue').focus();
+        return;
+      }
+
+      const clientObj = upsertClientRegistry({
+        name: clientName,
+        phone: clientPhone,
+        cpf: clientCpf,
+        address: clientAddress,
+        state: clientState,
+        city: clientCity
+      });
+
+      autoSaveBrandAndModel(deviceBrand, deviceModel, false);
+
+      const nowTs = Date.now();
+      let record;
+
+      if (editingServiceId) {
+        const idx = servicesData.findIndex((s) => s.id === editingServiceId);
+        const existing = idx >= 0 ? servicesData[idx] : null;
+        record = {
+          ...(existing || {}),
+          id: editingServiceId,
+          date,
+          time,
+          clientName,
+          clientPhone,
+          clientCpf,
+          clientAddress,
+          clientState,
+          clientCity,
+          deviceBrand,
+          deviceModel,
+          serviceValueCents,
+          partValueCents,
+          paymentStatus,
+          notes,
+          photos: formPhotos.slice(0, 4),
+          createdAt: existing ? existing.createdAt : nowTs,
+          updatedAt: nowTs
+        };
+        if (idx >= 0) servicesData[idx] = record;
+        else servicesData.unshift(record);
+      } else {
+        record = {
+          id: 'srv_' + nowTs + '_' + Math.random().toString(36).slice(2, 6),
+          date,
+          time,
+          clientName,
+          clientPhone,
+          clientCpf,
+          clientAddress,
+          clientState,
+          clientCity,
+          deviceBrand,
+          deviceModel,
+          serviceValueCents,
+          partValueCents,
+          paymentStatus,
+          notes,
+          photos: formPhotos.slice(0, 4),
+          createdAt: nowTs,
+          updatedAt: nowTs
+        };
+        servicesData.unshift(record);
+      }
+
+      persistAllLocal();
+      updateServicesCountBadge();
+      renderServicesTab();
+      renderPaymentTab();
+
+      await Promise.all([
+        syncCollectionToCloud('services', [record]),
+        clientObj ? syncCollectionToCloud('clients', [clientObj]) : Promise.resolve(),
+        syncCatalogToCloud()
+      ]);
+
+      showToast(editingServiceId ? 'Serviço atualizado!' : 'Serviço salvo!');
+      clearServiceForm(false);
+
+      if (openWhatsAppAfter) {
+        openWhatsAppUrl(record.clientPhone, buildWhatsAppServiceMessage(record));
+      }
+    }
+
+    function editServiceRecord(serviceId) {
+      const s = servicesData.find((item) => item.id === serviceId);
+      if (!s) return;
+
+      editingServiceId = s.id;
+      document.getElementById('editingServiceBadge').style.display = 'inline-block';
+      document.getElementById('serviceDate').value = s.date || '';
+      document.getElementById('serviceTime').value = s.time || '';
+      document.getElementById('clientName').value = s.clientName || '';
+      document.getElementById('clientPhone').value = s.clientPhone || '';
+      document.getElementById('clientCpf').value = s.clientCpf || '';
+      document.getElementById('clientAddress').value = s.clientAddress || '';
+      document.getElementById('clientState').value = s.clientState || 'BA';
+      document.getElementById('clientCity').value = s.clientCity || '';
+      document.getElementById('deviceBrand').value = s.deviceBrand || '';
+      document.getElementById('deviceModel').value = s.deviceModel || '';
+      document.getElementById('serviceValue').value = formatCentsAsInput(s.serviceValueCents || 0);
+      document.getElementById('partValue').value = formatCentsAsInput(s.partValueCents || 0);
+      document.getElementById('paymentStatus').value = s.paymentStatus || 'Não Pago';
+      document.getElementById('serviceNotes').value = s.notes || '';
+      formPhotos = Array.isArray(s.photos) ? s.photos.slice(0, 4) : [];
+      renderFormPhotos();
+
+      switchTab('tab-new');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    async function deleteServiceRecord(serviceId) {
+      servicesData = servicesData.filter((s) => s.id !== serviceId);
+      persistAllLocal();
+      updateServicesCountBadge();
+      renderServicesTab();
+      renderPaymentTab();
+      await deleteDocFromCloud('services', serviceId);
+      showToast('Serviço excluído.');
+    }
+
+    async function toggleSingleServicePayment(serviceId) {
+      const idx = servicesData.findIndex((s) => s.id === serviceId);
+      if (idx < 0) return;
+      const cur = servicesData[idx];
+      cur.paymentStatus = cur.paymentStatus === 'Pago' ? 'Não Pago' : 'Pago';
+      cur.updatedAt = Date.now();
+      persistAllLocal();
+      renderServicesTab();
+      renderPaymentTab();
+      await syncCollectionToCloud('services', [cur]);
+      showToast(`Marcado como ${cur.paymentStatus}.`);
+    }
+
+    function sendSingleServiceWhatsApp(serviceId) {
+      const s = servicesData.find((item) => item.id === serviceId);
+      if (!s) return;
+      openWhatsAppUrl(s.clientPhone, buildWhatsAppServiceMessage(s));
+    }
+
+    /* =====================================================================
+       11. SERVICES TAB: FILTERING, OPEN REPORT & PARTIAL PAYMENT
+    ===================================================================== */
+    function setPaymentFilter(status) {
+      activePaymentFilter = status;
+      document.getElementById('pillAll').classList.toggle('active', status === 'ALL');
+      document.getElementById('pillUnpaid').classList.toggle('active', status === 'Não Pago');
+      document.getElementById('pillPaid').classList.toggle('active', status === 'Pago');
+      renderServicesTab();
+    }
+
+    function openServiceClientFilterDropdown() {
+      const input = document.getElementById('clientFilterInput');
+      const dd = document.getElementById('serviceClientDropdown');
+      const clearBtn = document.getElementById('clearClientFilterBtn');
+      const val = input.value.trim();
+      clearBtn.classList.toggle('visible', val.length > 0);
+
+      const q = normalizeText(val);
+      const uniqueNames = [...new Set(servicesData.map((s) => s.clientName).filter(Boolean))];
+      const matches = uniqueNames.filter((n) => !q || normalizeText(n).includes(q)).slice(0, 15);
+
+      if (matches.length === 0) {
+        dd.classList.remove('open');
+        return;
+      }
+
+      dd.innerHTML = '';
+      matches.forEach((name) => {
+        const openCount = servicesData.filter((s) => s.clientName === name && s.paymentStatus !== 'Pago').length;
+        const item = document.createElement('div');
+        item.className = 'autocomplete-option';
+        item.innerHTML = `
+          <span class="autocomplete-opt-main">${escapeHtml(name)}</span>
+          <span class="autocomplete-opt-pill">${openCount > 0 ? openCount + ' em aberto' : 'Em dia'}</span>
+        `;
+        item.addEventListener('click', () => {
+          input.value = name;
+          selectedClientFilterName = name;
+          clearBtn.classList.add('visible');
+          dd.classList.remove('open');
+          renderServicesTab();
+        });
+        dd.appendChild(item);
+      });
+      dd.classList.add('open');
+    }
+
+    function clearClientFilter() {
+      document.getElementById('clientFilterInput').value = '';
+      document.getElementById('clearClientFilterBtn').classList.remove('visible');
+      selectedClientFilterName = '';
+      renderServicesTab();
+    }
+
+    function getScopedUnpaidServices() {
+      const filterNorm = normalizeText(selectedClientFilterName);
+      return servicesData.filter((s) => {
+        if (s.paymentStatus === 'Pago') return false;
+        if (filterNorm && !normalizeText(s.clientName).includes(filterNorm)) return false;
+        return true;
+      });
+    }
+
+    function updateOpenReportBar(unpaidList) {
+      const titleEl = document.getElementById('openReportTitle');
+      const sumEl = document.getElementById('openReportSummary');
+      const clientLabel = selectedClientFilterName ? selectedClientFilterName : 'Todos os Clientes';
+      const totalCents = unpaidList.reduce((acc, s) => acc + (Number(s.serviceValueCents) || 0), 0);
+
+      titleEl.textContent = `Relatório em Aberto — ${clientLabel}`;
+      sumEl.textContent = `${unpaidList.length} serviço(s) não pago(s) • Total: ${formatCentsAsCurrency(totalCents)}`;
+    }
+
+    function sendOpenServicesWhatsApp() {
+      const unpaid = getScopedUnpaidServices();
+      if (unpaid.length === 0) {
+        showToast('Não há serviços em aberto para enviar.');
+        return;
+      }
+
+      const clientLabel = selectedClientFilterName || 'Cliente';
+      const totalCents = unpaid.reduce((acc, s) => acc + (Number(s.serviceValueCents) || 0), 0);
+      const lines = [
+        `*Phonefix — Serviços em Aberto*`,
+        `*Cliente:* ${clientLabel}`,
+        ``
+      ];
+
+      unpaid.forEach((s, i) => {
+        const dev = [s.deviceBrand, s.deviceModel].filter(Boolean).join(' ');
+        const dtBr = s.date ? s.date.split('-').reverse().join('/') : '';
+        lines.push(`${i + 1}. ${dev || 'Aparelho'}${dtBr ? ' (' + dtBr + ')' : ''} — ${formatCentsAsCurrency(s.serviceValueCents)}`);
+        if (s.notes) lines.push(`   _${s.notes}_`);
+      });
+
+      lines.push(``);
+      lines.push(`*Total em Aberto:* ${formatCentsAsCurrency(totalCents)}`);
+
+      const phoneMatch = unpaid.find((s) => s.clientPhone);
+      openWhatsAppUrl(phoneMatch ? phoneMatch.clientPhone : '', encodeURIComponent(lines.join('\n')));
+    }
+
+    async function payAllOpenServices() {
+      const unpaid = getScopedUnpaidServices();
+      if (unpaid.length === 0) {
+        showToast('Nenhum serviço em aberto para marcar como pago.');
+        return;
+      }
+
+      const nowTs = Date.now();
+      const targetIds = new Set(unpaid.map((s) => s.id));
+      const updatedDocs = [];
+
+      servicesData.forEach((s) => {
+        if (targetIds.has(s.id)) {
+          s.paymentStatus = 'Pago';
+          s.updatedAt = nowTs;
+          updatedDocs.push(s);
+        }
+      });
+
+      persistAllLocal();
+      renderServicesTab();
+      renderPaymentTab();
+      await syncCollectionToCloud('services', updatedDocs);
+      showToast(`${updatedDocs.length} serviço(s) marcado(s) como Pago!`);
+    }
+
+    function openPartialPaymentModal() {
+      const unpaid = getScopedUnpaidServices();
+      if (unpaid.length === 0) {
+        showToast('Nenhum serviço em aberto para pagamento parcial.');
+        return;
+      }
+      const totalCents = unpaid.reduce((acc, s) => acc + (Number(s.serviceValueCents) || 0), 0);
+      const label = selectedClientFilterName || 'Serviços em Aberto';
+      document.getElementById('partialPaymentSummaryText').innerHTML =
+        `<strong>${escapeHtml(label)}</strong><br>Saldo em aberto atual: <strong>${formatCentsAsCurrency(totalCents)}</strong>`;
+      document.getElementById('partialPaidAmountInput').value = '0,00';
+      document.getElementById('partialPaymentModal').classList.add('open');
+    }
+
+    function closePartialPaymentModal() {
+      document.getElementById('partialPaymentModal').classList.remove('open');
+    }
+
+    async function confirmPartialPayment() {
+      const unpaid = getScopedUnpaidServices();
+      if (unpaid.length === 0) {
+        closePartialPaymentModal();
+        return;
+      }
+
+      const totalOpenCents = unpaid.reduce((acc, s) => acc + (Number(s.serviceValueCents) || 0), 0);
+      const paidNowCents = parseBRLInputToCents(document.getElementById('partialPaidAmountInput').value);
+
+      if (paidNowCents <= 0) {
+        showToast('Informe um valor maior que R$ 0,00.');
+        return;
+      }
+      if (paidNowCents > totalOpenCents) {
+        showToast('Valor maior que o saldo em aberto.');
+        return;
+      }
+
+      const now = new Date();
+      const yyyy = now.getFullYear();
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const dd = String(now.getDate()).padStart(2, '0');
+      const hh = String(now.getHours()).padStart(2, '0');
+      const min = String(now.getMinutes()).padStart(2, '0');
+      const nowTs = Date.now();
+
+      const first = unpaid[0];
+      const remainingCents = totalOpenCents - paidNowCents;
+
+      // Remove itens em aberto abatidos e cria o registro Pago + restante Não Pago
+      const removeIds = new Set(unpaid.map((s) => s.id));
+      servicesData = servicesData.filter((s) => !removeIds.has(s.id));
+
+      const toSync = [];
+      const paidEntry = {
+        id: 'srv_' + nowTs + '_p',
+        date: `${yyyy}-${mm}-${dd}`,
+        time: `${hh}:${min}`,
+        clientName: first.clientName,
+        clientPhone: first.clientPhone || '',
+        clientCpf: first.clientCpf || '',
+        clientAddress: first.clientAddress || '',
+        clientState: first.clientState || 'BA',
+        clientCity: first.clientCity || '',
+        deviceBrand: first.deviceBrand || '',
+        deviceModel: first.deviceModel || '',
+        serviceValueCents: paidNowCents,
+        partValueCents: 0,
+        paymentStatus: 'Pago',
+        notes: `Pagamento parcial recebido (${formatCentsAsCurrency(paidNowCents)})`,
+        photos: [],
+        createdAt: nowTs,
+        updatedAt: nowTs
+      };
+      servicesData.unshift(paidEntry);
+      toSync.push(paidEntry);
+
+      if (remainingCents > 0) {
+        const restEntry = {
+          id: 'srv_' + (nowTs + 1) + '_r',
+          date: `${yyyy}-${mm}-${dd}`,
+          time: `${hh}:${min}`,
+          clientName: first.clientName,
+          clientPhone: first.clientPhone || '',
+          clientCpf: first.clientCpf || '',
+          clientAddress: first.clientAddress || '',
+          clientState: first.clientState || 'BA',
+          clientCity: first.clientCity || '',
+          deviceBrand: first.deviceBrand || '',
+          deviceModel: first.deviceModel || '',
+          serviceValueCents: remainingCents,
+          partValueCents: 0,
+          paymentStatus: 'Não Pago',
+          notes: `Saldo restante após abatimento parcial`,
+          photos: [],
+          createdAt: nowTs + 1,
+          updatedAt: nowTs + 1
+        };
+        servicesData.unshift(restEntry);
+        toSync.push(restEntry);
+      }
+
+      persistAllLocal();
+      updateServicesCountBadge();
+      renderServicesTab();
+      renderPaymentTab();
+
+      for (const rid of removeIds) {
+        await deleteDocFromCloud('services', rid);
+      }
+      await syncCollectionToCloud('services', toSync);
+
+      closePartialPaymentModal();
+      showToast('Pagamento parcial registrado!');
+    }
+
+    function renderServicesTab() {
+      const unpaidScoped = getScopedUnpaidServices();
+      updateOpenReportBar(unpaidScoped);
+
+      const clientFilterNorm = normalizeText(selectedClientFilterName);
+      const textSearchNorm = normalizeText(document.getElementById('servicesTextSearch').value);
+
+      const list = servicesData.filter((s) => {
+        if (activePaymentFilter !== 'ALL' && s.paymentStatus !== activePaymentFilter) return false;
+        if (clientFilterNorm && !normalizeText(s.clientName).includes(clientFilterNorm)) return false;
+        if (textSearchNorm) {
+          const hay = normalizeText([
+            s.clientName,
+            s.deviceBrand,
+            s.deviceModel,
+            s.notes
+          ].filter(Boolean).join(' '));
+          if (!hay.includes(textSearchNorm)) return false;
+        }
+        return true;
+      });
+
+      const container = document.getElementById('servicesListContainer');
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="empty-box">
+            <strong>Nenhum serviço encontrado com os filtros atuais.</strong>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = '';
+      list.forEach((s) => {
+        const isPaid = s.paymentStatus === 'Pago';
+        const deviceStr = [s.deviceBrand, s.deviceModel].filter(Boolean).join(' ');
+        const dtBr = s.date ? s.date.split('-').reverse().join('/') : '';
+        const thumbs = Array.isArray(s.photos) && s.photos.length > 0
+          ? `<div class="service-thumbs-row">${s.photos.map((p, i) => `<img src="${p}" alt="Foto ${i + 1}" onclick="openPhotoLightbox('${p}')" />`).join('')}</div>`
+          : '';
+
+        const card = document.createElement('div');
+        card.className = 'service-card';
+        card.innerHTML = `
+          <div class="service-card-top">
+            <span class="service-client-name">${escapeHtml(s.clientName || 'Cliente')}</span>
+            <span class="payment-badge ${isPaid ? 'badge-paid' : 'badge-unpaid'}">${escapeHtml(s.paymentStatus || 'Não Pago')}</span>
+          </div>
+          <div class="service-details-grid">
+            ${deviceStr ? `<div><strong>Aparelho:</strong> ${escapeHtml(deviceStr)}</div>` : ''}
+            ${(dtBr || s.time) ? `<div><strong>Data/Hora:</strong> ${escapeHtml(dtBr)}${s.time ? ' às ' + escapeHtml(s.time) : ''}</div>` : ''}
+            ${s.clientPhone ? `<div><strong>Telefone:</strong> ${escapeHtml(s.clientPhone)}</div>` : ''}
+            ${s.notes ? `<div><strong>Serviço:</strong> ${escapeHtml(s.notes)}</div>` : ''}
+            <div class="service-value-highlight">
+              Valor: ${formatCentsAsCurrency(s.serviceValueCents)}
+              ${(Number(s.partValueCents) || 0) > 0 ? ` <span style="font-size:0.8rem;font-weight:600;color:var(--text-muted);">• Peça: ${formatCentsAsCurrency(s.partValueCents)}</span>` : ''}
+            </div>
+          </div>
+          ${thumbs}
+          <div class="service-card-actions">
+            <button type="button" class="btn btn-success btn-sm" onclick="toggleSingleServicePayment('${s.id}')">
+              ${isPaid ? 'Marcar Não Pago' : 'Marcar Pago'}
+            </button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="editServiceRecord('${s.id}')">
+              &#9998;&#65039; Editar
+            </button>
+            <button type="button" class="btn btn-whatsapp btn-sm" onclick="sendSingleServiceWhatsApp('${s.id}')">
+              &#128172; WhatsApp
+            </button>
+            <button type="button" class="btn btn-danger-outline btn-sm" onclick="deleteServiceRecord('${s.id}')">
+              &#128465;&#65039; Excluir
+            </button>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    /* =====================================================================
+       12. NAVIGATION & SEARCH HOOKS FOR PAYMENT TAB
+    ===================================================================== */
+    function getFilteredServicesForPayment(range) {
+      return servicesData.filter((s) => {
+        const ts = parseRecordTimestamp(s.date, s.updatedAt || s.createdAt);
+        return isWithinFinancePeriod(ts, range);
+      });
+    }
+
     /* =====================================================================
        13. PAYMENT TAB: FINANCIAL REPORT, EXPENSES & LEDGER
     ===================================================================== */
@@ -1696,7 +3001,7 @@
       const now = new Date();
       if (period === 'WEEK') {
         const start = new Date(now);
-        const dayOfWeek = start.getDay(); // 0 (Dom) .. 6 (Sáb)
+        const dayOfWeek = start.getDay();
         start.setDate(start.getDate() - dayOfWeek);
         start.setHours(0, 0, 0, 0);
 
@@ -1787,10 +3092,7 @@
       let pendingCents = 0;
       let partsOutflowCents = 0;
 
-      const filteredServices = servicesData.filter((s) => {
-        const ts = parseRecordTimestamp(s.date, s.updatedAt || s.createdAt);
-        return isWithinFinancePeriod(ts, range);
-      });
+      const filteredServices = getFilteredServicesForPayment(range);
 
       const filteredExpenses = expensesData.filter((e) => {
         const ts = parseRecordTimestamp(e.date, e.createdAt);
@@ -1934,17 +3236,14 @@
         e.target.value = maskCpfInput(e.target.value);
       });
 
-      // Autocomplete listeners: Form Client
       const clientInput = document.getElementById('clientName');
       clientInput.addEventListener('focus', openFormClientDropdown);
       clientInput.addEventListener('input', openFormClientDropdown);
 
-      // Autocomplete listeners: City
       const cityInput = document.getElementById('clientCity');
       cityInput.addEventListener('focus', openCityDropdown);
       cityInput.addEventListener('input', openCityDropdown);
 
-      // Autocomplete & Auto-save listeners: Brand & Model
       const brandInput = document.getElementById('deviceBrand');
       brandInput.addEventListener('focus', openBrandDropdown);
       brandInput.addEventListener('input', openBrandDropdown);
@@ -1963,7 +3262,6 @@
         }, 160);
       });
 
-      // Autocomplete listeners: Services Tab Client Filter
       const filterClientInput = document.getElementById('clientFilterInput');
       filterClientInput.addEventListener('focus', openServiceClientFilterDropdown);
       filterClientInput.addEventListener('input', () => {
@@ -1972,7 +3270,6 @@
         renderServicesTab();
       });
 
-      // Close dropdowns when clicking outside
       document.addEventListener('click', (e) => {
         if (!e.target.closest('.autocomplete-box')) {
           document.querySelectorAll('.autocomplete-dropdown').forEach((dd) => dd.classList.remove('open'));
